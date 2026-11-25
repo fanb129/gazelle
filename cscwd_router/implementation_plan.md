@@ -1,6 +1,7 @@
 # CSCWD Router · 当前方案、实现规格与进展
 
 > 本文档是给 codex 的实现规格 + 进展记录。codex 开工前读，每完成一个任务写回"进展记录"。
+> 2026-11-25 W10-C：多人效率16:17完成并经Git回传，六单元/18测量核对通过；N3 union比独立快12.58%，比共享K100慢10.93%，保留重复波动。当前确定范围GPU实验完成，下一步本机写作排版。
 > 2026-11-25 W10：15:47已在独占GPU0启动仅自身模型多人计时，PID1719451，固定代码63b203a；N1/2/3×正反序，K100共享/K50独立/K50 union。VAT-L单人效率已完成，当前唯一剩余GPU实验为本队列。
 > 2026-11-25 W8：8组CPU MACs完成，B/L相对自身K100降低25.72%/26.20%；效率主对照改为本文K100/K50。CSCWD 2027 IEEE conference模板已下载并编译验收，英文总计6页。GPU尚未启动新任务。
 > 2026-11-25 W7-D：scene-only GF/VAT已完整完成并回传；14:31按用户决定停止scene-head及队列，不再等待训练。表4只列scene-only、scene＋geometry、full。四组K100、多人精度与两组真实图均完成；多人计时仍待独占GPU。
@@ -735,3 +736,10 @@ git push origin codex/coverage-aware-router
 - **完成内容**：按用户最新效率对照范围新增独立入口，共享原稳定计时器与GPU独占检查；同一VAT-B选中权重，N1/2/3嵌套真实GT，三策略为K100共享、K50逐人独立、K50 max-union。每N正反序新进程，FP16、batch_images1、50/200/500/5、seed0，完整forward；不测官方、不重训、不重跑精度。固定代码目录经Git部署，服务器CPU预检后按用户明确授权启动0卡。
 - **产出文件与数字**：`code/stag/self_multi_timing.py`、`code/stag/test_self_multi_timing.py`、`code/scripts/run_self_multi_timing.py`、`RUN_SELF_MULTI_TIMING.md`、`results/w10_self_multi_local_checks.json`、`w10_self_multi_server_preflight.json`。9项CPU检查通过，服务器预检不执行forward；27份本机源码及native hash/选中VAT-B checkpoint核对一致。代码c834bda经独立分支252af0f部署，预检63b203a经Git回传为e1aaefd。15:47实际启动，队列PID1719451，N1 forward子进程1721399单独占用GPU0；尚未完成六单元。日志 `/home/fb/src/paper/gazelleV1/logs/cscwd_router/self_multi_timing_gpu0.log`，输出原仓库 `results/self_multi_timing_seed0/`，固定目录 `/home/fb/src/paper/gazelleV1_self_multi_timing` 保持63b203a。已再确认VAT-L单人效率完整，B1/B8相对K100为1.0168/1.3123×。
 - **下一步**：等待六单元完成后核对同卡/同权重、嵌套查询、token traces、汇总与artifact SHA，经Git回传小结果并补表5。当前收口范围无其他GPU训练/评测待启动。
+
+### 2026-11-25 · W10-C：多人效率完成、核对并回传
+
+- **任务号**：W10-C。
+- **完成内容**：确认GPU0队列已退出，最终COMPLETE及六单元/18组测量齐全。服务器CPU重建六个请求，核对同GPU/同权重/固定源码、原生token图、重复次数、统计量与几何平均；结果ac29d63经Git回传为973143b。本机9份报告＋27份源码SHA一致，无新增forward、训练或GPU复测。
+- **产出文件与数字**：`results/self_multi_timing_seed0/`、`W10_MULTI_EFFICIENCY_REVIEW.md`和provenance。16:17结束，用时30.47分钟。N1/2/3共享K100为26.615/23.946/24.991ms，union为24.140/24.109/27.723ms，独立K50为27.039/25.017/31.712ms；union相对K100为1.1025/0.9932/0.9015×，相对独立为1.1201/1.0377/1.1439×。N3 union比独立延迟低12.58%，比K100高10.93%。重复max/min最高1.3044，保留全部顺序，不写为稳定多人K50加速。表5填入真实计时，K100多人精度未测，保持空值。
+- **下一步**：当前范围GPU实验已完成并释放0卡；继续本机方法总图、英文稿和六页表图排版，不自动新开训练或复测。

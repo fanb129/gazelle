@@ -1,6 +1,6 @@
 # 当前剩余GPU实验：仅自身模型的多人效率
 
-2026-11-25 15:47已启动：GPU0，队列PID1719451，首个N1 forward子进程1721399。固定代码63b203a，服务器CPU预检及9项本机CPU检查通过；卡上仅本次测速计算进程。队列运行中，不重复执行下方命令。
+2026-11-25 16:17已完成，用时约30.47分钟。六单元/18组测量经Git回传并核对，队列PID1719451已退出，检查时GPU0无计算进程。来源与汇总核对通过；重复存在明显波动，结论见 [完成审查](results/W10_MULTI_EFFICIENCY_REVIEW.md)。下方保留原始命令，无需重跑。
 
 用户已授权由助手在GPU0启动。只比较同一VAT-B选中权重的共享K100、逐人独立K50、max-union共享K50；N=1/2/3嵌套真实GT头框。原9个精度单元和四组单人效率保留，不重跑精度、不训练、不再测官方GazeLLE。
 
@@ -31,4 +31,4 @@ echo $! > /home/fb/src/paper/gazelleV1/logs/cscwd_router/self_multi_timing_gpu0.
 
 CPU预检：在同一命令加 `--check-only`，去掉nohup、setsid、后台与重定向，并使用 `CUDA_VISIBLE_DEVICES=""`。预检只读权重/数据/图像/源码，不执行模型forward或计时。
 
-VAT-L单人效率已完成：K100/K50的B1为39.4368/38.7860ms，B8为181.8345/138.5573ms，相对自身K100加速1.0168/1.3123倍；见 [审查报告](results/E3_VATL_EFFICIENCY_REVIEW.md)。按当前收口范围，剩余GPU任务就是本多人计时。
+VAT-L单人效率已完成：K100/K50的B1为39.4368/38.7860ms，B8为181.8345/138.5573ms，相对自身K100加速1.0168/1.3123倍；见 [审查报告](results/E3_VATL_EFFICIENCY_REVIEW.md)。当前多人计时也已完成，按确定收口范围无GPU任务待运行。

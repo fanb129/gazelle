@@ -15,7 +15,7 @@
 
 执行状态见 `cscwd_router/implementation_plan.md`；行文逻辑与三稿边界见 `cscwd_router/latex/PAPER_STORY.md`、`PAPER_REVIEW.md`；后续会话提示词为 `cscwd_router/codex_prompt.md`。旧 DINOv2 T1–T6 记录保留，不自动变成 DINOv3 的新命令。
 
-当前收口清单为 `cscwd_router/PRE_SHUTDOWN_PLAN.md`：两条B消融、四组主模型/单人效率/K100、多人精度和真实图均已回传。scene-head已停止。15:47已在GPU0启动仅自身模型多人计时，当前唯一剩余GPU实验；入口 `cscwd_router/RUN_SELF_MULTI_TIMING.md`。效率主比较为本文K100/K50，不再安排新的第三方测速；较强相关方法保留为文献精度参照。历史命令保留，已完成项不重跑。
+当前收口清单为 `cscwd_router/PRE_SHUTDOWN_PLAN.md`：两条B消融、四组主模型/单人效率/K100、多人精度/效率和真实图均已回传。scene-head已停止；确定范围的GPU实验全部完成。多人效率见 `cscwd_router/results/W10_MULTI_EFFICIENCY_REVIEW.md`，不作稳定多人K50加速结论。效率主比较为本文K100/K50，不再安排新的第三方测速；较强相关方法保留为文献精度参照。接下来本机论文写作与排版，历史命令不重跑。
 
 ## 工作约定
 
@@ -26,6 +26,8 @@
 - 本机授权工作完成后由助手自动创建本地 Git commit，只 stage 本任务文件；push 与服务器运行不自动执行。
 
 ## 进展
+
+**W10-C多人效率完成回传（2026-11-25）**：GPU0队列16:17结束，实际30.47分钟，六单元/18组测量/最终COMPLETE齐全，进程已退出。ac29d63→973143b经Git回传，重建request/同卡同权重/18组token图/汇总核对通过，本机9报告＋27源码SHA一致。N1/2/3共享K100延迟26.615/23.946/24.991ms，union24.140/24.109/27.723ms；union相对K100为1.1025/0.9932/0.9015×，相对独立K50为1.1201/1.0377/1.1439×。重复跨度最高30.44%，不写为稳定多人K50加速；N3 union相对独立快、相对K100慢。产出 `results/self_multi_timing_seed0/`、`W10_MULTI_EFFICIENCY_REVIEW.md`，表5已按真实值补齐。当前确定范围GPU实验完成，无新任务启动；下一步本机方法图、英文稿与排版。
 
 **W10仅自身多人效率启动（2026-11-25）**：按用户授权，15:47在独占GPU0启动VAT-B N1/2/3×正反序六单元，三策略为同权重共享K100、逐人独立K50、max-union共享K50；不测官方模型、不重跑9个精度单元。新增入口通过9项CPU检查，服务器CPU预检经63b203a→e1aaefd回传，27份本机源码及原生DINOv3 hash/选中checkpoint一致。固定目录 `/home/fb/src/paper/gazelleV1_self_multi_timing`、代码63b203a，队列PID1719451，首个子进程1721399已占用GPU0执行N1 forward，卡上仅此计算进程；当前尚无完整计时汇总。完整nohup/日志/输出见 `RUN_SELF_MULTI_TIMING.md`。VAT-L单人效率早已完成，B8 K100/K50为181.8345/138.5573ms、加速1.3123×；当前GPU实验只余本多人队列。下一步完成后核对六单元并经Git回传、填表；运行期间不改固定目录源码。
 
