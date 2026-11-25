@@ -145,3 +145,9 @@
 3. 旧DINOv2 T4、matched dense与VAT holdout保留各自协议；本轮不扩展dense训练、L消融或其他长训练。
 
 历史详细进度见 `cscwd_v0/PROGRESS_SNAPSHOT.md`、`cscwd_v1/implementation_plan.md`。Router 旧探索线（DINOv3 版）状态仍见 `COVERAGE_AWARE_ROUTING_IDEA_PROGRESS.md`。
+
+### 2026-11-26 · W14：中文正式稿引言 v1
+
+- 完成内容：读取写作交接、核心材料与三份旧稿的贡献／方法，完成第一版完整引言；建立暂定标题、六页章节目录、三条贡献、整稿阅读版、术语、图表语义 ID 与 7 条核对引用。
+- 产出与结果：`cscwd_router/latex/chinese/sections/01_introduction.md` 及配套文档已提交为 `9c8d266`。引言状态 Discussing；主线为人物条件化的深层计算分配、固定预算共享稀疏执行及同权重 K100/K50 的实测权衡。引用键、25 个来源路径、整稿同步与 IEEEtran BibTeX 检查通过；方法图文字需求见中文 `TABLE_FIGURE_MAP.md` 的 FIG_ROUTING_OVERVIEW。
+- 下一步：围绕标题、“注视支持分布”译名及贡献表述讨论引言；人工确认后推进相关工作。摘要和第 2–5 章尚未展开，本轮未启动训练或评测。

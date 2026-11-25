@@ -785,3 +785,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：在三份专用提示词及共享交接开头加入“风格要求（很重要）”，统一进展记录为完成内容、结果、下一步；中文正文、英文润色和图注分别补充直接表达的要求。
 - 产出文件与数字：`writing_prompts/{01_CHINESE_DRAFT,02_ENGLISH_LATEX,03_METHOD_FIGURES,SHARED_CONTEXT}.md`共4份文件更新；正文输出目录和三个会话的分工保持既定设置。
 - 下一步：新会话读取更新后的提示词，按章推进中文稿、方法图草案及后续英文翻译。
+
+### 2026-11-26 · W14：中文正式稿引言与写作索引完成
+
+- 任务号：W14-INTRO-V1。
+- 完成内容：执行 `writing_prompts/01_CHINESE_DRAFT.md` 的开场三项工作。读取共享交接与最新基础材料，核对 MM／rebuttal／ICASSP 的贡献和方法边界；完成连贯引言，将新增贡献集中在人物条件化 token 选择与固定预算共享稀疏执行。
+- 产出与结果：`latex/chinese/` 下引言、整稿阅读版、`TERMINOLOGY.md`、`TABLE_FIGURE_MAP.md`、`references.bib`、`STATUS.md` 及入口说明。标题暂为“面向高效注视目标估计的人物条件化空间路由”，列出正式章节目录与三条贡献；引言状态 Discussing。稿件版本 `9c8d26674497b532b234bacb2dcc28cd96b44f22`。7 个引用键、25 个源路径、整稿拼接及 IEEEtran BibTeX 处理通过；图语义 FIG_ROUTING_OVERVIEW 的绘制需求已写入映射，素材表 2、3 的合并方案供后续讨论。未改素材核心稿、旧模型代码，未启动实验。
+- 下一步：根据用户对引言的具体意见直接修订并同步整稿；人工确认后撰写相关工作。摘要和其他章节继续按章推进。

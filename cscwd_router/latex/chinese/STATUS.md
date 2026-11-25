@@ -50,6 +50,7 @@
 
 - 完成内容：先读共享交接及所列六类基础材料、当前目录，再读取 MM 正文第 1–5 页的贡献／方法、rebuttal 全页、ICASSP 第 1–3 页的贡献／方法，目视核对 MM 方法图页和 ICASSP 方法图页。参考 CSCWD 阅读目录及会议论文的协作动机与六页组织。就近查看 Router／backbone 实现、同权重精度与效率 JSON、条件消融、多人和 GOO 汇总。
 - 正文结果：引言形成“应用 → 训练参数效率与推理成本 → 查询相关计算 → 方法 → 实测 → 三条贡献”的完整叙述。方法概述包含人物 support、多人 max-union、固定预算、共享稀疏后段与路由层回填。数字明确对应同权重 K100/K50、RTX 3090、FP16、单查询和 batch 设置。
+- 文档检查：7 个引用键与 BibTeX 一一对应，25 个显式来源路径存在，整稿与章节源逐字同步；IEEEtran.bst 的 BibTeX 处理通过。
 - 配套结果：建立 `TERMINOLOGY.md`、`TABLE_FIGURE_MAP.md`、7 条已核对引用及 `manuscript_zh.md`。方法图文字需求以 FIG_ROUTING_OVERVIEW 交接；尚无 AI 草图或人工重绘终图。素材表 2、3 的合并方案写入图表映射供实验章讨论。
 - 本轮具体讨论措辞：标题采用“人物条件化空间路由”；support 暂译“注视支持分布”，与最终热图区分；贡献采用“两条方法＋一条实证”的三条结构。引言以同权重质量与批量效率为结果重点，多人及 GOO 在本章只作范围概述。
 - 人工确认：尚未收到本章修改或确认，保持 Discussing。摘要及第 2–5 章未展开。
@@ -74,5 +75,5 @@
 ## Git 版本与接力
 
 - 开工基线：分支 `codex/coverage-aware-router`，HEAD `e9070baf591598e236537a1bf72aba2e70970132`。
-- 稿件标记：W14-INTRO-V1，当前状态 Discussing；本阶段完成后自动本地提交本目录文件，并记录实际稿件 commit。提交本身不表示人工批准。
+- 稿件标记：W14-INTRO-V1；对应正文及配套索引 commit：`9c8d26674497b532b234bacb2dcc28cd96b44f22`（`docs(cscwd): draft Chinese introduction and writing scaffold`）。当前状态 Discussing，提交本身不表示人工批准。
 - 本轮保留开工时已有目录迁移和其他文件修改；共享进展只追加本轮内容。`CORE_DRAFT_ZH.md` 与旧 `gazelle/` 源码均保持开工状态。
