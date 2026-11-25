@@ -153,6 +153,9 @@ AUC按[GOO官方实现](https://github.com/upeee/GOO-GAZE2021/blob/main/gazefoll
 
 相对同协议官方复测，Router-B的AUC低0.005242、L2高0.006224；Router-L的AUC低0.005203、L2高0.000056。L的定位距离几乎持平，AUC仍下降；这组结果用于报告完整系统的跨域泛化，不能作为优于GazeLLE或TextGaze-L的SOTA证据。底座、解码器和路由同时存在配置差异，本表不单独归因于剪枝。来源：[实测汇总](../results/gooreal_zero_shot_seed0/summary.md)、[核对记录](../results/W11_GOOREAL_REVIEW.md)。
 
+
+ECCV Mi等的0.977 AUC、0.092 L2经过GOO目标域轻量微调（原文§4.2），因此未并入上述零样本排序。可从既有GF Router迁移到官方2,450张oneshot训练集；本次已核对与2,146张test路径交集为0、训练头框全部有效。迁移训练尚未启动，具体配方与两类结果的表格组织见[GOO迁移方案](../GOOREAL_TRANSFER_PLAN.md)。[ECCV原文](https://arxiv.org/html/2606.29334v1)
+
 ## 真实可视化（已生成）
 
 [人物条件与共享路由图](figures/final_inframe3_seed0/vat_multi_00_mechanism.png)：同一RGB切换查询人物，逐行展示GT、人物support、实际保留patch与最终预测，最后一列展示max-union后共用512个patch的suffix。独立三条路径各保留512个patch，图中数量统计suffix空间槽位。三个GT注视点均在画内，选样从固定候选池按support差异确定。

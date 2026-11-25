@@ -1,0 +1,34 @@
+{
+  "completed": true,
+  "date": "2026-11-25",
+  "scope": "read-only feasibility audit; no GOO training run",
+  "train_file_role": "official one-shot training split",
+  "train_images": 2450,
+  "train_unique_images": 2450,
+  "test_images": 2146,
+  "train_test_image_path_intersection": 0,
+  "train_head_box_sources": {
+    "label25_contains_hxhy": 2450
+  },
+  "train_preprocessing_warnings": 0,
+  "source_annotations": {
+    "oneshotrealhumansNew.pickle": {
+      "path": "/newhome/fb/dataset/gooreal_data/oneshotrealhumansNew.pickle",
+      "sha256": "4be55184c9c7b014d63ac3fa4013b9301aa8ab69cc6d0ced900d7c14b5c62f64"
+    },
+    "testrealhumansNew.pickle": {
+      "path": "/newhome/fb/dataset/gooreal_data/testrealhumansNew.pickle",
+      "sha256": "823cce8febb29cd9840658a3a83d2a80e7c91e6002a603af2a1f8bd1c9a3474d"
+    }
+  },
+  "official_split_documentation": "https://github.com/upeee/GOO-GAZE2021/blob/main/dataset/gooreal-download.txt",
+  "eccv_source": "https://arxiv.org/html/2606.29334v1",
+  "eccv_evidence": {
+    "section": "4.2",
+    "statement": "with only lightweight fine-tuning",
+    "table": "1(D)",
+    "auc": 0.977,
+    "l2": 0.092,
+    "exact_target_training_split_and_epoch_count": "not specified in the inspected public main paper"
+  }
+}

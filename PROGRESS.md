@@ -19,6 +19,8 @@
 
 **W11维护前资产与GOO完成（2026-11-25）**：104个权重/预测/原图/标注工件及2,146张GOO test RGB已同步本机，约6.09GB；331份DINO原生Python源码、SHA清单及离线重绘/重新聚合检查齐全，入口`cscwd_router/results/OFFLINE_WRITING.md`。既有GF权重零样本测试GOO，无训练或目标域选模型；GPU0/1四单元均完成并经`34c9aa8`回传。本机/服务器各3项测试、32份源码SHA及全部2146查询核对通过。Router-B AUC/L2=0.896435/0.178415，Router-L=0.895270/0.173924；同协议官方B=0.901678/0.172190、L=0.900474/0.173867。未超过同协议官方；单独表6保留文献强方法，不作GOO SOTA结论。下一步直接使用本机资产写作，无新GPU任务。
 
+**W12-P GOO迁移依据（2026-11-25）**：核实Mi ECCV论文的GOO0.977/0.092经过目标域轻量微调，不能与现有零样本直接排序。官方oneshot训练2,450张、test2,146张，原图路径交集0，训练头框全部有效；SHA与计数见`results/gooreal_transfer_feasibility.json`。`GOOREAL_TRANSFER_PLAN.md`记录GF→GOO、冻结骨干、K50、seed0、仅train/test的建议配方及分组表格。本次未启动迁移训练、未产生训练后指标；下一项可直接使用该官方训练划分适配Router/decoder。
+
 ## 工作约定
 
 - 新代码只放 `cscwd_router/code/{data_prep,stag,scripts}/`，`gazelle/` 只 import 不改。

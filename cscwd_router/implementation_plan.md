@@ -757,3 +757,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：既有GF Router-B/L K50直接测试GOO，官方GF GazeLLE-B/L同协议复测；没有训练或目标域选模型。seed0、FP32、GT头框，逐条与官方pickle核对640×480标注；GPU0/1四个单元完成，`34c9aa8`经Git回传。
 - 产出文件与数字：`code/{data_prep,stag}/gooreal.py`、`code/scripts/{eval_gooreal_router,summarize_gooreal}.py`、`RUN_GOOREAL.md`、`results/gooreal_zero_shot_seed0/`及`W11_GOOREAL_REVIEW.md`。本机/服务器各3项测试通过；每单元2,146条，32份源码SHA匹配，离线逐查询重新聚合与服务器完全一致。Router-B AUC/L2=0.896435/0.178415，Router-L=0.895270/0.173924；官方复测B=0.901678/0.172190，L=0.900474/0.173867。中文稿表6保留文献值和同协议复测值，未超过官方两组，不作GOO SOTA结论。
 - 下一步：进入正式论文写作，以固定预算下的精度—计算权衡组织结论，GOO作为跨域泛化补充。
+
+### 2026-11-25 · W12-P：核实GOO微调文献与迁移数据
+
+- 任务号：W12-P。
+- 完成内容：核实Mi ECCV论文§4.2与Table1(D)，0.977 AUC/0.092 L2为经过轻量微调的结果；与GF→GOO零样本分组。核对官方oneshot作为训练、test作为测试的用途及服务器现有标注。
+- 产出文件与数字：`GOOREAL_TRANSFER_PLAN.md`、`results/gooreal_transfer_feasibility.json`；train 2,450个唯一图像，test 2,146个，路径交集0；2,450个训练头框均为label25且包含hx/hy，转换warnings为0。标注文件路径/SHA已保存，中文稿补充训练设定说明。本次未启动新GPU训练，没有新增训练后指标。
+- 下一步：GF→GOO迁移可冻结骨干并固定K50，适配decoder和Router；保留零样本结果，以新目录记录目标域微调及其真实指标。
