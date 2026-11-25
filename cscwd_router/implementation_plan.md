@@ -771,3 +771,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：按用户最新要求核对CVPR2025正式正文11页、独立附录10页及官方仓库。正文§4.1/Table5/Fig3明确GF模型不微调测试GOO；附录仅§15/Fig9有GOO定性图，没有补充测试文件/人数/头框转换。官方仓库未提供GOO入口。当前决定保持已完成零样本实验，上一条八轮迁移配方仅存为历史备选、不执行。
 - 产出文件与数字：`GOOREAL_PROTOCOL.md`、`latex/reading_gazelle/`两份官方PDF与README、`results/gazelle_goo_protocol_sources.json`；PDF源文件SHA与相关页核对通过。官方文献B=0.901/0.174、L=0.898/0.175；现有四个复测单元不变，采用GOO官方2,146图test和5×5 AUC。GazeLLE未公开的具体划分/预处理不声明为逐项一致。
 - 下一步：继续论文写作，以GF→GOO无目标域微调作为表6设置，Mi目标域微调结果在文字中说明；本次没有新GPU任务或训练后数字。
+
+### 2026-11-25 · W13：三个论文写作会话提示词与输出目录就绪
+
+- 任务号：W13。
+- 完成内容：建立中文正式稿、英文翻译/IEEE LaTeX、AI方法图/PPT重绘规范三个专用会话提示词，配共享事实交接与启动索引；明确各会话文件所有权、人工确认与接力方式。英文输出按用户指定为`latex/ieee_template/IEEEtran/`，上游模板保留原样。
+- 产出文件与数字：`writing_prompts/{01_CHINESE_DRAFT,02_ENGLISH_LATEX,03_METHOD_FIGURES,SHARED_CONTEXT,README}.md`；中文根目录`latex/chinese/`、方法图根目录`latex/figures/method_design/`及英文模板内分节/表格目录已建立；中文`STATUS.md`标为Not started。三份提示词、三个输出根与21个来源入口核对通过。本次没有撰写论文正文、生成论文图或启动GPU任务。
+- 下一步：新开中文会话逐章写作与人工讨论；方法图会话按实现生成草案并随方法确认；中文整稿确认后由英文会话完成全文翻译、润色和IEEE排版。启动句见`writing_prompts/README.md`。

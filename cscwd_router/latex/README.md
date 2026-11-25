@@ -24,3 +24,15 @@ pdflatex -interaction=nonstopmode -halt-on-error \
 效率主对照采用 **Full-token control (ours, K100)** 与 **Routed (ours, K50)**：同一选中权重、相同DINOv3、多层解码器和Router，区别为后段保留token的预算。K100不是官方GazeLLE，也不是单独训练的dense模型。GazeLLE作为框架来源和文献精度基线引用，官方效率原始报告保留。相关方法按输入、训练设置和任务可比性选择，不按是否低于本文决定是否列出；现有证据采用“competitive accuracy with reduced inference cost”，不声称全局SOTA。
 
 近期同会论文见 [CSCWD 2025–2026阅读目录](reading_cscwd_2025_2026/README.md)：已下载两篇公开全文，含多人注视/协作与视觉基础模型应用，并附正式会议BibTeX、版本与SHA。
+
+## 三个正式写作会话
+
+2026-11-25已准备独立提示词，启动句和职责见[写作入口](../writing_prompts/README.md)。
+
+| 工作 | 输出位置 | 接力方式 |
+|---|---|---|
+| 中文正式初稿 | [chinese/](chinese/README.md) | 按章讨论，人工确认记入STATUS.md |
+| 英文翻译与IEEE排版 | [ieee_template/IEEEtran/](ieee_template/IEEEtran/CSCWD_WRITING.md) | 读取人工确认的中文整稿，新增main.tex，保留上游模板 |
+| AI方法图与PPT重绘规范 | [figures/method_design/](figures/method_design/README.md) | 草案→人工讨论→PPT重绘→确认图供LaTeX引用 |
+
+当前仅目录与提示词就绪，中文正文尚未开始。已有核心稿是素材入口，正式中文稿在新目录维护。共享术语和图表语义ID，英文及图会话各自维护输出文件；阶段完成后自动本地提交相应修改。

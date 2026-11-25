@@ -13,7 +13,7 @@
 
 在冻结的 DINOv3 ViT-B/16、ViT-L/16 多层表示上做 gaze-conditioned spatial routing：中层联合场景、头部外观和相对几何预测 support，后段只处理选中 patch，多人 max-union 共享 sparse suffix，未选位置回填以维持完整解码网格。**新贡献是人物条件化计算分配；DINOv3 和多层表示作为沿用的基础配置。** 2026-11-24按用户决定，将重点改为近期强方法的精度—成本比较，Mi ECCV2026为精度参照，TextGaze/OmniGF为可获取官方权重的推理对照；保留GazeLLE既有结果，不新增dense训练，旧matched dense保留原协议。
 
-执行状态见 `cscwd_router/implementation_plan.md`；行文逻辑与三稿边界见 `cscwd_router/latex/PAPER_STORY.md`、`PAPER_REVIEW.md`；后续会话提示词为 `cscwd_router/codex_prompt.md`。旧 DINOv2 T1–T6 记录保留，不自动变成 DINOv3 的新命令。
+执行状态见 `cscwd_router/implementation_plan.md`；行文逻辑与三稿边界见 `cscwd_router/latex/PAPER_STORY.md`、`PAPER_REVIEW.md`；写作会话入口为 `cscwd_router/writing_prompts/README.md`；旧实验接力提示词保留在 `cscwd_router/codex_prompt.md`。旧 DINOv2 T1–T6 记录保留，不自动变成 DINOv3 的新命令。
 
 当前收口清单为 `cscwd_router/PRE_SHUTDOWN_PLAN.md`：两条B消融、四组主模型/单人效率/K100、多人精度/效率和真实图均已回传。scene-head已停止；确定范围的GPU实验全部完成。多人效率见 `cscwd_router/results/W10_MULTI_EFFICIENCY_REVIEW.md`，不作稳定多人K50加速结论。效率主比较为本文K100/K50，不再安排新的第三方测速；较强相关方法保留为文献精度参照。接下来本机论文写作与排版，历史命令不重跑。
 
@@ -22,6 +22,8 @@
 **W12-P GOO迁移依据（2026-11-25）**：核实Mi ECCV论文的GOO0.977/0.092经过目标域轻量微调，不能与现有零样本直接排序。官方oneshot训练2,450张、test2,146张，原图路径交集0，训练头框全部有效；SHA与计数见`results/gooreal_transfer_feasibility.json`。`GOOREAL_TRANSFER_PLAN.md`记录GF→GOO、冻结骨干、K50、seed0、仅train/test的建议配方及分组表格。本次未启动迁移训练、未产生训练后指标；下一项可直接使用该官方训练划分适配Router/decoder。
 
 **W12-G GazeLLE协议确定（2026-11-25）**：按用户要求核对正式正文11页、独立附录10页及官方代码。GOO使用GF训练模型直接测试、无微调；附录只有§15/Fig9定性图，没有GOO训练或完整测试划分/头框处理配方。当前保留已完成的四个零样本单元，GOO迁移训练不执行，W12-P配方保留为历史备选。正式PDF已存`latex/reading_gazelle/`，依据与当前实现对应见`GOOREAL_PROTOCOL.md`和`results/gazelle_goo_protocol_sources.json`。表6维持零样本分组及文献/复测区分，下一步继续本机写作，无新GPU任务。
+
+**W13写作会话交接（2026-11-25）**：三份完整提示词及共享事实表已写入`cscwd_router/writing_prompts/`。中文稿输出`latex/chinese/`，英文按用户指定输出`latex/ieee_template/IEEEtran/`，方法图输出`latex/figures/method_design/`，均相对于`cscwd_router/`。中文按章讨论并记录人工确认，方法图生成实际AI草案和PPT重绘规范，英文在中文整体确认后推进全稿翻译/润色/编译。三输出根和21个来源入口核对通过；本次仅准备提示词和目录，未开始正文或生成图片。下一步按`writing_prompts/README.md`的启动句开启专用会话。
 
 ## 工作约定
 
