@@ -22,3 +22,5 @@ pdflatex -interaction=nonstopmode -halt-on-error \
 已实际编译两次，示例为1页、612×792 pt（Letter），字体为Type 1，页面渲染目视通过。示例作者、摘要和正文均为上游占位内容；写正式稿时另建 `main.tex`，不将示例内容作为论文。当前中文核心稿是 [CORE_DRAFT_ZH.md](CORE_DRAFT_ZH.md)。
 
 效率主对照采用 **Full-token control (ours, K100)** 与 **Routed (ours, K50)**：同一选中权重、相同DINOv3、多层解码器和Router，区别为后段保留token的预算。K100不是官方GazeLLE，也不是单独训练的dense模型。GazeLLE作为框架来源和文献精度基线引用，官方效率原始报告保留。相关方法按输入、训练设置和任务可比性选择，不按是否低于本文决定是否列出；现有证据采用“competitive accuracy with reduced inference cost”，不声称全局SOTA。
+
+近期同会论文见 [CSCWD 2025–2026阅读目录](reading_cscwd_2025_2026/README.md)：已下载两篇公开全文，含多人注视/协作与视觉基础模型应用，并附正式会议BibTeX、版本与SHA。

@@ -1,0 +1,69 @@
+{
+  "retrieved_date": "2026-11-25",
+  "selection_window": "CSCWD 2025 and CSCWD 2026 conference publications",
+  "downloaded_papers": [
+    {
+      "key": "fujita2025group",
+      "file": "CSCWD2025_Group_Actions_Eye_Contact.pdf",
+      "download_url": "https://hal.science/hal-05388863v1/file/Paper_300.pdf",
+      "repository_url": "https://hal.science/hal-05388863v1",
+      "version": "HAL author-deposited manuscript, hal-05388863v1, original repository cover retained",
+      "pages": 7,
+      "paper_pages": 6,
+      "relevance": "Multi-person gaze/eye-contact and collaborative meeting understanding; reuses attention-target heatmaps and head detections. Not a sparse-routing method.",
+      "title": "Recognition of Group Actions from Individual Actions in Brainstorming Sessions",
+      "authors": [
+        "Shigeru Fujita",
+        "Kenji Sugawara",
+        "Thierry Gidel",
+        "Claude Moulin",
+        "Insaf Setitra"
+      ],
+      "conference": "2025 28th International Conference on Computer Supported Cooperative Work in Design (CSCWD)",
+      "year": 2025,
+      "doi": "10.1109/cscwd64889.2025.11033359",
+      "proceedings_pages": "1362-1367",
+      "sha256": "1c9ccb7121d523329ecdd22d6c55b222522fb0fd0ebf445b5431bf165e6ed677",
+      "bytes": 8505873,
+      "pdf_validated": true,
+      "first_page_rendered_and_inspected": true,
+      "crossref_url": "https://api.crossref.org/works/10.1109/cscwd64889.2025.11033359"
+    },
+    {
+      "key": "xu2025customizing",
+      "file": "CSCWD2025_Customizing_VLM_Anomaly_Detection.pdf",
+      "download_url": "https://arxiv.org/pdf/2403.11083v3",
+      "repository_url": "https://arxiv.org/abs/2403.11083v3",
+      "version": "arXiv v3, revised 2025-05-20; authors and title match the CSCWD 2025 proceedings record",
+      "pages": 6,
+      "paper_pages": 6,
+      "relevance": "Conditional adaptation of visual-language foundation models for industrial visual reasoning; useful motivation, figures and six-page experiment organization. Different task and mechanism from gaze routing.",
+      "title": "Customizing Visual-Language Foundation Models for Multi-Modal Anomaly Detection and Reasoning",
+      "authors": [
+        "Xiaohao Xu",
+        "Yunkang Cao",
+        "Huaxin Zhang",
+        "Nong Sang",
+        "Xiaonan Huang"
+      ],
+      "conference": "2025 28th International Conference on Computer Supported Cooperative Work in Design (CSCWD)",
+      "year": 2025,
+      "doi": "10.1109/cscwd64889.2025.11033177",
+      "proceedings_pages": "1443-1448",
+      "sha256": "6d9a9292cd2047b40a508f26062079e06f51c5482aec13119d5351d0e0265ecd",
+      "bytes": 720987,
+      "pdf_validated": true,
+      "first_page_rendered_and_inspected": true,
+      "crossref_url": "https://api.crossref.org/works/10.1109/cscwd64889.2025.11033177"
+    }
+  ],
+  "other_relevant_candidate": {
+    "title": "DNE-Net: An Improved Dual-View Gaze Estimation Model for Interaction in Virtual Environment",
+    "year": 2026,
+    "doi": "10.1109/CSCWD68734.2026.11582113",
+    "conference_program": "https://fyust.edu.cn/gjhyqk/cscwd2026/program.pdf",
+    "downloaded": false,
+    "full_text_status": "No publicly accessible author PDF found; OpenAlex records closed access on retrieval date. Not counted as a downloaded paper."
+  },
+  "checks": "Both PDFs have valid headers, pdfinfo page counts, extractable matching titles/authors and first-page visual inspection; conference/year/DOI/pages matched publisher-deposited Crossref metadata. Files unchanged."
+}

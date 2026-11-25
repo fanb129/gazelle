@@ -720,3 +720,10 @@ git push origin codex/coverage-aware-router
 - **完成内容**：查询CSCWD 2027官方投稿页和IEEE模板说明，下载维护者在CTAN分发的IEEEtran1.8b包，保留36个上游文件与版权，记录原包/逐文件SHA。IEEE直链HTTP202空响应、SPMB镜像429后采用CTAN正式发布包；2027未另发专用模板。用PDF技能编译、渲染并目视核对conference示例。
 - **产出文件与数字**：`latex/ieee_template/IEEEtran/`、`latex/ieee_template/download_provenance.json`、`latex/README.md`、`results/w8_template_checks.json`。官方要求英文、IEEE proceedings、图表和参考文献合计6页。示例两次pdflatex通过，1页、612×792pt Letter、10pt、双栏，Type1字体；未改上游示例、未提交论文。2027官网未单独指定A4/Letter，采用IEEEtran默认Letter。
 - **下一步**：从已核对的表格和真实图建立正式英文稿；不将示例作者或示例正文当作论文内容。
+
+### 2026-11-25 · W9-A：下载近期CSCWD相关论文供阅读
+
+- **任务号**：W9-A。
+- **完成内容**：按2025–2026会议发表检索注视、多人协作和视觉基础模型，下载两份可公开获取的作者全文。逐份核对出版方Crossref会议/年份/标题/作者/页码、PDF有效性和页数，渲染首页并检查版式；保留原文件不改。
+- **产出文件与数字**：`latex/reading_cscwd_2025_2026/`下2份PDF、`README.md`、`sources.json`、`references.bib`。群体行为/eye-contact论文为CSCWD2025 pp.1362–1367，文件7页（6页正文＋HAL封面）；视觉语言基础模型论文为CSCWD2025 pp.1443–1448，所下载arXiv v3为6页、2025-05-20更新。SHA/大小/版本已记录。DNE-Net2026已确认官方议程，但未找到公开全文，未计为已下载。
+- **下一步**：用户阅读六页结构和图表组织，参考多人协作的注视需求动机；本项目继续单帧条件路由，不新增训练或时序模块。
