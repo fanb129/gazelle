@@ -1,0 +1,2 @@
+# Keep the small figure provenance manifest despite the root JSON ignore rule.
+!/ASSET_MANIFEST.json

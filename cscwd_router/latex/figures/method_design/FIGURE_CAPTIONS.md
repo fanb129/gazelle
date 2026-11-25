@@ -1,0 +1,47 @@
+# 图注建议与公式对应
+
+日期：2026-11-26。全部为 Draft；英文稿会话负责最终英文表达。方法正文尚未写出，以下符号与中文术语表对应。
+
+## fig:framework
+
+**中文：** 人物条件化空间路由框架。（a）RGB 经共享全图编码前段获得中层表示，选中的空间 patch 与对应原始位置编码进入一条共享稀疏后段。深层取样点将选中激活放回原位，未选位置沿用路由层激活，归一化后与前段特征组成四层完整网格，通过通道拼接、投影和逐人解码输出热图及 VAT 画内／画外预测。（b）路由器结合中层场景、头部区域池化外观、头框坐标和相对几何，预测逐人空间 softmax support；逐位置最大值聚合后加入预算内头部与全局探索优先项，再执行一次 Top-K。（c）回填恢复完整空间布局。ViT-B 在 block 5 后路由，取 2/5/8/11 层，均为 0-based；K50 选择 1024 个空间 patch 中的 512 个，另保留 5 个特殊 token。缩略网格和输入为机制示意。
+
+**English suggestion:** Person-conditioned spatial routing. (a) A shared dense prefix processes the full RGB image. Selected spatial patches and their original positional encodings continue through one shared sparse suffix. At each deep feature tap, selected activations are scattered back to their original positions, while unselected positions retain route-layer activations. After normalization, four full-grid features are concatenated and projected for per-person heatmap decoding and VAT in/out prediction. (b) The router combines mid-layer scene features, pooled head appearance, box coordinates, and relative geometry to predict a spatial softmax support for each person. Pointwise maximum aggregation and within-budget head/escape priorities precede a single Top-K selection. (c) Intermediate fill restores the full spatial layout. For ViT-B, routing follows block 5 and feature taps are 2/5/8/11 (0-based). K50 retains 512 of 1024 spatial patches, plus five special tokens. The input and reduced grids are schematic.
+
+**可移入正文的短注：** ViT-L 在 block 11 后路由，取层 5/11/17/23；全图前段每图只执行一次；多人查询增加逐人 support 与解码，后段空间预算保持 K。
+
+## fig:union · 真实案例候选
+
+只读来源：`../final_inframe3_seed0/vat_multi_00_mechanism.png`，与同名 SVG、`../../../results/final_visualizations_inframe3_seed0/manifest.json` 对应。该图由原图、GT、模型 support、实际选择与预测构成；本轮不更改其内容或冒充 AI 机制图。
+
+**中文：** 同图查询变化与多人共享路由。各列在同一 RGB 中切换被查询人物，依次展示 GT、逐人 support 和独立 K50 路径的实际保留区域；共享列展示各人物 support 经逐位置最大值聚合、预算内优先排序及一次 Top-K 后得到的共同选区。最后一行展示共享路径的逐人预测。暗化位置跳过深层后段，全图编码前段仍处理整幅图像。三个独立路径各有 512 个后段空间槽位，共享路径共 512 个；特殊 token 另计。样例选自固定候选池中的三人 GT 均在画内案例。
+
+**English suggestion:** Query-dependent support and shared routing in the same image. Columns switch the queried person while keeping the RGB input fixed, showing ground truth, per-person support, and the retained regions of separate K50 routes. The shared column shows one selection obtained by pointwise maximum aggregation, within-budget priorities, and a single Top-K operation. The last row presents per-person predictions from the shared route. Darkened positions skip the deep suffix; the dense prefix still processes the full image. Three independent routes each use 512 suffix spatial slots, whereas the shared route uses 512 in total; special tokens are counted separately. The example comes from a fixed candidate pool with all three gaze targets in frame.
+
+若采用主图 (b) 的机制示意，则使用主图 caption，不把此真实案例图注附在 AI 缩略网格下。
+
+## fig:motivation · 独立成图时的候选
+
+**中文：** 人物查询决定所需空间证据。同一图像中的不同人物对应不同的注视支持分布；共享全图编码前段提供共同中层表示，人物条件在进入深层编码前选择后续计算位置。网格为机制示意。
+
+**English suggestion:** Person queries determine the spatial evidence needed for gaze estimation. Different people in the same image yield different support distributions. A shared dense prefix provides common intermediate features, while person conditions select the locations that continue into deep encoding. Grids are schematic.
+
+本轮将其合并到主图，不另外分配正文图号。
+
+## 术语与公式
+
+| 图中文字 | 中文约定／公式 | 实现 |
+|---|---|---|
+| Mid-layer scene F5 | `F^(r)=LN(T^(r))`；B 的 r=5 | `tokens_to_map` |
+| Head-region pooling | `h_i = sum_p H_i(p) F^(r)(p) / sum_p H_i(p)` | Router 头区均值池化 |
+| Head appearance + box coordinates | `[h_i; b_i]`；头框 4 维 | `head_projection` |
+| Relative geometry | `[dx,dy,abs(dx),abs(dy),w,h]` | `_geometry` |
+| Spatial softmax per person | `s_i(p)=softmax_p(z_i(p)/tau)` | `support_probs` |
+| Pointwise max | `u(p)=max_i s_i(p)` | `image_union_probs`；选择前无再归一化 |
+| Within K | `q(p)=u(p)+3H(p)+2E(p)` | `H` 为头区并集，`E` 为 escape mask |
+| Top-K once | `S=TopK_p q(p)`；K50=512 | 先选一次再排序索引；优先项包含在 K 内 |
+| Intermediate fill | `T_l(p)=deep_l(p)` 若 `p∈S`，否则 `T_r(p)`；`F_l=LN(T_l)` | `scatter_patch_tokens`，B 的 l=8/11 |
+| Raw concat + projection | `Proj([F_2;F_5;F_8;F_11])` | 通道拼接，四层均 32×32 |
+| Per-person heatmaps / VAT: in/out | `M_hat_i / p_hat_i` | 与中文术语表输出符号对应 |
+
+图中后段“512”是每层保留的空间 patch 数，三个独立路径的“1536”是跨路径槽位之和；它们不表示完整模型延迟比。实验速度继续使用已完成实测表。

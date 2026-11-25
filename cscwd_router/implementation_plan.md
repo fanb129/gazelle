@@ -813,3 +813,11 @@ git push origin codex/coverage-aware-router
 - 完成内容：按用户要求分别引用 Fang 等人的深度注意力方法和 Gupta 等人的深度／姿态多模态方法；新增 BibTeX 明确后者为 CVPR Workshops 2022。第三条贡献直接陈述精度与计算成本权衡、固定预算覆盖收益。
 - 产出与结果：`latex/chinese/` 引言 v3、整稿、引用表、STATUS 与入口说明同步，正文 commit `9e89933f8fffa494b3d21da74f5ccbfe5a13ba63`；9 个引用键、三条贡献一致性和 IEEEtran BibTeX 检查通过。结果段继续保持定性概述，章节为 Discussing。
 - 下一步：继续逐段讨论引言，确认后推进相关工作。
+
+### 2026-11-26 · W15：主方法图草案与人工重绘规范完成
+
+- 任务号：W15-FIG-V1。
+- 完成内容：执行 `writing_prompts/03_METHOD_FIGURES.md`，读取中文引言 v3 和方法资料，对照 5 个指定实现文件、decoder、多人与真实可视化；目视参考 MM 第 4 页方法图风格，设计双栏主图，将人物条件 Router／max-union 和中层回填合入子面板。
+- 产出与结果：`latex/figures/method_design/` 内实际生成三版 AI PNG（v01→v02→v03），逐版提示词、图计划、主图与 union 的 PPT 说明、中英 caption、版本记录与 SHA 清单。当前 v03 为 Draft；512/1024 空间 patch 与另保留的 5 特殊 token 分开标注，一次 Top-K 在 max 和预算内优先项之后。完成双栏／单栏缩小检查，人工重画采用 178 mm 双栏、正文 9–10 pt。
+- 语义交接：`fig:framework`↔`FIG_ROUTING_OVERVIEW`；独立真实图 `fig:union`↔`FIG_QUERY_UNION`；`fig:motivation` 保留候选，本轮并入框架和真实定性图。中文正文与 IEEE 模板由各自会话维护。
+- 下一步：讨论 v03 的布局与标签，用户人工 PPT 重绘后存入 `ppt_sources/`，确认并导出 `final/` 后登记 Approved。保持既有真实案例与模型实现；本轮无新训练、推理或计时。

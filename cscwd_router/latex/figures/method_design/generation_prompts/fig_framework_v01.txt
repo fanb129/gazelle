@@ -1,0 +1,45 @@
+Use-case: infographic-diagram. Create an actual raster draft of a computer vision conference METHOD FIGURE, for later manual redrawing in PowerPoint. This is a technical architecture drawing, not a poster. White background, clean flat rectangles and grids, no shadows, no 3D perspective, generous whitespace. Landscape aspect about 1.8:1, high resolution. All text in English, crisp black sans-serif, large enough to read at 178 mm double-column width. Use three panels: (a) a full-width upper architecture panel; (b) lower-left router panel, 65% width; (c) lower-right reconstruction panel, 35% width. Small top-right badge "Draft". No large standalone title.
+
+Visual style: neat academic architecture diagram with pale blue frozen encoder blocks, pale teal sparse encoder blocks, pale violet router blocks, pale orange decoder blocks. Person identities P1/P2/P3 use coral, blue, green thin outlines consistently. Dark gray orthogonal arrows, thin black panel borders, light dashed callout borders. Simple PowerPoint-redrawable geometric shapes only.
+
+The ONE core idea: person conditions choose which spatial patches continue through the deep encoder; all people in the same image share one fixed-budget sparse suffix. The dense prefix always sees the entire image.
+
+PANEL (a) heading "(a) One shared encoder path".
+A left-to-right pipeline across the top, with these stages in this exact order:
+1. A small schematic RGB image rectangle, three simplified people with colored head boxes. Beneath it "RGB + GT head boxes", and "512 x 512".
+2. A blue box "Shared dense prefix", "Blocks 0-5", "1024 spatial patches". A snowflake and label "Frozen DINOv3" belong above the two encoder parts as a shared brace. The full image goes into this prefix, without masking or cropping.
+3. A compact neutral box "Gather", followed by a small strip of selected teal patch squares. Under it "Selected patches + original RoPE". The gather has TWO input arrows: raw route-layer tokens from the dense prefix, and selected indices S from panel (b).
+4. A teal box "Shared sparse suffix", "Blocks 6-11", "512 spatial patches". Exactly one suffix path, irrespective of three person queries. A small separate gray strip below the token strip says "+ 5 special tokens"; these special tokens are preserved separately from the spatial budget.
+5. A box "Scatter + intermediate fill", "then normalization". A visible bypass arrow from the raw output of block 5 goes to this fill box, labelled "Unselected: block-5 activations". This bypass is actual DATA, drawn as a solid arrow. Outputs sampled after deep blocks 8 and 11 are each reconstructed this way.
+6. A pale orange decoder group with "Raw concat + projection" followed by "Per-person decoder". A small feature-bank icon at its input contains four equal-size 32 x 32 grids labeled "2", "5", "8", "11". The first two are dense prefix outputs; the final two are reconstructed suffix outputs. Route the prefix feature taps 2/5 and reconstruction feature taps 8/11 to this bank via a clear thin bus BELOW the main pipeline. These are four depths of ONE backbone pass, not four scales and not four backbones.
+7. Three small schematic output heatmaps with identity outlines P1/P2/P3. Text "Per-person heatmaps" and "VAT: in/out". Draw a thin separate GT head-box input bus to BOTH panel (b) router and the per-person decoder, so the decoder's person conditioning is clear.
+Place a small note at the bottom of this panel: "All feature grids: 32 x 32 | Block indices are 0-based".
+A compact small annotation may say "ViT-L: route after 11; taps 5/11/17/23".
+Do not draw training targets as inference inputs. Omit the training branch to keep the figure compact.
+
+PANEL (b) heading "(b) Person-conditioned routing (Schematic)".
+A left-to-right mechanism with:
+- On the left, "Mid-layer scene F" and "GT head boxes". Scene F is the normalized block-5 32 x 32 grid. Scene F branches into "Scene projection" AND "Head-region pooling". Head pooling and boxes feed a box "Head appearance + box coordinates". Boxes also feed "Relative geometry".
+- These three feature cues meet in a violet box "Support predictor". Output three simple colored schematic support grids P1, P2, P3, with different high-support patches. Under these grids write "Spatial softmax per person".
+- The three grids feed ONE box "Pointwise max", with equation "u(p) = max_i s_i(p)". No second normalization after this max.
+- Next a small plus junction receives "Head + escape priority". State "Within K".
+- Next ONE box "Top-K once", with "K = 512 / 1024". Its output is "Indices S", feeding the gather above.
+There must be only one actual Top-K operation in the whole architecture; the detail in panel (b) is that operation.
+At panel bottom a small compact slot-comparison strip, text exactly:
+"Independent: 3 x 512 suffix patch slots"
+"Shared: 512 suffix patch slots"
+Use three small separate strips vs one strip. This is spatial-slot accounting only; do NOT label it speedup or faster.
+Do not draw per-person Top-K then a set union. The aggregation is scores first, then single Top-K.
+
+PANEL (c) heading "(c) Full-grid reconstruction (Schematic)".
+Show two input grids and one result grid as a visual replacement operation:
+- teal selected deep patches, labelled "Selected: deep activations";
+- pale blue dense route-layer grid, labelled "Unselected: route-layer activations".
+Both arrows go to ONE mixed full grid: teal cells at selected positions, pale blue cells elsewhere, labelled "Restore positions, then norm".
+Clearly show that EVERY unselected cell retains its own original route-layer activation; it is not zero padding or interpolated features. A compact equation below:
+"F_l(p) = deep_l(p), p in S"
+"F_l(p) = route(p), p not in S"
+Use a small qualifier "Before normalization" above the equation.
+All conceptual grids are schematic reduced cell counts, not claimed to literally show 1024 or 512 cells.
+
+Accuracy constraints: no direction arrow prediction module, no FOV cone, no extra head-image backbone, no SAM or object masks, no temporal inputs, no attention gate after a fully dense deep encoder, no four independent backbone passes, no zero fill. No experimental curves, no fabricated metrics, no "3x faster". Reproduce labels faithfully. Keep arrows unambiguous and the visual hierarchy clear.
