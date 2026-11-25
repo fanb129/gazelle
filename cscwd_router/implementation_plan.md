@@ -778,3 +778,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：建立中文正式稿、英文翻译/IEEE LaTeX、AI方法图/PPT重绘规范三个专用会话提示词，配共享事实交接与启动索引；明确各会话文件所有权、人工确认与接力方式。英文输出按用户指定为`latex/ieee_template/IEEEtran/`，上游模板保留原样。
 - 产出文件与数字：`writing_prompts/{01_CHINESE_DRAFT,02_ENGLISH_LATEX,03_METHOD_FIGURES,SHARED_CONTEXT,README}.md`；中文根目录`latex/chinese/`、方法图根目录`latex/figures/method_design/`及英文模板内分节/表格目录已建立；中文`STATUS.md`标为Not started。三份提示词、三个输出根与21个来源入口核对通过。本次没有撰写论文正文、生成论文图或启动GPU任务。
 - 下一步：新开中文会话逐章写作与人工讨论；方法图会话按实现生成草案并随方法确认；中文整稿确认后由英文会话完成全文翻译、润色和IEEE排版。启动句见`writing_prompts/README.md`。
+
+### 2026-11-26 · W13-S：三个写作会话补充表达风格
+
+- 任务号：W13-S。
+- 完成内容：在三份专用提示词及共享交接开头加入“风格要求（很重要）”，统一进展记录为完成内容、结果、下一步；中文正文、英文润色和图注分别补充直接表达的要求。
+- 产出文件与数字：`writing_prompts/{01_CHINESE_DRAFT,02_ENGLISH_LATEX,03_METHOD_FIGURES,SHARED_CONTEXT}.md`共4份文件更新；正文输出目录和三个会话的分工保持既定设置。
+- 下一步：新会话读取更新后的提示词，按章推进中文稿、方法图草案及后续英文翻译。
