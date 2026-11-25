@@ -1,11 +1,11 @@
 # 中文稿状态与人工确认记录
 
-更新：2026-11-26。已按第一轮意见完成引言 v2，并同步整稿和写作配套索引。当前继续讨论引言，其余章节尚未撰写。
+更新：2026-11-26。引言 v3 已补充深度／姿态引用及第三条实证贡献，并同步整稿和写作配套索引。当前继续讨论引言，其余章节尚未撰写。
 
 | 部分 | 状态 | 章节文件 | 人工确认记录 |
 |---|---|---|---|
 | 标题、摘要、关键词 | Draft（标题候选；摘要未写） | 标题见下方工作区；`sections/00_abstract.md` 后续建立 | 尚未收到人工确认 |
-| 引言 | Discussing | `sections/01_introduction.md` | 2026-11-26 v2，已按首轮意见修订，继续讨论 |
+| 引言 | Discussing | `sections/01_introduction.md` | 2026-11-26 v3，已补引用和第三条贡献，继续讨论 |
 | 相关工作 | Not started | `sections/02_related_work.md` | — |
 | 方法 | Not started | `sections/03_method.md` | — |
 | 实验 | Not started | `sections/04_experiments.md` | — |
@@ -36,12 +36,13 @@
 | 5 结论 | 条件化计算分配及实测权衡 | 约 0.15 页 |
 | 参考文献 | 已核对的一手论文 | 约 0.65 页；以上组织目标合计 6 页 |
 
-### 当前贡献表述 v2
+### 当前贡献表述 v3
 
 1. 提出人物条件化的深层计算分配方法，直接从共享中层表示提取场景与头部外观，结合相对空间线索预测注视支持分布，在无需独立头部图像编码器的条件下，选择继续接受深层处理的空间位置。
 2. 设计固定预算下的多人共享稀疏执行流程，通过逐位置最大值聚合与一次 Top-K 协调多个人物查询，并结合路由层激活回填，为逐人解码保留完整网格。
+3. 验证了人物条件化路由的精度与计算成本权衡：相对同权重全 token 路径，在保持有竞争力定位表现的同时减少计算量与批量推理开销；固定预算下，人物外观与相对空间线索进一步提高目标位置覆盖率。
 
-当前保留两条方法贡献，实验结论集中在结果段，删除单独列举评测项目的第三条。DINOv3、多层 raw concat 和同图共享场景编码作为沿用配置说明；旧稿的 HCSG／GGSF、SASA 属于编码后门控与层级融合，本稿将新增主张落在编码器中途选择实际执行的空间 token。
+当前采用两条方法贡献和一条实证贡献。第三条直接陈述同权重质量与批量成本权衡、固定预算覆盖收益，避免列举评测项目。DINOv3、多层 raw concat 和同图共享场景编码作为沿用配置说明；旧稿的 HCSG／GGSF、SASA 属于编码后门控与层级融合，本稿将新增主张落在编码器中途选择实际执行的空间 token。
 
 ## 引言讨论记录
 
@@ -64,6 +65,14 @@
 - 术语与同步：使用“推理计算量／实际执行的 token 数”，区别于骨干参数总量；一般 Router 与人物条件 Router 分步引入。整稿、术语和图表映射同步；详细数字保留在实验证据池。
 - 人工确认：本轮为修改意见，未表示整章确认，引言继续 Discussing。下一步围绕改写后的论证顺序和 Mi 的叙事权重讨论。
 
+### 2026-11-26 · W14-INTRO-V3：辅助线索引用与第三条贡献
+
+- 用户意见：为深度、姿态辅助线索分别补充对应文献，并增加一条贡献。
+- 完成内容：深度对应 Fang 等人的 Dual Attention Guided Gaze Target Detection in the Wild（CVPR 2021）；姿态对应 Gupta 等人的 A Modular Multimodal Architecture for Gaze Target Prediction: Application to Privacy-Sensitive Settings（CVPR Workshops 2022）。分别在“深度”“姿态”后插入稳定引用键，新增 2 条 BibTeX。书目信息按 CVF 正式页面核对，Gupta 条目明确写 Workshops。
+- 第三条贡献：围绕同权重全 token 对照下的定位与计算成本权衡，以及固定预算下的人物条件覆盖收益，陈述实证结论；结果段继续采用两句定性概述。
+- 文档检查：9 个引用键全部解析，三条贡献与工作区一致，整稿与章节源同步；IEEEtran.bst 的 BibTeX 处理通过。
+- 同步与状态：章节源、整稿、贡献工作区和引用核对表同步更新；引言继续 Discussing，其他章节尚未展开。
+
 ## 本轮引用核对
 
 正文使用 `[@citation_key]`，由 `references.bib` 管理。文献核对日期均为 2026-11-26。
@@ -72,6 +81,8 @@
 |---|---|
 | recasens2015where | [NeurIPS 2015 正式页面及 BibTeX](https://proceedings.neurips.cc/paper/2015/hash/ec8956637a99787bd197eacd77acce5e-Abstract.html)：题名、4 位作者、卷 28、年份；官网 BibTeX 页码为空，未补造页码 |
 | fujita2025group | 本地完整作者 PDF 的会议协作动机及 Attention Target Detection 小节；[出版方提交的 Crossref 元数据](https://api.crossref.org/works/10.1109/CSCWD64889.2025.11033359) 核对 5 位作者、CSCWD 2025、1362–1367、DOI；HAL 页面访问受限时使用已归档原文 |
+| fang2021dual | [CVF 正式页面及 BibTeX](https://openaccess.thecvf.com/content/CVPR2021/html/Fang_Dual_Attention_Guided_Gaze_Target_Detection_in_the_Wild_CVPR_2021_paper.html)：深度信息约束双重注意力；7 位作者、CVPR 2021、11390–11399 |
+| gupta2022modular | [CVF 正式页面及 BibTeX](https://openaccess.thecvf.com/content/CVPR2022W/GAZE/html/Gupta_A_Modular_Multimodal_Architecture_for_Gaze_Target_Prediction_Application_to_CVPRW_2022_paper.html)：明确引入 depth 和 pose 的模块化多模态架构；3 位作者、CVPR Workshops 2022、5041–5050 |
 | ryan2025gaze | [CVF 正式页面及作者／页码／BibTeX](https://openaccess.thecvf.com/content/CVPR2025/html/Ryan_Gaze-LLE_Gaze_Target_Estimation_via_Large-Scale_Learned_Encoders_CVPR_2025_paper.html)，CVPR 2025、28874–28884；[作者公开原文](https://arxiv.org/abs/2412.09586) 及本地正式 PDF 支持冻结编码器与逐人提示的描述 |
 | mi2026objectaware | [作者 arXiv v1 原文 §3.2–3.4、§4.1](https://arxiv.org/html/2606.29334v1)：对象掩码、方向／FOV、多层 DINOv3；[元数据](https://arxiv.org/abs/2606.29334) 标注 Accepted by ECCV 2026。本轮按已核对 arXiv v1 建条目，保留作者接受声明；不填写未核到的正式卷页／DOI |
 | rao2021dynamicvit | [NeurIPS 2021 正式页面](https://proceedings.neurips.cc/paper_files/paper/2021/hash/747d3443e319a22747fbb873e8b2f9f2-Abstract.html) 及其 BibTeX：6 位作者、卷 34、13937–13949 |
@@ -84,5 +95,6 @@
 
 - 开工基线：分支 `codex/coverage-aware-router`，HEAD `e9070baf591598e236537a1bf72aba2e70970132`。
 - 稿件标记：W14-INTRO-V1；对应正文及配套索引 commit：`9c8d26674497b532b234bacb2dcc28cd96b44f22`（`docs(cscwd): draft Chinese introduction and writing scaffold`）。当前状态 Discussing，提交本身不表示人工批准。
-- 当前修订标记：W14-INTRO-V2；对应正文及同步文档 commit：`df6747763fa012d1235b6765d25fb7a902014f79`（`docs(cscwd): revise introduction motivation and contributions`）；引言继续 Discussing。
+- 历史修订标记：W14-INTRO-V2；对应正文及同步文档 commit：`df6747763fa012d1235b6765d25fb7a902014f79`（`docs(cscwd): revise introduction motivation and contributions`）。
+- 当前修订标记：W14-INTRO-V3；本轮正文与引用提交后在此记录对应 commit；引言继续 Discussing。
 - 本轮保留开工时已有目录迁移和其他文件修改；共享进展只追加本轮内容。`CORE_DRAFT_ZH.md` 与旧 `gazelle/` 源码均保持开工状态。
