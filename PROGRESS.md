@@ -21,6 +21,8 @@
 
 **W12-P GOO迁移依据（2026-11-25）**：核实Mi ECCV论文的GOO0.977/0.092经过目标域轻量微调，不能与现有零样本直接排序。官方oneshot训练2,450张、test2,146张，原图路径交集0，训练头框全部有效；SHA与计数见`results/gooreal_transfer_feasibility.json`。`GOOREAL_TRANSFER_PLAN.md`记录GF→GOO、冻结骨干、K50、seed0、仅train/test的建议配方及分组表格。本次未启动迁移训练、未产生训练后指标；下一项可直接使用该官方训练划分适配Router/decoder。
 
+**W12-G GazeLLE协议确定（2026-11-25）**：按用户要求核对正式正文11页、独立附录10页及官方代码。GOO使用GF训练模型直接测试、无微调；附录只有§15/Fig9定性图，没有GOO训练或完整测试划分/头框处理配方。当前保留已完成的四个零样本单元，GOO迁移训练不执行，W12-P配方保留为历史备选。正式PDF已存`latex/reading_gazelle/`，依据与当前实现对应见`GOOREAL_PROTOCOL.md`和`results/gazelle_goo_protocol_sources.json`。表6维持零样本分组及文献/复测区分，下一步继续本机写作，无新GPU任务。
+
 ## 工作约定
 
 - 新代码只放 `cscwd_router/code/{data_prep,stag,scripts}/`，`gazelle/` 只 import 不改。

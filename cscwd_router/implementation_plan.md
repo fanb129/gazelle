@@ -764,3 +764,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：核实Mi ECCV论文§4.2与Table1(D)，0.977 AUC/0.092 L2为经过轻量微调的结果；与GF→GOO零样本分组。核对官方oneshot作为训练、test作为测试的用途及服务器现有标注。
 - 产出文件与数字：`GOOREAL_TRANSFER_PLAN.md`、`results/gooreal_transfer_feasibility.json`；train 2,450个唯一图像，test 2,146个，路径交集0；2,450个训练头框均为label25且包含hx/hy，转换warnings为0。标注文件路径/SHA已保存，中文稿补充训练设定说明。本次未启动新GPU训练，没有新增训练后指标。
 - 下一步：GF→GOO迁移可冻结骨干并固定K50，适配decoder和Router；保留零样本结果，以新目录记录目标域微调及其真实指标。
+
+### 2026-11-25 · W12-G：遵循GazeLLE的GOO零样本评测
+
+- 任务号：W12-G。
+- 完成内容：按用户最新要求核对CVPR2025正式正文11页、独立附录10页及官方仓库。正文§4.1/Table5/Fig3明确GF模型不微调测试GOO；附录仅§15/Fig9有GOO定性图，没有补充测试文件/人数/头框转换。官方仓库未提供GOO入口。当前决定保持已完成零样本实验，上一条八轮迁移配方仅存为历史备选、不执行。
+- 产出文件与数字：`GOOREAL_PROTOCOL.md`、`latex/reading_gazelle/`两份官方PDF与README、`results/gazelle_goo_protocol_sources.json`；PDF源文件SHA与相关页核对通过。官方文献B=0.901/0.174、L=0.898/0.175；现有四个复测单元不变，采用GOO官方2,146图test和5×5 AUC。GazeLLE未公开的具体划分/预处理不声明为逐项一致。
+- 下一步：继续论文写作，以GF→GOO无目标域微调作为表6设置，Mi目标域微调结果在文字中说明；本次没有新GPU任务或训练后数字。

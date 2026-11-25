@@ -8,7 +8,8 @@
 | 表5真实多人 | VAT共同5,182帧，N=1/2/3，三个策略共9个FP32质量单元 | 16:17六单元/18组测量完成并回传；不作稳定多人K50加速结论 |
 | 同权重K100 | 四个原K50 checkpoint各一次完整test | 已回传，不扫描其他预算 |
 | 真实可视化 | 两组各10案例、6张PNG/6张SVG；补充组两个多人案例均3个GT画内 | 本机CPU继续排版，入口 `results/QUALITATIVE_FIGURES.md` |
-| 结果归档 | 小报告/图片经Git回本地，大PT/gzip留服务器 | 路径/SHA见 `results/RESULT_PROVENANCE.md` |
+| 结果归档 | 小报告/图片经Git回本地，104个工件与GOO全部test RGB约6.09GB已备份本机 | 路径/SHA与离线核对见 `results/OFFLINE_WRITING.md` |
+| GOO泛化 | 固定GF权重，Router与官方B/L四个零样本单元完成 | 按GazeLLE保持无目标域微调，见 `GOOREAL_PROTOCOL.md` |
 
 表4的消融对象为learned scoring输入。scene-only仍保留与full相同的真实头框及head/escape优先规则；geometry关闭时同时移除4维绝对坐标和6通道相对几何，appearance关闭时移除头部池化外观。各VAT条件继承各自的GF，不能用full Router代替初始化。
 

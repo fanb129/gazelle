@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-25",
+  "sources": [
+    {
+      "file": "cscwd_router/latex/reading_gazelle/gazelle_cvpr2025_main.pdf",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Ryan_Gaze-LLE_Gaze_Target_Estimation_via_Large-Scale_Learned_Encoders_CVPR_2025_paper.pdf",
+      "bytes": 2582890,
+      "sha256": "8b3b5f029fd511b8424912b92ae0bdc2402e905e529e69ad673e2beefd8a8ae3",
+      "pdf_pages": 11,
+      "GOO_pdf_pages": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "file": "cscwd_router/latex/reading_gazelle/gazelle_cvpr2025_supplement.pdf",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/supplemental/Ryan_Gaze-LLE_Gaze_Target_CVPR_2025_supplemental.pdf",
+      "bytes": 7069346,
+      "sha256": "314b07fe7e63639579e163c8c1d3b80a438cdbfbd4bb322e60b0aa758493cf86",
+      "pdf_pages": 10,
+      "GOO_pdf_pages": [
+        8,
+        9
+      ]
+    }
+  ],
+  "official_repository": {
+    "url": "https://github.com/fkryan/gazelle",
+    "tree_sha": "2d78f9f3bd2a5db360354954ec1a4c526ee8ab55",
+    "python_and_readme_files": [
+      "README.md",
+      "data_prep/preprocess_gazefollow.py",
+      "data_prep/preprocess_vat.py",
+      "gazelle/backbone.py",
+      "gazelle/dataloader.py",
+      "gazelle/model.py",
+      "gazelle/utils.py",
+      "hubconf.py",
+      "scripts/eval_gazefollow.py",
+      "scripts/eval_vat.py",
+      "scripts/train_gazefollow.py",
+      "scripts/train_vat.py",
+      "setup.py"
+    ],
+    "goo_named_files": [],
+    "issue_url": "https://github.com/fkryan/gazelle/issues/17",
+    "issue_title": "how to test on goo_real and ChildPlay",
+    "comments_observed": 2,
+    "comment_authors": [
+      "Wonder-How",
+      "idremo"
+    ]
+  },
+  "supplement_checked": {
+    "pages": 10,
+    "GOO_occurrences": 2,
+    "GOO_pdf_pages": [
+      8,
+      9
+    ],
+    "context": "Section 15 and Figure 9: additional qualitative predictions",
+    "GOO_specific_training_or_test_split_recipe_found": false
+  },
+  "protocol_decision": {
+    "gf_trained_weights": true,
+    "GOO_training": false,
+    "GOO_checkpoint_or_budget_selection": false,
+    "reuse_completed_zero_shot_results": true,
+    "new_gpu_jobs": 0
+  },
+  "publicly_unspecified": [
+    "exact GOO dense/sparse test file and sample count used by GazeLLE",
+    "GOO-specific head-box conversion or expansion",
+    "dedicated GOO evaluation implementation in the GazeLLE repository"
+  ]
+}

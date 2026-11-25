@@ -154,7 +154,7 @@ AUC按[GOO官方实现](https://github.com/upeee/GOO-GAZE2021/blob/main/gazefoll
 相对同协议官方复测，Router-B的AUC低0.005242、L2高0.006224；Router-L的AUC低0.005203、L2高0.000056。L的定位距离几乎持平，AUC仍下降；这组结果用于报告完整系统的跨域泛化，不能作为优于GazeLLE或TextGaze-L的SOTA证据。底座、解码器和路由同时存在配置差异，本表不单独归因于剪枝。来源：[实测汇总](../results/gooreal_zero_shot_seed0/summary.md)、[核对记录](../results/W11_GOOREAL_REVIEW.md)。
 
 
-ECCV Mi等的0.977 AUC、0.092 L2经过GOO目标域轻量微调（原文§4.2），因此未并入上述零样本排序。可从既有GF Router迁移到官方2,450张oneshot训练集；本次已核对与2,146张test路径交集为0、训练头框全部有效。迁移训练尚未启动，具体配方与两类结果的表格组织见[GOO迁移方案](../GOOREAL_TRANSFER_PLAN.md)。[ECCV原文](https://arxiv.org/html/2606.29334v1)
+本论文GOO按GazeLLE采用固定GF权重的零样本评测，保留已完成的2,146张test结果，不进行GOO迁移训练。GazeLLE正文§4.1明确无微调；正式附录10页仅§15/Fig9提供GOO定性结果，没有补充具体测试文件或头框预处理。我们按GOO官方测试标注与指标实现，文献值和本轮官方复测分列。ECCV Mi等的0.977/0.092经过目标域轻量微调，属于另一设置，不并入零样本排序。正文、附录与代码依据见[GOO协议核对](../GOOREAL_PROTOCOL.md)。
 
 ## 真实可视化（已生成）
 
