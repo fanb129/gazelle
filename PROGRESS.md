@@ -17,6 +17,8 @@
 
 当前收口清单为 `cscwd_router/PRE_SHUTDOWN_PLAN.md`：两条B消融、四组主模型/单人效率/K100、多人精度/效率和真实图均已回传。scene-head已停止；确定范围的GPU实验全部完成。多人效率见 `cscwd_router/results/W10_MULTI_EFFICIENCY_REVIEW.md`，不作稳定多人K50加速结论。效率主比较为本文K100/K50，不再安排新的第三方测速；较强相关方法保留为文献精度参照。接下来本机论文写作与排版，历史命令不重跑。
 
+**W11维护前资产与GOO完成（2026-11-25）**：104个权重/预测/原图/标注工件及2,146张GOO test RGB已同步本机，约6.09GB；331份DINO原生Python源码、SHA清单及离线重绘/重新聚合检查齐全，入口`cscwd_router/results/OFFLINE_WRITING.md`。既有GF权重零样本测试GOO，无训练或目标域选模型；GPU0/1四单元均完成并经`34c9aa8`回传。本机/服务器各3项测试、32份源码SHA及全部2146查询核对通过。Router-B AUC/L2=0.896435/0.178415，Router-L=0.895270/0.173924；同协议官方B=0.901678/0.172190、L=0.900474/0.173867。未超过同协议官方；单独表6保留文献强方法，不作GOO SOTA结论。下一步直接使用本机资产写作，无新GPU任务。
+
 ## 工作约定
 
 - 新代码只放 `cscwd_router/code/{data_prep,stag,scripts}/`，`gazelle/` 只 import 不改。

@@ -65,7 +65,8 @@ def make_plan(include_backbones):
             local[str(path.relative_to(ROOT))] = sha256(path)
     for pattern in ("cscwd_router/*.md", "cscwd_router/latex/*.md", "cscwd_router/results/*.md"):
         for path in ROOT.glob(pattern):
-            local[str(path.relative_to(ROOT))] = sha256(path)
+            if path.name != "RESULT_PROVENANCE.md":
+                local[str(path.relative_to(ROOT))] = sha256(path)
     extra = [f"/newhome/fb/dataset/{dataset}/{split}_preprocessed.json"
              for dataset in ("gazefollow_extended", "videoattentiontarget")
              for split in ("train", "test")]

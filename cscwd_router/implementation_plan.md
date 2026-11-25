@@ -743,3 +743,17 @@ git push origin codex/coverage-aware-router
 - **完成内容**：确认GPU0队列已退出，最终COMPLETE及六单元/18组测量齐全。服务器CPU重建六个请求，核对同GPU/同权重/固定源码、原生token图、重复次数、统计量与几何平均；结果ac29d63经Git回传为973143b。本机9份报告＋27份源码SHA一致，无新增forward、训练或GPU复测。
 - **产出文件与数字**：`results/self_multi_timing_seed0/`、`W10_MULTI_EFFICIENCY_REVIEW.md`和provenance。16:17结束，用时30.47分钟。N1/2/3共享K100为26.615/23.946/24.991ms，union为24.140/24.109/27.723ms，独立K50为27.039/25.017/31.712ms；union相对K100为1.1025/0.9932/0.9015×，相对独立为1.1201/1.0377/1.1439×。N3 union比独立延迟低12.58%，比K100高10.93%。重复max/min最高1.3044，保留全部顺序，不写为稳定多人K50加速。表5填入真实计时，K100多人精度未测，保持空值。
 - **下一步**：当前范围GPU实验已完成并释放0卡；继续本机方法总图、英文稿和六页表图排版，不自动新开训练或复测。
+
+### 2026-11-25 · W11-A：维护前写作资产离线备份完成
+
+- 任务号：W11-A。
+- 完成内容：同步选定GF/VAT高清图、全部便携案例、逐查询数据、模型权重、标注与原生DINO源码；GOO完整test原图亦已保存。大工件在本机单独忽略目录，小索引通过Git管理。
+- 产出文件与数字：`results/OFFLINE_WRITING.md`及三份`OFFLINE_*_MANIFEST.json`；104个工件4,218,514,743字节，加2,146张GOO RGB 1,868,206,378字节，合计约6.09GB。331份原生Python源码；全部数据源/副本SHA匹配，40个便携引用通过，CPU离线重绘12个PNG/SVG。
+- 下一步：使用本地图表、逐查询结果与案例开展论文写作，服务器停机不影响现有表图复核和重排。
+
+### 2026-11-25 · W11-B：GOO-Real零样本推理与单独表完成
+
+- 任务号：W11-B。
+- 完成内容：既有GF Router-B/L K50直接测试GOO，官方GF GazeLLE-B/L同协议复测；没有训练或目标域选模型。seed0、FP32、GT头框，逐条与官方pickle核对640×480标注；GPU0/1四个单元完成，`34c9aa8`经Git回传。
+- 产出文件与数字：`code/{data_prep,stag}/gooreal.py`、`code/scripts/{eval_gooreal_router,summarize_gooreal}.py`、`RUN_GOOREAL.md`、`results/gooreal_zero_shot_seed0/`及`W11_GOOREAL_REVIEW.md`。本机/服务器各3项测试通过；每单元2,146条，32份源码SHA匹配，离线逐查询重新聚合与服务器完全一致。Router-B AUC/L2=0.896435/0.178415，Router-L=0.895270/0.173924；官方复测B=0.901678/0.172190，L=0.900474/0.173867。中文稿表6保留文献值和同协议复测值，未超过官方两组，不作GOO SOTA结论。
+- 下一步：进入正式论文写作，以固定预算下的精度—计算权衡组织结论，GOO作为跨域泛化补充。

@@ -1,0 +1,28 @@
+{
+  "completed": true,
+  "date": "2026-11-25",
+  "server_git_result_commit": "34c9aa8",
+  "remote_artifacts": 104,
+  "remote_artifact_bytes": 4218514743,
+  "artifact_verification": "every source and local copy matched SHA256",
+  "gooreal_test_rgb": 2146,
+  "gooreal_rgb_bytes": 1868206378,
+  "gooreal_rgb_verification": "every source zip member and local RGB matched SHA256",
+  "native_python_sources": 331,
+  "native_source_verification": "all individual Python files and both evaluation source trees matched SHA256",
+  "portable_case_rgb_references_matched": 40,
+  "offline_rendered_png_svg_files": 12,
+  "offline_mechanism_image_inspected": true,
+  "gooreal_raw_reaggregation": "all four metric dictionaries and deltas exactly matched the server summary",
+  "gooreal_queries_per_model": 2146,
+  "gooreal_local_annotation_audit": "all coordinates and real GT boxes matched raw official pickle; all local RGB paths present",
+  "gooreal_local_source_files_matched": 32,
+  "gooreal_report_hashes_matched": 4,
+  "local_tests_passed": 3,
+  "server_tests_passed": 3,
+  "manifests": {
+    "OFFLINE_WRITING_MANIFEST.json": "d76edf06fd06790f768b5106a81c1fafcfd2fc7cb573e9ce6d2248184833be4f",
+    "OFFLINE_GOO_RGB_MANIFEST.json": "1a4e351221fba847b93a01092ca4aacf5fcbe892e53c06f4f4998b444d4de9ab",
+    "OFFLINE_NATIVE_SOURCE_MANIFEST.json": "4ba18dfaa8d664cca0c20d25afd3718bb7897cead7a7428b9010eb4a09ac6348"
+  }
+}

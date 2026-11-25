@@ -1,0 +1,914 @@
+{
+  "completed": true,
+  "host": "fb@3090.lab",
+  "local_root": "/Users/fanb/src/gazelle/cscwd_router/results/local_artifacts_20261125",
+  "remote_artifacts": [
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_vitl/2026-01-30_13-14-15/epoch_14.pt",
+      "expected_sha256": "7dbe0f2e07d003f3d8c479751dd08c3bbc642d8ab6558c11847a6e5d38fe58af",
+      "sha256": "7dbe0f2e07d003f3d8c479751dd08c3bbc642d8ab6558c11847a6e5d38fe58af",
+      "bytes": 15776266,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_vitl/2026-01-30_13-14-15/epoch_14.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth",
+      "expected_sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+      "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+      "bytes": 1213050671,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/testselected_k050_seed0/gazefollow/vitl/support/final.pt",
+      "expected_sha256": "62d979a6d68753835ea14c704c95044094fb1947b47d340dfacd3fdb2b9f9832",
+      "sha256": "62d979a6d68753835ea14c704c95044094fb1947b47d340dfacd3fdb2b9f9832",
+      "bytes": 18161458,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/testselected_k050_seed0/gazefollow/vitl/support/final.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/testselected_k050_seed0/gazefollow/vitl/sparse_decoder/best_test.pt",
+      "expected_sha256": "0e3c848ce62731c53762696488e4911e86272dd4824a2db6b69a2f0e9ee5bebf",
+      "sha256": "0e3c848ce62731c53762696488e4911e86272dd4824a2db6b69a2f0e9ee5bebf",
+      "bytes": 18162258,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/testselected_k050_seed0/gazefollow/vitl/sparse_decoder/best_test.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/testselected_k050_seed0/gazefollow/vitl/sparse_decoder/last.pt",
+      "expected_sha256": "589417842fffe946a17eb99dc7ad8b8b5da8141a471b2c6496fda99548c916ca",
+      "sha256": "589417842fffe946a17eb99dc7ad8b8b5da8141a471b2c6496fda99548c916ca",
+      "bytes": 65781368,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/testselected_k050_seed0/gazefollow/vitl/sparse_decoder/last.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_baseline/2026-02-10_13-03-16/epoch_14.pt",
+      "expected_sha256": "26010ecc293cd51d2ce69f95e8111ca46632e425e1463b22fb0980aacf67fbef",
+      "sha256": "26010ecc293cd51d2ce69f95e8111ca46632e425e1463b22fb0980aacf67fbef",
+      "bytes": 14727690,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_baseline/2026-02-10_13-03-16/epoch_14.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth",
+      "expected_sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c",
+      "sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c",
+      "bytes": 342860279,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/testselected_k050_seed0/gazefollow/vitb/support/final.pt",
+      "expected_sha256": "7b76f7901b2a9df359e28700b5205cb962251aa7d8c44a4f8e9663a2851fd4dd",
+      "sha256": "7b76f7901b2a9df359e28700b5205cb962251aa7d8c44a4f8e9663a2851fd4dd",
+      "bytes": 16588594,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/testselected_k050_seed0/gazefollow/vitb/support/final.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/testselected_k050_seed0/gazefollow/vitb/sparse_decoder/best_test.pt",
+      "expected_sha256": "8297c6f621ceeeef6222e31a4e1782ee92d2fb50b697e9da31144cfe5b2a5b14",
+      "sha256": "8297c6f621ceeeef6222e31a4e1782ee92d2fb50b697e9da31144cfe5b2a5b14",
+      "bytes": 16589330,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/testselected_k050_seed0/gazefollow/vitb/sparse_decoder/best_test.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/testselected_k050_seed0/gazefollow/vitb/predictions.jsonl.gz",
+      "expected_sha256": "4de860fbf3a1458299725764f0299783b0f2ea5d4818456a186c5144526bafe9",
+      "sha256": "4de860fbf3a1458299725764f0299783b0f2ea5d4818456a186c5144526bafe9",
+      "bytes": 458456,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/testselected_k050_seed0/gazefollow/vitb/predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/initial.pt",
+      "expected_sha256": "55f377fa92e9eb69fccb08d786aa5acb26894490a61aa21b8a0b8fe43c99ae22",
+      "sha256": "55f377fa92e9eb69fccb08d786aa5acb26894490a61aa21b8a0b8fe43c99ae22",
+      "bytes": 16724194,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/initial.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/best_test.pt",
+      "expected_sha256": "c4268b27989f6a6049918e97ec73c066cba23d06e19f30379b6e7cc72e48309b",
+      "sha256": "c4268b27989f6a6049918e97ec73c066cba23d06e19f30379b6e7cc72e48309b",
+      "bytes": 16724828,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/best_test.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/predictions.jsonl.gz",
+      "expected_sha256": "69902091898a541651604366e9b9b3d3a7570d4fd91fae023d403dba785bba49",
+      "sha256": "69902091898a541651604366e9b9b3d3a7570d4fd91fae023d403dba785bba49",
+      "bytes": 961450,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_0.pt",
+      "expected_sha256": "f7a14b65f2d194a82fb279bc4b6f6dc39a188b0c22f82ae18e25377789daad3b",
+      "sha256": "f7a14b65f2d194a82fb279bc4b6f6dc39a188b0c22f82ae18e25377789daad3b",
+      "bytes": 16724514,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_0.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_1.pt",
+      "expected_sha256": "be2bd1ef12ed9def898f810b479b72a227460620877dae2d0e748e0fa6522dc2",
+      "sha256": "be2bd1ef12ed9def898f810b479b72a227460620877dae2d0e748e0fa6522dc2",
+      "bytes": 16724514,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_1.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_2.pt",
+      "expected_sha256": "f1cd1c8e566322afff5cca7d17886851e4c66403c8494f75331e4f16275c5e9b",
+      "sha256": "f1cd1c8e566322afff5cca7d17886851e4c66403c8494f75331e4f16275c5e9b",
+      "bytes": 16724514,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_2.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_3.pt",
+      "expected_sha256": "1e22cdf626afb3573baa8bb6a39896f7d2aa186a82739ef0682150de07ff700f",
+      "sha256": "1e22cdf626afb3573baa8bb6a39896f7d2aa186a82739ef0682150de07ff700f",
+      "bytes": 16724514,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_3.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_4.pt",
+      "expected_sha256": "0654c3cdb09530bb4e0e3a9491c11fcc318ecb6615c16f4e1b545afeeff9a912",
+      "sha256": "0654c3cdb09530bb4e0e3a9491c11fcc318ecb6615c16f4e1b545afeeff9a912",
+      "bytes": 16724514,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_4.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_5.pt",
+      "expected_sha256": "17c81564c684c181ca382a9a78649dee3423b7b57024a4715d9593af322fd3dd",
+      "sha256": "17c81564c684c181ca382a9a78649dee3423b7b57024a4715d9593af322fd3dd",
+      "bytes": 16724514,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_5.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_6.pt",
+      "expected_sha256": "866750b1165ff18c3dcaf179fb9c0522ae1e6e9c00ec8907fd92d193f763ca20",
+      "sha256": "866750b1165ff18c3dcaf179fb9c0522ae1e6e9c00ec8907fd92d193f763ca20",
+      "bytes": 16724514,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_6.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_7.pt",
+      "expected_sha256": "45e9bd166acbb82eb2981b02b2a0fcd6ec80829f60cc0b540861cdde996cd1c8",
+      "sha256": "45e9bd166acbb82eb2981b02b2a0fcd6ec80829f60cc0b540861cdde996cd1c8",
+      "bytes": 16724514,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/epoch_7.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/initial.pt",
+      "expected_sha256": "df6358c12a05316929ba9fd97c7a6b89681d330476247078a8d6367dd616be09",
+      "sha256": "df6358c12a05316929ba9fd97c7a6b89681d330476247078a8d6367dd616be09",
+      "bytes": 18297378,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/initial.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/best_test.pt",
+      "expected_sha256": "6d12190c7cdf24fe0389eede68b27f0f05d35cb4c753072f62a3d0d1d8445bb5",
+      "sha256": "6d12190c7cdf24fe0389eede68b27f0f05d35cb4c753072f62a3d0d1d8445bb5",
+      "bytes": 18298012,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/best_test.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/predictions.jsonl.gz",
+      "expected_sha256": "3b4c5b12d313dfc076b74b84bb8e88dc38a0c80930a48dd1d8b2876dcb2ea56a",
+      "sha256": "3b4c5b12d313dfc076b74b84bb8e88dc38a0c80930a48dd1d8b2876dcb2ea56a",
+      "bytes": 962508,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_0.pt",
+      "expected_sha256": "a60ae17136665979340a96de1f5789db62b53e3e493abccb698e55f4bff1aba1",
+      "sha256": "a60ae17136665979340a96de1f5789db62b53e3e493abccb698e55f4bff1aba1",
+      "bytes": 18297698,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_0.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_1.pt",
+      "expected_sha256": "cbf726b112e2e98d5812ab81260a4523c43e8057e2a98ca8550718cc9dcbcaa2",
+      "sha256": "cbf726b112e2e98d5812ab81260a4523c43e8057e2a98ca8550718cc9dcbcaa2",
+      "bytes": 18297698,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_1.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_2.pt",
+      "expected_sha256": "42f04039c775d98bf27d6cd653abd579f87765f46ef9617c659a9a8e49f428bc",
+      "sha256": "42f04039c775d98bf27d6cd653abd579f87765f46ef9617c659a9a8e49f428bc",
+      "bytes": 18297698,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_2.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_3.pt",
+      "expected_sha256": "f2903b35d9d2968ec32a5ce2bac336653d45359acd116448b48e725c31116d0d",
+      "sha256": "f2903b35d9d2968ec32a5ce2bac336653d45359acd116448b48e725c31116d0d",
+      "bytes": 18297698,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_3.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_4.pt",
+      "expected_sha256": "878df462af6935aae0e9dde2ad957e1bd7799c0242242b63290fd7389ab4bc3a",
+      "sha256": "878df462af6935aae0e9dde2ad957e1bd7799c0242242b63290fd7389ab4bc3a",
+      "bytes": 18297698,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_4.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_5.pt",
+      "expected_sha256": "9cee78c55a319cc0a4507ee1d4ce0552d553bff71bf3254a7011816c1fb2c21c",
+      "sha256": "9cee78c55a319cc0a4507ee1d4ce0552d553bff71bf3254a7011816c1fb2c21c",
+      "bytes": 18297698,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_5.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_6.pt",
+      "expected_sha256": "a14b45a4a4240dd4b4ef44e6420a8746a27f15f5fe3ab13863976bbf56d9776f",
+      "sha256": "a14b45a4a4240dd4b4ef44e6420a8746a27f15f5fe3ab13863976bbf56d9776f",
+      "bytes": 18297698,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_6.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_7.pt",
+      "expected_sha256": "1a9526bbc846c1a06d50d97b2fde02ce737c765fa230d49aa982071a1b26cd12",
+      "sha256": "1a9526bbc846c1a06d50d97b2fde02ce737c765fa230d49aa982071a1b26cd12",
+      "bytes": 18297698,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfl_router_k050_joint_seed0/epoch_7.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_k100_seed0/vat/vitl/k100_predictions.jsonl.gz",
+      "expected_sha256": "745ca5e35dc2679dde0e00d9f83a1a368fbb13e606f92830064d34e03b7a3749",
+      "sha256": "745ca5e35dc2679dde0e00d9f83a1a368fbb13e606f92830064d34e03b7a3749",
+      "bytes": 957415,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_k100_seed0/vat/vitl/k100_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_k100_seed0/vat/vitb/k100_predictions.jsonl.gz",
+      "expected_sha256": "a6e80f0c09cba9f6fcbfd9563396278f68541acad08948201607ff7c8e4259b2",
+      "sha256": "a6e80f0c09cba9f6fcbfd9563396278f68541acad08948201607ff7c8e4259b2",
+      "bytes": 957997,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_k100_seed0/vat/vitb/k100_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_k100_seed0/gazefollow/vitl/k100_predictions.jsonl.gz",
+      "expected_sha256": "0ecfdd7c0e94b6d0ee2fc16c7ce4bab0f6da4bf2b5ba95eaa46581a3da57b64c",
+      "sha256": "0ecfdd7c0e94b6d0ee2fc16c7ce4bab0f6da4bf2b5ba95eaa46581a3da57b64c",
+      "bytes": 458328,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_k100_seed0/gazefollow/vitl/k100_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_k100_seed0/gazefollow/vitb/k100_predictions.jsonl.gz",
+      "expected_sha256": "dfc9fe4651ac93257dd2c2ee01af64a2b79f40d22bdf63467608b2de4109938b",
+      "sha256": "dfc9fe4651ac93257dd2c2ee01af64a2b79f40d22bdf63467608b2de4109938b",
+      "bytes": 458281,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_k100_seed0/gazefollow/vitb/k100_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/gazefollow/vitb/sparse_decoder/best_test.pt",
+      "expected_sha256": "87547dd5f8a225c1b0ba09f1c8ea1a1a6ccb367ac7b22701fa4b4901e4f6a485",
+      "sha256": "87547dd5f8a225c1b0ba09f1c8ea1a1a6ccb367ac7b22701fa4b4901e4f6a485",
+      "bytes": 16589778,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/gazefollow/vitb/sparse_decoder/best_test.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/initial.pt",
+      "expected_sha256": "be2c58f576c8262263b4771c2dbfc1351bc3c183f2b7ee7b907161fa746fc136",
+      "sha256": "be2c58f576c8262263b4771c2dbfc1351bc3c183f2b7ee7b907161fa746fc136",
+      "bytes": 16724962,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/initial.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/best_test.pt",
+      "expected_sha256": "b659afbb18742d753fa4838a53368e686e53705eda5e74ed4fa75833a0773fb4",
+      "sha256": "b659afbb18742d753fa4838a53368e686e53705eda5e74ed4fa75833a0773fb4",
+      "bytes": 16725596,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/best_test.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/predictions.jsonl.gz",
+      "expected_sha256": "068721baf9db23aa26be61283a972fc543a61e34fa03a5c7fc0246388443089d",
+      "sha256": "068721baf9db23aa26be61283a972fc543a61e34fa03a5c7fc0246388443089d",
+      "bytes": 962055,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_0.pt",
+      "expected_sha256": "cec19181648292c65e2c093d0d539f121e6ff2e38941ff89be127860ec27acad",
+      "sha256": "cec19181648292c65e2c093d0d539f121e6ff2e38941ff89be127860ec27acad",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_0.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_1.pt",
+      "expected_sha256": "b7ec079bc776f12db29d897c2db90930cb217fe1ef07e82eb57cb546b0e5b65d",
+      "sha256": "b7ec079bc776f12db29d897c2db90930cb217fe1ef07e82eb57cb546b0e5b65d",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_1.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_2.pt",
+      "expected_sha256": "9074e7fe39c05a262064427c2254754b7668ac680a6743f0f041fc4d22faf020",
+      "sha256": "9074e7fe39c05a262064427c2254754b7668ac680a6743f0f041fc4d22faf020",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_2.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_3.pt",
+      "expected_sha256": "385e0ca31e72a9a3446182b3b7622cd1e944fbf46377e8c67cee5e3f8b8836d7",
+      "sha256": "385e0ca31e72a9a3446182b3b7622cd1e944fbf46377e8c67cee5e3f8b8836d7",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_3.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_4.pt",
+      "expected_sha256": "db79e81de863c85c21a31dbc2047bedeebc4f1b20e1f90b51543e42cafe0a82c",
+      "sha256": "db79e81de863c85c21a31dbc2047bedeebc4f1b20e1f90b51543e42cafe0a82c",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_4.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_5.pt",
+      "expected_sha256": "45b0f64220dbb4d909b67e5da75bcf076efc6011345c3d96e250ff3dc38dd162",
+      "sha256": "45b0f64220dbb4d909b67e5da75bcf076efc6011345c3d96e250ff3dc38dd162",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_5.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_6.pt",
+      "expected_sha256": "c16d3896c71fcc8fccfd87e22688282c722f2d88855ac787d32d758e3935bbc6",
+      "sha256": "c16d3896c71fcc8fccfd87e22688282c722f2d88855ac787d32d758e3935bbc6",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_6.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_7.pt",
+      "expected_sha256": "ee7ae090224d0ae5208d4b6f0219d0f96b852394bf78d0de596bb8d409012196",
+      "sha256": "ee7ae090224d0ae5208d4b6f0219d0f96b852394bf78d0de596bb8d409012196",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/vat/vitb/epoch_7.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/gazefollow/vitb/support/final.pt",
+      "expected_sha256": "0f6ed428b2b1fe4ef4cff349e9353c2ce3bb5e331a7a6537bd2870ecf4de6e0e",
+      "sha256": "0f6ed428b2b1fe4ef4cff349e9353c2ce3bb5e331a7a6537bd2870ecf4de6e0e",
+      "bytes": 16589042,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/gazefollow/vitb/support/final.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/gazefollow/vitb/predictions.jsonl.gz",
+      "expected_sha256": "b0693bf4280045e23e9301c930f82d2290119ddadb48d2a658b3bc624f6fb71c",
+      "sha256": "b0693bf4280045e23e9301c930f82d2290119ddadb48d2a658b3bc624f6fb71c",
+      "bytes": 458202,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_only/gazefollow/vitb/predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/gazefollow/vitb/sparse_decoder/best_test.pt",
+      "expected_sha256": "d60f3f61f02d2d460318411fa73bef0c01a7925d6655d4a306ff5aae0bb01587",
+      "sha256": "d60f3f61f02d2d460318411fa73bef0c01a7925d6655d4a306ff5aae0bb01587",
+      "bytes": 16589778,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/gazefollow/vitb/sparse_decoder/best_test.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/initial.pt",
+      "expected_sha256": "e376c6b703b50c7413535e7ce78bb73d3320f2f57dd1e1153f86421a4fa17e56",
+      "sha256": "e376c6b703b50c7413535e7ce78bb73d3320f2f57dd1e1153f86421a4fa17e56",
+      "bytes": 16724962,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/initial.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/best_test.pt",
+      "expected_sha256": "51cb9e9f30d607c1f3a88877463a630d6ad3af6eb81509ebc11791d4ff33925b",
+      "sha256": "51cb9e9f30d607c1f3a88877463a630d6ad3af6eb81509ebc11791d4ff33925b",
+      "bytes": 16725660,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/best_test.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/predictions.jsonl.gz",
+      "expected_sha256": "6ecb7bfaa06793803b0122be4b442aec8d49de4540b48b2567b89c071056984d",
+      "sha256": "6ecb7bfaa06793803b0122be4b442aec8d49de4540b48b2567b89c071056984d",
+      "bytes": 960160,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_0.pt",
+      "expected_sha256": "a5d2e1a82f24f18e407c5a5969125bc2b90284fb79c60fcc4fe379ce406f694c",
+      "sha256": "a5d2e1a82f24f18e407c5a5969125bc2b90284fb79c60fcc4fe379ce406f694c",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_0.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_1.pt",
+      "expected_sha256": "5c60998c965cb6158378c4c4f288a80f6f4aae532c7e6b139bd0ebfe791a7330",
+      "sha256": "5c60998c965cb6158378c4c4f288a80f6f4aae532c7e6b139bd0ebfe791a7330",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_1.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_2.pt",
+      "expected_sha256": "ce2b4aaa643c0d10901f274990e734359e0faec5758f6e04f9622b2525b60a3c",
+      "sha256": "ce2b4aaa643c0d10901f274990e734359e0faec5758f6e04f9622b2525b60a3c",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_2.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_3.pt",
+      "expected_sha256": "6bdf48dac49b7ec266f3a15d36f772674da1e089a24e2372fc0d68cbcf058ef4",
+      "sha256": "6bdf48dac49b7ec266f3a15d36f772674da1e089a24e2372fc0d68cbcf058ef4",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_3.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_4.pt",
+      "expected_sha256": "9c55b3b46ca32bba651babcefb226540d78f8a6acdb70f4e08f4674d53b7e1c7",
+      "sha256": "9c55b3b46ca32bba651babcefb226540d78f8a6acdb70f4e08f4674d53b7e1c7",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_4.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_5.pt",
+      "expected_sha256": "a057b19975c530a3c3daaa6c1fcf9d72bb7c3ad4bfa0311157d90a35d91edda7",
+      "sha256": "a057b19975c530a3c3daaa6c1fcf9d72bb7c3ad4bfa0311157d90a35d91edda7",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_5.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_6.pt",
+      "expected_sha256": "fa86b5147902d2965ab9f2a29f99de28d28042a34663d3d406d6c06681169a28",
+      "sha256": "fa86b5147902d2965ab9f2a29f99de28d28042a34663d3d406d6c06681169a28",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_6.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_7.pt",
+      "expected_sha256": "59d17b275cc35c25c222cce3d8cdc77d964d198e7b0a8ed034f1edf785b4cc6b",
+      "sha256": "59d17b275cc35c25c222cce3d8cdc77d964d198e7b0a8ed034f1edf785b4cc6b",
+      "bytes": 16725282,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/vat/vitb/epoch_7.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/gazefollow/vitb/support/final.pt",
+      "expected_sha256": "22110de7aa2035d9d7f0c94836f953e513a820eb674ed0635c9651f9a4d60495",
+      "sha256": "22110de7aa2035d9d7f0c94836f953e513a820eb674ed0635c9651f9a4d60495",
+      "bytes": 16589042,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/gazefollow/vitb/support/final.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/gazefollow/vitb/predictions.jsonl.gz",
+      "expected_sha256": "b38d2f05003c4b81f418cacc58f177a22035711ae8d3152c59760a01a1cb811b",
+      "sha256": "b38d2f05003c4b81f418cacc58f177a22035711ae8d3152c59760a01a1cb811b",
+      "bytes": 458412,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_ablation_seed0/scene_geometry/gazefollow/vitb/predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/gazelle_dinov2_vitb14_inout.pt",
+      "expected_sha256": "451f76e5a1fa14429283d8612785d9aa94362f4754cb8a27d650482e3a2ac00e",
+      "sha256": "451f76e5a1fa14429283d8612785d9aa94362f4754cb8a27d650482e3a2ac00e",
+      "bytes": 12503655,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/checkpoints/gazelle_dinov2_vitb14_inout.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov2_vitb14_pretrain.pth",
+      "expected_sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+      "sha256": "0b8b82f85de91b424aded121c7e1dcc2b7bc6d0adeea651bf73a13307fad8c73",
+      "bytes": 346378731,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/checkpoints/dinov2_vitb14_pretrain.pth"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n3_union_predictions.jsonl.gz",
+      "expected_sha256": "ef34d27b2f65245fa028be40d708b1a596be468526da3bca595b52dd023862c7",
+      "sha256": "ef34d27b2f65245fa028be40d708b1a596be468526da3bca595b52dd023862c7",
+      "bytes": 468611,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n3_union_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n2_official_predictions.jsonl.gz",
+      "expected_sha256": "6073e7defdc810caf65dead6534bc35279bb4e092242b10563f7325aba661979",
+      "sha256": "6073e7defdc810caf65dead6534bc35279bb4e092242b10563f7325aba661979",
+      "bytes": 321986,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n2_official_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n1_independent_predictions.jsonl.gz",
+      "expected_sha256": "f743ca0c8770b93f81dc4c19340418fa991477313a06e9619292155ffa04e41e",
+      "sha256": "f743ca0c8770b93f81dc4c19340418fa991477313a06e9619292155ffa04e41e",
+      "bytes": 170186,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n1_independent_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n1_official_predictions.jsonl.gz",
+      "expected_sha256": "3e33373acbef6b386553466801960094644525cc684d17509213ed8175f062cf",
+      "sha256": "3e33373acbef6b386553466801960094644525cc684d17509213ed8175f062cf",
+      "bytes": 170112,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n1_official_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n1_union_predictions.jsonl.gz",
+      "expected_sha256": "d2b88a16889de0c271e182fdf03b790ff1344aa9c84b1e6801a711f0d90b499b",
+      "sha256": "d2b88a16889de0c271e182fdf03b790ff1344aa9c84b1e6801a711f0d90b499b",
+      "bytes": 170180,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n1_union_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n2_union_predictions.jsonl.gz",
+      "expected_sha256": "845cd5d026c4269c91d2faeb72c52caac121f757b7a97b4f2f82aeca1700c07c",
+      "sha256": "845cd5d026c4269c91d2faeb72c52caac121f757b7a97b4f2f82aeca1700c07c",
+      "bytes": 322471,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n2_union_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n2_independent_predictions.jsonl.gz",
+      "expected_sha256": "fa5937fcfbc38b6f2c8cac941f71cbc9ea7235c5de1627b9e9add1cec27ae55a",
+      "sha256": "fa5937fcfbc38b6f2c8cac941f71cbc9ea7235c5de1627b9e9add1cec27ae55a",
+      "bytes": 322021,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n2_independent_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n3_official_predictions.jsonl.gz",
+      "expected_sha256": "67bfb1044f4e33fcd6a1e707305a430ee991c2b5637b346c44e5dd690dc18cf9",
+      "sha256": "67bfb1044f4e33fcd6a1e707305a430ee991c2b5637b346c44e5dd690dc18cf9",
+      "bytes": 467866,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n3_official_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n3_independent_predictions.jsonl.gz",
+      "expected_sha256": "d9b9fac22355a29e735455894a5e6c1e748ac3049c9ee652c4868a8bb59df4bd",
+      "sha256": "d9b9fac22355a29e735455894a5e6c1e748ac3049c9ee652c4868a8bb59df4bd",
+      "bytes": 467789,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/final_multi_seed0/n3_independent_predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/gazelle_dinov2_vitl14.pt",
+      "expected_sha256": "abb2950b3f953d145465eb81811ef61abeb61874e009c5a712dc89036f3c4bde",
+      "sha256": "abb2950b3f953d145465eb81811ef61abeb61874e009c5a712dc89036f3c4bde",
+      "bytes": 12630270,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/checkpoints/gazelle_dinov2_vitl14.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/gazelle_dinov2_vitl14_inout.pt",
+      "expected_sha256": "e48136e4efad6bb91182a51a2fb365c2202d974e5e449145a21348aca7b5d0b1",
+      "sha256": "e48136e4efad6bb91182a51a2fb365c2202d974e5e449145a21348aca7b5d0b1",
+      "bytes": 12765245,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/checkpoints/gazelle_dinov2_vitl14_inout.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov2_vitl14_pretrain.pth",
+      "expected_sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
+      "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428",
+      "bytes": 1217586395,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/checkpoints/dinov2_vitl14_pretrain.pth"
+    },
+    {
+      "path": "/newhome/fb/dataset/videoattentiontarget/images/Downton Abby/2967_3177/00003046.jpg",
+      "expected_sha256": "299a4748848dcd103c541bd7139ca076e85193b2432c152505f2b58043e98a1b",
+      "sha256": "299a4748848dcd103c541bd7139ca076e85193b2432c152505f2b58043e98a1b",
+      "bytes": 247065,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/videoattentiontarget/images/Downton Abby/2967_3177/00003046.jpg"
+    },
+    {
+      "path": "/newhome/fb/dataset/gazefollow_extended/test2/00000000/00000944.jpg",
+      "expected_sha256": "a2290f0793fbcbd10e7e02797bb997616eeddc1c2334b2f56c6332990e26b8a3",
+      "sha256": "a2290f0793fbcbd10e7e02797bb997616eeddc1c2334b2f56c6332990e26b8a3",
+      "bytes": 64711,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/gazefollow_extended/test2/00000000/00000944.jpg"
+    },
+    {
+      "path": "/newhome/fb/dataset/gazefollow_extended/test2/00000004/00004389.jpg",
+      "expected_sha256": "77f7d2e4c423411c0d7cc5e205566a85f887fd634a0712fd6db992d9625d1e3f",
+      "sha256": "77f7d2e4c423411c0d7cc5e205566a85f887fd634a0712fd6db992d9625d1e3f",
+      "bytes": 46887,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/gazefollow_extended/test2/00000004/00004389.jpg"
+    },
+    {
+      "path": "/newhome/fb/dataset/videoattentiontarget/images/It's Always Sunny in Philadelphia/66300_66420/00066400.jpg",
+      "expected_sha256": "b62253d75188be18f0ebaf9c738e7fa4d92a4faa931f8833e51814af3a0b7b68",
+      "sha256": "b62253d75188be18f0ebaf9c738e7fa4d92a4faa931f8833e51814af3a0b7b68",
+      "bytes": 58428,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/videoattentiontarget/images/It's Always Sunny in Philadelphia/66300_66420/00066400.jpg"
+    },
+    {
+      "path": "/newhome/fb/dataset/gazefollow_extended/test2/00000003/00003333.jpg",
+      "expected_sha256": "f7f8fc4546aa478c7ccb740ca47725401d5a13bb9d6f33b6d6c1026c98deecd9",
+      "sha256": "f7f8fc4546aa478c7ccb740ca47725401d5a13bb9d6f33b6d6c1026c98deecd9",
+      "bytes": 29643,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/gazefollow_extended/test2/00000003/00003333.jpg"
+    },
+    {
+      "path": "/newhome/fb/dataset/videoattentiontarget/images/Jamie Oliver/5200_5375/00005322.jpg",
+      "expected_sha256": "999fc1569f3cafd94a626bbe996affa5d46d8b6f923f2e6d36e89427c0a347e9",
+      "sha256": "999fc1569f3cafd94a626bbe996affa5d46d8b6f923f2e6d36e89427c0a347e9",
+      "bytes": 463450,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/videoattentiontarget/images/Jamie Oliver/5200_5375/00005322.jpg"
+    },
+    {
+      "path": "/newhome/fb/dataset/videoattentiontarget/images/MLB Interview/6593_7193/00007096.jpg",
+      "expected_sha256": "40a843ebe4b9cf688254e2b8be361bd2883ee9408464b951480db870ef2143af",
+      "sha256": "40a843ebe4b9cf688254e2b8be361bd2883ee9408464b951480db870ef2143af",
+      "bytes": 224602,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/videoattentiontarget/images/MLB Interview/6593_7193/00007096.jpg"
+    },
+    {
+      "path": "/newhome/fb/dataset/videoattentiontarget/images/It's Always Sunny in Philadelphia/53310_53430/00053383.jpg",
+      "expected_sha256": "4e36020d3cfb7052383fcb08fe2f6422d58fad04554389167d5f5ca767496c61",
+      "sha256": "4e36020d3cfb7052383fcb08fe2f6422d58fad04554389167d5f5ca767496c61",
+      "bytes": 61562,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/videoattentiontarget/images/It's Always Sunny in Philadelphia/53310_53430/00053383.jpg"
+    },
+    {
+      "path": "/newhome/fb/dataset/gazefollow_extended/test2/00000002/00002125.jpg",
+      "expected_sha256": "a7d0fa6fdc7d1f6fee0c94e29c25dd18a38c46a825cff0a1c47933eb0f2bb518",
+      "sha256": "a7d0fa6fdc7d1f6fee0c94e29c25dd18a38c46a825cff0a1c47933eb0f2bb518",
+      "bytes": 16590,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/gazefollow_extended/test2/00000002/00002125.jpg"
+    },
+    {
+      "path": "/newhome/fb/dataset/videoattentiontarget/images/MLB Interview/18341_18942/00018917.jpg",
+      "expected_sha256": "867d412c53d951f774d1b8cd802306db2a85624ce294d33b96def992112eb67f",
+      "sha256": "867d412c53d951f774d1b8cd802306db2a85624ce294d33b96def992112eb67f",
+      "bytes": 218493,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/videoattentiontarget/images/MLB Interview/18341_18942/00018917.jpg"
+    },
+    {
+      "path": "/newhome/fb/dataset/videoattentiontarget/images/MLB Interview/18341_18942/00018772.jpg",
+      "expected_sha256": "061c416c08d739d8ed31c2d0df6be1793066dd43373e1e7208666614dad60254",
+      "sha256": "061c416c08d739d8ed31c2d0df6be1793066dd43373e1e7208666614dad60254",
+      "bytes": 219818,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/videoattentiontarget/images/MLB Interview/18341_18942/00018772.jpg"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitl/k50/predictions.jsonl.gz",
+      "expected_sha256": "9d818cfd301d8f5d19f98973d591248aa35777a30e181c706629608ca4ce094f",
+      "sha256": "9d818cfd301d8f5d19f98973d591248aa35777a30e181c706629608ca4ce094f",
+      "bytes": 87435,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitl/k50/predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitl/k50/visual_cases.npz",
+      "expected_sha256": "1992969f80322c9963c4f4326398719d5466156a1aae77c054456ae29f599fe0",
+      "sha256": "1992969f80322c9963c4f4326398719d5466156a1aae77c054456ae29f599fe0",
+      "bytes": 125199,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitl/k50/visual_cases.npz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitl/official/predictions.jsonl.gz",
+      "expected_sha256": "8c7e8658f948127d22f3070e6066bf1ac49b735ccf02d44d8460a2b0a2a0f89c",
+      "sha256": "8c7e8658f948127d22f3070e6066bf1ac49b735ccf02d44d8460a2b0a2a0f89c",
+      "bytes": 87061,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitl/official/predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitl/official/visual_cases.npz",
+      "expected_sha256": "23e4690172d80babc54f4c8ad42e8867ce496d572ba7775eba71ffdd01032da0",
+      "sha256": "23e4690172d80babc54f4c8ad42e8867ce496d572ba7775eba71ffdd01032da0",
+      "bytes": 124988,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitl/official/visual_cases.npz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitb/k50/predictions.jsonl.gz",
+      "expected_sha256": "b3620620e7858759aa1266d25140d476b1e947124ce94d6e88f57e3ff5eb27c7",
+      "sha256": "b3620620e7858759aa1266d25140d476b1e947124ce94d6e88f57e3ff5eb27c7",
+      "bytes": 87084,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitb/k50/predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitb/k50/visual_cases.npz",
+      "expected_sha256": "734cfab48ba17780babf80bb70ae9f0bcb2ded5225e7911d4c80d8c380b0ed6e",
+      "sha256": "734cfab48ba17780babf80bb70ae9f0bcb2ded5225e7911d4c80d8c380b0ed6e",
+      "bytes": 125062,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitb/k50/visual_cases.npz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/gazelle_dinov2_vitb14.pt",
+      "expected_sha256": "525a69495c0db475fa8522b164aba3cfabeaa0dd60adb7be5e13dd73e56d70e1",
+      "sha256": "525a69495c0db475fa8522b164aba3cfabeaa0dd60adb7be5e13dd73e56d70e1",
+      "bytes": 12367906,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/checkpoints/gazelle_dinov2_vitb14.pt"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitb/official/predictions.jsonl.gz",
+      "expected_sha256": "371ee5ba7b8b977999e34b40473a8e7358458724af115175064b80875d02e870",
+      "sha256": "371ee5ba7b8b977999e34b40473a8e7358458724af115175064b80875d02e870",
+      "bytes": 86952,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitb/official/predictions.jsonl.gz"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitb/official/visual_cases.npz",
+      "expected_sha256": "88246cceccf52607c2dd0543ce67c64e4c77e1e1e7b32cbbe8afb71bcb43ae51",
+      "sha256": "88246cceccf52607c2dd0543ce67c64e4c77e1e1e7b32cbbe8afb71bcb43ae51",
+      "bytes": 124459,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitb/official/visual_cases.npz"
+    },
+    {
+      "path": "/newhome/fb/dataset/gazefollow_extended/train_preprocessed.json",
+      "expected_sha256": null,
+      "sha256": "44f1b1e76da9e7acc2b44bd5e1d97b957bea756bd9e1c1c116457b7daa99e0e9",
+      "bytes": 40751242,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/gazefollow_extended/train_preprocessed.json"
+    },
+    {
+      "path": "/newhome/fb/dataset/gazefollow_extended/test_preprocessed.json",
+      "expected_sha256": null,
+      "sha256": "f83dcbceef9d4443e34b6544d161e02b5d437cece59231b6ba915567c1d562ab",
+      "bytes": 3349559,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/gazefollow_extended/test_preprocessed.json"
+    },
+    {
+      "path": "/newhome/fb/dataset/videoattentiontarget/train_preprocessed.json",
+      "expected_sha256": null,
+      "sha256": "9831fe491277083dfc82cb843729a37e622c88c510e9c2c9e345158c03389e43",
+      "bytes": 42972643,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/videoattentiontarget/train_preprocessed.json"
+    },
+    {
+      "path": "/newhome/fb/dataset/videoattentiontarget/test_preprocessed.json",
+      "expected_sha256": null,
+      "sha256": "75c1097ac5ba417326b158f5f177720ae1c834b00d82f2588b3c28abc3b2c4aa",
+      "bytes": 10318375,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/videoattentiontarget/test_preprocessed.json"
+    },
+    {
+      "path": "/newhome/fb/dataset/gooreal_data/gooreal_test_preprocessed.json",
+      "expected_sha256": null,
+      "sha256": "efd229e9c745799b30d18847e057d9c62e0f6b05915c6de28658daba13531688",
+      "bytes": 1349362,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/gooreal_data/gooreal_test_preprocessed.json"
+    },
+    {
+      "path": "/newhome/fb/dataset/gooreal_data/testrealhumansNew.pickle",
+      "expected_sha256": null,
+      "sha256": "823cce8febb29cd9840658a3a83d2a80e7c91e6002a603af2a1f8bd1c9a3474d",
+      "bytes": 19324031,
+      "local_path": "cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/gooreal_data/testrealhumansNew.pickle"
+    }
+  ],
+  "local_writing_files": {
+    "cscwd_router/results/testselected_k050_seed0/gazefollow/vitl/sparse_decoder_history.json": "af4f1304be0ebc37f1b4ddb7c5b6da8e01068ee70d972d6487b36b12718e83f9",
+    "cscwd_router/results/testselected_k050_seed0/gazefollow/vitl/interrupted_summary.json": "fd83f2f17424edb559cacf65fead5fc21a8f89e53385249abd7ec4abdc9289f1",
+    "cscwd_router/results/testselected_k050_seed0/gazefollow/vitl/support_history.json": "99eb93625d99873007e029568a516fd5259677e7595a96733f86f478198610b6",
+    "cscwd_router/results/testselected_k050_seed0/gazefollow/vitl/manifest.json": "572744a7c125f36b04ce3671dafdd95f943f52f64a092a4cddf721c6ceab6041",
+    "cscwd_router/results/testselected_k050_seed0/gazefollow/vitb/summary.json": "9d6af43099b54e5d7ea58d6f74ad7269047e6de510ab3384487c6e4ea8a5e7d0",
+    "cscwd_router/results/testselected_k050_seed0/gazefollow/vitb/sparse_decoder_history.json": "cfb14dcc95740c03a1b9a62d74f1e07d3432448f244d37cb4571024ef77c57e4",
+    "cscwd_router/results/testselected_k050_seed0/gazefollow/vitb/support_history.json": "a183f31b3b5ce481104c05b4dbb2d17227df0ff29bb6f75184274f71596ba6c3",
+    "cscwd_router/results/testselected_k050_seed0/gazefollow/vitb/manifest.json": "edda71a597986a348c0eb95c2194086f753f83bdfbfbe0ee60a0914703c7ee66",
+    "cscwd_router/results/vat_from_gfb_router_k050_joint_seed0/summary.json": "c092d90ca2b094e575a94a70c21a61042611a2cd217332d0f10c35f277bb0f99",
+    "cscwd_router/results/vat_from_gfb_router_k050_joint_seed0/history.json": "81f4dfa37c1194eafccb2506196a119135181e8a78b1c3ceea18f7c61a0a9d57",
+    "cscwd_router/results/vat_from_gfb_router_k050_joint_seed0/manifest.json": "3cd3f27e3cebffe92bce50ad2470e73c1aaf0a963d2b203a92323baa4e70c405",
+    "cscwd_router/results/vat_from_gfb_router_k050_joint_seed0/initialization.json": "1f9d5661b2e511d6a81bd8849eed90bc8d13fb43f49f3e20cf558dab22c1be3b",
+    "cscwd_router/results/vat_from_gfb_router_k050_joint_seed0/initial_test.json": "70ea02421a6800e7e043bf12522b0efd01285085675b30311b07f7fd1cf037b7",
+    "cscwd_router/results/vat_from_gfl_router_k050_joint_seed0/summary.json": "78b45b94d7fe65cdff17f3bd86f2afd99f7ec6b2add5c3cb83c30d19550f4c9f",
+    "cscwd_router/results/vat_from_gfl_router_k050_joint_seed0/history.json": "1ca76434348fbddeee21b58d739982c81328bc0feaa1734e99ef83b5dfcc0d00",
+    "cscwd_router/results/vat_from_gfl_router_k050_joint_seed0/manifest.json": "a35a0ea4cbc75223867b3d9b231494344f9e790c7f8fad37ec164f5c6d4f9acd",
+    "cscwd_router/results/vat_from_gfl_router_k050_joint_seed0/initialization.json": "ad6db25445e301f0d6e1f14ca67f7f571e70ff0b1448db953c39b79429052dd7",
+    "cscwd_router/results/vat_from_gfl_router_k050_joint_seed0/initial_test.json": "4b3843192dd1a740f6e47d87403f3eca03bf294aefe4865d64e35f5aa2ed2306",
+    "cscwd_router/results/final_k100_seed0/vat/vitl/summary.json": "75dda577cbf580fe83a7f2b0c92e1e292a2de2663b6fdc4f56820edec2570f25",
+    "cscwd_router/results/final_k100_seed0/vat/vitb/summary.json": "c9689de6d844199d43582ea9649cf19c17def3015024244f5c71a4276f5c7cbe",
+    "cscwd_router/results/final_k100_seed0/gazefollow/vitl/summary.json": "084378a1dabe5d76705984e26b56fada1c71e1088e441e01ade0678eb3a23c2f",
+    "cscwd_router/results/final_k100_seed0/gazefollow/vitb/summary.json": "b368bac17ccb425f551fa11d7a24c5c3ef2c04fedc13be8784c4c90d41467faf",
+    "cscwd_router/results/final_ablation_seed0/summary.json": "e89b8b6bbcf0d4e6b9cd59dc3b0dff09ccd41e6ebda10779afd0795ded49a4b2",
+    "cscwd_router/results/final_ablation_seed0/scene_only/vat/vitb/summary.json": "0ecd3540f59efa1bd448e683e1fb77a2951632666a32f018bc62f9551d1ad65e",
+    "cscwd_router/results/final_ablation_seed0/scene_only/vat/vitb/history.json": "e7f4cb60db131e39626422edd5396f47cff5d7bff04cb6ca97d5e8486671f7e2",
+    "cscwd_router/results/final_ablation_seed0/scene_only/vat/vitb/manifest.json": "53a5943d3bd26608d94fdc2d7ef4791a27da896ec98e267f600648f8e62dcc7a",
+    "cscwd_router/results/final_ablation_seed0/scene_only/vat/vitb/initialization.json": "a8810e78090bdcf5a9048ed380db16934aafb682774bc3ef6715ea9b5efb7399",
+    "cscwd_router/results/final_ablation_seed0/scene_only/vat/vitb/initial_test.json": "7e8e719c98ee00664632d87e5193c3c0c1d5c33505f1ff0713ce93ec14e0baeb",
+    "cscwd_router/results/final_ablation_seed0/scene_only/gazefollow/vitb/summary.json": "016a1909a7b72446942cce0b484ff7d182701509f009795800a313952d8f1fef",
+    "cscwd_router/results/final_ablation_seed0/scene_only/gazefollow/vitb/sparse_decoder_history.json": "d90617f105967c6e4d2817a60068111ac555725cf3b5e791fa54a4443140c9b4",
+    "cscwd_router/results/final_ablation_seed0/scene_only/gazefollow/vitb/support_history.json": "a0e8b3ab6576d510fb1e71726f27d5493e7f68ee7f4bc1de0454967aaaf57b58",
+    "cscwd_router/results/final_ablation_seed0/scene_only/gazefollow/vitb/manifest.json": "21d3361336b130bfd09de6fe8cb3bfcbad7c116a06f31ca6519237c3d3c5e0ab",
+    "cscwd_router/results/final_ablation_seed0/scene_geometry/vat/vitb/summary.json": "53ed4b3abe6873011805a7150df20519d03e45ddd396d8205952babb6749ca2e",
+    "cscwd_router/results/final_ablation_seed0/scene_geometry/vat/vitb/history.json": "700074fc60c53f2fc7c1695fcfa1b6dcd733d93faff036e1bcbb159b1e406dcd",
+    "cscwd_router/results/final_ablation_seed0/scene_geometry/vat/vitb/manifest.json": "8b7595c14174ed1872fec04e853b9b7fc21ce0a7a39252d7e4c85b433646410b",
+    "cscwd_router/results/final_ablation_seed0/scene_geometry/vat/vitb/initialization.json": "fef50fc1af429cd37ba315b5640cb2cb6dfeee15672c1a436324762225dec462",
+    "cscwd_router/results/final_ablation_seed0/scene_geometry/vat/vitb/initial_test.json": "c98eab7d81c7f3e96d8c45803bca4bffb00e892bf32784825b34d40c6086b8b9",
+    "cscwd_router/results/final_ablation_seed0/scene_geometry/gazefollow/vitb/summary.json": "8986f1ec584fae3e44d86cc99f5a82eaf09c7ab4064da2e18229a06a8ab4fc89",
+    "cscwd_router/results/final_ablation_seed0/scene_geometry/gazefollow/vitb/sparse_decoder_history.json": "a06f95e5a2924044120ba5cb79f69302138471e9aeaadb6a27bad7bebb794b05",
+    "cscwd_router/results/final_ablation_seed0/scene_geometry/gazefollow/vitb/support_history.json": "65b4e9d8c9146bb17b4fcae516d86ce9b133e7d85fde04f40ed52fb93104ed67",
+    "cscwd_router/results/final_ablation_seed0/scene_geometry/gazefollow/vitb/manifest.json": "24f94141adeee9314e04c4cbc65d5ab7a9bd6ca123e62ba5b4ae10058564228d",
+    "cscwd_router/results/final_multi_seed0/summary.json": "f1600f3432d5e1cd7074de9733e1c3787e7c5614906e6b3224e48d33cd11bac0",
+    "cscwd_router/results/final_multi_seed0/cohort.json": "8f9790a9e361ff80ebbf0407786e194ff6ba1b49fff61130547b6ed1bc77f9de",
+    "cscwd_router/results/final_multi_seed0/accuracy/n3_union.json": "6f864680b054e4993cdebf52465febc707546b6780c65f48f3f2ce312c873ddc",
+    "cscwd_router/results/final_multi_seed0/accuracy/n2_official.json": "eff73fa0b8e5b0efa6bc61d72af530be9033cfeaa87e95badfd76fdca7965809",
+    "cscwd_router/results/final_multi_seed0/accuracy/n1_independent.json": "86ca7711322211ae8fc4551e1fb8c8a87b6a75edbce4e15fbd04f14b59739ec3",
+    "cscwd_router/results/final_multi_seed0/accuracy/n1_official.json": "1af452c22280c8021a04e4be21783b7da4a5d28f697be752e459b50f1178d0d2",
+    "cscwd_router/results/final_multi_seed0/accuracy/n1_union.json": "8b776c5e15e551fc4678f46788139e59e80e5c359ab11cafa0eee52d35160c2d",
+    "cscwd_router/results/final_multi_seed0/accuracy/n2_union.json": "b10ec0d2df2f5076a875db224cf75725801795173773d69331f9cb61e22ea44b",
+    "cscwd_router/results/final_multi_seed0/accuracy/n2_independent.json": "f9f59440d2fdc1f45f0b1ed5dd9795abb0a9a21327a34660472ec9bfd5d4328b",
+    "cscwd_router/results/final_multi_seed0/accuracy/n3_official.json": "6f3d52f6b988e6bfea8001e1b88b3d6d3137daa765ef2ea90115817b284b2b60",
+    "cscwd_router/results/final_multi_seed0/accuracy/n3_independent.json": "48f873352c46e2cc92731d9cd64b45fe014abcd2db6b8adb5d6fad1c9fa7b4eb",
+    "cscwd_router/results/self_multi_timing_seed0/summary.json": "2ffe133f31f7c143cf800dca8347b5dc0952d6fc7652ae6975fa9e562d2124f0",
+    "cscwd_router/results/self_multi_timing_seed0/n2_reverse.json": "f22e5d785f4669cb87b9f42fc1e54cd0b72242a37c5a6b965057c17a39935480",
+    "cscwd_router/results/self_multi_timing_seed0/server_checks.json": "76fb028f5042b25df70335963e91a6aa54348250f05b9b69c84588c2d2ad7155",
+    "cscwd_router/results/self_multi_timing_seed0/n3_reverse.json": "cc8af8a2abcee337b83e896d3396f5cc738066be57717d6b56ab52b238967aee",
+    "cscwd_router/results/self_multi_timing_seed0/n1_forward.json": "8f4d5b3ed54c1061009be97aee7c7e22f11fc66422bc01827fb54627d1308a01",
+    "cscwd_router/results/self_multi_timing_seed0/n1_reverse.json": "a8d86055b4cbefa3b8baad083ab900d2cca21c4ef417a0bd84c2f680139732e8",
+    "cscwd_router/results/self_multi_timing_seed0/n3_forward.json": "943705c22b8bd5e782c0844635ebd523a6f066064e8c2d5d51d10df9ad81dff8",
+    "cscwd_router/results/self_multi_timing_seed0/n2_forward.json": "254aac31fc8f3c4300eb1d7b51a96600181a3ddf5578dc9f46aa7e44a68919f8",
+    "cscwd_router/results/self_multi_timing_seed0/launch.json": "0b9c1411bb7b8bb5be216208c952c39cba111de0a2bb551e5155e3f1ae2571e5",
+    "cscwd_router/results/final_visualizations_seed0/manifest.json": "fb218441539837392800da5df695a0d647707794b64d04722ca3fa3480840b2b",
+    "cscwd_router/results/final_visualizations_seed0/cases/vat_single_01.json": "6498fa877d57da49115291515c3f790631b7d15b0cb67787578b5b2b15643fab",
+    "cscwd_router/results/final_visualizations_seed0/cases/gf_single_02.json": "0b87c7f8e6c426dd5fbbf4f64a44e4ab7b04208146ebd721470631c58a944686",
+    "cscwd_router/results/final_visualizations_seed0/cases/gf_single_03.json": "d63cd7b395e157335c65fcba5364c8c93a6828050ce40c8e97ebbd46a570d433",
+    "cscwd_router/results/final_visualizations_seed0/cases/vat_single_00.json": "a6fc74b82bd23b65cca2984ccab551708550658c284529e5ac12c26a31c72abe",
+    "cscwd_router/results/final_visualizations_seed0/cases/gf_single_00.json": "53db3a243872ddb5cc41035490597d32f21cdb0e5120ae9dbca1c8359d15d822",
+    "cscwd_router/results/final_visualizations_seed0/cases/vat_single_03.json": "1c949ef4ed900320d11ed20c81eaabce658f2c806a95d5dcb69a9daa6c158eaf",
+    "cscwd_router/results/final_visualizations_seed0/cases/vat_multi_01.json": "e93972515ebd9bce01f83d83a03c9cd52521d62146ca57d9d84c26636e7a6f4b",
+    "cscwd_router/results/final_visualizations_seed0/cases/vat_multi_00.json": "016b326235a9862fc52e9c82e45e2e24a16d66e90fdda872e13ac4bd43c8b196",
+    "cscwd_router/results/final_visualizations_seed0/cases/vat_single_02.json": "d3cb5ba31711a9e51711cbdb44ad25d708e12c86371f1b878407834ef614d71b",
+    "cscwd_router/results/final_visualizations_seed0/cases/gf_single_01.json": "126471d1078df65c544863daef33e6be1e6358311938f6c4fc8cacd29dfc1b26",
+    "cscwd_router/results/final_visualizations_inframe3_seed0/manifest.json": "c746a65a2b177dbe4c95d086ac717ce520216ae9f1f25f6f1877321989627edf",
+    "cscwd_router/results/final_visualizations_inframe3_seed0/cases/vat_single_01.json": "6a35837324137d1ee50214b8ce36ea3d58f58810de2a2acd78d3057a3e526fe8",
+    "cscwd_router/results/final_visualizations_inframe3_seed0/cases/gf_single_02.json": "6227092ed01a845d2b3a4d3afaae3ae21536ecd3cf60fecf52405bf5fb3195f7",
+    "cscwd_router/results/final_visualizations_inframe3_seed0/cases/gf_single_03.json": "5dcada8e5beae621a5728c783a750e551568a43bc3ec57f590aa1213fd43dd98",
+    "cscwd_router/results/final_visualizations_inframe3_seed0/cases/vat_single_00.json": "d16bffb57b05b19c0cd6bd34182ace4dbff25acba0e824bd0a54d83ed1fcb07c",
+    "cscwd_router/results/final_visualizations_inframe3_seed0/cases/gf_single_00.json": "bcfffd461864577b57709cc2c116d3b9c11b90ab46de4bfad3c4d661f2850c39",
+    "cscwd_router/results/final_visualizations_inframe3_seed0/cases/vat_single_03.json": "825c4084edb9e2f8d289d8b5dfb5b6824ef293d122ad6b6bf1c8b9745746a891",
+    "cscwd_router/results/final_visualizations_inframe3_seed0/cases/vat_multi_01.json": "2882d091f63ea737e66933c177f4413daab6458eae0ed3d1f98c1648edab3608",
+    "cscwd_router/results/final_visualizations_inframe3_seed0/cases/vat_multi_00.json": "f91f0f2b5a81093309dc30ee7233f3f49f65e1ee40a85c07754077594213203b",
+    "cscwd_router/results/final_visualizations_inframe3_seed0/cases/vat_single_02.json": "c8eaed5bf0c589b1b485b4e0aa7caec450abab66798377ba578e2b8599ee100a",
+    "cscwd_router/results/final_visualizations_inframe3_seed0/cases/gf_single_01.json": "572a555abc4283866af6da3e8bd6f59f098a706988ea8e34f1c62cfb68349a3f",
+    "cscwd_router/results/gooreal_zero_shot_seed0/summary.json": "3508bd6db153e1c2c05db7f3e8f1d655193473193657607fd00bdd473ca89edf",
+    "cscwd_router/results/gooreal_zero_shot_seed0/vitl/k50/summary.json": "1470389d9cf904078c9a250788015c5257294b26d99334c0bd4abf0be5123d96",
+    "cscwd_router/results/gooreal_zero_shot_seed0/vitl/official/summary.json": "eab7779dd6a8bf8d0544814fc54a5bd48079f2cbc42aaf3dd22586d525f63b41",
+    "cscwd_router/results/gooreal_zero_shot_seed0/vitb/k50/summary.json": "29befae27f83eb8b078cb328cf7aaec8efde7c4598b77075fd23e71bb501c9a3",
+    "cscwd_router/results/gooreal_zero_shot_seed0/vitb/official/summary.json": "edfb3d59e2e73ea1cd18b0eeead543bf11ad12734a5a085e2710dda690812699",
+    "cscwd_router/latex/figures/final_inframe3_seed0/vat_multi_01_mechanism.png": "023d65cb36cbd174f6a03a8510f336707278c7921364c83d7d47015cfb0aa5ba",
+    "cscwd_router/latex/figures/final_inframe3_seed0/vat_multi_00.png": "c6f831c5112da47089057cc965db822cb0e24b2882e42027f2611c7c9bc15eff",
+    "cscwd_router/latex/figures/final_inframe3_seed0/vat_multi_01.png": "0f1db9d5e4d111d9549a58a64de6452296a39ee1559ddfacbb4232418d34ee1b",
+    "cscwd_router/latex/figures/final_inframe3_seed0/render_manifest.json": "2f832e08c89458b02de824342c116f631ed1eff2b924c52e6a0d5bf9892b4748",
+    "cscwd_router/latex/figures/final_inframe3_seed0/vat_multi_01.svg": "49cc5ff998d3f32afc5aa8ba1a0527ff87becb79f0ae3dce8663d384aa9c3e22",
+    "cscwd_router/latex/figures/final_inframe3_seed0/vat_multi_00.svg": "4b72a6d0284858919785391ea23daa19f97c11d241de148e95f6dd8dce35e023",
+    "cscwd_router/latex/figures/final_inframe3_seed0/vat_multi_01_mechanism.svg": "337361f326b219b1db68014858d230a8a2e016701258d7efffeec8a328c034bb",
+    "cscwd_router/latex/figures/final_inframe3_seed0/vat_multi_00_mechanism.svg": "25f62140f604a859e456d6f504f86921dde85476a372893e89bc80ae1e68df7f",
+    "cscwd_router/latex/figures/final_inframe3_seed0/vat_comparison.png": "e162d44c8ea7d9cfd528865064d3dfeff46acd71b8571f287d874b1a9b0ed993",
+    "cscwd_router/latex/figures/final_inframe3_seed0/gazefollow_comparison.png": "cbffc3354c13db9b2968f1723a194dd6eb3db0540d8c61558f22dfa6306ba84f",
+    "cscwd_router/latex/figures/final_inframe3_seed0/gazefollow_comparison.svg": "9d301727952e69c3a0f2092af71cdd24e484e58c0748c5f34d5eda35ebb2ae6a",
+    "cscwd_router/latex/figures/final_inframe3_seed0/vat_comparison.svg": "80b7b150911196c22cf242e536a85306e21f553c48c96539f0cd5609c480867d",
+    "cscwd_router/latex/figures/final_inframe3_seed0/vat_multi_00_mechanism.png": "cbd770176e53bcf78eb7f5a7eaf39fe93b92688840698e7d9be4764ecc15d1ee",
+    "cscwd_router/latex/figures/final_seed0/vat_multi_01_mechanism.png": "3c0a77ecee0454a3856a01bd0767957806f20b38573e2c9d7b064c99e7791e02",
+    "cscwd_router/latex/figures/final_seed0/vat_multi_00.png": "f38870ddb30ac7bfa6543f25292742b0ec84e534d79daeb2aa878b03d92a1f74",
+    "cscwd_router/latex/figures/final_seed0/vat_multi_01.png": "bb14448daa2182a82fea5683eaceb9d30563801f60edbc14a7bf528681c2d331",
+    "cscwd_router/latex/figures/final_seed0/render_manifest.json": "129c73666788dd13b5cf1399404fcee124989f96c992e73eae74ef7b7fec4acd",
+    "cscwd_router/latex/figures/final_seed0/vat_multi_01.svg": "68f480b3aae48824906304624f42426b5929617ee10f48218b832f599e8e12af",
+    "cscwd_router/latex/figures/final_seed0/vat_multi_00.svg": "96981e569ee648c74f74bca9a7987c80c50c98470047c80e4a01d46cca017891",
+    "cscwd_router/latex/figures/final_seed0/vat_multi_01_mechanism.svg": "f6f2b626e7ed4adc8bbb2af67d0f2c6deed7d083a7fa8b5f4c4e06f839a1381b",
+    "cscwd_router/latex/figures/final_seed0/vat_multi_00_mechanism.svg": "153e6ecd5eb0d1ad78205d35f5652771e59d29e65fe4eee6a6f36eb4299e725b",
+    "cscwd_router/latex/figures/final_seed0/vat_comparison.png": "e162d44c8ea7d9cfd528865064d3dfeff46acd71b8571f287d874b1a9b0ed993",
+    "cscwd_router/latex/figures/final_seed0/gazefollow_comparison.png": "cbffc3354c13db9b2968f1723a194dd6eb3db0540d8c61558f22dfa6306ba84f",
+    "cscwd_router/latex/figures/final_seed0/gazefollow_comparison.svg": "6141384266281757a5e0bd098781316593a6936ffaee541d89786919ab9038af",
+    "cscwd_router/latex/figures/final_seed0/vat_comparison.svg": "c3955ba276f0ca5a97270036c9340a87e0de7deec78fbe5b37b7805fc6ec68be",
+    "cscwd_router/latex/figures/final_seed0/vat_multi_00_mechanism.png": "97e22d07d28fa9d2fa039321fcb6043e24561a429ef2b1b525c66aad18d9cf12",
+    "cscwd_router/latex/figures/final_inframe3_seed0/assets/vat_multi_00.jpg": "58381a8127581f74bbf2c017b9c06e68ef4604b5818ffdcc5cd11157401f9409",
+    "cscwd_router/latex/figures/final_inframe3_seed0/assets/vat_multi_01.jpg": "a24c3de1821316a537eacf4caa6570cdcac3bfe0f7d00f558a816306688788aa",
+    "cscwd_router/latex/figures/final_inframe3_seed0/assets/gf_single_03.jpg": "6b56924340b36d0b50efa6bc25d09c54ac44be13e7134d390bddf3c5eedcd147",
+    "cscwd_router/latex/figures/final_inframe3_seed0/assets/gf_single_02.jpg": "55b7f7bfa6cfbe8a87f049e89ade8867cdcb827be0b0136d0e86d1b9b48cd5ed",
+    "cscwd_router/latex/figures/final_inframe3_seed0/assets/gf_single_00.jpg": "a9e43e5c8ab47d60a95a38c1da3ebd17939229f1a8bfae335eaa46f7572458a6",
+    "cscwd_router/latex/figures/final_inframe3_seed0/assets/gf_single_01.jpg": "de2cebc3b9ab37545caf9dfab0e5199a8d9d0597ffac45e2cdf5f9830243e9b6",
+    "cscwd_router/latex/figures/final_inframe3_seed0/assets/vat_single_02.jpg": "3f6851a81e56ed2db28a1223ea42eb0af7ebddd8b385b5fbed4eb8e414729008",
+    "cscwd_router/latex/figures/final_inframe3_seed0/assets/vat_single_03.jpg": "6da9a6c6963033075305407e065665872e8ffc168e12be0be08fbf29e80680b5",
+    "cscwd_router/latex/figures/final_inframe3_seed0/assets/vat_single_01.jpg": "e0dd64424bce55eea3f32e460b6df9c10f658df0b053029307fc3ed0d17cc6d5",
+    "cscwd_router/latex/figures/final_inframe3_seed0/assets/vat_single_00.jpg": "9adde8cd34cd4b6f55199e3c3c41e80f1346ff3644db0fdae7486609759a6b77",
+    "cscwd_router/latex/figures/final_seed0/assets/vat_multi_00.jpg": "b6623ae1140a99cf4f77e92bc9e5b69fb03470b4383deba0c3b2aeb2fdfae59f",
+    "cscwd_router/latex/figures/final_seed0/assets/vat_multi_01.jpg": "3f6851a81e56ed2db28a1223ea42eb0af7ebddd8b385b5fbed4eb8e414729008",
+    "cscwd_router/latex/figures/final_seed0/assets/gf_single_03.jpg": "6b56924340b36d0b50efa6bc25d09c54ac44be13e7134d390bddf3c5eedcd147",
+    "cscwd_router/latex/figures/final_seed0/assets/gf_single_02.jpg": "55b7f7bfa6cfbe8a87f049e89ade8867cdcb827be0b0136d0e86d1b9b48cd5ed",
+    "cscwd_router/latex/figures/final_seed0/assets/gf_single_00.jpg": "a9e43e5c8ab47d60a95a38c1da3ebd17939229f1a8bfae335eaa46f7572458a6",
+    "cscwd_router/latex/figures/final_seed0/assets/gf_single_01.jpg": "de2cebc3b9ab37545caf9dfab0e5199a8d9d0597ffac45e2cdf5f9830243e9b6",
+    "cscwd_router/latex/figures/final_seed0/assets/vat_single_02.jpg": "3f6851a81e56ed2db28a1223ea42eb0af7ebddd8b385b5fbed4eb8e414729008",
+    "cscwd_router/latex/figures/final_seed0/assets/vat_single_03.jpg": "6da9a6c6963033075305407e065665872e8ffc168e12be0be08fbf29e80680b5",
+    "cscwd_router/latex/figures/final_seed0/assets/vat_single_01.jpg": "e0dd64424bce55eea3f32e460b6df9c10f658df0b053029307fc3ed0d17cc6d5",
+    "cscwd_router/latex/figures/final_seed0/assets/vat_single_00.jpg": "9adde8cd34cd4b6f55199e3c3c41e80f1346ff3644db0fdae7486609759a6b77",
+    "cscwd_router/PRE_SHUTDOWN_PLAN.md": "4ea2e86d85cab343b8aae2712b5867c42f777c11bffce95731591541ce732366",
+    "cscwd_router/RUN_FINAL_EVALUATION.md": "04faaae382ab1b15878848a61b71261a7e8d7e58d9bf7a57878ad15806c8c80a",
+    "cscwd_router/RUN_EFFICIENCY_VATL.md": "d04c814e55529c2eb51158465cb30a213eec73944ca30da09aef7956d3f516f0",
+    "cscwd_router/codex_prompt.md": "5728d4bf57ac3a5d382940700b31e31b6fdba15f1f6e4887b97f53b99eb970b8",
+    "cscwd_router/RUN_VAT_CONTINUE.md": "a84cb7b886cceb0ec867016265486bfd2867c8d046ee42bfb0f09a7774baad5c",
+    "cscwd_router/RUN_VAT_EFFICIENCY_FIX.md": "ddd3ad5343fca648505b39a7d7601740cb611dec21002ed0ab6313aaea6e0e83",
+    "cscwd_router/README.md": "186680e5a0e80e46659cd81172649864b912604b54eae2c8558eee15ceb35ee9",
+    "cscwd_router/EXPERIMENT_PLAN.md": "bb66e884cf19c1a1dbc9f086bb7747a7999d2021fcfdd2aebde241d9aeff8355",
+    "cscwd_router/RUN_GOOREAL.md": "9d7460507ff43daba7dc0510863474ecbc4a361181ea65d30d4e4c0a0f2ac2ea",
+    "cscwd_router/RUN_GF_ROUTER_TO_VAT.md": "a1361c08f993e82aefa9cd22557679383d1d7eae22ae26af11710ed35b3db903",
+    "cscwd_router/RUN_VATL_EFFICIENCY.md": "df2198f4ff5c66b0b589ae3df2abb950abac3d29ba6a9cb82bc75e5f70c4b8aa",
+    "cscwd_router/RUN_SELF_MULTI_TIMING.md": "69105433f46d2744db13462984151915170ff7ad4ad6f296a62ba0d03c1217d1",
+    "cscwd_router/implementation_plan.md": "3b93bc26ae3b777381ddfcccea9a9edecc4806021509ff674648b1b38f4c8add",
+    "cscwd_router/RUN_DINOV3_TRAIN_TEST.md": "30afb3234eedde6a8092df8af263ad6cdf7afee4802fd18afd034acda3e6fc8c",
+    "cscwd_router/RUN_FINAL_ABLATIONS.md": "7555c7f8ebe567bd70f2e1d1db572efcf770ebfede038b53f1838b415aa9e119",
+    "cscwd_router/latex/PAPER_REVIEW.md": "0e6f321e2777656d23489b498a701700ae2c6179755805225c3784e37260b7b2",
+    "cscwd_router/latex/PAPER_STORY.md": "a7b2648a5acf18f7d3fab51712a90e7fb7c5ac163be06dbd15cd6a830d6678d5",
+    "cscwd_router/latex/CORE_DRAFT_ZH.md": "2a5e91f09a897733f130ee144232461691dbeda2803c23c481889065c7f89144",
+    "cscwd_router/latex/README.md": "1f57c85304d3497582f5604ddc02347aa83186426a0f7552685809eef0179734",
+    "cscwd_router/results/E2TL_GFL_TO_VATL_REVIEW.md": "5ce234fd5f3c6ce53b9992f2c3948828f5a38c9640b88fd1f9ce6f08058a1152",
+    "cscwd_router/results/E2_VAT_SEED0_REVIEW.md": "f34db2e400e8b4b9135354979de6db15f0e8edbd5fd3298158eeb6b44d6b7d85",
+    "cscwd_router/results/T1_REVIEW.md": "e8d4441957ad53620d79c15337879aa03139b9f655849185517bb4c86fff555c",
+    "cscwd_router/results/E1_GFB_E2C_REVIEW.md": "ce284ca93f06d6c92ba7a70a30e393b71d4c88583e2af272c9077204ca3285a8",
+    "cscwd_router/results/E3_B_EFFICIENCY_REVIEW.md": "d0c3fedf2437139d275facf0c9bbb10d26ef4fd550865695557e7d82e6a15fb3",
+    "cscwd_router/results/VATL_EPOCH_SELECTION_REVIEW.md": "2e36d5f1aff456abf5e6350f7dec9720e056bf7368c232e2421a9d7fb730a56b",
+    "cscwd_router/results/W7D_ABLATION_REVIEW.md": "9ba514db852cf9e9a629957e7e08af51badffaae65d1e59a435fd96a21b35a16",
+    "cscwd_router/results/E2T_GF_TO_VAT_REVIEW.md": "584cd910b09fa0836cbf9ce361e7620b53cb8ab76feb6d066ca273466392a25b",
+    "cscwd_router/results/W10_MULTI_EFFICIENCY_REVIEW.md": "c752f12aaf129a58d128423ffc31d27c920e35ba7c3c45967ef6a0412be35df4",
+    "cscwd_router/results/E3_GFL_EFFICIENCY_REVIEW.md": "f3bad19a48cbb438568322ca080dd38d437a8e7ad467cbb4874c14acdd30117e",
+    "cscwd_router/results/LOCAL_CHECKS.md": "8b281253150b28b6c1988002d1b5292d1cf1f8540e5bfd8516c0ea365abf3d4e",
+    "cscwd_router/results/E3_VATL_EFFICIENCY_REVIEW.md": "1d9c5507ec2f1b16f6996123a38f503f70a44c05ae4fd845d886362f14607f71",
+    "cscwd_router/results/E3_INFERENCE_AND_OPTIMIZATION.md": "6d661935acec7312a127acbf64c1edc4f00cbd7ac5c609b42855de0fd720668b",
+    "cscwd_router/results/OFFLINE_WRITING.md": "68bfb764185bcf9be583cad4807b2ed3606d8529fda7c6f8b35c2bbcc2f666db",
+    "cscwd_router/results/T3_REVIEW.md": "2e86b21bae270c204deb32ebffc99b33d94453104177844200ecb302d01c23d0",
+    "cscwd_router/results/SOTA_LANDSCAPE_20261124.md": "77722ab3f3b2cb18e1bba1f9aeb0a80965da4a92e80700835fa7869b120baeac",
+    "cscwd_router/results/E1L_GF_INTERRUPTED_REVIEW.md": "78255235b08317bd13e57541779dda4caf66a11382b5ebe02d410314f7e178d6",
+    "cscwd_router/results/L_INITIALIZER_DECISION.md": "ec704574d5bfdfb130dcaf1bdcde320dae0a7f45d23b35bf9f697e51da785bda",
+    "cscwd_router/results/QUALITATIVE_FIGURES.md": "c651b5143b99ea11fc9643cd812d95fe21a7fba876f142b60fa1f7e2eb2362b5",
+    "cscwd_router/results/W11_GOOREAL_REVIEW.md": "78b62fb3e0dc2a73e0058b32a4f4f6954574a13f2fe4ee781b7cf7b9ce3c23c1",
+    "cscwd_router/results/T2_REVIEW.md": "2cac88bc7f9dfcebd38fe604b93e500dcffd0dea09ceb585afeb3c1162bef61e"
+  },
+  "files": 104,
+  "bytes": 4218514743,
+  "verification": "every remote source and local copy SHA256 matched"
+}

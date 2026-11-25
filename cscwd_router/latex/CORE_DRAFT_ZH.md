@@ -30,7 +30,7 @@ Router复用共享中间特征，无需额外头部图像编码器。其输出�
 
 ## 实验具体表格
 
-W7-D收口（2026-11-25）：scene-only与scene＋geometry的GF/VAT均完成，表4只保留这两行与现有full；scene＋head appearance按用户决定停止，不列入正式消融。多人9个精度单元、四组同权重K100与两组真实图已回传。多人计时现也已完成，当前确定范围GPU实验全部收口。
+W7-D收口（2026-11-25）：scene-only与scene＋geometry的GF/VAT均完成，表4只保留这两行与现有full；scene＋head appearance按用户决定停止，不列入正式消融。多人9个精度单元、四组同权重K100与两组真实图已回传。多人计时现也已完成，当前确定范围GPU实验全部收口。11月25日新增GOO-Real零样本推理也已完成，见表6；写作资产及相关原始数据已备份至本机。
 
 维护前固定K50，删除完整预算扫描表；原表5/6顺延为表4/5。L保留既有完整模型，同权重K100仅补一次精度参考。最新范围见 [收口清单](../PRE_SHUTDOWN_PLAN.md)。
 
@@ -128,6 +128,30 @@ MACs为单图、单人物、512×512下完整前向的Conv/Linear/attention矩�
 VAT test共同5,182帧，seed0嵌套N=1/2/3分别为5,182/10,364/15,546个人物查询，画内3,306/6,643/9,952。FP32；union和independent使用相同选中权重及K50单路径预算。N1两种Router指标完全一致；N3 union相对independent的L2增加0.000108、AUC与AP略高，GT点覆盖为0.959405。三种N下Router定位优于官方、AP低于官方。此表为多人子集，主表保留全量VAT结果。FP16效率使用固定VAT train单帧及N1/2/3嵌套GT查询，batch_images=1，完整forward，正反序几何平均；读取/预处理/H2D在外，和FP32质量的test共同集合分开。官方模型本轮未计时；K100多人精度未单独评估，空值保留。来源：[汇总](../results/final_multi_seed0/summary.md)、[CPU核对](../results/w7a_multi_accuracy_server_checks.json)。
 
 N3 union相对独立K50延迟低12.58%，相对共享K100高10.93%；N2与K100近乎持平。重复统计最高max/min为1.3044，不将本轮写为稳定多人K50加速，N1差异也不作多人共享收益。详情见 [多人效率审查](../results/W10_MULTI_EFFICIENCY_REVIEW.md)。
+
+### 表6：GOO-Real跨数据集零样本泛化
+
+全部模型仅使用GazeFollow训练好的权重，不在GOO-Real训练、调参或选择checkpoint。本文复测使用官方完整test的2,146张RGB图、2,146个真实头框及画内注视点，seed0、FP32；官方GazeLLE保持448×448输入，本文保持512×512输入。
+
+| 结果来源 | 方法 | AUC ↑ | L2 ↓ |
+|---|---|---|---|
+| 文献报告 | Chong et al. (CVPR 2020) | 0.670 | 0.334 |
+| 文献报告 | Miao et al. (WACV 2023) | 0.869 | 0.202 |
+| 文献报告 | GazeLLE-B (CVPR 2025) | 0.901 | 0.174 |
+| 文献报告 | GazeLLE-L (CVPR 2025) | 0.898 | 0.175 |
+| 文献报告 | TextGaze-B (IJCAI-ECAI 2026) | 0.906 | 0.179 |
+| 文献报告 | TextGaze-L (IJCAI-ECAI 2026) | 0.918 | 0.159 |
+| 文献报告 | OmniGF (NeurIPS 2026) | 0.861 | 0.166 |
+| 本轮同协议 | GazeLLE-B 官方权重复测 | 0.901678 | 0.172190 |
+| 本轮同协议 | Router-B K50 | 0.896435 | 0.178415 |
+| 本轮同协议 | GazeLLE-L 官方权重复测 | 0.900474 | 0.173867 |
+| 本轮同协议 | Router-L K50 | 0.895270 | 0.173924 |
+
+文献值分别见[GazeLLE Table 5](https://arxiv.org/html/2412.09586v2)、[TextGaze Table 2](https://arxiv.org/html/2607.10130v2)、[OmniGF Appendix C/Table 10](https://arxiv.org/html/2605.26399v2)。Tonini的UDA设定使用目标域数据，本零样本表不混入该设定。文献行保留原报告；本轮四行使用同一批RGB、同一批GT头框、相同指标实现，原文未发布的GOO预处理细节不假定完全相同。
+
+AUC按[GOO官方实现](https://github.com/upeee/GOO-GAZE2021/blob/main/gazefollowing/evaluate.py)将热图用OpenCV线性缩放到5×5，以GT单元为正例后逐图取均值；L2使用64×64热图argmax的归一化坐标。头框和注视点按标注的640×480画布归一化，2,146条路径/头框/目标已与原始pickle逐条核对，头框均来自label25且包含hx/hy。
+
+相对同协议官方复测，Router-B的AUC低0.005242、L2高0.006224；Router-L的AUC低0.005203、L2高0.000056。L的定位距离几乎持平，AUC仍下降；这组结果用于报告完整系统的跨域泛化，不能作为优于GazeLLE或TextGaze-L的SOTA证据。底座、解码器和路由同时存在配置差异，本表不单独归因于剪枝。来源：[实测汇总](../results/gooreal_zero_shot_seed0/summary.md)、[核对记录](../results/W11_GOOREAL_REVIEW.md)。
 
 ## 真实可视化（已生成）
 
