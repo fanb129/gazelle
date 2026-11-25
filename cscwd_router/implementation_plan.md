@@ -792,3 +792,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：执行 `writing_prompts/01_CHINESE_DRAFT.md` 的开场三项工作。读取共享交接与最新基础材料，核对 MM／rebuttal／ICASSP 的贡献和方法边界；完成连贯引言，将新增贡献集中在人物条件化 token 选择与固定预算共享稀疏执行。
 - 产出与结果：`latex/chinese/` 下引言、整稿阅读版、`TERMINOLOGY.md`、`TABLE_FIGURE_MAP.md`、`references.bib`、`STATUS.md` 及入口说明。标题暂为“面向高效注视目标估计的人物条件化空间路由”，列出正式章节目录与三条贡献；引言状态 Discussing。稿件版本 `9c8d26674497b532b234bacb2dcc28cd96b44f22`。7 个引用键、25 个源路径、整稿拼接及 IEEEtran BibTeX 处理通过；图语义 FIG_ROUTING_OVERVIEW 的绘制需求已写入映射，素材表 2、3 的合并方案供后续讨论。未改素材核心稿、旧模型代码，未启动实验。
 - 下一步：根据用户对引言的具体意见直接修订并同步整稿；人工确认后撰写相关工作。摘要和其他章节继续按章推进。
+
+### 2026-11-26 · W14-P：VAT AP专项优化方案完成
+
+- 任务号：W14-P。
+- 完成内容：核对B/L实际迁移manifest、8轮history及分类输出路径；本地重聚合两组31,978条完整test分数，AP与正式报告一致。确认in/out初始LR为1e-3、8轮cosine，而官方默认为1e-2；两组按L2均选中第1轮。制定明天的旧checkpoint参考、仅MLP适配及后续token适配顺序。
+- 产出文件与数字：`VAT_AP_OPTIMIZATION_PLAN.md`、`results/vat_ap_planning_20261126.json`。当前B/L完整test AP为0.883183/0.891592；历史采样test最高AP分别为第4轮0.890810、第5轮0.904636，L第3轮为0.903199。P1计划冻结共享路径和inout_token，仅训练33,025参数MLP，用3e-3主配置及1e-3/1e-2同预算比较；原始训练与已完成结果保持原样。
+- 下一步：11月27日服务器开机且GPU可用后，实现专用head-only入口、导出固定特征缓存并开展AP适配，最终保存同一完整checkpoint的AUC/L2/AP。本次仅列方案和CPU分析，没有新GPU任务或训练后成绩。

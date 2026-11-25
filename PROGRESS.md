@@ -27,6 +27,8 @@
 
 **W13-S写作风格补充（2026-11-26）**：三份写作提示词与共享交接共4份文件已加入重要风格约束：进展直接写完成内容、结果、下一步；正文、英文润色及图注采用准确直接的表达，具体讨论放各自工作记录。下一步使用更新后的提示词开启三个专用写作会话。
 
+**W14-P VAT AP优化方案（2026-11-26）**：核对B/L迁移in/out初始LR均1e-3、8轮cosine，官方默认1e-2；现有两组L2选模均取第1轮，完整test AP为0.883183/0.891592。本地逐查询重聚合一致；历史采样AP最高B第4轮0.890810、L第5轮0.904636。`cscwd_router/VAT_AP_OPTIMIZATION_PLAN.md`明确先保护当前定位，冻结共享路径及inout_token，只适配inout_head并用固定特征缓存比较LR，后续再按结果推进token小步适配。数据见`results/vat_ap_planning_20261126.json`。今晚仅计划与CPU分析；下一步11月27日服务器开机后实现入口并跑AP专项。
+
 ## 工作约定
 
 - 新代码只放 `cscwd_router/code/{data_prep,stag,scripts}/`，`gazelle/` 只 import 不改。
