@@ -1,0 +1,58 @@
+# 术语、符号与方法工作名
+
+更新：2026-11-26。本表为中文第一版的统一约定，随逐章讨论更新。
+
+## 标题与方法名
+
+- 暂定中文标题：**面向高效注视目标估计的人物条件化空间路由**。
+- 对应英文工作标题：**Gaze-Conditioned Spatial Routing for Efficient Gaze Target Estimation**。
+- 方法工作名：人物条件化空间路由（gaze-conditioned spatial routing）。结果行暂用 Router-B / Router-L，不引入新的方法简称。
+- 中文“人物条件化”强调查询身份、人物外观与相对空间线索；英文 gaze-conditioned 延续共享交接中的工作名。二者均不表示推理输入已知注视方向或 GT 目标。
+
+## 核心术语
+
+| 中文约定 | 英文或标识 | 含义与使用位置 |
+|---|---|---|
+| 注视目标估计 | gaze target estimation | 由图像与人物头框预测注视目标；统一使用“注视” |
+| 人物查询／被查询人物 | person query / queried person | 指定需要估计注视目标的人物，以真实头框给出 |
+| 真实头框 | ground-truth head bounding box | 推理输入；提供头部位置与尺寸 |
+| 人物外观与相对空间线索 | appearance and relative spatial cues | 概括头部池化外观、头框坐标及相对几何 |
+| 注视支持分布 | gaze support / support distribution | 对每个人物在空间网格上执行 softmax 得到的分布；用于路由，与最终热图区分 |
+| 路由器 | Router | 从已完成的中层激活计算人物 support 和每图选择索引 |
+| 编码前段 | dense prefix | 路由点之前的全图编码；每张图执行一次 |
+| 稀疏编码后段 | sparse suffix | 路由点之后只更新选中 patch 及保留特殊 token 的深层 blocks |
+| 逐位置最大值聚合 | max-union | 在 softmax 后的人物分布间逐位置取 max；不再归一化 |
+| 固定预算 Top-K | fixed-budget Top-K | 在聚合与优先项之后，每图只选择一次、恰好 K 个空间 patch |
+| 头部保留优先项 | head priority | 提高头框网格位置的排序分数，计入总预算 |
+| 全局探索位置 | escape positions / escape tokens | 少量均匀分布位置的保留优先项，计入总预算；代码名保留 escape |
+| 完整网格回填 | full-grid reconstruction / intermediate fill | 深层选中激活写回原位，未选位置沿用路由层激活，再归一化 |
+| 多层直接通道拼接 | raw concatenation / raw_concat | 同一次编码不同深度的四层网格，沿通道维拼接并投影；沿用的解码配置 |
+| 全 token 控制 | full-token control (ours, K100) | 与 K50 相同选中权重及路由实现，后段保留全部空间 patch |
+| 路由配置 | routed (ours, K50) | 后段保留一半空间 patch；前段、特殊 token、回填与解码照常执行 |
+| GT 注视点覆盖率 | GT point coverage | 画内 GT 所在网格是否被选中；区别于目标热图质量和路由软覆盖 |
+| 画内／画外预测 | in/out-of-frame prediction | 预测人物注视目标是否在图像内，VAT 另报 AP |
+| 完整模型前向 | complete model forward | 计时包括编码器、路由、收集／回填与解码；读取、预处理和 H2D 在外 |
+| 常规乘加计算量 | conventional MACs | Conv/Linear/attention 矩阵乘法；1 MAC = 2 FLOPs；算子范围写在实验设置 |
+| 零样本跨数据集评测 | cross-dataset zero-shot evaluation | 固定 GF 权重直接测试 GOO-Real，不进行目标域训练或选模 |
+
+## 方法章节拟用符号
+
+| 符号 | 定义 |
+|---|---|
+| \(I\) | 单帧 RGB 图像 |
+| \(\mathcal B=\{b_i\}_{i=1}^{N}\) | 同帧的 N 个查询头框，归一化坐标 |
+| \(P=H_pW_p\) | 空间 patch 总数；512×512 输入下为 32×32=1024 |
+| \(F^{(r)}\) | 路由层 r 的中层场景网格 |
+| \(h_i\)、\(G_i\) | 从中层网格池化的头部外观向量、相对几何场 |
+| \(s_i(p)\) | 人物 i 的空间 support，逐人 softmax 后的值 |
+| \(u(p)=\max_i s_i(p)\) | 每图的 max-union 分数 |
+| \(\rho\)、\(K\) | 后段空间保留率、实际空间预算；K50 对应 ρ=0.5、K=512 |
+| \(\mathcal S\) | 加入预算内优先项后，一次 Top-K 得到的位置索引集合 |
+| \(\widetilde F^{(\ell)}\) | 深层稀疏激活与中层回填组合得到的完整网格 |
+| \(\widehat M_i\)、\(\widehat p_i\) | 人物 i 的输出热图、画内概率 |
+
+## 实现定位
+
+ViT-B 共 12 blocks，0-based 输出层为 2/5/8/11，在 block 5 后路由；ViT-L 共 24 blocks，输出层为 5/11/17/23，在 block 11 后路由。两种规模在 K50 下均为 512 个空间 patch 加 5 个特殊 token，后段序列总长为 517；K100 总长为 1029。
+
+源码对应 `gazelle/routing/{router,backbone,model}.py`、`gazelle/model.py` 与 `cscwd_router/code/stag/conditional.py`。方法章节的精确公式随该章核对，不从本术语表推演额外模块。
