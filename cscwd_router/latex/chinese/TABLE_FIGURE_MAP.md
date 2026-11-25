@@ -8,7 +8,7 @@
 
 | 语义 ID | 暂定标题 | 拟用显示号 | 正文位置 | 源文件与状态 |
 |---|---|---|---|---|
-| FIG_ROUTING_OVERVIEW | 人物条件化空间路由与共享稀疏执行框架 | 图 1 | 引言第 4 段；方法总览及共享执行小节 | 图会话输出根 `../figures/method_design/`，当前只有目录说明；本表下方提供绘制需求 |
+| FIG_ROUTING_OVERVIEW | 人物条件化空间路由与共享稀疏执行框架 | 图 1 | 引言方法概述段；方法总览及共享执行小节 | 图会话输出根 `../figures/method_design/`，当前只有目录说明；本表下方提供绘制需求 |
 | FIG_QUERY_UNION | 查询人物变化、空间 support 与多人 max-union 的真实实例 | 图 2，或并入定性图的机制面板 | 方法多人流程；实验多人／定性分析 | `../figures/final_inframe3_seed0/vat_multi_00_mechanism.png` 及同名 SVG；案例与选择依据 `../../results/QUALITATIVE_FIGURES.md` |
 | FIG_QUALITATIVE | GazeFollow 与 VAT 的人物条件、实际保留区域及预测热图 | 图 3，或与 FIG_QUERY_UNION 合并为图 2 | 实验定性分析 | `../figures/final_inframe3_seed0/gazefollow_comparison.png`、`vat_comparison.png` 及对应 SVG；保留较低与较高误差案例 |
 
@@ -52,9 +52,11 @@
 
 主结果也保存在各效率汇总的 `source_metrics` 以及 K100 精度汇总的 `K50_saved` 中。GF-L 使用实际 support 3＋decoder 4 轮的收口记录，训练协议在实验章节展开。
 
-### 本轮引言的数字落点
+### 结果表述的证据池
 
-| 引言表述 | 证据与具体口径 |
+引言 v2 已删除逐项数字，将结果段压缩为定位竞争力、相对自身全 token 路径的计算量与批量推理收益，以及人物条件和多人共享机制的优势。下列具体数值保留为实验章节的证据入口；单查询 batch 8 的收益、batch 1 的有限收益和多人计时分别展开。
+
+| 结果证据 | 来源与具体口径 |
 |---|---|
 | K50 后半段保留 512/1024 个空间 patch | 四份效率 JSON 对应单元的逐 block trace；共享交接和 `gazelle/routing/backbone.py` |
 | 四组常规 MACs 降低 25.7%–26.2% | `../../results/cpu_macs_seed0/summary.json`：单图单查询，Conv/Linear/attention 矩阵乘法；不含 norm、RoPE、softmax、Top-K 和搬运 |

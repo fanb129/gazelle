@@ -2,7 +2,7 @@
 
 本目录由中文写作会话维护。完整任务见`/Users/fanb/src/gazelle/cscwd_router/writing_prompts/01_CHINESE_DRAFT.md`。
 
-`sections/`为章节编辑源，`manuscript_zh.md`为拼接阅读稿。2026-11-26已完成第一版引言，状态为Discussing，其余章节按人工讨论逐章推进。英文会话以`STATUS.md`中明确人工确认的整稿版本为依据。
+`sections/`为章节编辑源，`manuscript_zh.md`为拼接阅读稿。2026-11-26已按首轮意见完成引言v2，状态为Discussing，其余章节按人工讨论逐章推进。英文会话以`STATUS.md`中明确人工确认的整稿版本为依据。
 
 - 当前正文：`sections/01_introduction.md`；阅读整稿：`manuscript_zh.md`。
 - 标题、目录、贡献表述与人工讨论：`STATUS.md`。

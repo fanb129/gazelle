@@ -19,6 +19,7 @@
 | 人物外观与相对空间线索 | appearance and relative spatial cues | 概括头部池化外观、头框坐标及相对几何 |
 | 注视支持分布 | gaze support / support distribution | 对每个人物在空间网格上执行 softmax 得到的分布；用于路由，与最终热图区分 |
 | 路由器 | Router | 从已完成的中层激活计算人物 support 和每图选择索引 |
+| 推理计算量 | inference computation / compute cost | 描述实际执行的运算；路由减少参与深层计算的 token，不改变冻结骨干的参数总量 |
 | 编码前段 | dense prefix | 路由点之前的全图编码；每张图执行一次 |
 | 稀疏编码后段 | sparse suffix | 路由点之后只更新选中 patch 及保留特殊 token 的深层 blocks |
 | 逐位置最大值聚合 | max-union | 在 softmax 后的人物分布间逐位置取 max；不再归一化 |
@@ -56,3 +57,7 @@
 ViT-B 共 12 blocks，0-based 输出层为 2/5/8/11，在 block 5 后路由；ViT-L 共 24 blocks，输出层为 5/11/17/23，在 block 11 后路由。两种规模在 K50 下均为 512 个空间 patch 加 5 个特殊 token，后段序列总长为 517；K100 总长为 1029。
 
 源码对应 `gazelle/routing/{router,backbone,model}.py`、`gazelle/model.py` 与 `cscwd_router/code/stag/conditional.py`。方法章节的精确公式随该章核对，不从本术语表推演额外模块。
+
+## 引言中的概念引入顺序
+
+先由全 token 推理成本引出一般的“空间路由器”，再由不同人物的区域需求引出“人物条件化空间路由”。“直接从共享中层特征提取头部外观”描述本方法的实现，不表述为直接移植或等价替代 Mi 等人的方向／FOV 模块。
