@@ -5,7 +5,7 @@
 | 工作 | 已完成内容 | 后续 |
 |---|---|---|
 | 表4条件化打分消融 | scene-only、scene＋geometry各自GF support3＋decoder5→VAT8，full复用现有同预算结果 | 使用三个完成条件；scene-head不再训练、不列入正式表 |
-| 表5真实多人 | VAT共同5,182帧，N=1/2/3，三个策略共9个FP32质量单元 | 计时尚未执行，须独占GPU；不据patch槽位推算实际加速 |
+| 表5真实多人 | VAT共同5,182帧，N=1/2/3，三个策略共9个FP32质量单元 | 15:47已在独占GPU0启动仅自身三策略计时；不据patch槽位推算实际加速 |
 | 同权重K100 | 四个原K50 checkpoint各一次完整test | 已回传，不扫描其他预算 |
 | 真实可视化 | 两组各10案例、6张PNG/6张SVG；补充组两个多人案例均3个GT画内 | 本机CPU继续排版，入口 `results/QUALITATIVE_FIGURES.md` |
 | 结果归档 | 小报告/图片经Git回本地，大PT/gzip留服务器 | 路径/SHA见 `results/RESULT_PROVENANCE.md` |

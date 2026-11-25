@@ -1,12 +1,12 @@
 # 维护前：两卡多人评测、K100精度与可视化
 
-2026-11-25收口状态：多人9个精度单元、四组K100、两组真实可视化，以及scene-only/scene-geometry的GF/VAT均已完成并回传。用户同意缩减训练后，14:31停止scene-head及队列；不再等待或重启训练。多人计时尚未执行，需独占目标GPU；下文保留历史完整命令。
+2026-11-25 15:47实际状态：已在独占GPU0启动仅自身模型的多人计时，入口见 `RUN_SELF_MULTI_TIMING.md`。当前三策略为共享K100、逐人独立K50、union K50；下方含官方模型的旧多人测速命令仅保留历史，不再执行。其他精度、单人效率、K100、消融与真实图均已完成。
 
 服务器CPU预检已通过并回传：训练目录固定 `c19ba93`，评测目录固定 `1fed049`（代码 `d29d1ae`），见 [预检报告](results/w6_final_server_preflight.json)。两目录已就绪，使用本文对应目录的命令，无需在训练期间pull源码。
 
 评测目录为 `/home/fb/src/paper/gazelleV1_final_evaluation`，固定训练目录保留原版本。已完成的精度和图片入口无需重跑；当前没有助手新增的GPU任务。表4汇总已通过CPU配方与继承核对，论文使用三个完成条件，scene-head不纳入。
 
-## GPU0：VAT-B真实多人
+## 历史GPU0：VAT-B真实多人（精度完成，不再以此入口测速）
 
 ```bash
 cd /home/fb/src/paper/gazelleV1_final_evaluation

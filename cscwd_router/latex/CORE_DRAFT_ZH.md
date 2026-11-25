@@ -122,7 +122,7 @@ MACs为单图、单人物、512×512下完整前向的Conv/Linear/attention矩�
 | 3 | 同权重逐人独立Router | 0.929747 | 0.112434 | 0.848231 | 0.958099 | — | — |
 | 3 | 本文max-union共享Router | 0.929907 | 0.112543 | 0.849850 | 0.959405 | — | — |
 
-VAT test共同5,182帧，seed0嵌套N=1/2/3分别为5,182/10,364/15,546个人物查询，画内3,306/6,643/9,952。FP32；union和independent使用相同选中权重及K50单路径预算。N1两种Router指标完全一致；N3 union相对independent的L2增加0.000108、AUC与AP略高，GT点覆盖为0.959405。三种N下Router定位优于官方、AP低于官方。此表为多人子集，主表保留全量VAT结果；效率尚未运行。来源：[汇总](../results/final_multi_seed0/summary.md)、[CPU核对](../results/w7a_multi_accuracy_server_checks.json)。
+VAT test共同5,182帧，seed0嵌套N=1/2/3分别为5,182/10,364/15,546个人物查询，画内3,306/6,643/9,952。FP32；union和independent使用相同选中权重及K50单路径预算。N1两种Router指标完全一致；N3 union相对independent的L2增加0.000108、AUC与AP略高，GT点覆盖为0.959405。三种N下Router定位优于官方、AP低于官方。此表为多人子集，主表保留全量VAT结果；仅自身模型的多人效率已于2026-11-25 15:47在GPU0启动，完成正反序后再填数。来源：[汇总](../results/final_multi_seed0/summary.md)、[CPU核对](../results/w7a_multi_accuracy_server_checks.json)。
 
 ## 真实可视化（已生成）
 

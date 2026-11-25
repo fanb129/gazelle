@@ -1,5 +1,7 @@
 # 当前剩余GPU实验：仅自身模型的多人效率
 
+2026-11-25 15:47已启动：GPU0，队列PID1719451，首个N1 forward子进程1721399。固定代码63b203a，服务器CPU预检及9项本机CPU检查通过；卡上仅本次测速计算进程。队列运行中，不重复执行下方命令。
+
 用户已授权由助手在GPU0启动。只比较同一VAT-B选中权重的共享K100、逐人独立K50、max-union共享K50；N=1/2/3嵌套真实GT头框。原9个精度单元和四组单人效率保留，不重跑精度、不训练、不再测官方GazeLLE。
 
 每个N跑正反序，各为独立进程，共6个单元/18组测量。FP16、batch_images=1、seed0、50 warmup、200×5同步延迟、500×5吞吐。完整forward含图像复制（独立路径）、backbone、Router、gather/scatter、回填与decoder；读取、预处理、H2D、加载checkpoint在外。记录真实block batch/tokens、GPU UUID、ms/frame、images/s、queries/s、peak allocated MiB。每轮保留独占检查，发现其他compute PID即退出。

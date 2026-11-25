@@ -15,7 +15,7 @@
 
 执行状态见 `cscwd_router/implementation_plan.md`；行文逻辑与三稿边界见 `cscwd_router/latex/PAPER_STORY.md`、`PAPER_REVIEW.md`；后续会话提示词为 `cscwd_router/codex_prompt.md`。旧 DINOv2 T1–T6 记录保留，不自动变成 DINOv3 的新命令。
 
-当前收口清单为 `cscwd_router/PRE_SHUTDOWN_PLAN.md`：scene-only/scene-geometry的GF3+5→VAT8均已完成，scene-head与队列已按用户决定停止，不再等待训练。表4使用两个完成消融与full三行；四组K100、多人精度和真实图已回传，多人计时待独占GPU。`RUN_FINAL_ABLATIONS.md`、`RUN_FINAL_EVALUATION.md`保留完整历史命令，已完成项不重跑。
+当前收口清单为 `cscwd_router/PRE_SHUTDOWN_PLAN.md`：两条B消融、四组主模型/单人效率/K100、多人精度和真实图均已回传。scene-head已停止。15:47已在GPU0启动仅自身模型多人计时，当前唯一剩余GPU实验；入口 `cscwd_router/RUN_SELF_MULTI_TIMING.md`。效率主比较为本文K100/K50，不再安排新的第三方测速；较强相关方法保留为文献精度参照。历史命令保留，已完成项不重跑。
 
 ## 工作约定
 
@@ -26,6 +26,8 @@
 - 本机授权工作完成后由助手自动创建本地 Git commit，只 stage 本任务文件；push 与服务器运行不自动执行。
 
 ## 进展
+
+**W10仅自身多人效率启动（2026-11-25）**：按用户授权，15:47在独占GPU0启动VAT-B N1/2/3×正反序六单元，三策略为同权重共享K100、逐人独立K50、max-union共享K50；不测官方模型、不重跑9个精度单元。新增入口通过9项CPU检查，服务器CPU预检经63b203a→e1aaefd回传，27份本机源码及原生DINOv3 hash/选中checkpoint一致。固定目录 `/home/fb/src/paper/gazelleV1_self_multi_timing`、代码63b203a，队列PID1719451，首个子进程1721399已占用GPU0执行N1 forward，卡上仅此计算进程；当前尚无完整计时汇总。完整nohup/日志/输出见 `RUN_SELF_MULTI_TIMING.md`。VAT-L单人效率早已完成，B8 K100/K50为181.8345/138.5573ms、加速1.3123×；当前GPU实验只余本多人队列。下一步完成后核对六单元并经Git回传、填表；运行期间不改固定目录源码。
 
 **W9-A近期同会论文下载（2026-11-25）**：已下载两篇CSCWD 2025公开全文到 `latex/reading_cscwd_2025_2026/`：多人eye-contact/群体协作论文（HAL作者稿，6页正文＋1页封面）及视觉语言基础模型条件化适配论文（arXiv v3，6页）。出版方Crossref记录与PDF标题/作者/页数核对通过，首页渲染验收；保留原PDF、来源/版本/SHA、两条正式会议BibTeX与中文阅读指引。2026 DNE-Net已确认会议信息，但未找到公开全文，不计入下载。下一步先读基础模型论文的六页图表组织，再读多人注视论文的协作动机与热图/头框判定；没有启动GPU任务或改动方法。
 

@@ -1,6 +1,7 @@
 # CSCWD Router · 当前方案、实现规格与进展
 
 > 本文档是给 codex 的实现规格 + 进展记录。codex 开工前读，每完成一个任务写回"进展记录"。
+> 2026-11-25 W10：15:47已在独占GPU0启动仅自身模型多人计时，PID1719451，固定代码63b203a；N1/2/3×正反序，K100共享/K50独立/K50 union。VAT-L单人效率已完成，当前唯一剩余GPU实验为本队列。
 > 2026-11-25 W8：8组CPU MACs完成，B/L相对自身K100降低25.72%/26.20%；效率主对照改为本文K100/K50。CSCWD 2027 IEEE conference模板已下载并编译验收，英文总计6页。GPU尚未启动新任务。
 > 2026-11-25 W7-D：scene-only GF/VAT已完整完成并回传；14:31按用户决定停止scene-head及队列，不再等待训练。表4只列scene-only、scene＋geometry、full。四组K100、多人精度与两组真实图均完成；多人计时仍待独占GPU。
 > 2026-11-24 W5：维护前固定K50，删除完整预算扫描；原表5/6为新表4/5。新增训练集中三个B打分消融，各自GF→VAT；真实多人N=1/2/3、K100单次精度和可视化导出接续。见 `PRE_SHUTDOWN_PLAN.md`，本轮尚未启动GPU任务。
@@ -727,3 +728,10 @@ git push origin codex/coverage-aware-router
 - **完成内容**：按2025–2026会议发表检索注视、多人协作和视觉基础模型，下载两份可公开获取的作者全文。逐份核对出版方Crossref会议/年份/标题/作者/页码、PDF有效性和页数，渲染首页并检查版式；保留原文件不改。
 - **产出文件与数字**：`latex/reading_cscwd_2025_2026/`下2份PDF、`README.md`、`sources.json`、`references.bib`。群体行为/eye-contact论文为CSCWD2025 pp.1362–1367，文件7页（6页正文＋HAL封面）；视觉语言基础模型论文为CSCWD2025 pp.1443–1448，所下载arXiv v3为6页、2025-05-20更新。SHA/大小/版本已记录。DNE-Net2026已确认官方议程，但未找到公开全文，未计为已下载。
 - **下一步**：用户阅读六页结构和图表组织，参考多人协作的注视需求动机；本项目继续单帧条件路由，不新增训练或时序模块。
+
+### 2026-11-25 · W10：仅自身多人计时入口完成并在GPU0启动
+
+- **任务号**：W10。
+- **完成内容**：按用户最新效率对照范围新增独立入口，共享原稳定计时器与GPU独占检查；同一VAT-B选中权重，N1/2/3嵌套真实GT，三策略为K100共享、K50逐人独立、K50 max-union。每N正反序新进程，FP16、batch_images1、50/200/500/5、seed0，完整forward；不测官方、不重训、不重跑精度。固定代码目录经Git部署，服务器CPU预检后按用户明确授权启动0卡。
+- **产出文件与数字**：`code/stag/self_multi_timing.py`、`code/stag/test_self_multi_timing.py`、`code/scripts/run_self_multi_timing.py`、`RUN_SELF_MULTI_TIMING.md`、`results/w10_self_multi_local_checks.json`、`w10_self_multi_server_preflight.json`。9项CPU检查通过，服务器预检不执行forward；27份本机源码及native hash/选中VAT-B checkpoint核对一致。代码c834bda经独立分支252af0f部署，预检63b203a经Git回传为e1aaefd。15:47实际启动，队列PID1719451，N1 forward子进程1721399单独占用GPU0；尚未完成六单元。日志 `/home/fb/src/paper/gazelleV1/logs/cscwd_router/self_multi_timing_gpu0.log`，输出原仓库 `results/self_multi_timing_seed0/`，固定目录 `/home/fb/src/paper/gazelleV1_self_multi_timing` 保持63b203a。已再确认VAT-L单人效率完整，B1/B8相对K100为1.0168/1.3123×。
+- **下一步**：等待六单元完成后核对同卡/同权重、嵌套查询、token traces、汇总与artifact SHA，经Git回传小结果并补表5。当前收口范围无其他GPU训练/评测待启动。
