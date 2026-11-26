@@ -1,0 +1,42 @@
+% Working translation of chinese/sections/04_experiments.md, discussing v2.
+% Existing completed results only. No overnight AP or unconditional ablations.
+\section{Experiments}
+\label{sec:experiments}
+\subsection{Experimental Setup}
+We evaluate on GazeFollow~\cite{recasens2015where} and VideoAttentionTarget (VAT)~\cite{chong2020detecting}. GazeFollow has 4,782 test person queries and uses heatmap AUC, Avg L2, and Min L2. Avg L2 measures distance to the mean annotated location, whereas Min L2 is the minimum distance to any annotation. VAT is evaluated frame by frame on all 31,978 queries, including 20,655 in-frame targets: AUC and L2 use in-frame queries, and in/out classification AP uses all queries. Distances use normalized image coordinates. We also report GT point coverage, the fraction of in-frame annotated gaze points inside the retained grid, to assess deep-budget allocation.
+
+We use frozen DINOv3 ViT-B/16 and ViT-L/16 with $512\times512$ RGB inputs and ground-truth head boxes. Unless stated otherwise, testing uses K50: 512 spatial patches plus five special tokens in the suffix (Section~\ref{sec:sparse_encoding}). Router width is 256, temperature is 1, and support-extent regularization weight is 0.05. On GazeFollow, the decoder starts from existing GazeFollow task weights. We first fix it and train the router for three epochs with a 25\% support-learning budget, then fix the router and adapt the decoder. Decoder budgets follow K100, K75, then K50 from epoch three onward; B/L complete five/four epochs. Initial learning rates are $10^{-3}$ and $10^{-4}$ for the two stages. VAT transfers the corresponding GazeFollow model for eight K50 epochs, fixing the router in the first and jointly adapting thereafter. Learning rates for router, decoder, and new in/out modules are $10^{-4}$, $10^{-5}$, and $10^{-3}$. All stages use AdamW, zero weight decay, and cosine scheduling. B/L use physical batches of 16/4; decoder adaptation and VAT training accumulate 2/8 steps for effective batch 32. Support learning uses no gradient accumulation.
+
+\subsection{Comparison with Representative Methods}
+Table~\ref{TAB_MAIN} compares head/scene, auxiliary-geometry, and foundation-model approaches, including TextGaze~\cite{she2026textgaze} and head-centric GazeHRNet~\cite{nan2026gazehrnet}. Literature results retain their original backbones and training settings; Section~\ref{sec:efficiency} measures our gains with same-weight controls.
+\input{tables/01_main}
+
+At half the deep spatial budget, Router-B exceeds TextGaze-B on all six metrics. Router-L improves GazeFollow localization and VAT AUC/L2 over TextGaze-L and GazeHRNet. Against GazeLLE-L, Avg L2 falls from 0.099 to 0.094 and VAT L2 from 0.103 to 0.090. Shared intermediate person features support competitive localization and suffix savings without auxiliary-modality preprocessing.
+
+\subsection{Same-Weight Localization and Inference Efficiency}
+\label{sec:efficiency}
+Each selected model runs with identical weights at K100 or K50. K100 retains the router, gather/scatter, and multi-layer decoder; only the budget changes. FP16 timing uses RTX 3090, one query per image, and batches 1/8, with identical GPU/inputs per pair. Complete forward timing includes encoding, routing, Top-K, gather/scatter, and decoding; loading, preprocessing, and host-to-device transfer are excluded. After 50 warm-ups, we time 200 iterations per round for five rounds, take the median latency for each execution order, and geometrically average the forward/reverse-order results. Conventional MACs count convolutions, linear layers, and attention matrix products; 1 MAC equals 2 FLOPs. Timing also captures normalization, RoPE, softmax, sorting, and data movement.
+\input{tables/02_efficiency}
+
+K50 reduces conventional MACs by 25.7\%--26.2\% and yields $1.25$--$1.31\times$ speedups at batch 8 (Table~\ref{TAB_EFFICIENCY}), including routing and reconstruction overhead. Batch-1 speedups are $1.006$--$1.017\times$, so the current gains primarily concern batched inference. GazeFollow Avg L2 increases by about 0.00107/0.00097 for B/L. Both VAT models have slightly lower L2 than K100, while AP changes differ by scale. Half-budget deep processing thus substantially reduces batched cost with localization close to the full-token path.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{../../figures/final_inframe3_seed0/vat_multi_00_mechanism.png}
+\caption{Real person-conditioned routing. The first three columns show each query's head box/GT, support, and independent K50 selection; the fourth shows max aggregation and shared selection with head/escape priorities. Bottom: shared-route predictions (stars: GT; white crosses: predictions). Dark patches skip the suffix; the prefix processes the full image. Independent/shared routes use 1,536/512 suffix spatial slots, excluding special tokens.}
+\label{fig:union}
+\end{figure*}
+
+\subsection{Person Conditions and Budget Allocation}
+At ViT-B/K50 with the same training recipe, we compare scene, scene plus geometry, and full person scoring. Scene-only disables appearance, absolute box coordinates, and relative geometry. Identical head/escape priorities isolate how learned rankings use person information under the same budget and retention rules.
+\input{tables/03_condition_ablation}
+
+Full conditions reach 94.58\%/96.33\% coverage on GazeFollow/VAT, improving scene-only by 4.30/1.38 percentage points. Geometry improves coverage, and appearance adds further gains. Localization remains close without consistent AUC/AP improvement (Table~\ref{TAB_CONDITION_ABLATION}); the benefit is better allocation to person-relevant targets.
+
+\subsection{Multi-Person Localization under a Fixed Total Budget}
+Using the selected VAT-B model, we take 5,182 test frames with at least three queries. Seed 0 fixes person order for nested one-, two-, and three-person sets. Independent K50 runs a 512-patch suffix per person ($3\times512=1,536$ for three). Shared K50 aggregates supports, selects 512 patches once, and runs one suffix with per-person decoding. Identical weights isolate localization under budget sharing.
+\input{tables/04_multi_query}
+
+Shared execution preserves localization (Table~\ref{TAB_MULTI_QUERY}). For three people, spatial slots fall by two-thirds (1,536 to 512); L2 changes from 0.11243 to 0.11254 (about 0.00011), with coverage near 96\%. One fixed budget thus serves multiple queries, while support and decoding remain per person. This demonstrates budget reuse relative to independent K50; end-to-end speed also depends on routing, reconstruction, and decoding overhead.
+
+Fig.~\ref{fig:union} shows a real test example with three in-frame targets. Changing the queried person changes high-response support locations. Pointwise maximum aggregation merges them into a common ranking and one K50 selection. Reconstructed grids produce distinct per-person heatmaps, illustrating query-dependent computation selection alongside the coverage and shared-localization results.

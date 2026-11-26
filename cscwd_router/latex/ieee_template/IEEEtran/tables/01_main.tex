@@ -1,0 +1,31 @@
+\begin{table*}[t]
+\caption{Representative methods on GazeFollow and VAT. I: RGB; D: depth; P: pose; E: eye cues; T: text. All methods receive head boxes. Earlier results follow the compilation in GazeLLE~\cite{ryan2025gaze}; recent results are from the respective papers. Ours uses K50; --- denotes unreported results.}
+\label{TAB_MAIN}
+\centering
+\footnotesize
+\begin{tabular}{llcccccc}
+\toprule
+& & \multicolumn{3}{c}{GazeFollow} & \multicolumn{3}{c}{VAT}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+Method (venue/year) & Cues & AUC $\uparrow$ & Avg L2 $\downarrow$ & Min L2 $\downarrow$ & AUC $\uparrow$ & L2 $\downarrow$ & AP $\uparrow$\\
+\midrule
+Chong et al.\ (ECCV 2018)~\cite{chong2018connecting} & I & 0.896 & 0.187 & 0.112 & 0.833 & 0.171 & 0.712\\
+Chong et al.\ (CVPR 2020)~\cite{chong2020detecting} & I & 0.921 & 0.137 & 0.077 & 0.860 & 0.134 & 0.853\\
+Fang et al.\ (CVPR 2021)~\cite{fang2021dual} & I+D+E & 0.922 & 0.124 & 0.067 & 0.905 & 0.108 & 0.896\\
+ESCNet (CVPR 2022)~\cite{bao2022escnet} & I+D+P & 0.928 & 0.122 & --- & 0.885 & 0.120 & 0.869\\
+Jin et al.\ (EAAI 2022)~\cite{jin2022depth} & I+D+P & 0.920 & 0.118 & 0.063 & 0.900 & 0.104 & 0.895\\
+PDP (WACV 2023)~\cite{miao2023patch} & I+D & 0.934 & 0.123 & 0.065 & 0.917 & 0.109 & 0.908\\
+Tafasca et al.\ (ICCV 2023)~\cite{tafasca2023childplay} & I+D & 0.939 & 0.122 & 0.062 & 0.914 & 0.109 & 0.834\\
+Sharingan (CVPR 2024)~\cite{tafasca2024sharingan} & I & 0.944 & 0.113 & 0.057 & --- & 0.107 & 0.891\\
+ViTGaze (VI 2024)~\cite{song2024vitgaze} & I & 0.949 & 0.105 & 0.047 & 0.938 & 0.102 & 0.905\\
+GazeLLE-B (CVPR 2025)~\cite{ryan2025gaze} & I & 0.956 & 0.104 & 0.045 & 0.933 & 0.107 & 0.897\\
+GazeLLE-L (CVPR 2025)~\cite{ryan2025gaze} & I & 0.958 & 0.099 & 0.041 & 0.937 & 0.103 & 0.903\\
+TextGaze-B (IJCAI 2026)~\cite{she2026textgaze} & I+T & 0.953 & 0.105 & 0.047 & 0.932 & 0.113 & 0.879\\
+TextGaze-L (IJCAI 2026)~\cite{she2026textgaze} & I+T & 0.956 & 0.099 & 0.043 & 0.941 & 0.102 & 0.911\\
+GazeHRNet (Sensors 2026)~\cite{nan2026gazehrnet} & I & 0.952 & 0.102 & 0.055 & 0.929 & 0.103 & 0.909\\
+\midrule
+\textbf{Router-B (ours)} & I & 0.956 & 0.102 & 0.043 & 0.940 & 0.100 & 0.883\\
+\textbf{Router-L (ours)} & I & 0.960 & 0.094 & 0.038 & 0.948 & 0.090 & 0.892\\
+\bottomrule
+\end{tabular}
+\end{table*}

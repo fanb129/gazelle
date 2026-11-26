@@ -1,0 +1,20 @@
+\begin{table}[t]
+\caption{Scoring-input ablation at K50. S: scene; G: spatial geometry; Full: full person conditions. GF L2 is Avg L2; Min is Min L2. Cov.\ is in-frame GT point coverage (\%). All retain the same head/escape priorities.}
+\label{TAB_CONDITION_ABLATION}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccccc}
+\toprule
+Data & Inputs & AUC $\uparrow$ & L2 $\downarrow$ & Min $\downarrow$ & AP $\uparrow$ & Cov.\ $\uparrow$\\
+\midrule
+GF & S & 0.9562 & 0.1016 & 0.0434 & --- & 90.27\\
+& S+G & 0.9560 & 0.1015 & 0.0436 & --- & 91.39\\
+& Full & 0.9562 & 0.1016 & 0.0434 & --- & 94.58\\
+\midrule
+VAT & S & 0.9406 & 0.1007 & --- & 0.8863 & 94.95\\
+& S+G & 0.9404 & 0.1009 & --- & 0.8866 & 95.27\\
+& Full & 0.9400 & 0.1001 & --- & 0.8832 & 96.33\\
+\bottomrule
+\end{tabular}
+\end{table}

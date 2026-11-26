@@ -225,3 +225,11 @@
 - 完成内容：新增MLP-only VAT适配、完全不读取人物条件的Router及双队列；保留旧gazelle包。AP单LR1e-2／8轮，原最佳模型参与AP选模；无条件分支去掉外观、坐标、几何和head priority，保留decoder人物提示，复用已有3轮场景软打分后新训GF decoder5轮→VAT8轮。
 - 产出与结果：本地代码`6e7ca32`、服务器`12b1a20`，18/18 CPU通过。19:32启动GPU0 AP-B→L（PID1923216）与GPU1 unconditional GF-B→VAT-B（PID1923217），19:34两项已完成首个batch更新，AP可训练参数33025。完整命令`cscwd_router/RUN_OVERNIGHT_REFINEMENT.md`；启动快照`results/overnight_launch_20261126.json`，新最终指标尚未产生。
 - 下一步：队列继续执行，各子任务完成自动推送小报告至独立实验分支；随后本地取回审查。大权重和gzip只在服务器输出目录，完成时登记SHA；现有论文数值保持原样。
+
+### 2026-11-26 · W20：前三章英文翻译与实验工作稿
+
+- 任务号：W20-ENGLISH-LATEX。
+- 完成内容：按用户明确授权翻译已阶段确认的引言v3、相关工作v1、方法v1；实验v2形成英文工作稿。新增IEEEtran conference入口、六个分节文件、四表、21条同步引用及翻译来源记录，摘要／结论／作者信息显式占位。
+- 产出与结果：`cscwd_router/latex/ieee_template/IEEEtran/main.tex`、`main.pdf`、`TRANSLATION_NOTES.md`及`Makefile`。本机latexmk/pdfLaTeX/BibTeX完成6页10pt双栏Letter编译，150dpi六页全部目视检查；63项数值／原始JSON／引用／公式／中文源一致性检查通过，无溢出或未定义引用。
+- 图与实验口径：完整引用v07 Draft方法图和真实三人机制图，未改图或数值。继续原有VAT AP、旧三条件消融及同权重K100/K50，不提前加入今晚AP或完整无条件Router的新结论。中文章节、图片、结果和上游模板保持原样；构建临时文件位于忽略的`_build/`。
+- 下一步：按中文实验讨论及新结果的完整来源同步英文关联段落，接收摘要、结论、作者信息和确认终图后继续最终六页排版。

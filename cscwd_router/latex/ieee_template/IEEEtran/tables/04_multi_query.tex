@@ -1,0 +1,19 @@
+\begin{table}[t]
+\caption{Independent versus shared K50 on the same 5,182 frames. Metrics are per person. Suffix slots sum spatial input tokens across suffix paths per frame, excluding special tokens and without multiplying by depth. Coverage is in percent.}
+\label{TAB_MULTI_QUERY}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{clccccc}
+\toprule
+$N$ & K50 strategy & Slots $\downarrow$ & AUC $\uparrow$ & L2 $\downarrow$ & AP $\uparrow$ & Cov.\ $\uparrow$\\
+\midrule
+1 & Independent & 512 & 0.9296 & 0.1100 & 0.8480 & 95.83\\
+1 & Shared & 512 & 0.9296 & 0.1100 & 0.8480 & 95.83\\
+2 & Independent & 1,024 & 0.9298 & 0.1112 & 0.8509 & 95.75\\
+2 & Shared & 512 & 0.9297 & 0.1117 & 0.8514 & 95.60\\
+3 & Independent & 1,536 & 0.9297 & 0.1124 & 0.8482 & 95.81\\
+3 & Shared & 512 & 0.9299 & 0.1125 & 0.8498 & 95.94\\
+\bottomrule
+\end{tabular}
+\end{table}

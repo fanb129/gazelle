@@ -1,0 +1,102 @@
+% Source: chinese/sections/03_method.md, approved v1; eight equation groups.
+\section{Gaze-Conditioned Spatial Routing}
+\label{sec:method}
+
+\begin{figure*}[t]
+\centering
+\IfFileExists{../../figures/method_design/final/fig_framework.pdf}{%
+  \includegraphics[width=\textwidth]{../../figures/method_design/final/fig_framework.pdf}%
+}{%
+  \includegraphics[width=\textwidth]{../../figures/method_design/ai_drafts/fig_framework_v07.png}%
+}
+\caption{Gaze-conditioned spatial routing (v07 working figure). (a) Shared dense encoding, RoPE-preserving gather, one sparse suffix, raw-activation fill before LN, and per-person projection/decoding of four full grids. (b) Scene features, pooled head appearance, box coordinates, and relative geometry predict support distributions; pointwise max, within-budget priorities, and one Top-K yield shared indices $\mathcal S$. (c) Selected locations receive deep activations; others retain route-layer activations. Inputs and reduced grids are schematic.}
+\label{fig:framework}
+\end{figure*}
+
+\subsection{Task and Overview}
+Given an RGB frame $I$ and query head boxes $\mathcal B=\{b_i\}_{i=1}^{N}$, we predict heatmaps $\widehat M_i\in[0,1]^{64\times64}$ and, for tasks with out-of-frame gaze, in-frame probabilities $\widehat p_i$. The frozen DINOv3 encoder~\cite{simeoni2025dinov3} comprises a shared dense prefix and sparse suffix (Fig.~\ref{fig:framework}(a)). Processing the full image through route layer $r$ yields raw activations $T^{(r)}\in\mathbb R^{P\times C}$ for $P=H_pW_p$ patches. Normalized $F^{(r)}=\LN(T^{(r)})$ predicts support; raw activations support gathering and reconstruction. The router selects $K$ shared locations for deeper encoding, followed by grid reconstruction and per-person decoding. Inference uses only RGB and ground-truth head boxes.
+
+\subsection{Person-Conditioned Spatial Support}
+From the shared intermediate grid (Fig.~\ref{fig:framework}(b), left), we rasterize normalized box $b_i$ as $H_i(p)$, with center/size $(c_i^x,c_i^y,w_i^b,h_i^b)$. For normalized grid coordinates $(x_p,y_p)$, head appearance and geometry are
+\begin{equation}
+\label{EQ_HEAD_GEOMETRY}
+\begin{aligned}
+h_i&=\frac{\sum_p H_i(p)F^{(r)}(p)}{\sum_p H_i(p)},\\
+G_i(p)&=[\Delta x_i,\Delta y_i,|\Delta x_i|,|\Delta y_i|,w_i^b,h_i^b],
+\end{aligned}
+\end{equation}
+where $\Delta x_i=x_p-c_i^x$ and $\Delta y_i=y_p-c_i^y$. Three projections map scene features, head appearance with four box coordinates, and geometry into a shared $d=256$ dimensional space:
+\begin{equation}
+\label{EQ_PERSON_SUPPORT}
+\begin{aligned}
+v_i(p)&=\phi_s(F^{(r)}(p))+\phi_h([h_i;b_i])+\phi_g(G_i(p)),\\
+z_i(p)&=\psi\!\left(\tanh(v_i(p))\right),\\
+s_i(p)&=\frac{\exp(z_i(p)/\tau)}{\sum_{p'}\exp(z_i(p')/\tau)}.
+\end{aligned}
+\end{equation}
+Here $\phi_s$ linearly projects the scene; $\phi_h,\phi_g$ project head/geometry inputs; $\psi$ scores locations; and $\tau$ is temperature. All parameters are shared. Support $s_i$ ranks query-relevant locations using pooled appearance.
+
+\subsection{Multi-Person Aggregation and Fixed-Budget Selection}
+To serve multiple queries with one deep path, we aggregate supports by a pointwise maximum. Let $H_{\mathcal B}(p)=\max_i H_i(p)$ be the head-region union and $E(p)$ indicate fixed global escape positions. Selection is
+\begin{equation}
+\label{EQ_SHARED_SELECTION}
+\begin{aligned}
+u(p)&=\max_i s_i(p),\\
+q(p)&=u(p)+\lambda_h H_{\mathcal B}(p)+\lambda_e E(p),\\
+\mathcal S&=\TopK_{p}\,q(p),\qquad |\mathcal S|=K.
+\end{aligned}
+\end{equation}
+Max aggregation admits each person's high-scoring regions without summing across people (Fig.~\ref{fig:framework}(b), right). Selection does not renormalize $u$. Priorities count toward the budget; even if they exceed it, only the top $K$ final scores are retained. We use $\lambda_h=3$, $\lambda_e=2$, and eight escape positions equally spaced along the flattened grid.
+
+For one person, $u=s_1$; multiple people still use one Top-K. A $512\times512$ input yields a $32\times32$ grid; K50 selects $K=512$ of 1024 patches. Index set $\mathcal S$ and mask $m_{\mathcal S}(p)=\mathbf 1[p\in\mathcal S]$ represent the same selection. The suffix budget stays fixed as queries increase; support prediction and decoding remain per person.
+
+\subsection{Shared Sparse Encoding and Per-Person Decoding}
+\label{sec:sparse_encoding}
+We gather spatial tokens from $T^{(r)}$ and their original two-dimensional rotary positional encodings (RoPE) using $\mathcal S$. All five special tokens are retained: K50 has 512 spatial and five special tokens. The prefix and suffix each run once per image; all suffix blocks use the same spatial set.
+
+Let $D^{(\ell)}(p)$ denote raw activations at selected locations in deep layer $\ell$. At each deep feature tap, we scatter and normalize (Fig.~\ref{fig:framework}(c)):
+\begin{equation}
+\label{EQ_GRID_RECONSTRUCTION}
+\begin{aligned}
+T^{(\ell)}(p)&=\begin{cases}
+D^{(\ell)}(p),&p\in\mathcal S,\\
+T^{(r)}(p),&p\notin\mathcal S,
+\end{cases}\\
+F^{(\ell)}&=\LN(T^{(\ell)}).
+\end{aligned}
+\end{equation}
+The same $\mathcal S$ controls gathering and scattering, retaining route-layer information at unselected locations and deeper updates at selected ones. ViT-B routes after block 5 with taps $\mathcal J_B=\{2,5,8,11\}$; ViT-L routes after block 11 with $\mathcal J_L=\{5,11,17,23\}$ (0-based). The first two grids remain dense; the last two follow~\eqref{EQ_GRID_RECONSTRUCTION}, all at the same spatial resolution.
+
+The four grids are first repeated per person as $F_i^{(\ell)}$, then directly concatenated and projected:
+\begin{equation}
+\label{EQ_PERSON_DECODING}
+\begin{aligned}
+X_i&=\operatorname{Proj}\!\left(\operatorname{Concat}_{c}\{F_i^{(\ell)}:\ell\in\mathcal J\}\right),\\
+(\widehat M_i,\widehat p_i)&=\mathcal D_\theta(X_i,b_i).
+\end{aligned}
+\end{equation}
+The $1\times1$ projection outputs 256 channels. Lightweight Transformer decoder $\mathcal D_\theta$ adds spatial/head-box embeddings~\cite{ryan2025gaze} and predicts heatmaps, with an extra state token and in-frame classifier on VAT. Projection and decoding run per person; encoding is shared.
+
+\subsection{Training Objectives and Staged Optimization}
+For coverage learning, we area-downsample GT heatmaps to $\overline M_i$ on the routing grid and define $\Omega_i$ at 5\% of the peak. For valid in-frame people $\mathcal V$ in a batch,
+\begin{equation}
+\label{EQ_SOFT_COVERAGE}
+\mathcal L_{\mathrm{cov}}=
+-\frac{\sum_{i\in\mathcal V}\log\max\!\left(\varepsilon,\sum_{p\in\Omega_i}s_i(p)\right)}{\max(1,|\mathcal V|)}.
+\end{equation}
+This loss encourages probability mass in the target neighborhood. To control effective support extent, we normalize $\bar u(p)=u(p)/\sum_{p'}u(p')$ for a training regularizer:
+\begin{equation}
+\label{EQ_SUPPORT_REGULARIZATION}
+\begin{aligned}
+a(I)&=\frac{\exp\!\left[-\sum_p\bar u(p)\log\bar u(p)\right]}{P},\\
+\mathcal L_{\mathrm{route}}&=\mathcal L_{\mathrm{cov}}+
+\lambda_b\mathbb E_I\!\left[(a(I)-\rho)^2\right],\quad \rho=K/P.
+\end{aligned}
+\end{equation}
+Here $\mathbb E_I$ averages batch images and $\varepsilon$ is a numerical floor. Only regularization normalizes $u$; inference follows~\eqref{EQ_SHARED_SELECTION}, with Top-K enforcing the budget. The task uses heatmap and, on VAT, in/out binary cross-entropy:
+\begin{equation}
+\label{EQ_TASK_OBJECTIVE}
+\mathcal L_{\mathrm{task}}=\mathcal L_{\mathrm{heat}}+
+\lambda_{\mathrm{io}}\mathcal L_{\mathrm{io}}.
+\end{equation}
+The heatmap term averages over in-frame people, while classification uses all people; $\lambda_{\mathrm{io}}=0$ on GazeFollow and 1 on VAT. The backbone remains frozen. On GazeFollow, we first train the router with $\mathcal L_{\mathrm{route}}$, then fix it and adapt the decoder with $\mathcal L_{\mathrm{task}}$. VAT inherits the corresponding GazeFollow router and heatmap decoder and adds in/out modules. Prediction modules are first adapted with a fixed router, followed by task-module updates with $\mathcal L_{\mathrm{task}}+\lambda_r\mathcal L_{\mathrm{route}}$. Since Top-K yields discrete indices, the router receives gradients from the soft-support routing loss; localization loss adapts the decoder to the selected path.

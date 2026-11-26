@@ -886,3 +886,11 @@ git push origin codex/coverage-aware-router
 - 完成内容：按用户当晚执行决定，新增分类MLP直接适配入口与完整无人物条件Router；AP固定LR1e-2训8轮，冻结inout token及共享路径；新Router不计算头部外观／坐标／几何，不加head priority，decoder保留头框。无条件分支继承旧scene-only的3轮软打分学习，从其原始decoder开始重新适配5轮，再迁移VAT8轮。
 - 产出与结果：`RUN_OVERNIGHT_REFINEMENT.md`、4个新增Python文件及2处接入修改；18/18本机检查通过。代码本地`6e7ca32`、服务器部署`12b1a20`，独立worktree`/home/fb/src/paper/gazelleV1_overnight_20261126`。19:32 GPU0 AP-B→AP-L队列PID1923216、GPU1无条件GF-B→VAT-B队列PID1923217已启动；19:34确认两项首轮真实更新，AP仅33025个MLP参数可训练。快照`results/overnight_launch_20261126.json`保存命令、路径、实际batch日志和配置；尚无新最终指标。
 - 下一步：两队列继续训练，按完整epoch恢复，每个子任务完成自动commit/push小报告到`codex/overnight-refinement-20261126`。回传后按真实差值审查AP与无条件消融，再更新论文；本轮不重测效率。
+
+### 2026-11-26 · W20：前三章英文翻译与实验工作稿
+
+- 任务号：W20-ENGLISH-LATEX。
+- 完成内容：按用户明确授权翻译已阶段确认的引言v3、相关工作v1、方法v1；实验v2形成英文工作稿。新增IEEEtran conference入口、六个分节文件、四表、21条同步引用及翻译来源记录，摘要／结论／作者信息显式占位。
+- 产出与结果：`cscwd_router/latex/ieee_template/IEEEtran/main.tex`、`main.pdf`、`TRANSLATION_NOTES.md`及`Makefile`。本机latexmk/pdfLaTeX/BibTeX完成6页10pt双栏Letter编译，150dpi六页全部目视检查；63项数值／原始JSON／引用／公式／中文源一致性检查通过，无溢出或未定义引用。
+- 图与实验口径：完整引用v07 Draft方法图和真实三人机制图，未改图或数值。继续原有VAT AP、旧三条件消融及同权重K100/K50，不提前加入今晚AP或完整无条件Router的新结论。中文章节、图片、结果和上游模板保持原样；构建临时文件位于忽略的`_build/`。
+- 下一步：按中文实验讨论及新结果的完整来源同步英文关联段落，接收摘要、结论、作者信息和确认终图后继续最终六页排版。

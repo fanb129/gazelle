@@ -1,0 +1,21 @@
+\begin{table*}[t]
+\caption{Same-weight quality and cost: Full-token control (ours, K100) versus Routed (ours, K50). GF L2 is Avg L2. Quality uses FP32; timing uses FP16. B1/B8 are complete-batch forward milliseconds, and speedup is relative to the corresponding K100 path.}
+\label{TAB_EFFICIENCY}
+\label{TAB_BUDGET_QUALITY}
+\centering
+\footnotesize
+\begin{tabular}{llccccccc}
+\toprule
+Data/model & Budget & AUC $\uparrow$ & L2 $\downarrow$ & AP $\uparrow$ & GMACs $\downarrow$ & B1 ms $\downarrow$ & B8 ms $\downarrow$ & B8 speedup $\uparrow$\\
+\midrule
+GF-B & K100 & 0.9572 & 0.1005 & --- & 112.890 & 23.317 & 67.378 & $1.000\times$\\
+& K50 & 0.9562 & 0.1016 & --- & 83.852 & 22.923 & 53.818 & $1.252\times$\\
+GF-L & K100 & 0.9616 & 0.0931 & --- & 369.304 & 36.530 & 179.804 & $1.000\times$\\
+& K50 & 0.9600 & 0.0941 & --- & 272.542 & 36.067 & 137.826 & $1.305\times$\\
+VAT-B & K100 & 0.9402 & 0.1006 & 0.8785 & 112.896 & 21.860 & 63.217 & $1.000\times$\\
+& K50 & 0.9400 & 0.1001 & 0.8832 & 83.857 & 21.732 & 50.337 & $1.256\times$\\
+VAT-L & K100 & 0.9473 & 0.0903 & 0.8987 & 369.310 & 39.437 & 181.835 & $1.000\times$\\
+& K50 & 0.9483 & 0.0897 & 0.8916 & 272.547 & 38.786 & 138.557 & $1.312\times$\\
+\bottomrule
+\end{tabular}
+\end{table*}

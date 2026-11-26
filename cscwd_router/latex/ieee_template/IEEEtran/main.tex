@@ -1,0 +1,34 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Gaze-Conditioned Spatial Routing for Efficient Gaze Target Estimation},
+  pdfsubject={English working draft: confirmed Chapters I--III and draft experiments}
+}
+
+% Keep the IEEEtran conference font size, margins, spacing, and column width.
+\newcommand{\GF}{GazeFollow}
+\newcommand{\VAT}{VideoAttentionTarget}
+\newcommand{\LN}{\operatorname{LN}}
+\newcommand{\TopK}{\operatorname{TopK}}
+
+\title{Gaze-Conditioned Spatial Routing for Efficient Gaze Target Estimation}
+% Working title from the Chinese terminology file; author policy is unconfirmed.
+\author{\IEEEauthorblockN{Author information pending confirmation}
+\IEEEauthorblockA{Affiliation and contact details pending confirmation}}
+
+\begin{document}
+\bstctlcite{paper:bibliography-control}
+\maketitle
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_method}
+\input{sections/04_experiments}
+\input{sections/05_conclusion}
+\bibliographystyle{bibtex/IEEEtran}
+\bibliography{references,bibliography_control}
+\end{document}
