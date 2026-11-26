@@ -53,7 +53,7 @@
 
 | 语义 ID | 暂定标题／核心内容 | 六页排版候选 | 正文位置 | 原始证据入口 |
 |---|---|---|---|---|
-| TAB_MAIN | 无需辅助模态预处理的代表性方法比较 | 表 1，6 行 | §4.2 | Sharingan／GazeLLE 正式论文、ViTGaze 官方表；本文精度见下表；范围见后文 |
+| TAB_MAIN | 传统方法、基础模型方法与 2026 年代表性方法比较 | 表 1，16 行 | §4.2 | 素材表 1、GazeLLE 正式 Table 3、ViTGaze 官方表、TextGaze 及 GazeHRNet 正式主表；输入标记随原文 |
 | TAB_EFFICIENCY | 同权重 K100/K50 的定位质量、完整前向时间与计算量 | 表 2，8 行 | §4.3 | 四份效率 JSON、`../../results/cpu_macs_seed0/summary.json`，以及四份 K100 精度 JSON |
 | TAB_BUDGET_QUALITY | 同权重 K100/K50 的定位质量 | 已并入表 2，不单独编号 | §4.3 | `../../results/final_k100_seed0/{gazefollow,vat}/{vitb,vitl}/summary.json`，共四个文件 |
 | TAB_CONDITION_ABLATION | 固定 K50 下人物条件打分的组件消融 | 表 3，3 行 | §4.4 | `../../results/final_ablation_seed0/summary.json`、`../../results/W7D_ABLATION_REVIEW.md`；仅取三个已完成条件，保留 AUC／距离／AP／覆盖率 |
@@ -71,12 +71,12 @@
 
 主结果也保存在各效率汇总的 `source_metrics` 以及 K100 精度汇总的 `K50_saved` 中。GF-L 使用实际 support 3＋decoder 4 轮的收口记录，训练协议在实验章节展开。
 
-### 实验 v1 的来源与具体口径
+### 当前实验表的来源与具体口径
 
-- **主表范围**：本轮讨论后采用 RGB＋真实头框、无需辅助模态预处理的代表性方法子集。Sharingan、ViTGaze 与 GazeLLE B/L 的公开值保持原口径；不宣称穷尽同输入工作或全面 SOTA。Mi、TextGaze、OmniGF 等继续在相关工作引用，当前不纳入量化主表；PaGE 的联合数据、全模型微调及蒸馏设置也不进入本表。素材和全量文献调查原样保留。
-- **文献数值**：GazeLLE 正式主文 `../reading_gazelle/gazelle_cvpr2025_main.pdf` Table 3，Sharingan 正式论文及该表对应行；[ViTGaze 官方结果表](https://github.com/hustvl/ViTGaze)。本文行由四个选中模型全量 FP32 结果给出，主表取三位小数；无跨 checkpoint 拼接。
+- **主表范围（v2）**：用户要求参考素材表补回传统方法及有竞争力的2026年方法，现为16行：Chong2018/2020、Fang2021、ESCNet、Jin2022、PDP、Tafasca2023、Sharingan、ViTGaze、GazeLLE B/L、TextGaze B/L、GazeHRNet、本文B/L。主表改为跨路线的代表性精度比较，列明I／D／P／E／T输入线索，保留六项指标。Mi、OmniGF仍在相关工作，PaGE维持不入本表；素材和全量文献调查原样保留。
+- **文献数值**：传统7行、Sharingan与GazeLLE采用正式主文 `../reading_gazelle/gazelle_cvpr2025_main.pdf` Table 3 的汇总口径；[ViTGaze 官方表](https://github.com/hustvl/ViTGaze)、[TextGaze正式Table 1](https://ijcai.org/proceedings/2026/177)、[GazeHRNet正式Table 1](https://www.mdpi.com/1424-8220/26/15/4799)。16行的六个数值列与 `../CORE_DRAFT_ZH.md` 对应行一致；GazeHRNet由头框派生相对几何，原文是RGB-only，输入列为I。本文行采用四个选中模型全量FP32值，主表取三位小数。
 - **训练日程**：GF B/L 的 `manifest.json` recipe 与 `cscwd_router/code/stag/dinov3_run.py::stage_keep` 对照。支持学习预算为 K25、3 轮；解码适配为 K100→K75→K50，之后保持 K50，实际 B 5／L 4 轮。测试始终 K50。VAT 两个迁移 manifest 对应全部 K50、8 轮、首轮固定 Router。已有任务 decoder 初始化的具体工件路径与 SHA 保存在各 manifest。
-- **选模**：GF 使用完整 4,782 查询 test 的 Min L2，B/L 选解码第 5/2 轮；VAT 每 6 帧 test 的 L2 选模，两者选第 1 轮，最终在完整 31,978 查询上评价（20,655 画内）。精度为 seed0 单次 FP32；不平均多 seed，也不换用其他轮次的 AP。计划中的 VAT AP 专项尚未产生新训练结果，不进入本稿。
+- **结果溯源（工作备注，v2按用户要求从正文删除选模段落）**：GF 使用完整 4,782 查询 test 的 Min L2，B/L 选解码第 5/2 轮；VAT 每 6 帧 test 的 L2 选模，两者选第 1 轮，最终在完整 31,978 查询上评价（20,655 画内）。精度为 seed0 单次 FP32；不平均多 seed，也不换用其他轮次的 AP。计划中的 VAT AP 专项尚未产生新训练结果，不进入本稿。
 - **效率统计**：四份效率汇总的 `efficiency[batch].variants[k100/k50].latency_ms_geomean`，以两种执行顺序的延迟中位数取几何平均；相应比值在 `k50_speedup_vs_k100`。50 次预热、每轮 200 次延迟计时、5 轮；每图 1 查询。GF-B、GF-L、VAT-L 在 GPU0，VAT-B 在 GPU1，均为 RTX 3090，各配置内同卡对照。表中毫秒为整个 batch，非逐图摊分时间。MACs 为完整单图单查询路径中 Conv／Linear／QK／AV 运算量，1 MAC=2 FLOPs；实际计时另包含非矩阵算子与搬运。
 - **条件消融**：按 `conditional.py` 的输入开关，scene-only 屏蔽头部外观、四维绝对头框及六维相对几何；scene+geometry 保留绝对框和相对几何；完整配置再加入外观。head／escape 优先规则一致。只使用 completed 的三个条件。覆盖率取 `routing_gt_point_coverage`，表中转换为百分比。
 - **多人质量**：`final_multi_seed0/summary.json::quality[N][independent/union]`。固定共同 5,182 帧、seed0 嵌套人物次序，N=1/2/3 对应 5,182/10,364/15,546 查询与 3,306/6,643/9,952 画内查询。空间槽位为独立 512N／共享 512；不能直接换算成端到端加速。多人计时与官方对照仍留原报告，本轮主文只说明预算共享与定位。
@@ -96,6 +96,6 @@
 
 ### 当前六页组织
 
-用户确认开始实验写作后采用五小节、四张表：设置；代表性方法比较；同权重质量与效率；条件消融；多人共同预算与定性。表 2 合并素材表 2、3 及同权重质量，表 4 仅报告独立／共享 K50 的预算与质量。GOO 与多人计时保留原始证据，不单列主文小节；此安排更新此前未确认的范围建议。
+当前实验v2保留五小节、四张表：设置；代表性方法比较；同权重质量与效率；条件消融；多人共同预算与定性。主表扩为16行；§4.4继续作为真实路由覆盖分析，§4.5明确相对逐人K50的固定总预算定位对照，二者的证据强度继续讨论。表 2 合并素材表 2、3 及同权重质量，表 4 仅报告独立／共享 K50 的预算与质量。GOO 与多人计时保留原始证据，不单列主文小节；此安排更新此前未确认的范围建议。
 
 当前 v07 方法总图已将 Router／max-union 和回填分别放入 (b)、(c) 子面板；实验使用已有真实三人机制图为图 2 候选，GF/VAT 单人对比暂作备选。中文正文及图注 Discussing，最终显示编号和栏宽由英文排版确定。

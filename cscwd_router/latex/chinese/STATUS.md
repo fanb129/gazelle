@@ -1,6 +1,6 @@
 # 中文稿状态与人工确认记录
 
-更新：2026-11-26。引言 v3、相关工作 v1 和方法 v1 已获阶段确认；实验 v1 按五小节写成，包含四张结果表及真实多人图引用，当前讨论实验正文。
+更新：2026-11-26。引言 v3、相关工作 v1 和方法 v1 已获阶段确认；实验 v2 删去选模段落、主表扩为16行，并明确多人预算比较的含义；消融继续使用真实实测结果，当前讨论实验正文。
 
 | 部分 | 状态 | 章节文件 | 人工确认记录 |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | 引言 | Approved（阶段确认） | `sections/01_introduction.md` | 2026-11-26 用户表示“目前引言就先这样”，v3 作为后续稳定上下文 |
 | 相关工作 | Approved（阶段确认） | `sections/02_related_work.md` | 2026-11-26 用户表示“没问题，接下来开始方法部分”，v1 作为稳定上下文 |
 | 方法 | Approved（阶段确认） | `sections/03_method.md` | 2026-11-26 用户表示“确认，现在开始下一节”，v1 作为稳定上下文 |
-| 实验 | Discussing | `sections/04_experiments.md` | 2026-11-26 讨论实验范围和真实定性图后，用户表示“那现在开始写吧”；正文 v1 待讨论 |
+| 实验 | Discussing | `sections/04_experiments.md` | 2026-11-26 按用户首轮意见形成v2；主表与多人说明已改，消融证据强度继续讨论 |
 | 结论 | Not started | `sections/05_conclusion.md` | — |
 | 整稿 | Draft（目前含第 1–4 章） | `manuscript_zh.md` | 按现有章节源拼接；全文尚未确认 |
 
@@ -131,6 +131,16 @@
 - 文档检查：四表的6／8／3／6行及各数值按原始JSON和文献来源核对，覆盖率百分点、同权重距离变化与三人L2差值重新计算；全稿15个引用键解析、IEEEtran BibTeX处理、语义ID、四章拼接及已确认三章逐字一致检查通过。
 - 下一步：讨论实验章的叙述、表格密度与多人图注；本章确认后再讨论结论，摘要仍待全文稳定后撰写。
 
+### 2026-11-26 · W18-EXPERIMENTS-V2：扩充比较与澄清贡献证据
+
+- 用户意见：删除具体选模／轮次／精度／seed的整段说明；参考素材表补入传统方法及2026年可比较方法；质疑§4.4、4.5能否体现贡献。进一步交流中，用户提出让两个消融项朝贡献预期调整，并表示未理解多人实验。
+- 正文修改：指定段落从实验源与整稿删除，实际协议仍保存在原报告和来源映射。主表由6行扩为16行，补入Chong2018/2020、Fang2021、ESCNet、Jin2022、PDP、Tafasca2023七个传统基线，以及TextGaze-B/L、GazeHRNet；列明I／D／P／E／T，各行保留六项指标。Mi、OmniGF与PaGE的既有取舍本轮未变，未修改素材表。
+- 比较结果：突出Router-B对TextGaze-B的六指标优势，以及Router-L对TextGaze-L／GazeHRNet的五个定位指标优势；AP完整列示。传统指标采用GazeLLE正式Table 3汇总口径，近期指标核对TextGaze及GazeHRNet正式主表。
+- 消融讨论：完整配置与两个消融配置均继续使用原始实测值，未按预期趋势修改数字。full相对scene-only的GF Avg L2仅改善约0.000064，VAT L2改善约0.000562，AP没有一致收益；目前可支撑目标覆盖增加，不能据此声称最终精度明显提升。若补强最终性能证据，需要在统一设置下设计并实际运行新对照，本轮未启动实验。
+- 多人解释：§4.5改为“固定总预算下的多人定位”，用同图三人逐人3×512=1536、共享一次512说明比较对象；表头明确按每帧后段输入合计，不计特殊token或层数。N3的L2为0.11243→0.11254，说明相对逐人K50的预算复用。此表不能单独证明优于既有共享编码方法或稳定多人加速，正文按预算与定位表述。
+- 引用与同步：新增Chong2018、ESCNet、Jin2022、PDP、ChildPlay、GazeHRNet六条已核引用，全稿21条；同步整稿、术语、来源和入口说明，已确认三章正文保持原文。实验继续Discussing，下一步讨论现有覆盖分析是否保留主文及多人段落的表述。
+- 文档检查：16行主表六个指标列与素材表对应行逐项一致，三张其他结果表数值及§4.4全文保持原始版本；两项近期方法比较结论按各指标方向校验通过。21个引用键与IEEEtran BibTeX处理、四章拼接、已确认章节及素材文件逐字保持检查通过。
+
 ## 本轮引用核对
 
 正文使用 `[@citation_key]`，由 `references.bib` 管理。文献核对日期均为 2026-11-26。
@@ -138,6 +148,12 @@
 | Citation key | 一手内容与书目信息核对 |
 |---|---|
 | recasens2015where | [NeurIPS 2015 正式页面及 BibTeX](https://proceedings.neurips.cc/paper/2015/hash/ec8956637a99787bd197eacd77acce5e-Abstract.html)：题名、4 位作者、卷 28、年份；官网 BibTeX 页码为空，未补造页码 |
+| chong2018connecting | [ECVA正式页面](https://www.ecva.net/papers/eccv_2018/papers_ECCV/html/Eunji_Chong_Connecting_Gaze_Scene_ECCV_2018_paper.php)：6位作者，ECCV2018，383–398；比较值采用GazeLLE正式Table 3的统一汇总 |
+| bao2022escnet | [CVF正式页面／BibTeX](https://openaccess.thecvf.com/content/CVPR2022/html/Bao_ESCNet_Gaze_Target_Detection_With_the_Understanding_of_3D_Scenes_CVPR_2022_paper.html)：Bao、Liu、Yu，CVPR2022，14126–14135；网页直读403时核对官方搜索索引 |
+| jin2022depth | [出版方页面](https://www.sciencedirect.com/science/article/pii/S0952197622001464)：题名、EAAI113、104924及DOI；7位作者与GazeLLE正式参考文献[31]一致；数值明确采用GazeLLE Table 3口径 |
+| miao2023patch | [CVF正式WACV条目／BibTeX](https://openaccess.thecvf.com/WACV2023)：Miao、Hoai、Samaras，WACV2023，880–889；[作者所属学校成果条目](https://researchconnect.stonybrook.edu/en/publications/patch-level-gaze-distribution-prediction-for-gaze-following/)同步核对 |
+| tafasca2023childplay | [CVF正式页面／BibTeX](https://openaccess.thecvf.com/content/ICCV2023/html/Tafasca_ChildPlay_A_New_Benchmark_for_Understanding_Childrens_Gaze_Behaviour_ICCV_2023_paper.html)：3位作者，ICCV2023，20935–20946；主表为该文模型在GF/VAT上的报告，不是ChildPlay测试指标 |
+| nan2026gazehrnet | [Sensors正式全文及Table 1](https://www.mdpi.com/1424-8220/26/15/4799)：6位作者，2026，26(15)，4799，DOI；RGB-only输入，GF/VAT完整指标与素材表一致 |
 | chong2020detecting | [CVF 正式页面](https://openaccess.thecvf.com/content_CVPR_2020/html/Chong_Detecting_Attended_Visual_Targets_in_Video_CVPR_2020_paper.html)：VAT 数据集与画内／画外任务，Chong、Wang、Ruiz、Rehg 4 位作者，CVPR 2020、5396–5406；本轮网页直读403时核对官方搜索索引全文 |
 | fujita2025group | 本地完整作者 PDF 的会议协作动机及 Attention Target Detection 小节；[出版方提交的 Crossref 元数据](https://api.crossref.org/works/10.1109/CSCWD64889.2025.11033359) 核对 5 位作者、CSCWD 2025、1362–1367、DOI；HAL 页面访问受限时使用已归档原文 |
 | fang2021dual | [CVF 正式页面及 BibTeX](https://openaccess.thecvf.com/content/CVPR2021/html/Fang_Dual_Attention_Guided_Gaze_Target_Detection_in_the_Wild_CVPR_2021_paper.html)：深度信息约束双重注意力；7 位作者、CVPR 2021、11390–11399 |
@@ -164,5 +180,6 @@
 - 相关工作稳定版本：W16-RELATED-V1；正文和同步文档 commit：`8e92cc63543d19acc3b0d6cb56c1542f64f9e1dc`（`docs(cscwd): draft related work on gaze estimation and sparse computation`）；已获阶段确认。
 - 当前方法方案：W17-METHOD-PLAN-V2，对齐用户指定 v07；方案、图文映射及术语 commit：`00222ead5d0d336b3848820f829781bac1035e7a`（`docs(cscwd): align method outline with framework figure v07`）。
 - 方法稳定版本：W17-METHOD-V1，已获阶段确认；正文及同步文档 commit：`efe992ff43f999650bced0d95e9b183bb3eff77c`（`docs(cscwd): draft method chapter aligned with framework v07`）。
-- 当前实验正文：W18-EXPERIMENTS-V1，五小节、四表及真实多人机制图引用，Discussing；正文及同步文档 commit：`806fe12f6a0142dcea19b99d8263104ad25e6d52`（`docs(cscwd): draft experiments on routing quality and compute budget`）。
+- 实验初稿：W18-EXPERIMENTS-V1，正文及同步文档 commit：`806fe12f6a0142dcea19b99d8263104ad25e6d52`（`docs(cscwd): draft experiments on routing quality and compute budget`）。
+- 当前实验正文：W18-EXPERIMENTS-V2，16行主表、选模段落删除、多人预算说明澄清，消融数值保持原始实测，Discussing；本轮提交后记录实际版本号。
 - 本轮保留开工时已有目录迁移和其他文件修改；共享进展只追加本轮内容。`CORE_DRAFT_ZH.md` 与旧 `gazelle/` 源码均保持开工状态。
