@@ -219,3 +219,9 @@
 - 完成内容：通读四章，重点核对 AP、条件消融和多人预算表；六份归档预测经本地 CPU 重聚合并逐查询对齐。
 - 产出与结果：`cscwd_router/latex/chinese/REVIEW_20261126.md` 与 `results/chinese_experiment_review_20261126.json`。文件 SHA、六个独立 checkpoint、四章同步及21个引用键通过，指标重聚合最大差小于5e-15。消融四位小数掩盖 GF 差异，实际均值收益也很小；full 相对 scene-only 有711个GF查询距离更低、716个更高，覆盖增加4.30个百分点。
 - 下一步：先按已有方案适配 VAT 分类头；消融继续表达预算分配与覆盖，更新模型后保持全套指标和实验配方对应。本轮未改正式章节、实验数值或启动服务器任务。
+
+### 2026-11-26 · W19：AP专项与完整无条件路由当晚开跑
+
+- 完成内容：新增MLP-only VAT适配、完全不读取人物条件的Router及双队列；保留旧gazelle包。AP单LR1e-2／8轮，原最佳模型参与AP选模；无条件分支去掉外观、坐标、几何和head priority，保留decoder人物提示，复用已有3轮场景软打分后新训GF decoder5轮→VAT8轮。
+- 产出与结果：本地代码`6e7ca32`、服务器`12b1a20`，18/18 CPU通过。19:32启动GPU0 AP-B→L（PID1923216）与GPU1 unconditional GF-B→VAT-B（PID1923217），19:34两项已完成首个batch更新，AP可训练参数33025。完整命令`cscwd_router/RUN_OVERNIGHT_REFINEMENT.md`；启动快照`results/overnight_launch_20261126.json`，新最终指标尚未产生。
+- 下一步：队列继续执行，各子任务完成自动推送小报告至独立实验分支；随后本地取回审查。大权重和gzip只在服务器输出目录，完成时登记SHA；现有论文数值保持原样。

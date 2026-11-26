@@ -879,3 +879,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：通读四章中文正文，对照方法实现、条件消融、同权重 K100、多人表和 AP 适配方案；本机对六份归档逐查询预测重新聚合，核对身份、标注、报告及 checkpoint SHA。
 - 产出与结果：`latex/chinese/REVIEW_20261126.md`、`results/chinese_experiment_review_20261126.json` 及中文入口。六份预测 SHA 一致、六个选中 checkpoint SHA 不同，重聚合最大差小于5e-15；四章拼接和21个引用键核对通过。GF full／scene-only Avg L2 分别0.101550／0.101614，711个查询更低、716个更高；目标点覆盖增加4.30个百分点。明确最终定位收益小，AP优先做独立分类头适配，新增适配不能混成同配方消融。
 - 下一步：服务器开机后按已有 AP 专项推进；保留当前真实消融及正式章节，新增权重完成后统一更新三指标与 K100／K50 质量关联。本轮无新训练或模型 forward。
+
+### 2026-11-26 · W19：今晚 AP 与无人物条件路由训练已启动
+
+- 任务号：W19-OVERNIGHT。
+- 完成内容：按用户当晚执行决定，新增分类MLP直接适配入口与完整无人物条件Router；AP固定LR1e-2训8轮，冻结inout token及共享路径；新Router不计算头部外观／坐标／几何，不加head priority，decoder保留头框。无条件分支继承旧scene-only的3轮软打分学习，从其原始decoder开始重新适配5轮，再迁移VAT8轮。
+- 产出与结果：`RUN_OVERNIGHT_REFINEMENT.md`、4个新增Python文件及2处接入修改；18/18本机检查通过。代码本地`6e7ca32`、服务器部署`12b1a20`，独立worktree`/home/fb/src/paper/gazelleV1_overnight_20261126`。19:32 GPU0 AP-B→AP-L队列PID1923216、GPU1无条件GF-B→VAT-B队列PID1923217已启动；19:34确认两项首轮真实更新，AP仅33025个MLP参数可训练。快照`results/overnight_launch_20261126.json`保存命令、路径、实际batch日志和配置；尚无新最终指标。
+- 下一步：两队列继续训练，按完整epoch恢复，每个子任务完成自动commit/push小报告到`codex/overnight-refinement-20261126`。回传后按真实差值审查AP与无条件消融，再更新论文；本轮不重测效率。
