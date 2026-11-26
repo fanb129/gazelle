@@ -1,24 +1,28 @@
 # AI 草案生成与审阅记录
 
-日期：2026-11-26。阶段 W15-FIG-V1，当前讨论入口 **fig_framework_v03.png**，全部版本均为 **Draft**。
+日期：2026-11-26。当前阶段 W15-FIG-V2，讨论入口 **fig_framework_v07.png**；v01–v07 均为 **Draft**。本轮依据 `REVIEW_V03.md` 修改，逐项落实见 `REVIEW_RESPONSE.md`。
 
 ## 实际生成
 
-使用内置 `image_gen.imagegen`，未使用 CLI／API fallback。首次从英文规格生成，随后两次以本地上一版 PNG 为编辑目标；三个版本均保留原图字节，未通过绘图脚本改写 AI 图像。
+使用内置 `image_gen.imagegen`，未使用 CLI／API fallback。首次从英文规格生成；后续各版以本地上一版 PNG 为编辑目标。所有版本均保留生成原图字节，未通过绘图脚本改写 AI 图像。
 
 | 版本 | 实际提示词 | 输入参考／目标 | 输出 | 本版变化 |
 |---|---|---|---|---|
 | v01 | `generation_prompts/fig_framework_v01.txt` | 新图生成，无工具输入参考图 | `ai_drafts/fig_framework_v01.png` | 建立总览、Router、回填三面板 |
 | v02 | `generation_prompts/fig_framework_v02.txt` | v01，图像编辑目标 | `ai_drafts/fig_framework_v02.png` | 深层 8/11 先回填；特征库移至下方；增加匹配的 F5／S 端口和头框坐标输入 |
 | v03 | `generation_prompts/fig_framework_v03.txt` | v02，图像编辑目标 | `ai_drafts/fig_framework_v03.png` | F5 从 block-5 单独分支；补齐特殊 token 支路；回填经四层特征库再进入 projection |
+| v04 | `generation_prompts/fig_framework_v04.txt` | v03，图像编辑目标 | `ai_drafts/fig_framework_v04.png` | 按审核重排：显式 Router、共同分数／mask、整数预算、三行公式、同坐标 5×5、逐人计算组 |
+| v05 | `generation_prompts/fig_framework_v05.txt` | v04，图像编辑目标 | `ai_drafts/fig_framework_v05.png` | 补 predictor 三输出与 head priority 来源；修正四层网格到 Repeat 的唯一路径 |
+| v06 | `generation_prompts/fig_framework_v06.txt` | v05，图像编辑目标 | `ai_drafts/fig_framework_v06.png` | 补头框坐标独立输入箭头，前段特征线移至输入框外 |
+| v07 | `generation_prompts/fig_framework_v07.txt` | v06，图像编辑目标 | `ai_drafts/fig_framework_v07.png` | 删除 raw token 到 Router 的多余竖线，保留 F5／头框两路入口 |
 
 生成原始文件位于 `/Users/fanb/.codex/generated_images/01a213bf-43da-7a71-bec2-1090b7729fe2/`，原始 basename 和 SHA 登记在 `ASSET_MANIFEST.json`。项目交接使用本目录副本。
 
 风格参考为本地 MM PDF 第 4 页图 3，目视采用“总览＋模块细节”、白底、浅色块、细箭头的组织；该 PDF 没有作为 imagegen 图片参数上传。真实案例机制图用于核对语义与后续定性图，不是 AI 编辑底图。
 
-## 文字与机制审阅
+## 首轮文字与机制审阅（v01–v03 历史）
 
-逐版查看生成结果，当前 v03 已包含：
+首轮逐版查看生成结果，v03 的结构与接口记录如下；连线和符号的后续修订以审核落实表为准：
 
 - 全图 dense prefix、block-5 路由点和单条 sparse suffix；输入为 RGB＋真实头框。
 - 中层场景、头部区域池化、头框坐标和相对几何；逐人 softmax→pointwise max→预算内优先项→一次 Top-K。
@@ -29,7 +33,7 @@
 
 PPT 连接规范额外明确两个实现细节：scatter 与 Gather 复用同一 S；Router 输入 F5 已归一化，而未选位置回填源是归一化前 raw block-5 激活。回填面板重画时使用 `T_l`／`F_l=LN(T_l)`，与正文符号统一。
 
-## 缩小检查与重绘安排
+## 首轮缩小检查（v03 历史）
 
 - 原图尺寸：1683×935 px；宽 178 mm 时约高 98.9 mm。PPT 预留 178×105 mm，增加文字与连线留白。
 - 使用 `ai_drafts/fig_framework_v03_print_check.html` 在浏览器检查双栏 178 mm 与单栏 86 mm；两张图均成功加载。DOM 实测显示尺寸分别为 672.75×373.75 CSS px、325.04×180.57 CSS px；已查看整页截图。
@@ -38,6 +42,8 @@ PPT 连接规范额外明确两个实现细节：scatter 与 Gather 复用同一
 
 ## 交接
 
-当前可讨论图：`ai_drafts/fig_framework_v03.png`。配套有一页规划、PPT 分区与形状规范、全部英文标签、逐项连接表、中英 caption 和真实 union 图的重排方案。
+当前可讨论图：`ai_drafts/fig_framework_v07.png`。新版 PPT 采用 35.6×23.8 cm 画布，最终双栏约 178×119 mm。配套图规划、PPT 规范、标签、连接表、三行公式、中英 caption 已按审核同步。新版栏宽检查入口为 `ai_drafts/fig_framework_v07_print_check.html`；实测尺寸与审核结论登记在 `REVIEW_RESPONSE.md`。
+
+v07 缩小检查：1536×1024 px 原图；双栏显示 672.75×448.5 CSS px，单栏 325.04×216.69 CSS px。两图成功加载并目视整页截图；采用双栏，PPT 按 9–10 pt 正文重排条件小字，单栏拆面板。回填源／结果的青绿坐标按 5 行逐格复查，记录在审核落实表。
 
 稳定 ID 为 `fig:framework`，对应中文 `FIG_ROUTING_OVERVIEW`；独立真实图使用 `fig:union`，对应 `FIG_QUERY_UNION`。本轮不改中文正文与英文模板。`ppt_sources/` 和 `final/` 等待人工重绘稿；确认后登记 Approved 与最终 PDF／SVG／PNG 路径。

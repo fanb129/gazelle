@@ -1,0 +1,49 @@
+Use-case: precise-object-edit / scientific-educational. Edit the supplied v03 academic method figure into v04, following a technical review. Keep the three-panel structure, English text, white background, flat PowerPoint-redrawable shapes, pale blue dense prefix, pale teal sparse suffix, purple person-conditioned router, orange per-person decoder, and P1/P2/P3 coral/blue/green identity outlines. Preserve the Draft badge. Re-layout freely INSIDE the three panels to make the corrected connectors explicit and labels larger. Make a generous landscape canvas about 3:2, around 2400 x 1600 if possible, so labels are readable at 178 mm double-column width. Upper panel (a) about 50% height, lower panel (b) about 70% of remaining width and lower panel (c) about 30%. No large title. The router and sparse execution are the visual focus.
+
+PANEL (a), title "(a) Shared encoding and person-conditioned routing".
+Show one RGB image, with three schematic people and GT head boxes, labelled "RGB + GT head boxes", "512 x 512", "Schematic".
+Main TOKEN path must be left to right:
+"Shared dense prefix" / "Blocks 0-5" / "1024 patches"
+-> "Gather"
+-> selected patch strip, label "Original RoPE"
+-> "Shared sparse suffix" / "Blocks 6-11" / "512 patches"
+-> "Scatter + fill" / "then LN".
+Only one dense prefix and one sparse suffix. A separate gray "+ 5 special tokens" path goes from prefix output straight into suffix, bypassing spatial Gather. A raw-token skip from prefix output to Scatter + fill is labelled "Raw block-5 activations".
+Put a LARGE PURPLE box "Person-conditioned router (b)" BELOW the Gather, with two explicit inputs "F5" (normalized block-5 features) and "GT head boxes". Its output "Indices S" visibly branches into TWO violet arrows: one enters Gather, the other enters Scatter + fill. The same S is used for gathering and scattering. Do not represent this core method only by a tiny port.
+Remove the big FEATURE BUS and GT HEAD BOXES BUS labels and all thick horizontal buses. Replace the FEATURE BUS plus Feature bank with ONE compact group of four equal-size grids labelled "2", "5", "8", "11", under the latter part of the pipeline. Blue grids 2/5 come from prefix taps; grids 8/11 come ONLY after Scatter + fill, and these two grids MUST be BLUE AND TEAL MIXED because unselected cells contain route-layer activations. All four represent 32 x 32 spatial features at four depths of ONE encoder pass.
+This four-grid group -> "Repeat per person" -> "Concat + projection" -> "Head-box embedding + decoder" -> three P1/P2/P3 output heatmaps, "VAT: in/out".
+Use an orange bracket or group around the stages STARTING at Repeat per person, captioned "Per-person computation". The repeat is BEFORE concatenation/projection. Do not move it after projection. Head boxes additionally connect to the Head-box embedding + decoder stage using a thin gray input or a clearly matched "GT head boxes" port. Keep these reused decoder stages compact, with clear arrows.
+Frozen DINOv3 snowflake applies only to dense prefix and sparse suffix. Small annotation "All grids: 32 x 32; block indices: 0-based". Omit ViT-L indices from the image; they belong in the external caption.
+May use a folded two-row flow on the right side to fit per-person decoding without tiny letters.
+
+PANEL (b), title "(b) Person-conditioned routing (Schematic)".
+Give this panel enough room for three visible CONDITION INPUTS and the entire selection process. The route flow is unambiguous, connected at every stage.
+Input "Mid-layer scene F5" branches into "Scene projection" and "Head-region pooling".
+Input "GT head boxes" branches to Head-region pooling, to "Head appearance + box coordinates", and to "Relative geometry". Head-region pooling feeds Head appearance + box coordinates.
+IMPORTANT: Draw a clearly visible horizontal arrow from "Head appearance + box coordinates" INTO "Support predictor". Also draw arrows from Scene projection and Relative geometry INTO the same Support predictor. These are exactly THREE cue inputs.
+Support predictor is shared across persons; label it "Shared support predictor". Its right OUTPUT must be visibly drawn and fork into THREE separate arrows terminating at the left edge of the three support grids P1/P2/P3. Add "Applied per person" if needed. The three outputs mean one predictor applied to each query, not three separately parameterized networks.
+Below the three support grids label "Spatial softmax per person".
+Keep THREE support-grid-to-max arrows, entering ONE "Pointwise max" block. Formula "u(p) = max_i s_i(p)".
+AFTER Pointwise max add ONE small aggregated score grid labelled "Shared support u". No re-normalization here.
+From shared support u go to a plus junction. TWO distinct source boxes also feed that junction:
+"Head priority" receives an explicit thin input from "GT head boxes".
+"Fixed escape positions" is a fixed independent source, not a learned output.
+All these scores are combined BEFORE Top-K, and count within the SAME budget. Put "Within K" near the plus junction.
+Then ONE block "Top-K once". Budget text must be EXACTLY TWO LINES: "K = 512" and "50% of 1024 patches". DO NOT write K = 512 / 1024; K is an integer.
+AFTER Top-K show ONE small hard-selection grid labelled "Shared mask S". An output arrow labelled "Indices S" feeds the purple router interface of panel (a). The small shared support grid is a soft purple map; the hard mask is teal/white, visually distinct.
+All grids are SCHEMATIC, reduced examples, not literal token counts.
+Keep a compact strip at the bottom: "Independent: 3 x 512 suffix patch slots" versus "Shared: 512 suffix patch slots". This is slot accounting, NOT an end-to-end speed comparison.
+
+PANEL (c), title "(c) Intermediate fill (Schematic)".
+This panel MUST have EXACTLY THREE equal-sized 5-column by 5-row grids: upper-left selected deep activations, lower-left dense raw route activations, right restored grid. Draw 6 vertical and 6 horizontal boundary lines per grid; no extra row or column.
+Selected deep grid has exactly FIVE teal cells at these 1-based row,column coordinates:
+(1,2), (2,4), (2,5), (3,1), (4,3).
+All its other cells are white. Dense raw route grid has all 25 cells pale blue. The RESTORED grid has the SAME FIVE teal cells at EXACTLY those coordinates and all other cells pale blue. Never shift the green cells, and never change the restored grid to six columns.
+Both source grids feed the restored grid. Labels "Selected deep activations" and "Raw route activations".
+Add a violet "Indices S" input port connected to the reconstruction operation or restored grid. This is the same S as Gather, and defines replacement positions. Grids demonstrate coordinates only, so Schematic is essential.
+Below the grids use EXACTLY these THREE formula lines, in legible mathematical or monospace type:
+"T_l(p) = deep_l(p), p in S"
+"T_l(p) = T_r(p), p not in S"
+"F_l = LN(T_l), l in {8, 11}, r = 5"
+Use a compact header "Scatter, then normalize". T denotes raw activations, F normalized features. Do not write F_l = deep before normalization, do not omit the LN line.
+No zero fill, no interpolation, no extra head-image backbone, no direction or FOV module, no training gaze targets as inference inputs, no four backbone passes, no Top-K per person before max, no second normalization after max, no speedup or fabricated experimental metrics. Reproduce labels faithfully; ensure the added input/output connectors are real visible arrows and that no label covers them.

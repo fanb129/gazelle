@@ -183,3 +183,9 @@
 - 完成内容：逐项对照 Router、稀疏后段、回填和逐人 decoder，检查 v03 原图与放大细节；总览与两处机制细节的三面板结构保留。
 - 产出与结果：`cscwd_router/latex/figures/method_design/REVIEW_V03.md` 列出五项具体修正：人物外观及 support 输出连线、回填格点一致、raw／LN 符号、整数预算和优先项来源；附 Router 主图突出、共同选区和逐人 projection 标注建议，入口 README 已同步。
 - 下一步：生成 v04 或 PPT 重画时落实修改，再按双栏宽度检查；图保持 Draft。本轮没有新图片、训练或推理。
+
+### 2026-11-26 · W15-R2：落实方法框图 v03 审核
+
+- 完成内容：按 `REVIEW_V03.md` 修正人物外观与三个 support 输出连线、优先项来源、整数 K、统一 5×5 回填及 raw／LN 公式；总览突出显式 Router 和同一 S，加入共同分数／mask，标出 Repeat per person 先于 concat／projection。
+- 产出与结果：实际编辑 v04–v07，当前 `method_design/ai_drafts/fig_framework_v07.png` 为 Draft；保留历版图和实际提示词，新增 `REVIEW_RESPONSE.md`，同步 PPT 规范、中英 caption、图计划、版本记录及资产清单。回填坐标逐格一致；完成 178 mm／86 mm 缩小复查，采用双栏约 178×119 mm。
+- 下一步：围绕 v07 讨论布局与标签，人工 PPT 按 9–10 pt 正文重排，确认后登记终图。

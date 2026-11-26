@@ -4,11 +4,11 @@
 
 ## fig:framework
 
-**中文：** 人物条件化空间路由框架。（a）RGB 经共享全图编码前段获得中层表示，选中的空间 patch 与对应原始位置编码进入一条共享稀疏后段。深层取样点将选中激活放回原位，未选位置沿用路由层激活，归一化后与前段特征组成四层完整网格，通过通道拼接、投影和逐人解码输出热图及 VAT 画内／画外预测。（b）路由器结合中层场景、头部区域池化外观、头框坐标和相对几何，预测逐人空间 softmax support；逐位置最大值聚合后加入预算内头部与全局探索优先项，再执行一次 Top-K。（c）回填恢复完整空间布局。ViT-B 在 block 5 后路由，取 2/5/8/11 层，均为 0-based；K50 选择 1024 个空间 patch 中的 512 个，另保留 5 个特殊 token。缩略网格和输入为机制示意。
+**中文：** 人物条件化空间路由框架。（a）共享全图编码前段产生中层特征，路由器由 F5 和真实头框预测共同选择索引 S，用于 patch 收集与回填。选中 patch 携带原始位置编码进入一条共享稀疏后段；深层取样点将激活放回原位，未选位置沿用 raw 路由层激活，再归一化。四层完整网格先复制到人物维度，再进行通道拼接、投影、头框嵌入及解码，输出逐人热图和 VAT 画内／画外预测。（b）同一 predictor 对各人物联合场景、池化头部外观、头框坐标及相对几何，预测空间 softmax support；逐位置最大值聚合后加入来自头框的保留优先项与固定全局探索位置，再执行一次 Top-K，得到共同 mask。（c）同一 S 指定深层激活的回写位置，随后 LN。ViT-B 在 block 5 后路由，取 2/5/8/11 层，均为 0-based；K50 的整数预算 K=512，占 1024 个空间 patch 的 50%，另保留 5 个特殊 token。缩略网格和输入为机制示意，格点数量不代表实际预算。
 
-**English suggestion:** Person-conditioned spatial routing. (a) A shared dense prefix processes the full RGB image. Selected spatial patches and their original positional encodings continue through one shared sparse suffix. At each deep feature tap, selected activations are scattered back to their original positions, while unselected positions retain route-layer activations. After normalization, four full-grid features are concatenated and projected for per-person heatmap decoding and VAT in/out prediction. (b) The router combines mid-layer scene features, pooled head appearance, box coordinates, and relative geometry to predict a spatial softmax support for each person. Pointwise maximum aggregation and within-budget head/escape priorities precede a single Top-K selection. (c) Intermediate fill restores the full spatial layout. For ViT-B, routing follows block 5 and feature taps are 2/5/8/11 (0-based). K50 retains 512 of 1024 spatial patches, plus five special tokens. The input and reduced grids are schematic.
+**English suggestion:** Person-conditioned spatial routing. (a) A shared dense prefix produces intermediate features. The router takes F5 and ground-truth head boxes and outputs a shared index set S for gathering and scattering. Selected patches retain their original positional encodings and continue through one shared sparse suffix. At deep feature taps, selected activations replace the corresponding raw route-layer activations before normalization. The four full-grid features are repeated per person before concatenation, projection, head-box embedding, and decoding. (b) A shared predictor combines scene features, pooled head appearance, box coordinates, and relative geometry for each person's spatial softmax support. Pointwise maximum aggregation is followed by within-budget head priorities from the boxes and fixed escape positions, then one Top-K selection yields the shared mask. (c) The same S determines replacement positions, followed by LN. For ViT-B, routing follows block 5 and taps are 2/5/8/11 (0-based). K50 uses integer K=512, 50% of 1024 spatial patches, plus five special tokens. The input and reduced grids are schematic; their cell counts do not represent the actual budget.
 
-**可移入正文的短注：** ViT-L 在 block 11 后路由，取层 5/11/17/23；全图前段每图只执行一次；多人查询增加逐人 support 与解码，后段空间预算保持 K。
+**ViT-L 图外短注：** ViT-L 在 block 11 后路由，取层 5/11/17/23；全图前段每图一次；support、projection 与解码随人物执行，后段空间预算保持 K。
 
 ## fig:union · 真实案例候选
 
@@ -41,7 +41,8 @@
 | Within K | `q(p)=u(p)+3H(p)+2E(p)` | `H` 为头区并集，`E` 为 escape mask |
 | Top-K once | `S=TopK_p q(p)`；K50=512 | 先选一次再排序索引；优先项包含在 K 内 |
 | Intermediate fill | `T_l(p)=deep_l(p)` 若 `p∈S`，否则 `T_r(p)`；`F_l=LN(T_l)` | `scatter_patch_tokens`，B 的 l=8/11 |
-| Raw concat + projection | `Proj([F_2;F_5;F_8;F_11])` | 通道拼接，四层均 32×32 |
+| Concat + projection | `Proj([F_2;F_5;F_8;F_11])` | 通道拼接，四层均 32×32 |
+| Repeat per person | 先将四层网格复制到人物维度 | `utils.repeat_tensors` 早于 concat／projection |
 | Per-person heatmaps / VAT: in/out | `M_hat_i / p_hat_i` | 与中文术语表输出符号对应 |
 
 图中后段“512”是每层保留的空间 patch 数，三个独立路径的“1536”是跨路径槽位之和；它们不表示完整模型延迟比。实验速度继续使用已完成实测表。

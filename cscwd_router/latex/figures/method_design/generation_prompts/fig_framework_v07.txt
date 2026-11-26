@@ -1,0 +1,7 @@
+Use-case: precise-object-edit. The supplied v06 scientific diagram is the edit target. Preserve the ENTIRE image exactly, except erase ONE redundant black vertical wire segment in panel (a).
+
+At x about 438 (image width 1536), between the dense prefix and Gather, there is a black vertical line connected upward to the raw-block-5 bypass. The part ABOVE the main token flow is correct: it goes up to the "Raw block-5 activations" bypass and across to Scatter + fill. Keep that upper part, and keep the horizontal dense-prefix -> Gather arrow at y about 250.
+
+DELETE ONLY the continuation of this black vertical line BELOW the horizontal token flow: the segment from approximately (438, 252) DOWN to (438, 413), where it touches the TOP LEFT of the purple Person-conditioned router box. Restore white background over just that unwanted wire segment. The router must receive normalized F5 through its LEFT input arrow and GT head boxes through its other LEFT arrow; it must not receive this stray raw-token wire from above.
+
+Do not erase the separate prefix feature-tap connector at x about 400 (which goes down and then right along the bottom labelled 2 / 5), the F5 input arrow, the gray special-token path crossing this area, or the violet Indices S paths. Preserve the correct raw-token bypass ABOVE y=250. All other modules, labels, arrows, grids, formulas, person colors, Draft badge, and all of panels (b) and (c) remain unchanged.

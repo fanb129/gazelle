@@ -835,3 +835,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：查看 v03 全图并放大 Router／回填面板，对照实际 support 预测、max-union、Top-K、gather／scatter 和逐人解码；保留三面板结构，明确下一版五项连线与符号修改。
 - 产出与结果：`latex/figures/method_design/REVIEW_V03.md` 及入口说明。确认三个人物 support 均已接入 max；需补头部外观→predictor、predictor→support 连线；回填示意统一 5×5 格点，区分 raw 激活与 LN 后特征，将预算改写为整数 K=512。另列总览突出 Router、显示共同选区及逐人 projection 起点的重画建议。
 - 下一步：据审阅生成 v04 或人工 PPT 重画，再核对连线与缩小可读性；当前图保持 Draft。本轮未修改图片、模型或实测数据。
+
+### 2026-11-26 · W15-R2：方法图审核意见落实与 v07
+
+- 任务号：W15-FIG-V2。
+- 完成内容：落实 `latex/figures/method_design/REVIEW_V03.md` 的五项直接修改及贡献布局建议；内置 imagegen 从 v03 编辑至 v07，补齐三路条件和三个 support 输出、GT 头框到 head priority 及坐标条件的来源线，统一 5×5 回填位置与三行 T_l／F_l 公式，整数预算写为 K=512。
+- 产出与结果：显式 Router 的 S 同时控制 Gather／scatter；max 后显示 Shared support u，Top-K 后显示 Shared mask S；四层组压缩为蓝色 2/5 与蓝绿混合 8/11，Repeat per person 位于 projection 前。当前 v07 为 Draft，新增审核落实表与新版栏宽检查页；PPT 规范、caption、计划、逐版提示词和 SHA 清单同步。原图 1536×1024 px，双栏约 178×119 mm，完成缩小及回填坐标复查。
+- 下一步：用户讨论 v07 后人工 PPT 重绘，正文 9–10 pt、辅助至少 7.5 pt；确认后登记 Approved 与最终导出路径。
