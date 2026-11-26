@@ -8,27 +8,29 @@
 
 | 语义 ID | 暂定标题 | 拟用显示号 | 正文位置 | 源文件与状态 |
 |---|---|---|---|---|
-| FIG_ROUTING_OVERVIEW | 人物条件化空间路由与共享稀疏执行框架 | 图 1 | 引言方法概述段；方法总览及共享执行小节 | 图会话输出根 `../figures/method_design/`，当前只有目录说明；本表下方提供绘制需求 |
+| FIG_ROUTING_OVERVIEW | 人物条件化空间路由与共享稀疏执行框架 | 图 1 | 引言方法概述段；方法总览、Router、共享执行及回填 | 当前草案 `../figures/method_design/ai_drafts/fig_framework_v07.png`；双栏约 178×119 mm；Draft；稳定 LaTeX ID 为 `fig:framework` |
 | FIG_QUERY_UNION | 查询人物变化、空间 support 与多人 max-union 的真实实例 | 图 2，或并入定性图的机制面板 | 方法多人流程；实验多人／定性分析 | `../figures/final_inframe3_seed0/vat_multi_00_mechanism.png` 及同名 SVG；案例与选择依据 `../../results/QUALITATIVE_FIGURES.md` |
 | FIG_QUALITATIVE | GazeFollow 与 VAT 的人物条件、实际保留区域及预测热图 | 图 3，或与 FIG_QUERY_UNION 合并为图 2 | 实验定性分析 | `../figures/final_inframe3_seed0/gazefollow_comparison.png`、`vat_comparison.png` 及对应 SVG；保留较低与较高误差案例 |
 
-### FIG_ROUTING_OVERVIEW：供方法图会话读取的明确需求
+### FIG_ROUTING_OVERVIEW：v07 图文对应
 
-图的主问题是“人物查询如何改变后续实际执行的位置”。主流程为：RGB → 共享全图编码前段 → 中层人物 support → max-union → 固定预算 Top-K → 一条共享稀疏编码后段 → 完整网格回填 → 多层拼接／投影 → 逐人热图／in-out。
+当前依据为用户指定的 v07，以及图会话的 `../figures/method_design/FIGURE_PLAN.md`、`FIGURE_CAPTIONS.md`。该图为 AI Draft，图内已标注 Draft；方法文字按其机制与实际实现对齐，人工重绘及最终图状态由图会话登记。
 
-绘制以下接口和数量关系：
+主流程为：RGB → 共享全图编码前段 → 中层人物 support → max-union → 固定预算 Top-K → 共享稀疏编码后段 → 原位回填并归一化 → 四层网格按人物复制 → 拼接／投影 → 头框嵌入及逐人解码。
 
-1. 输入为单张 RGB 和头框集合。support 同时接收共享中层场景网格、从该网格池化的头部外观、头框坐标及相对几何。用雪花表示 DINOv3 冻结；无需独立头部图像编码器。
-2. 各人物先分别得到空间 softmax 分布，再逐位置 max。max 后不重新归一化。头部和 escape 优先项位于同一预算内，之后只画一次 Top-K。
-3. 512×512 输入对应 32×32、1024 个空间 patch；K50 后段只画 512 个空间 patch。5 个特殊 token 单独标识，不计入 K；所选 patch 和原位置／RoPE 一起传递。
-4. 全图前段和稀疏后段均为每图一条路径。人物数 N 增加时，support 与逐人解码随查询增加，后段空间预算 K 固定。用小面板对比单人选择与多人共同选择，避免画成逐人 Top-K 后取集合并集。
-5. 深层选中激活放回原位置；未选位置从路由层激活连线回填，再归一化。四层特征来自同一次编码的不同深度，直接 concat 后投影；ViT-B 路由点 5、取层 2/5/8/11，ViT-L 路由点 11、取层 5/11/17/23，均为 0-based。
+| 图面板 | 拟对应方法小节 | 必须对应的机制和符号 |
+|---|---|---|
+| (a) Shared encoding and person-conditioned routing | 3.1 任务定义与总体框架；3.4 共享稀疏编码、网格恢复与逐人解码 | 归一化中层特征 F5 供 Router；原始 block-5 激活独立送入回填；S 同时用于 gather 与 scatter；四层网格先 repeat per person，再 concat／projection、头框嵌入与 decoder |
+| (b) Person-conditioned routing | 3.2 人物条件化空间支持分布；3.3 固定预算下的多人聚合与选择 | 三路条件 → 共享参数预测器 → 逐人空间 softmax → pointwise max → head／fixed escape 优先项 → 一次 Top-K → 共同 S |
+| (c) Scatter, then normalize | 3.4 的回填公式 | 选中位置用深层激活，其他位置用原始路由层激活；先恢复 T，再做 F=LN(T) |
 
-拟用图注：**人物条件化空间路由。** 共享全图编码前段提供场景特征和人物头部外观，路由器结合相对空间线索预测逐人 support。多个人物的分布经逐位置最大值聚合，在共同预算下选择进入共享深层编码的位置。深层激活与路由层回填特征恢复完整网格，再由沿用的多层解码配置输出逐人预测。
+图内 B 配置：0-based blocks 0–5 为全图前段、6–11 为稀疏后段，输出层 2/5/8/11；图外用一般路由点 r 写公式，并交代 L 配置为 r=11、输出层 5/11/17/23。
 
-图内标签建议：`Shared dense prefix`、`Person-conditioned support`、`Max-union`、`Fixed-budget Top-K`、`Shared sparse suffix`、`Intermediate fill`、`Raw concat + projection`、`Per-person decoder`。图内模块编号使用面板 a/b/c；最终显示“图 1”等由排版管理。
+数量约定：512×512 输入、32×32 网格、1024 个空间 patch；K50 的整数预算 K=512，另保留 5 个特殊 token。图 (b) 底部的独立 3×512 与共享 512 表示后段空间槽位；实际速度使用实验计时结果。逐人 support、projection 和 decoder 随查询执行，共享的是图像编码前段与固定空间预算的后段。
 
-本条为文字交接，未向其他会话发送消息。AI 草案、人工 PPT 和最终导出图分别由图会话登记，中文稿不把目录占位当作终图。
+符号约定：正文用索引集合 \(\mathcal S\) 对应图内 `Indices S`，用 \(m_{\mathcal S}(p)=\mathbf 1[p\in\mathcal S]\) 表示其网格 mask，对应图内 `Shared mask S`。\(T^{(r)}\) 为原始路由层激活，\(F^{(r)}=\mathrm{LN}(T^{(r)})\) 为送入 Router 的中层特征。
+
+拟用图注沿用图会话 v07 的三面板说明，方法章讨论后再同步最终文字；完整中英候选图注见 `../figures/method_design/FIGURE_CAPTIONS.md`。中文会话只维护本映射及正文，不修改图会话资产或发送跨会话消息。
 
 ## 表
 
@@ -68,4 +70,4 @@
 
 建议先合并素材表 2、3，将 batch 1/8 的完整前向时间、加速比和 GMACs 集中在一张效率表；K100 精度作为同表质量面板或短段落。正文保留主性能、条件消融、多人和 GOO 的主要结论。主表按输入与训练设置分组保留近期强方法；具体行数在实验章节讨论后确定。
 
-方法总图可将 max-union 画为子面板；真实机制图与 GF/VAT 定性图可合并为一张紧凑结果图，保留不同查询、实际保留区域与较高误差案例。该方案仅供讨论，当前未裁剪或改写原图，也未确定最终显示编号。
+当前 v07 方法总图已将 Router／max-union 和回填分别放入 (b)、(c) 子面板；真实机制图与 GF/VAT 定性图仍可合并为一张紧凑结果图，保留不同查询、实际保留区域与较高误差案例。结果图合并方案继续讨论，最终显示编号由排版确定。

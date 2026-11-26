@@ -1,13 +1,13 @@
 # 中文稿状态与人工确认记录
 
-更新：2026-11-26。引言 v3 已获阶段确认，作为后续稳定上下文；按用户确认的两个小节完成相关工作 v1，当前讨论相关工作，方法及后续章节尚未撰写。
+更新：2026-11-26。引言 v3 与相关工作 v1 已获阶段确认。当前根据用户指定的 fig_framework_v07.png 调整方法章方案及图文符号对应，方法正文尚未撰写。
 
 | 部分 | 状态 | 章节文件 | 人工确认记录 |
 |---|---|---|---|
 | 标题、摘要、关键词 | Draft（标题候选；摘要未写） | 标题见下方工作区；`sections/00_abstract.md` 后续建立 | 尚未收到人工确认 |
 | 引言 | Approved（阶段确认） | `sections/01_introduction.md` | 2026-11-26 用户表示“目前引言就先这样”，v3 作为后续稳定上下文 |
-| 相关工作 | Discussing | `sections/02_related_work.md` | 2026-11-26 用户确认两小节方案后完成 v1，正文待讨论 |
-| 方法 | Not started | `sections/03_method.md` | — |
+| 相关工作 | Approved（阶段确认） | `sections/02_related_work.md` | 2026-11-26 用户表示“没问题，接下来开始方法部分”，v1 作为稳定上下文 |
+| 方法 | Discussing（方案） | `sections/03_method.md` 尚未建立 | 五小节方案对齐 v07，等待结构讨论后撰写正文 |
 | 实验 | Not started | `sections/04_experiments.md` | — |
 | 结论 | Not started | `sections/05_conclusion.md` | — |
 | 整稿 | Draft（目前含引言、相关工作） | `manuscript_zh.md` | 按现有章节源拼接；全文尚未确认 |
@@ -85,6 +85,26 @@
 - 文档检查：全稿 14 个引用键全部解析，两个章节按序拼接，引言与阶段确认 v3 逐字一致；IEEEtran.bst 的 BibTeX 处理通过。
 - 下一步：讨论相关工作两节的篇幅和归纳措辞；人工确认正文后再推进方法章。相关工作为 Discussing，结构确认不代替正文确认。
 
+## 方法章方案工作区
+
+### 2026-11-26 · W17-METHOD-PLAN-V2：对齐 v07
+
+- 用户要求：方法章先拟方案，讨论后再写；随后指定 `latex/figures/method_design/ai_drafts/fig_framework_v07.png`，要求对应调整。
+- 已完成核对：目视读取 v07 全图，并读取图会话当前 `FIGURE_PLAN.md` 与 `FIGURE_CAPTIONS.md`。沿用五小节，图 (a) 对应总览与共享／逐人执行边界，图 (b) 对应支持分布及多人聚合，图 (c) 对应原始激活回填后再归一化。
+
+| 拟用小节 | 正文内容与公式安排 | v07 对应 |
+|---|---|---|
+| 3.1 任务定义与总体框架 | 输入图像与头框集合、逐人输出、r／P／K 等符号；以 ViT-B 展示执行流程，正文用一般 r 并说明 ViT-L 配置 | (a)：全图前段、Router 输出 S、共享后段、四层网格及人物输出 |
+| 3.2 人物条件化空间支持分布 | 从归一化 F(r) 池化头部外观；联合头框坐标及相对几何；共享参数预测器产生逐人空间 softmax | (b) 左侧：场景投影、头区池化、外观＋坐标、相对几何及人物分布 |
+| 3.3 固定预算下的多人聚合与选择 | u=maxᵢsᵢ；加入预算内 head／fixed escape 优先项；一次 Top-K 得到索引集合 S，mask 为同一集合的网格表示 | (b) 右侧：max、优先项、K=512 和共同 mask；单人物为 N=1 的特例 |
+| 3.4 共享稀疏编码、网格恢复与逐人解码 | S 控制带原位置 RoPE 的 gather 与 scatter；保留特殊 token；选中深层激活写回原始 T(r)，再 LN；四层网格先按人物复制，再 concat／projection、头框嵌入和 decoder | (a) gather／共享后段、raw 激活支路、橙色人物计算区；(c) Tℓ 与 Fℓ=LN(Tℓ) |
+| 3.5 训练目标与分阶段优化 | 覆盖监督与支持分布正则、热图／in-out 损失；说明 GF 分阶段与 VAT 迁移适配，以及软 support 监督与硬选择的关系；具体超参数放实验设置 | 图外训练说明，推理主图的模块与数据流保持一致 |
+
+- 对应修正：明确 F(r)=LN(T(r)) 与 raw T(r) 的用途；同一 S 同时用于收集和回写；图内 512 为整数空间预算，另外保留 5 个特殊 token；四层网格按人物复制后才投影，support／projection／decoder 仍随查询执行。
+- 数量与图例：图中为 ViT-B 的 r=5、取层 2/5/8/11；公式使用通用路由点 r，ViT-L 用 r=11、取层 5/11/17/23。图 (b) 的独立 3×512 与共享 512 描述空间槽位，效率结论仍按实验计时。
+- 文件同步：更新 `TABLE_FIGURE_MAP.md` 的 v07 路径、面板／章节映射与符号；更新 `TERMINOLOGY.md` 的原始／归一化激活和索引／mask 定义。引言、相关工作与整稿正文保持原文，`sections/03_method.md` 尚未创建。
+- 当前状态：方法章方案 Discussing；v07 依据图内及图会话标记为 Draft。下一步讨论这一图文结构，确认后撰写方法正文。
+
 ## 本轮引用核对
 
 正文使用 `[@citation_key]`，由 `references.bib` 管理。文献核对日期均为 2026-11-26。
@@ -114,5 +134,6 @@
 - 稿件标记：W14-INTRO-V1；对应正文及配套索引 commit：`9c8d26674497b532b234bacb2dcc28cd96b44f22`（`docs(cscwd): draft Chinese introduction and writing scaffold`）。当前状态 Discussing，提交本身不表示人工批准。
 - 历史修订标记：W14-INTRO-V2；对应正文及同步文档 commit：`df6747763fa012d1235b6765d25fb7a902014f79`（`docs(cscwd): revise introduction motivation and contributions`）。
 - 引言稳定版本：W14-INTRO-V3；对应正文及引用 commit：`9e89933f8fffa494b3d21da74f5ccbfe5a13ba63`（`docs(cscwd): cite depth and pose cues and add empirical contribution`）；已获阶段确认。
-- 当前相关工作版本：W16-RELATED-V1；正文和同步文档 commit：`8e92cc63543d19acc3b0d6cb56c1542f64f9e1dc`（`docs(cscwd): draft related work on gaze estimation and sparse computation`）；状态 Discussing。
+- 相关工作稳定版本：W16-RELATED-V1；正文和同步文档 commit：`8e92cc63543d19acc3b0d6cb56c1542f64f9e1dc`（`docs(cscwd): draft related work on gaze estimation and sparse computation`）；已获阶段确认。
+- 当前方法方案：W17-METHOD-PLAN-V2，对齐用户指定 v07，方案及符号映射提交后记录对应 commit。
 - 本轮保留开工时已有目录迁移和其他文件修改；共享进展只追加本轮内容。`CORE_DRAFT_ZH.md` 与旧 `gazelle/` 源码均保持开工状态。
