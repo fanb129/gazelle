@@ -189,3 +189,9 @@
 - 完成内容：按 `REVIEW_V03.md` 修正人物外观与三个 support 输出连线、优先项来源、整数 K、统一 5×5 回填及 raw／LN 公式；总览突出显式 Router 和同一 S，加入共同分数／mask，标出 Repeat per person 先于 concat／projection。
 - 产出与结果：实际编辑 v04–v07，当前 `method_design/ai_drafts/fig_framework_v07.png` 为 Draft；保留历版图和实际提示词，新增 `REVIEW_RESPONSE.md`，同步 PPT 规范、中英 caption、图计划、版本记录及资产清单。回填坐标逐格一致；完成 178 mm／86 mm 缩小复查，采用双栏约 178×119 mm。
 - 下一步：围绕 v07 讨论布局与标签，人工 PPT 按 9–10 pt 正文重排，确认后登记终图。
+
+### 2026-11-26 · W17：方法章方案对齐 v07
+
+- 完成内容：读取用户指定 v07 全图及图会话最新规划／图注，调整五小节方法方案与面板对应；区分归一化 F5 和原始路由激活，明确 S 同时控制 gather／scatter，以及四层网格按人物复制后投影的执行顺序。
+- 产出与结果：中文 `STATUS.md`、`TABLE_FIGURE_MAP.md`、`TERMINOLOGY.md` 与入口说明已同步，方案 commit `00222ea`。引言和相关工作正文保持原文，相关工作获用户阶段确认；方法正文尚未创建，方案 Discussing，v07 按图会话标为 Draft。
+- 下一步：讨论对齐 v07 的方法结构，确认后撰写正文；本轮未改图片或运行实验。

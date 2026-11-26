@@ -842,3 +842,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：落实 `latex/figures/method_design/REVIEW_V03.md` 的五项直接修改及贡献布局建议；内置 imagegen 从 v03 编辑至 v07，补齐三路条件和三个 support 输出、GT 头框到 head priority 及坐标条件的来源线，统一 5×5 回填位置与三行 T_l／F_l 公式，整数预算写为 K=512。
 - 产出与结果：显式 Router 的 S 同时控制 Gather／scatter；max 后显示 Shared support u，Top-K 后显示 Shared mask S；四层组压缩为蓝色 2/5 与蓝绿混合 8/11，Repeat per person 位于 projection 前。当前 v07 为 Draft，新增审核落实表与新版栏宽检查页；PPT 规范、caption、计划、逐版提示词和 SHA 清单同步。原图 1536×1024 px，双栏约 178×119 mm，完成缩小及回填坐标复查。
 - 下一步：用户讨论 v07 后人工 PPT 重绘，正文 9–10 pt、辅助至少 7.5 pt；确认后登记 Approved 与最终导出路径。
+
+### 2026-11-26 · W17：方法图与中文方法方案同步
+
+- 任务号：W17-METHOD-PLAN-V2。
+- 完成内容：按用户指定的 `latex/figures/method_design/ai_drafts/fig_framework_v07.png` 对齐方法章五小节方案；图 (a) 对应总体与执行流程，(b) 对应人物 support／max／固定预算选择，(c) 对应 raw 激活回填后再 LN。明确 per-person repeat 先于 concat／projection，S 的索引与 mask 为同一选择的两种表示。
+- 产出与结果：`latex/chinese/` 的 STATUS、术语、图表映射及 README，方案 commit `00222ead5d0d336b3848820f829781bac1035e7a`；v07 路径核对通过，引言、相关工作及整稿正文逐字保持原文，`sections/03_method.md` 尚未建立。相关工作已阶段确认，方法方案 Discussing。
+- 下一步：方法结构讨论通过后，再按 v07 的图文接口撰写正式方法正文；图资产与图会话文件由原会话维护。
