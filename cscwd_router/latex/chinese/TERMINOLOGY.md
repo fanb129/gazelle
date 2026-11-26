@@ -19,6 +19,8 @@
 | 人物外观与相对空间线索 | appearance and relative spatial cues | 概括头部池化外观、头框坐标及相对几何 |
 | 注视支持分布 | gaze support / support distribution | 对每个人物在空间网格上执行 softmax 得到的分布；用于路由，与最终热图区分 |
 | 路由器 | Router | 从已完成的中层激活计算人物 support 和每图选择索引 |
+| 动态视觉计算 | dynamic visual computation | 根据输入内容或任务条件调整实际执行的计算 |
+| Token 稀疏化 | token sparsification | 减少后续参与计算的 token；与仅调整特征权重区分 |
 | 推理计算量 | inference computation / compute cost | 描述实际执行的运算；路由减少参与深层计算的 token，不改变冻结骨干的参数总量 |
 | 编码前段 | dense prefix | 路由点之前的全图编码；每张图执行一次 |
 | 稀疏编码后段 | sparse suffix | 路由点之后只更新选中 patch 及保留特殊 token 的深层 blocks |

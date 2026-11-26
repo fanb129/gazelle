@@ -1,16 +1,16 @@
 # 中文稿状态与人工确认记录
 
-更新：2026-11-26。引言 v3 已补充深度／姿态引用及第三条实证贡献，并同步整稿和写作配套索引。当前继续讨论引言，其余章节尚未撰写。
+更新：2026-11-26。引言 v3 已获阶段确认，作为后续稳定上下文；按用户确认的两个小节完成相关工作 v1，当前讨论相关工作，方法及后续章节尚未撰写。
 
 | 部分 | 状态 | 章节文件 | 人工确认记录 |
 |---|---|---|---|
 | 标题、摘要、关键词 | Draft（标题候选；摘要未写） | 标题见下方工作区；`sections/00_abstract.md` 后续建立 | 尚未收到人工确认 |
-| 引言 | Discussing | `sections/01_introduction.md` | 2026-11-26 v3，已补引用和第三条贡献，继续讨论 |
-| 相关工作 | Not started | `sections/02_related_work.md` | — |
+| 引言 | Approved（阶段确认） | `sections/01_introduction.md` | 2026-11-26 用户表示“目前引言就先这样”，v3 作为后续稳定上下文 |
+| 相关工作 | Discussing | `sections/02_related_work.md` | 2026-11-26 用户确认两小节方案后完成 v1，正文待讨论 |
 | 方法 | Not started | `sections/03_method.md` | — |
 | 实验 | Not started | `sections/04_experiments.md` | — |
 | 结论 | Not started | `sections/05_conclusion.md` | — |
-| 整稿 | Draft（目前含引言） | `manuscript_zh.md` | 按现有章节源拼接；全文尚未确认 |
+| 整稿 | Draft（目前含引言、相关工作） | `manuscript_zh.md` | 按现有章节源拼接；全文尚未确认 |
 
 只有用户明确确认才更新为Approved；Git提交与素材稿存在均不代表人工确认。中文会话在下方记录提纲、贡献句讨论及每次修改，最终整稿确认时记录对应版本供英文接力。
 
@@ -73,6 +73,18 @@
 - 文档检查：9 个引用键全部解析，三条贡献与工作区一致，整稿与章节源同步；IEEEtran.bst 的 BibTeX 处理通过。
 - 同步与状态：章节源、整稿、贡献工作区和引用核对表同步更新；引言继续 Discussing，其他章节尚未展开。
 
+## 相关工作讨论记录
+
+### 2026-11-26 · W16-RELATED-V1：按确认结构撰写
+
+- 用户确认：引言暂按 v3 稳定；同意相关工作采用“注视目标估计”“动态视觉计算与 Token 稀疏化”两个小节，不单列多人小节，并明确开始撰写。
+- 完成内容：第一节用多分支／辅助线索简要起笔，围绕人物信息注入与表示利用介绍 Sharingan、ViTGaze 和 GazeLLE，再以 Mi、TextGaze、OmniGF 概括对象及语言语义扩展。第二节连接 DynamicViT、Dynamic Spatial Sparsification 和近期 SparseVLM，随后界定本文的人物查询、编码器内部选择、多人共同预算与完整网格接口。
+- 文献结果：新增 5 条引用（Sharingan、ViTGaze、TextGaze、OmniGF、SparseVLM），全稿共 14 条。Sharingan、TextGaze、SparseVLM 使用正式会议条目，ViTGaze 使用期刊 DOI／卷／文章号。OmniGF 按核对的 arXiv v2 引用，作者记录标注 NeurIPS 2026 Spotlight，不补填正式论文集卷页。
+- 近期工作选择：SparseVLM 的文本相关 token 选择说明条件化稀疏计算已有相关研究，正文将本文区别限定为人物查询驱动的冻结视觉编码器内部路由、固定预算共享执行和完整网格解码。图像分类、稠密预测和视觉语言推理中的动态计算分别按其原任务描述，未作跨任务速度排序。
+- 写作结果：正文为两个小节、三段，采用技术路线归纳和章节收尾定位，不展开旧稿内部讨论或再次罗列实验项目。引言正文保持阶段确认版本，整稿同步拼接两章。
+- 文档检查：全稿 14 个引用键全部解析，两个章节按序拼接，引言与阶段确认 v3 逐字一致；IEEEtran.bst 的 BibTeX 处理通过。
+- 下一步：讨论相关工作两节的篇幅和归纳措辞；人工确认正文后再推进方法章。相关工作为 Discussing，结构确认不代替正文确认。
+
 ## 本轮引用核对
 
 正文使用 `[@citation_key]`，由 `references.bib` 管理。文献核对日期均为 2026-11-26。
@@ -88,13 +100,19 @@
 | rao2021dynamicvit | [NeurIPS 2021 正式页面](https://proceedings.neurips.cc/paper_files/paper/2021/hash/747d3443e319a22747fbb873e8b2f9f2-Abstract.html) 及其 BibTeX：6 位作者、卷 34、13937–13949 |
 | rao2023spatial | [作者公开原文](https://arxiv.org/abs/2207.01580v2) 说明非对称计算与完整网格；[IEEE 正式信息](https://ieeexplore.ieee.org/abstract/document/10091227) 及出版方 Crossref 元数据核对 TPAMI 45(9)、10883–10897、2023、DOI |
 | simeoni2025dinov3 | [原始技术报告元数据](https://arxiv.org/abs/2508.10104v1)：题名、26 位作者及 2025 年；按技术报告引用 |
+| tafasca2024sharingan | [CVF 正式页面／BibTeX](https://openaccess.thecvf.com/content/CVPR2024/html/Tafasca_Sharingan_A_Transformer_Architecture_for_Multi-Person_Gaze_Following_CVPR_2024_paper.html)：受控人物 token 与图像 token 联合处理，3 位作者、CVPR 2024、2008–2017 |
+| song2024vitgaze | [出版方全文与元数据](https://doi.org/10.1007/s44267-024-00064-9) §3.2–3.3：多层／多头自注意力交互表示和空间引导；6 位作者、Visual Intelligence 2、文章 31、2024、DOI |
+| she2026textgaze | [IJCAI 正式论文条目／BibTeX](https://www.ijcai.org/proceedings/2026/177)：冻结视觉编码器、视觉语言模型生成文本线索及融合；7 位作者、IJCAI 2026、1586–1594、DOI 10.24963/ijcai.2026/177 |
+| miao2026omnigf | [作者公开 v2 全文](https://arxiv.org/html/2605.26399v2) 摘要／§3：结构化语言与连续空间解码分支，定位／语义／社交推理；[arXiv 记录](https://arxiv.org/abs/2605.26399v2) 核对 5 位作者及 NeurIPS 2026 Spotlight 声明，引用固定 v2 |
+| zhang2025sparsevlm | [PMLR 正式会议条目及 BibTeX](https://proceedings.mlr.press/v267/zhang25s.html)：文本相关性引导视觉 token 的逐层稀疏化；11 位作者、ICML 2025、PMLR 267、74840–74857 |
 
-其余近期方法在相关工作与实验章节撰写时逐条加入。中文引言没有把文献精度差异转为未实测的速度结论。
+后续实验章节按实际引用继续补充条目。引言及相关工作均按各方法的输入与执行方式陈述，不把文献精度差异转为未实测的速度结论。
 
 ## Git 版本与接力
 
 - 开工基线：分支 `codex/coverage-aware-router`，HEAD `e9070baf591598e236537a1bf72aba2e70970132`。
 - 稿件标记：W14-INTRO-V1；对应正文及配套索引 commit：`9c8d26674497b532b234bacb2dcc28cd96b44f22`（`docs(cscwd): draft Chinese introduction and writing scaffold`）。当前状态 Discussing，提交本身不表示人工批准。
 - 历史修订标记：W14-INTRO-V2；对应正文及同步文档 commit：`df6747763fa012d1235b6765d25fb7a902014f79`（`docs(cscwd): revise introduction motivation and contributions`）。
-- 当前修订标记：W14-INTRO-V3；对应正文及引用 commit：`9e89933f8fffa494b3d21da74f5ccbfe5a13ba63`（`docs(cscwd): cite depth and pose cues and add empirical contribution`）；引言继续 Discussing。
+- 引言稳定版本：W14-INTRO-V3；对应正文及引用 commit：`9e89933f8fffa494b3d21da74f5ccbfe5a13ba63`（`docs(cscwd): cite depth and pose cues and add empirical contribution`）；已获阶段确认。
+- 当前相关工作版本：W16-RELATED-V1；正文和同步索引提交后记录对应 commit；状态 Discussing。
 - 本轮保留开工时已有目录迁移和其他文件修改；共享进展只追加本轮内容。`CORE_DRAFT_ZH.md` 与旧 `gazelle/` 源码均保持开工状态。
