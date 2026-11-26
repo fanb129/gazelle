@@ -1,6 +1,6 @@
 # 术语、符号与方法工作名
 
-更新：2026-11-26。本表统一中文稿的术语与符号，随逐章讨论更新；方法符号已对齐 v07 图例。
+更新：2026-11-26。本表统一中文稿的术语与符号，随逐章讨论更新；方法符号已对齐 v07 图例，实验预算和指标按原始结果区分。
 
 ## 标题与方法名
 
@@ -36,6 +36,11 @@
 | 画内／画外预测 | in/out-of-frame prediction | 预测人物注视目标是否在图像内，VAT 另报 AP |
 | 完整模型前向 | complete model forward | 计时包括编码器、路由、收集／回填与解码；读取、预处理和 H2D 在外 |
 | 常规乘加计算量 | conventional MACs | Conv/Linear/attention 矩阵乘法；1 MAC = 2 FLOPs；算子范围写在实验设置 |
+| 平均标注位置距离 | Avg L2 | GF 中预测点到多位标注者坐标均值的距离，再按查询平均；不是各点距离的平均 |
+| 最近标注点距离 | Min L2 | GF 中预测点到各标注点距离的最小值，再按查询平均 |
+| 画内判别平均精度 | in/out AP | 在 VAT 的全部查询上评价画内概率排序；与只在画内查询上算的 AUC／L2 分开 |
+| 后段空间槽位 | suffix patch slots | 逐人 K50 总计 512N，共享 K50 固定 512；不含特殊 token，不直接代表端到端时间或总 FLOPs |
+| 单查询批量推理 | one-query-per-image batched inference | 效率表 B8 为 8 张图、每图 1 个人物；与同一帧的 3 人查询不同 |
 | 零样本跨数据集评测 | cross-dataset zero-shot evaluation | 固定 GF 权重直接测试 GOO-Real，不进行目标域训练或选模 |
 
 ## 方法章节符号
@@ -69,6 +74,8 @@
 ## 实现定位
 
 ViT-B 共 12 blocks，0-based 输出层为 2/5/8/11，在 block 5 后路由；ViT-L 共 24 blocks，输出层为 5/11/17/23，在 block 11 后路由。两种规模在 K50 下均为 512 个空间 patch 加 5 个特殊 token，后段序列总长为 517；K100 总长为 1029。
+
+预算标签 K25／K50／K75／K100 表示空间保留率 25%／50%／75%／100%，不是空间 token 的个数。GF 的支持学习设为 K25，解码适配依次 K100→K75→K50 并保持 K50；测试统一 K50。VAT 全阶段为 K50。质量与效率对照中的 K100 是同一 K50 选中权重的全 token 执行控制。
 
 源码对应 `gazelle/routing/{router,backbone,model,losses}.py`、`gazelle/model.py`、`cscwd_router/code/stag/{conditional,dinov3_engine,dinov3_transfer}.py`。方法章 8 组公式与对应实现的关系登记在 `TABLE_FIGURE_MAP.md`。
 

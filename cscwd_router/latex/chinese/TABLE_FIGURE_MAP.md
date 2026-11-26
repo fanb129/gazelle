@@ -9,8 +9,8 @@
 | 语义 ID | 暂定标题 | 拟用显示号 | 正文位置 | 源文件与状态 |
 |---|---|---|---|---|
 | FIG_ROUTING_OVERVIEW | 人物条件化空间路由与共享稀疏执行框架 | 图 1 | 引言方法概述段；方法总览、Router、共享执行及回填 | 当前草案 `../figures/method_design/ai_drafts/fig_framework_v07.png`；双栏约 178×119 mm；Draft；稳定 LaTeX ID 为 `fig:framework` |
-| FIG_QUERY_UNION | 查询人物变化、空间 support 与多人 max-union 的真实实例 | 图 2，或并入定性图的机制面板 | 方法多人流程；实验多人／定性分析 | `../figures/final_inframe3_seed0/vat_multi_00_mechanism.png` 及同名 SVG；案例与选择依据 `../../results/QUALITATIVE_FIGURES.md` |
-| FIG_QUALITATIVE | GazeFollow 与 VAT 的人物条件、实际保留区域及预测热图 | 图 3，或与 FIG_QUERY_UNION 合并为图 2 | 实验定性分析 | `../figures/final_inframe3_seed0/gazefollow_comparison.png`、`vat_comparison.png` 及对应 SVG；保留较低与较高误差案例 |
+| FIG_QUERY_UNION | 查询人物变化、空间 support 与多人 max-union 的真实实例 | 图 2 | 实验 §4.5：多人共同预算与定性分析，正文已有中文图注 | `../figures/final_inframe3_seed0/vat_multi_00_mechanism.png` 及同名 SVG；真实 VAT-B 前向；中文图注 Discussing，图资产保持原状态 |
+| FIG_QUALITATIVE | GazeFollow 与 VAT 的人物条件、实际保留区域及预测热图 | 备选，当前不另编号 | 主文当前只用 FIG_QUERY_UNION | `../figures/final_inframe3_seed0/gazefollow_comparison.png`、`vat_comparison.png` 及对应 SVG；作为已有补充素材保留 |
 
 ### FIG_ROUTING_OVERVIEW：v07 图文对应
 
@@ -53,12 +53,12 @@
 
 | 语义 ID | 暂定标题／核心内容 | 六页排版候选 | 正文位置 | 原始证据入口 |
 |---|---|---|---|---|
-| TAB_MAIN | GazeFollow 与 VAT 的主性能比较 | 表 1 | 实验主结果 | `../CORE_DRAFT_ZH.md` 素材表 1；`../../results/SOTA_LANDSCAPE_20261124.md`；本文精度见下表 |
-| TAB_EFFICIENCY | 同权重 K100/K50 的完整前向效率与计算量 | 表 2，合并素材表 2、3 | 实验效率 | 四份效率原始 JSON ＋ `../../results/cpu_macs_seed0/summary.json`，具体路径见下表 |
-| TAB_BUDGET_QUALITY | 同权重 K100/K50 的定位质量 | 表 2 的质量面板或紧邻正文 | 实验质量与成本权衡 | `../../results/final_k100_seed0/{gazefollow,vat}/{vitb,vitl}/summary.json`，共四个文件 |
-| TAB_CONDITION_ABLATION | 固定 K50 下人物条件打分的组件消融 | 表 3 | 实验消融 | `../../results/final_ablation_seed0/summary.json`、`../../results/W7D_ABLATION_REVIEW.md`；正文仅取三个已完成条件 |
-| TAB_MULTI_QUERY | 真实同帧多人查询的质量与自身策略计时 | 表 4 | 实验多人查询 | `../../results/final_multi_seed0/summary.json` ＋ `../../results/self_multi_timing_seed0/summary.json`；解释见 `../../results/W10_MULTI_EFFICIENCY_REVIEW.md` |
-| TAB_GOO_ZERO_SHOT | GOO-Real 无目标域微调的跨数据集评测 | 表 5 | 实验泛化 | `../../results/gooreal_zero_shot_seed0/summary.json` 及四个模型子目录的 `summary.json`；协议 `../../GOOREAL_PROTOCOL.md` |
+| TAB_MAIN | 无需辅助模态预处理的代表性方法比较 | 表 1，6 行 | §4.2 | Sharingan／GazeLLE 正式论文、ViTGaze 官方表；本文精度见下表；范围见后文 |
+| TAB_EFFICIENCY | 同权重 K100/K50 的定位质量、完整前向时间与计算量 | 表 2，8 行 | §4.3 | 四份效率 JSON、`../../results/cpu_macs_seed0/summary.json`，以及四份 K100 精度 JSON |
+| TAB_BUDGET_QUALITY | 同权重 K100/K50 的定位质量 | 已并入表 2，不单独编号 | §4.3 | `../../results/final_k100_seed0/{gazefollow,vat}/{vitb,vitl}/summary.json`，共四个文件 |
+| TAB_CONDITION_ABLATION | 固定 K50 下人物条件打分的组件消融 | 表 3，3 行 | §4.4 | `../../results/final_ablation_seed0/summary.json`、`../../results/W7D_ABLATION_REVIEW.md`；仅取三个已完成条件，保留 AUC／距离／AP／覆盖率 |
+| TAB_MULTI_QUERY | 同帧多人独立与共享 K50 的定位及空间预算 | 表 4，6 行 | §4.5 | `../../results/final_multi_seed0/summary.json` 的 independent／union；不列计时 |
+| TAB_GOO_ZERO_SHOT | GOO-Real 无目标域微调的跨数据集评测 | 证据池保留，当前不入主文 | — | `../../results/gooreal_zero_shot_seed0/summary.json`；协议 `../../GOOREAL_PROTOCOL.md` |
 
 ### 主模型与效率的原始 JSON
 
@@ -71,20 +71,31 @@
 
 主结果也保存在各效率汇总的 `source_metrics` 以及 K100 精度汇总的 `K50_saved` 中。GF-L 使用实际 support 3＋decoder 4 轮的收口记录，训练协议在实验章节展开。
 
+### 实验 v1 的来源与具体口径
+
+- **主表范围**：本轮讨论后采用 RGB＋真实头框、无需辅助模态预处理的代表性方法子集。Sharingan、ViTGaze 与 GazeLLE B/L 的公开值保持原口径；不宣称穷尽同输入工作或全面 SOTA。Mi、TextGaze、OmniGF 等继续在相关工作引用，当前不纳入量化主表；PaGE 的联合数据、全模型微调及蒸馏设置也不进入本表。素材和全量文献调查原样保留。
+- **文献数值**：GazeLLE 正式主文 `../reading_gazelle/gazelle_cvpr2025_main.pdf` Table 3，Sharingan 正式论文及该表对应行；[ViTGaze 官方结果表](https://github.com/hustvl/ViTGaze)。本文行由四个选中模型全量 FP32 结果给出，主表取三位小数；无跨 checkpoint 拼接。
+- **训练日程**：GF B/L 的 `manifest.json` recipe 与 `cscwd_router/code/stag/dinov3_run.py::stage_keep` 对照。支持学习预算为 K25、3 轮；解码适配为 K100→K75→K50，之后保持 K50，实际 B 5／L 4 轮。测试始终 K50。VAT 两个迁移 manifest 对应全部 K50、8 轮、首轮固定 Router。已有任务 decoder 初始化的具体工件路径与 SHA 保存在各 manifest。
+- **选模**：GF 使用完整 4,782 查询 test 的 Min L2，B/L 选解码第 5/2 轮；VAT 每 6 帧 test 的 L2 选模，两者选第 1 轮，最终在完整 31,978 查询上评价（20,655 画内）。精度为 seed0 单次 FP32；不平均多 seed，也不换用其他轮次的 AP。计划中的 VAT AP 专项尚未产生新训练结果，不进入本稿。
+- **效率统计**：四份效率汇总的 `efficiency[batch].variants[k100/k50].latency_ms_geomean`，以两种执行顺序的延迟中位数取几何平均；相应比值在 `k50_speedup_vs_k100`。50 次预热、每轮 200 次延迟计时、5 轮；每图 1 查询。GF-B、GF-L、VAT-L 在 GPU0，VAT-B 在 GPU1，均为 RTX 3090，各配置内同卡对照。表中毫秒为整个 batch，非逐图摊分时间。MACs 为完整单图单查询路径中 Conv／Linear／QK／AV 运算量，1 MAC=2 FLOPs；实际计时另包含非矩阵算子与搬运。
+- **条件消融**：按 `conditional.py` 的输入开关，scene-only 屏蔽头部外观、四维绝对头框及六维相对几何；scene+geometry 保留绝对框和相对几何；完整配置再加入外观。head／escape 优先规则一致。只使用 completed 的三个条件。覆盖率取 `routing_gt_point_coverage`，表中转换为百分比。
+- **多人质量**：`final_multi_seed0/summary.json::quality[N][independent/union]`。固定共同 5,182 帧、seed0 嵌套人物次序，N=1/2/3 对应 5,182/10,364/15,546 查询与 3,306/6,643/9,952 画内查询。空间槽位为独立 512N／共享 512；不能直接换算成端到端加速。多人计时与官方对照仍留原报告，本轮主文只说明预算共享与定位。
+- **真实图来源**：`../../results/final_visualizations_inframe3_seed0/manifest.json` 记录 VAT-B 选中 checkpoint、GT、原始 RGB 和数组；`../../results/QUALITATIVE_FIGURES.md` 记录选择规则。多人机制图要求三名 GT 均画内，从 seed0 固定的 16 个候选按 support JS 差异选例，作为机制示例；量化表仍包含画外查询。图片中的三组共享预测及真实 p(in) 保留，不重绘或更换预测内容。
+
 ### 结果表述的证据池
 
-引言 v2 已删除逐项数字，将结果段压缩为定位竞争力、相对自身全 token 路径的计算量与批量推理收益，以及人物条件和多人共享机制的优势。下列具体数值保留为实验章节的证据入口；单查询 batch 8 的收益、batch 1 的有限收益和多人计时分别展开。
+引言 v2 已删除逐项数字，将结果段压缩为定位竞争力、相对自身全 token 路径的计算量与批量推理收益，以及人物条件和多人共享机制的优势。下列具体数值作为实验正文证据；单查询 batch 8 的收益与 batch 1 的有限收益在同表展开，多人正文只讨论预算共享及定位。
 
 | 结果证据 | 来源与具体口径 |
 |---|---|
 | K50 后半段保留 512/1024 个空间 patch | 四份效率 JSON 对应单元的逐 block trace；共享交接和 `gazelle/routing/backbone.py` |
 | 四组常规 MACs 降低 25.7%–26.2% | `../../results/cpu_macs_seed0/summary.json`：单图单查询，Conv/Linear/attention 矩阵乘法；不含 norm、RoPE、softmax、Top-K 和搬运 |
 | batch 8 加速 1.25–1.31 倍，batch 1 收益较小 | 四份效率 JSON 的 `efficiency["8"/"1"].k50_speedup_vs_k100`；RTX 3090，FP16，每图单查询，完整前向 |
-| GF Avg L2 增加约 0.001，VAT L2 略低 | 四份 K100 精度 JSON 的 `K50_saved` 与 `K100`；相同选中权重，FP32；GF 差值 B/L 为 +0.001066/+0.000966 |
+| GF Avg L2 增加约 0.001，VAT L2 略低 | 四份 K100 精度 JSON 的 `K50_saved` 与 `K100`；相同选中权重，FP32；GF 差值 B/L 为 +0.001066/+0.000966；VAT AP 的变化在同表保留 |
 | 人物条件提高 GT 点覆盖，最终定位接近 | 条件消融 full 相对 scene-only 的 GF/VAT 覆盖增加 4.30/1.38 个百分点；AUC/AP 并非一致提高 |
 
-### 六页组织的讨论方案
+### 当前六页组织
 
-建议先合并素材表 2、3，将 batch 1/8 的完整前向时间、加速比和 GMACs 集中在一张效率表；K100 精度作为同表质量面板或短段落。正文保留主性能、条件消融、多人和 GOO 的主要结论。主表按输入与训练设置分组保留近期强方法；具体行数在实验章节讨论后确定。
+用户确认开始实验写作后采用五小节、四张表：设置；代表性方法比较；同权重质量与效率；条件消融；多人共同预算与定性。表 2 合并素材表 2、3 及同权重质量，表 4 仅报告独立／共享 K50 的预算与质量。GOO 与多人计时保留原始证据，不单列主文小节；此安排更新此前未确认的范围建议。
 
-当前 v07 方法总图已将 Router／max-union 和回填分别放入 (b)、(c) 子面板；真实机制图与 GF/VAT 定性图仍可合并为一张紧凑结果图，保留不同查询、实际保留区域与较高误差案例。结果图合并方案继续讨论，最终显示编号由排版确定。
+当前 v07 方法总图已将 Router／max-union 和回填分别放入 (b)、(c) 子面板；实验使用已有真实三人机制图为图 2 候选，GF/VAT 单人对比暂作备选。中文正文及图注 Discussing，最终显示编号和栏宽由英文排版确定。

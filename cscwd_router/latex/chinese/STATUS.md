@@ -1,16 +1,16 @@
 # 中文稿状态与人工确认记录
 
-更新：2026-11-26。引言 v3 与相关工作 v1 已获阶段确认；用户确认对齐 v07 的方法方案后，方法 v1 已按五小节写成并同步整稿，当前讨论方法正文。
+更新：2026-11-26。引言 v3、相关工作 v1 和方法 v1 已获阶段确认；实验 v1 按五小节写成，包含四张结果表及真实多人图引用，当前讨论实验正文。
 
 | 部分 | 状态 | 章节文件 | 人工确认记录 |
 |---|---|---|---|
 | 标题、摘要、关键词 | Draft（标题候选；摘要未写） | 标题见下方工作区；`sections/00_abstract.md` 后续建立 | 尚未收到人工确认 |
 | 引言 | Approved（阶段确认） | `sections/01_introduction.md` | 2026-11-26 用户表示“目前引言就先这样”，v3 作为后续稳定上下文 |
 | 相关工作 | Approved（阶段确认） | `sections/02_related_work.md` | 2026-11-26 用户表示“没问题，接下来开始方法部分”，v1 作为稳定上下文 |
-| 方法 | Discussing | `sections/03_method.md` | 2026-11-26 用户确认 v07 对应方案并要求开始写作；正文 v1 待讨论 |
-| 实验 | Not started | `sections/04_experiments.md` | — |
+| 方法 | Approved（阶段确认） | `sections/03_method.md` | 2026-11-26 用户表示“确认，现在开始下一节”，v1 作为稳定上下文 |
+| 实验 | Discussing | `sections/04_experiments.md` | 2026-11-26 讨论实验范围和真实定性图后，用户表示“那现在开始写吧”；正文 v1 待讨论 |
 | 结论 | Not started | `sections/05_conclusion.md` | — |
-| 整稿 | Draft（目前含引言、相关工作、方法） | `manuscript_zh.md` | 按现有章节源拼接；全文尚未确认 |
+| 整稿 | Draft（目前含第 1–4 章） | `manuscript_zh.md` | 按现有章节源拼接；全文尚未确认 |
 
 只有用户明确确认才更新为Approved；Git提交与素材稿存在均不代表人工确认。中文会话在下方记录提纲、贡献句讨论及每次修改，最终整稿确认时记录对应版本供英文接力。
 
@@ -32,7 +32,7 @@
 | 1 引言 | 应用需求 → 多分支与冻结编码器路线 → 全 token 推理成本 → 一般空间路由 → 人物条件化路由 → 优势与贡献 | 约 0.85 页 |
 | 2 相关工作 | 注视目标估计与冻结基础模型；动态 token／空间计算分配 | 约 0.40 页 |
 | 3 人物条件化空间路由 | 任务和符号；中层 support；多人 max-union 与固定预算；稀疏后段与回填／解码；训练监督 | 约 1.35 页，包含方法总图 |
-| 4 实验 | 数据与训练／选模；主结果；同权重质量与效率；条件消融；真实多人；GOO 零样本与定性分析 | 约 2.25 页，合并相近表格 |
+| 4 实验 | 数据与训练／选模；代表性方法比较；同权重质量与效率；条件消融；多人共同预算与真实定性 | 约 2.25 页，四张表与一张真实机制图；GOO 留证据池 |
 | 5 结论 | 条件化计算分配及实测权衡 | 约 0.15 页 |
 | 参考文献 | 已核对的一手论文 | 约 0.65 页；以上组织目标合计 6 页 |
 
@@ -117,6 +117,20 @@
 - 文档检查：8 组公式通过 LaTeX 语法编译；5 个小节、公式编号／引用及全稿 14 个 citation keys 核对通过，三章拼接同步，引言与相关工作逐字保持原文。图与实现入口路径存在。
 - 写作状态：方法正文为 Discussing；已确认引言、相关工作保持原文，摘要、实验与结论尚未展开。下一步逐段讨论方法，确认后推进实验设置与结果组织。
 
+## 实验正文讨论记录
+
+### 2026-11-26 · W18-EXPERIMENTS-V1：按贡献主线组织实验
+
+- 用户确认与范围：方法 v1 阶段确认后，先讨论实验框架；用户要求突出数据能够支撑的优势，主表不加入性能明显更高的论文。随后讨论定性图来源，展示现有真实 GF 对比与三人机制图，用户明确要求开始写作。本轮采用五节、四表和一张真实多人图的组织，正文 v1 为 Discussing。
+- 具体内容：§4.1 数据／指标、训练预算与测试集选模；§4.2 Sharingan、ViTGaze、GazeLLE B/L 与本文 B/L 的代表性比较；§4.3 同权重 K100/K50 的定位、GMACs 和 batch1/8 完整前向时间；§4.4 三个已完成条件的目标覆盖与最终指标；§4.5 同帧独立／共享 K50 的空间预算、定位及真实案例。
+- 主表取舍：按 RGB＋真实头框、无需辅助模态预处理限定为代表性子集，不作完整方法排名或全面 SOTA 表述。Mi、TextGaze、OmniGF 保留相关工作引用，本轮不放量化行；PaGE 不进入该主表，素材及完整文献调查不改。表内仍完整保留各方法的 VAT AP；优势围绕定位及成本，不声称所有指标领先。这一讨论后的范围更新此前未确认的主表建议。
+- 训练核对：根据 GF manifest 及 `stage_keep` 明确支持学习为 K25×3，解码训练为 K100→K75→K50，实际 B 5／L 4 轮；统一 K50 测试，GF B/L 选第 5/2 轮。VAT 继承对应 GF 模型，8 轮、首轮固定 Router，按 rate6 test L2 选第 1 轮后在全量逐帧集评价。B/L 的物理 batch16/4 与累积2/8分开写；精度为 seed0 单次 FP32。
+- 结果表达：四组 MACs 降低25.7%–26.2%，batch8同卡同权重加速1.25–1.31×；batch1收益较小。人物完整条件提高 GF/VAT GT 点覆盖4.30/1.38个百分点，最终AUC/AP没有一致增益；三人共享空间槽位1536→512、定位接近独立执行，不将槽位数量换算成端到端倍速。
+- 定性与范围收敛：主文引用 `final_inframe3_seed0/vat_multi_00_mechanism.png`，已有真实 support、Top-K 和共享路径输出保持原样，中文图注写入正文，选择规则和 checkpoint 来源放图表映射。GOO 与多人计时留原报告，不单列主文小节；单人GF/VAT对比图留备选。未生成或修改案例，也未重启实验。
+- 引用与同步：新增 VAT 数据集原始论文 `chong2020detecting`，按 CVF 正式信息核对作者、CVPR2020及5396–5406页。整稿同步为四章，已确认三章原文保持不变；术语、图表来源和入口说明同步。11月27日拟开展的 VAT AP 专项尚无新训练成绩，正文继续已完成正式值。
+- 文档检查：四表的6／8／3／6行及各数值按原始JSON和文献来源核对，覆盖率百分点、同权重距离变化与三人L2差值重新计算；全稿15个引用键解析、IEEEtran BibTeX处理、语义ID、四章拼接及已确认三章逐字一致检查通过。
+- 下一步：讨论实验章的叙述、表格密度与多人图注；本章确认后再讨论结论，摘要仍待全文稳定后撰写。
+
 ## 本轮引用核对
 
 正文使用 `[@citation_key]`，由 `references.bib` 管理。文献核对日期均为 2026-11-26。
@@ -124,6 +138,7 @@
 | Citation key | 一手内容与书目信息核对 |
 |---|---|
 | recasens2015where | [NeurIPS 2015 正式页面及 BibTeX](https://proceedings.neurips.cc/paper/2015/hash/ec8956637a99787bd197eacd77acce5e-Abstract.html)：题名、4 位作者、卷 28、年份；官网 BibTeX 页码为空，未补造页码 |
+| chong2020detecting | [CVF 正式页面](https://openaccess.thecvf.com/content_CVPR_2020/html/Chong_Detecting_Attended_Visual_Targets_in_Video_CVPR_2020_paper.html)：VAT 数据集与画内／画外任务，Chong、Wang、Ruiz、Rehg 4 位作者，CVPR 2020、5396–5406；本轮网页直读403时核对官方搜索索引全文 |
 | fujita2025group | 本地完整作者 PDF 的会议协作动机及 Attention Target Detection 小节；[出版方提交的 Crossref 元数据](https://api.crossref.org/works/10.1109/CSCWD64889.2025.11033359) 核对 5 位作者、CSCWD 2025、1362–1367、DOI；HAL 页面访问受限时使用已归档原文 |
 | fang2021dual | [CVF 正式页面及 BibTeX](https://openaccess.thecvf.com/content/CVPR2021/html/Fang_Dual_Attention_Guided_Gaze_Target_Detection_in_the_Wild_CVPR_2021_paper.html)：深度信息约束双重注意力；7 位作者、CVPR 2021、11390–11399 |
 | gupta2022modular | [CVF 正式页面及 BibTeX](https://openaccess.thecvf.com/content/CVPR2022W/GAZE/html/Gupta_A_Modular_Multimodal_Architecture_for_Gaze_Target_Prediction_Application_to_CVPRW_2022_paper.html)：明确引入 depth 和 pose 的模块化多模态架构；3 位作者、CVPR Workshops 2022、5041–5050 |
@@ -148,5 +163,6 @@
 - 引言稳定版本：W14-INTRO-V3；对应正文及引用 commit：`9e89933f8fffa494b3d21da74f5ccbfe5a13ba63`（`docs(cscwd): cite depth and pose cues and add empirical contribution`）；已获阶段确认。
 - 相关工作稳定版本：W16-RELATED-V1；正文和同步文档 commit：`8e92cc63543d19acc3b0d6cb56c1542f64f9e1dc`（`docs(cscwd): draft related work on gaze estimation and sparse computation`）；已获阶段确认。
 - 当前方法方案：W17-METHOD-PLAN-V2，对齐用户指定 v07；方案、图文映射及术语 commit：`00222ead5d0d336b3848820f829781bac1035e7a`（`docs(cscwd): align method outline with framework figure v07`）。
-- 当前方法正文：W17-METHOD-V1，方案已确认、正文 Discussing；正文及同步文档 commit：`efe992ff43f999650bced0d95e9b183bb3eff77c`（`docs(cscwd): draft method chapter aligned with framework v07`）。
+- 方法稳定版本：W17-METHOD-V1，已获阶段确认；正文及同步文档 commit：`efe992ff43f999650bced0d95e9b183bb3eff77c`（`docs(cscwd): draft method chapter aligned with framework v07`）。
+- 当前实验正文：W18-EXPERIMENTS-V1，五小节、四表及真实多人机制图引用，Discussing；本轮正文及同步文档 commit 在阶段提交后记录。
 - 本轮保留开工时已有目录迁移和其他文件修改；共享进展只追加本轮内容。`CORE_DRAFT_ZH.md` 与旧 `gazelle/` 源码均保持开工状态。
