@@ -856,3 +856,11 @@ git push origin codex/coverage-aware-router
 - 完成内容：落实用户确认的 v07 方法方案，正式撰写任务／总体、人物条件 support、固定预算多人选择、共享稀疏编码／网格恢复／逐人解码、训练目标五小节；对照 Router、backbone、decoder、losses 及 GF／VAT 训练入口核对公式。
 - 产出与结果：`latex/chinese/sections/03_method.md` 与三章整稿、术语、8 个公式语义 ID 及来源、STATUS／README。稿件 commit `efe992ff43f999650bced0d95e9b183bb3eff77c`。软覆盖按 GT 热图峰值 5% 邻域监督，训练正则归一化 u 与推理 max-u 分开说明；原始激活回填后 LN、同一 S gather／scatter、repeat 早于 projection 均与 v07 对齐。8 组公式通过 LaTeX 语法检查，14 个引用键及三章拼接核对通过，已确认章节原文保持不变。
 - 下一步：方法正文保持 Discussing，按用户意见修订；人工确认后再推进实验章，继续采用已完成正式指标。
+
+### 2026-11-26 · W18：五小节实验正文与四表
+
+- 任务号：W18-EXPERIMENTS-V1。
+- 完成内容：按用户讨论后的贡献重点写实验设置、代表性比较、同权重质量／效率、条件消融、多人共同预算／真实定性。主文采用四表与既有 `vat_multi_00_mechanism.png` 图引用；Mi等仍在相关工作，GOO及多人计时留原始证据池，主表不作全面SOTA排名。
+- 产出与结果：`latex/chinese/sections/04_experiments.md`及四章整稿、术语、图表来源、references、STATUS和README，稿件commit `806fe12f6a0142dcea19b99d8263104ad25e6d52`。GF支持K25×3、解码K100→K75→K50及B5／L4实际轮数按manifest和实现写入；VAT两规模按第1轮同一checkpoint报告完整AUC/L2/AP。batch8同权重1.25–1.31×、MACs下降25.7%–26.2%、条件覆盖增加4.30／1.38个百分点和三人1536→512槽位均对应原始结果。
+- 文档检查：四表6／8／3／6行数值与来源逐项核对，覆盖／距离差值复算，15个引用键、IEEEtran BibTeX处理、图表语义ID与四章同步检查通过；已确认前三章正文不变。既有案例及其他会话修改保持原样；本轮不执行新实验。
+- 下一步：方法v1标为阶段Approved，实验v1保持Discussing，先讨论正文与四表密度，确认后再推进结论；摘要在全文稳定后写。拟开展的VAT AP优化尚无新训练指标，继续使用正式已完成值。
