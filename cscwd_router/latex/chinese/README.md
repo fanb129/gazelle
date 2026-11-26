@@ -8,5 +8,6 @@
 - 标题、目录、贡献表述与人工讨论：`STATUS.md`。
 - 中英术语与符号：`TERMINOLOGY.md`；图表语义ID、方法图文字交接与数字来源：`TABLE_FIGURE_MAP.md`。
 - 引用条目：`references.bib`，正文采用稳定的`[@citation_key]`。
+- 实验审阅：[2026-11-26 审阅记录](REVIEW_20261126.md)，说明 AP 适配方向、消融原始精度与逐查询差异；原始分析见 `../../results/chinese_experiment_review_20261126.json`。
 
 英文输出在`/Users/fanb/src/gazelle/cscwd_router/latex/ieee_template/IEEEtran/`，方法图在`/Users/fanb/src/gazelle/cscwd_router/latex/figures/method_design/`。
