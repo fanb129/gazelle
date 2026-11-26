@@ -849,3 +849,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：按用户指定的 `latex/figures/method_design/ai_drafts/fig_framework_v07.png` 对齐方法章五小节方案；图 (a) 对应总体与执行流程，(b) 对应人物 support／max／固定预算选择，(c) 对应 raw 激活回填后再 LN。明确 per-person repeat 先于 concat／projection，S 的索引与 mask 为同一选择的两种表示。
 - 产出与结果：`latex/chinese/` 的 STATUS、术语、图表映射及 README，方案 commit `00222ead5d0d336b3848820f829781bac1035e7a`；v07 路径核对通过，引言、相关工作及整稿正文逐字保持原文，`sections/03_method.md` 尚未建立。相关工作已阶段确认，方法方案 Discussing。
 - 下一步：方法结构讨论通过后，再按 v07 的图文接口撰写正式方法正文；图资产与图会话文件由原会话维护。
+
+### 2026-11-26 · W17-M：方法章五小节与公式完成
+
+- 任务号：W17-METHOD-V1。
+- 完成内容：落实用户确认的 v07 方法方案，正式撰写任务／总体、人物条件 support、固定预算多人选择、共享稀疏编码／网格恢复／逐人解码、训练目标五小节；对照 Router、backbone、decoder、losses 及 GF／VAT 训练入口核对公式。
+- 产出与结果：`latex/chinese/sections/03_method.md` 与三章整稿、术语、8 个公式语义 ID 及来源、STATUS／README。稿件 commit `efe992ff43f999650bced0d95e9b183bb3eff77c`。软覆盖按 GT 热图峰值 5% 邻域监督，训练正则归一化 u 与推理 max-u 分开说明；原始激活回填后 LN、同一 S gather／scatter、repeat 早于 projection 均与 v07 对齐。8 组公式通过 LaTeX 语法检查，14 个引用键及三章拼接核对通过，已确认章节原文保持不变。
+- 下一步：方法正文保持 Discussing，按用户意见修订；人工确认后再推进实验章，继续采用已完成正式指标。
