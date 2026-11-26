@@ -1,16 +1,16 @@
 # 中文稿状态与人工确认记录
 
-更新：2026-11-26。引言 v3 与相关工作 v1 已获阶段确认。当前根据用户指定的 fig_framework_v07.png 调整方法章方案及图文符号对应，方法正文尚未撰写。
+更新：2026-11-26。引言 v3 与相关工作 v1 已获阶段确认；用户确认对齐 v07 的方法方案后，方法 v1 已按五小节写成并同步整稿，当前讨论方法正文。
 
 | 部分 | 状态 | 章节文件 | 人工确认记录 |
 |---|---|---|---|
 | 标题、摘要、关键词 | Draft（标题候选；摘要未写） | 标题见下方工作区；`sections/00_abstract.md` 后续建立 | 尚未收到人工确认 |
 | 引言 | Approved（阶段确认） | `sections/01_introduction.md` | 2026-11-26 用户表示“目前引言就先这样”，v3 作为后续稳定上下文 |
 | 相关工作 | Approved（阶段确认） | `sections/02_related_work.md` | 2026-11-26 用户表示“没问题，接下来开始方法部分”，v1 作为稳定上下文 |
-| 方法 | Discussing（方案） | `sections/03_method.md` 尚未建立 | 五小节方案对齐 v07，等待结构讨论后撰写正文 |
+| 方法 | Discussing | `sections/03_method.md` | 2026-11-26 用户确认 v07 对应方案并要求开始写作；正文 v1 待讨论 |
 | 实验 | Not started | `sections/04_experiments.md` | — |
 | 结论 | Not started | `sections/05_conclusion.md` | — |
-| 整稿 | Draft（目前含引言、相关工作） | `manuscript_zh.md` | 按现有章节源拼接；全文尚未确认 |
+| 整稿 | Draft（目前含引言、相关工作、方法） | `manuscript_zh.md` | 按现有章节源拼接；全文尚未确认 |
 
 只有用户明确确认才更新为Approved；Git提交与素材稿存在均不代表人工确认。中文会话在下方记录提纲、贡献句讨论及每次修改，最终整稿确认时记录对应版本供英文接力。
 
@@ -105,6 +105,18 @@
 - 文件同步：更新 `TABLE_FIGURE_MAP.md` 的 v07 路径、面板／章节映射与符号；更新 `TERMINOLOGY.md` 的原始／归一化激活和索引／mask 定义。引言、相关工作与整稿正文保持原文，`sections/03_method.md` 尚未创建。
 - 当前状态：方法章方案 Discussing；v07 依据图内及图会话标记为 Draft。下一步讨论这一图文结构，确认后撰写方法正文。
 
+## 方法正文讨论记录
+
+### 2026-11-26 · W17-METHOD-V1：正式方法初稿
+
+- 用户确认：在 v07 图文对应方案后明确表示“确认，现在开始写”，本轮开始方法正文；方案确认不代替正文确认。
+- 完成内容：写成五小节和 8 组公式，依次说明任务／模块接口、三路人物条件支持分布、max-union 与固定预算选择、原始激活回填与逐人解码、覆盖／分布正则／任务损失及 GF、VAT 训练阶段。
+- 图文对应：图 (a) 说明归一化 F(r) 与原始 T(r) 的不同用途、共同 S 控制 gather／scatter、四层网格按人物复制后投影；(b) 对应式（1）–（3）；(c) 对应式（4）。公式用一般 r，文字给出 B 的 5／2,5,8,11 与 L 的 11／5,11,17,23；K50 的 512 个空间 patch 与 5 个特殊 token 分开说明。
+- 实现核对：读取 `router.py`、`backbone.py`、`model.py`、`losses.py` 及 GF／VAT 训练入口；覆盖目标按代码写为下采样热图峰值 5% 邻域上的 soft support 质量，熵指数正则按图像取均值。选择前 u 保持 max 值，只有训练正则使用归一化 u；hard coverage 未写作训练目标。GF 路由／解码分阶段，VAT 迁移适配使用单独路由损失更新 Router，骨干始终冻结。
+- 配套更新：术语表加入排序、原始／归一化激活、取层、训练目标符号；图表映射增加 8 个公式语义 ID 及实现来源。只使用已有 DINOv3 和 GazeLLE 引用，未新增引用条目。
+- 文档检查：8 组公式通过 LaTeX 语法编译；5 个小节、公式编号／引用及全稿 14 个 citation keys 核对通过，三章拼接同步，引言与相关工作逐字保持原文。图与实现入口路径存在。
+- 写作状态：方法正文为 Discussing；已确认引言、相关工作保持原文，摘要、实验与结论尚未展开。下一步逐段讨论方法，确认后推进实验设置与结果组织。
+
 ## 本轮引用核对
 
 正文使用 `[@citation_key]`，由 `references.bib` 管理。文献核对日期均为 2026-11-26。
@@ -136,4 +148,5 @@
 - 引言稳定版本：W14-INTRO-V3；对应正文及引用 commit：`9e89933f8fffa494b3d21da74f5ccbfe5a13ba63`（`docs(cscwd): cite depth and pose cues and add empirical contribution`）；已获阶段确认。
 - 相关工作稳定版本：W16-RELATED-V1；正文和同步文档 commit：`8e92cc63543d19acc3b0d6cb56c1542f64f9e1dc`（`docs(cscwd): draft related work on gaze estimation and sparse computation`）；已获阶段确认。
 - 当前方法方案：W17-METHOD-PLAN-V2，对齐用户指定 v07；方案、图文映射及术语 commit：`00222ead5d0d336b3848820f829781bac1035e7a`（`docs(cscwd): align method outline with framework figure v07`）。
+- 当前方法正文：W17-METHOD-V1，方案已确认、正文 Discussing；正文及同步文档提交后记录对应 commit。
 - 本轮保留开工时已有目录迁移和其他文件修改；共享进展只追加本轮内容。`CORE_DRAFT_ZH.md` 与旧 `gazelle/` 源码均保持开工状态。

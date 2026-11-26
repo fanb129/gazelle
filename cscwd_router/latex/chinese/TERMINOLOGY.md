@@ -38,30 +38,39 @@
 | 常规乘加计算量 | conventional MACs | Conv/Linear/attention 矩阵乘法；1 MAC = 2 FLOPs；算子范围写在实验设置 |
 | 零样本跨数据集评测 | cross-dataset zero-shot evaluation | 固定 GF 权重直接测试 GOO-Real，不进行目标域训练或选模 |
 
-## 方法章节拟用符号
+## 方法章节符号
 
 | 符号 | 定义 |
 |---|---|
 | \(I\) | 单帧 RGB 图像 |
 | \(\mathcal B=\{b_i\}_{i=1}^{N}\) | 同帧的 N 个查询头框，归一化坐标 |
+| \((c_i^x,c_i^y,w_i^b,h_i^b)\) | 头框中心、宽与高；\(h_i^b\) 为框高，与外观向量 \(h_i\) 区分 |
 | \(P=H_pW_p\) | 空间 patch 总数；512×512 输入下为 32×32=1024 |
 | \(T^{(r)}\) | 路由层 r 的原始空间激活；用于未选位置回填 |
 | \(F^{(r)}=\mathrm{LN}(T^{(r)})\) | 归一化后的中层场景网格，作为 Router 的输入；图 v07 的 F5 对应 r=5 |
 | \(h_i\)、\(G_i\) | 从中层网格池化的头部外观向量、相对几何场 |
+| \(H_i(p)\)、\(H_{\mathcal B}(p)\)、\(E(p)\) | 人物头部二值网格、头部区域并集、固定全局探索位置指示 |
+| \(\phi_s,\phi_h,\phi_g,\psi\) | 场景、头部＋坐标、几何三路投影及共享打分网络；投影隐维 d=256 |
+| \(z_i(p)\)、\(\tau\) | 人物位置分数及空间 softmax 温度 |
 | \(s_i(p)\) | 人物 i 的空间 support，逐人 softmax 后的值 |
 | \(u(p)=\max_i s_i(p)\) | 每图的 max-union 分数 |
+| \(q(p)=u(p)+\lambda_hH_{\mathcal B}(p)+\lambda_eE(p)\) | 加入预算内优先项后的排序分数；当前 λh=3、λe=2 |
 | \(\rho\)、\(K\) | 后段空间保留率、实际空间预算；K50 对应 ρ=0.5、K=512 |
 | \(\mathcal S\) | 加入预算内优先项后，一次 Top-K 得到的位置索引集合 |
 | \(m_{\mathcal S}(p)=\mathbf 1[p\in\mathcal S]\) | 索引集合的网格 mask；对应图 v07 的 Shared mask S |
 | \(D^{(\ell)}(p)\) | 选中位置 p 在深层 ℓ 的原始激活；对应图 v07 的 deepℓ(p) |
 | \(T^{(\ell)}\)、\(F^{(\ell)}=\mathrm{LN}(T^{(\ell)})\) | 回填恢复的原始完整网格及随后归一化的输出；对应图 v07 的 Tℓ、Fℓ |
+| \(\mathcal J\)、\(F_i^{(\ell)}\)、\(X_i\) | 对应模型的四层取样集合、按人物复制的各层网格、拼接并投影至 256 通道的逐人特征 |
 | \(\widehat M_i\)、\(\widehat p_i\) | 人物 i 的输出热图、画内概率 |
+| \(\overline M_i\)、\(\Omega_i\)、\(\mathcal V\) | 下采样至路由网格的 GT 热图、以峰值 5% 阈值确定的目标邻域、batch 中有效画内人物集合 |
+| \(\bar u(p)\)、\(a(I)\) | 仅用于训练正则的归一化 max-union 与熵对应的有效支持比例；选择阶段仍使用未再归一化的 u |
+| \(\mathcal L_{\rm cov},\mathcal L_{\rm route},\mathcal L_{\rm task}\) | 软目标区域覆盖损失、覆盖＋支持范围正则的路由损失、热图／in-out 任务损失 |
 
 ## 实现定位
 
 ViT-B 共 12 blocks，0-based 输出层为 2/5/8/11，在 block 5 后路由；ViT-L 共 24 blocks，输出层为 5/11/17/23，在 block 11 后路由。两种规模在 K50 下均为 512 个空间 patch 加 5 个特殊 token，后段序列总长为 517；K100 总长为 1029。
 
-源码对应 `gazelle/routing/{router,backbone,model}.py`、`gazelle/model.py` 与 `cscwd_router/code/stag/conditional.py`。方法章节的精确公式随该章核对，不从本术语表推演额外模块。
+源码对应 `gazelle/routing/{router,backbone,model,losses}.py`、`gazelle/model.py`、`cscwd_router/code/stag/{conditional,dinov3_engine,dinov3_transfer}.py`。方法章 8 组公式与对应实现的关系登记在 `TABLE_FIGURE_MAP.md`。
 
 ## 引言中的概念引入顺序
 
