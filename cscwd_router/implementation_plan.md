@@ -821,3 +821,10 @@ git push origin codex/coverage-aware-router
 - 产出与结果：`latex/figures/method_design/` 内实际生成三版 AI PNG（v01→v02→v03），逐版提示词、图计划、主图与 union 的 PPT 说明、中英 caption、版本记录与 SHA 清单。当前 v03 为 Draft；512/1024 空间 patch 与另保留的 5 特殊 token 分开标注，一次 Top-K 在 max 和预算内优先项之后。完成双栏／单栏缩小检查，人工重画采用 178 mm 双栏、正文 9–10 pt。
 - 语义交接：`fig:framework`↔`FIG_ROUTING_OVERVIEW`；独立真实图 `fig:union`↔`FIG_QUERY_UNION`；`fig:motivation` 保留候选，本轮并入框架和真实定性图。中文正文与 IEEE 模板由各自会话维护。
 - 下一步：讨论 v03 的布局与标签，用户人工 PPT 重绘后存入 `ppt_sources/`，确认并导出 `final/` 后登记 Approved。保持既有真实案例与模型实现；本轮无新训练、推理或计时。
+
+### 2026-11-26 · W16：相关工作正式初稿与引用同步
+
+- 任务号：W16-RELATED-V1。
+- 完成内容：按已确认的两个小节撰写相关工作，分别归纳注视目标估计的表示／人物交互路线和动态 token／空间计算路线；核对 Sharingan、ViTGaze、TextGaze、OmniGF 与近期 SparseVLM 的一手内容及书目信息。条件化稀疏计算已有工作在正文明确交代，本文区别落在人物查询、冻结编码器内部执行和固定预算共享网格接口。
+- 产出与结果：`latex/chinese/sections/02_related_work.md` 及整稿、`references.bib`、术语、STATUS 和入口说明；正文 commit `8e92cc63543d19acc3b0d6cb56c1542f64f9e1dc`。新增 5 条引用，全稿 14 个引用键与 IEEEtran BibTeX 检查通过；两章拼接同步，引言与阶段确认 v3 逐字一致。引言状态 Approved（阶段确认），相关工作状态 Discussing。
+- 下一步：逐段讨论相关工作并据反馈修改；该章人工确认后推进方法章，继续使用既有正式指标。

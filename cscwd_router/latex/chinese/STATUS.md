@@ -114,5 +114,5 @@
 - 稿件标记：W14-INTRO-V1；对应正文及配套索引 commit：`9c8d26674497b532b234bacb2dcc28cd96b44f22`（`docs(cscwd): draft Chinese introduction and writing scaffold`）。当前状态 Discussing，提交本身不表示人工批准。
 - 历史修订标记：W14-INTRO-V2；对应正文及同步文档 commit：`df6747763fa012d1235b6765d25fb7a902014f79`（`docs(cscwd): revise introduction motivation and contributions`）。
 - 引言稳定版本：W14-INTRO-V3；对应正文及引用 commit：`9e89933f8fffa494b3d21da74f5ccbfe5a13ba63`（`docs(cscwd): cite depth and pose cues and add empirical contribution`）；已获阶段确认。
-- 当前相关工作版本：W16-RELATED-V1；正文和同步索引提交后记录对应 commit；状态 Discussing。
+- 当前相关工作版本：W16-RELATED-V1；正文和同步文档 commit：`8e92cc63543d19acc3b0d6cb56c1542f64f9e1dc`（`docs(cscwd): draft related work on gaze estimation and sparse computation`）；状态 Discussing。
 - 本轮保留开工时已有目录迁移和其他文件修改；共享进展只追加本轮内容。`CORE_DRAFT_ZH.md` 与旧 `gazelle/` 源码均保持开工状态。

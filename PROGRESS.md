@@ -171,3 +171,9 @@
 - 完成内容：依据中文引言 v3、共享交接和 Router／backbone／decoder 实现，采用“总览＋路由／union＋回填”三面板双栏主图；内置 imagegen 实际生成 v01 并编辑至 v03，修正特征总线、回填后的深层取样、F5／S 端口和特殊 token 支路。
 - 产出与结果：`cscwd_router/latex/figures/method_design/` 保存三版 PNG、逐版实际英文提示词、一页图规划、PPT 几何／配色／字号／标签／连接规范、中英 caption、生成记录与资产清单。v03 为当前 Draft；完成 178 mm／86 mm 缩小对照，采用双栏并在重绘规范中放大小字。稳定 `fig:framework` 对应中文 `FIG_ROUTING_OVERVIEW`，独立真实 `fig:union` 对应 `FIG_QUERY_UNION`。
 - 下一步：按用户反馈讨论 v03 并人工 PPT 重绘，确认后导出到 `final/` 并登记 Approved；中文／英文会话可按语义 ID 接力。本轮未改正文、旧模型代码与真实案例，未运行训练或评测。
+
+### 2026-11-26 · W16：相关工作两小节初稿
+
+- 完成内容：按用户确认方案写成“注视目标估计”“动态视觉计算与 Token 稀疏化”两节。围绕人物／场景交互、冻结编码器、对象和语言语义归纳代表方法，再连接动态稀疏计算与本文的人物查询、共同预算和完整网格接口。
+- 产出与结果：`cscwd_router/latex/chinese/sections/02_related_work.md`、整稿、引用及索引同步，正文 commit `8e92cc6`。新增 Sharingan、ViTGaze、TextGaze、OmniGF、SparseVLM 5 条核对引用，全稿 14 条；引用键、两章拼接、引言 v3 保持一致和 IEEEtran BibTeX 检查通过。引言获阶段确认，相关工作 Discussing。
+- 下一步：讨论相关工作正文，确认后推进方法章；本轮没有新训练、评测或计时。
