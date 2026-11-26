@@ -177,3 +177,9 @@
 - 完成内容：按用户确认方案写成“注视目标估计”“动态视觉计算与 Token 稀疏化”两节。围绕人物／场景交互、冻结编码器、对象和语言语义归纳代表方法，再连接动态稀疏计算与本文的人物查询、共同预算和完整网格接口。
 - 产出与结果：`cscwd_router/latex/chinese/sections/02_related_work.md`、整稿、引用及索引同步，正文 commit `8e92cc6`。新增 Sharingan、ViTGaze、TextGaze、OmniGF、SparseVLM 5 条核对引用，全稿 14 条；引用键、两章拼接、引言 v3 保持一致和 IEEEtran BibTeX 检查通过。引言获阶段确认，相关工作 Discussing。
 - 下一步：讨论相关工作正文，确认后推进方法章；本轮没有新训练、评测或计时。
+
+### 2026-11-26 · W15-R：方法框图 v03 审阅
+
+- 完成内容：逐项对照 Router、稀疏后段、回填和逐人 decoder，检查 v03 原图与放大细节；总览与两处机制细节的三面板结构保留。
+- 产出与结果：`cscwd_router/latex/figures/method_design/REVIEW_V03.md` 列出五项具体修正：人物外观及 support 输出连线、回填格点一致、raw／LN 符号、整数预算和优先项来源；附 Router 主图突出、共同选区和逐人 projection 标注建议，入口 README 已同步。
+- 下一步：生成 v04 或 PPT 重画时落实修改，再按双栏宽度检查；图保持 Draft。本轮没有新图片、训练或推理。

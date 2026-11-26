@@ -828,3 +828,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：按已确认的两个小节撰写相关工作，分别归纳注视目标估计的表示／人物交互路线和动态 token／空间计算路线；核对 Sharingan、ViTGaze、TextGaze、OmniGF 与近期 SparseVLM 的一手内容及书目信息。条件化稀疏计算已有工作在正文明确交代，本文区别落在人物查询、冻结编码器内部执行和固定预算共享网格接口。
 - 产出与结果：`latex/chinese/sections/02_related_work.md` 及整稿、`references.bib`、术语、STATUS 和入口说明；正文 commit `8e92cc63543d19acc3b0d6cb56c1542f64f9e1dc`。新增 5 条引用，全稿 14 个引用键与 IEEEtran BibTeX 检查通过；两章拼接同步，引言与阶段确认 v3 逐字一致。引言状态 Approved（阶段确认），相关工作状态 Discussing。
 - 下一步：逐段讨论相关工作并据反馈修改；该章人工确认后推进方法章，继续使用既有正式指标。
+
+### 2026-11-26 · W15-R：方法框图 v03 对照实现审阅
+
+- 任务号：W15-FIG-REVIEW。
+- 完成内容：查看 v03 全图并放大 Router／回填面板，对照实际 support 预测、max-union、Top-K、gather／scatter 和逐人解码；保留三面板结构，明确下一版五项连线与符号修改。
+- 产出与结果：`latex/figures/method_design/REVIEW_V03.md` 及入口说明。确认三个人物 support 均已接入 max；需补头部外观→predictor、predictor→support 连线；回填示意统一 5×5 格点，区分 raw 激活与 LN 后特征，将预算改写为整数 K=512。另列总览突出 Router、显示共同选区及逐人 projection 起点的重画建议。
+- 下一步：据审阅生成 v04 或人工 PPT 重画，再核对连线与缩小可读性；当前图保持 Draft。本轮未修改图片、模型或实测数据。
