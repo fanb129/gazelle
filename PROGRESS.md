@@ -245,3 +245,9 @@
 - 完成内容：按用户的 Introduction 原理图需求，设计“同图不同人物的空间证据→全图前段后的深层计算分配”两层动机图；内置 imagegen 实际生成首版，和 v07 完整框架分别承担动机与实现说明。
 - 产出与结果：`method_design/ai_drafts/fig_motivation_v01.png`、实际英文提示词、单栏 PPT 指南及预览页；同步图计划、中英 caption、版本记录和资产清单。当前 Draft／Schematic，建议单栏 86×约90 mm；完成缩小检查，重画时用短标签和统一网格母组。
 - 下一步：讨论两层叙事，正式上部可采用归档同图两个人物的真实 support；若采用为图一，由正文会话顺延显示编号，稳定 ID 为 `fig:motivation`。
+
+### 2026-11-27 · FIG-MOTIVATION-V2：Router 主导与真实素材重排
+
+- 完成内容：按用户“重点展示 Router、参考 MM 图、使用本地真实实验图片裁剪”的反馈，将引言图一改为上下编码流程对照，下行 Router 居中突出；使用同一归档 RGB、头框裁剪、真实 support 和实际 K50 选区。
+- 产出与结果：`method_design/ai_drafts/fig_motivation_v02.png`／SVG、三张独立真实素材及可复现脚本 `code/scripts/render_intro_router_figure.py`；同步 PPT 指南、图注、图计划、重排配方和资产清单。核对 case／RGB SHA、512 个 mask 位置与索引一致、头框裁剪像素相同；86×75 mm 单栏，600 dpi，最小字号 7.5 pt、Router 11 pt，浏览器缩小检查通过。
+- 下一步：讨论 v02 的 Router 位置和照片比例，人工 PPT 重绘后确认终图；v01 留作历史布局，当前 v02 保持 Draft。

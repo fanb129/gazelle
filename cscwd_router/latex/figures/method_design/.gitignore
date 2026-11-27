@@ -1,2 +1,7 @@
 # Keep the small figure provenance manifest despite the root JSON ignore rule.
 !/ASSET_MANIFEST.json
+
+# Keep the small, traceable real-image crops for the Router teaser.
+!/ai_drafts/assets/
+/ai_drafts/assets/*
+!/ai_drafts/assets/fig_motivation_v02_*.png

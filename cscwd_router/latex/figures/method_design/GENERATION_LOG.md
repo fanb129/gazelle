@@ -56,3 +56,12 @@ v07 缩小检查：1536×1024 px 原图；双栏显示 672.75×448.5 CSS px，�
 - 输出包含动机图 PPT 指南、中英 caption、更新的图计划。上部正式重画可采用既有便携 case 的两个人物真实 support；原始 GT／预测来源保持可追溯。
 - 若独立动机图采用为图一，框架及真实定性图的显示编号由正文会话顺延；语义 ID 保持 `fig:motivation`／`fig:framework`／`fig:union`。
 - 原图 1224×1285 px；浏览器按 86 mm 显示为 325.04×341.23 CSS px，已查看整页缩小效果。两层关系可辨；PPT 用短标题、缩短结语并按 9 pt 重排下半部标签，网格统一母组。预览页为 `ai_drafts/fig_motivation_v01_print_check.html`。
+
+## 2026-11-27 · FIG-MOTIVATION-V2：Router 主导与真实照片重排
+
+- 用户反馈：重点展示 Router，参考 MM 图；使用本地真实实验图片裁剪。查看 MM 第 1 页图 1 及对应 `teaserV2.pdf`，沿用上下流程、两端真实照片和新增模块居中的组织。
+- 本版按指定的真实素材裁剪与重排生成原生 SVG／PNG，脚本为 `cscwd_router/code/scripts/render_intro_router_figure.py`，配方在 `generation_prompts/fig_motivation_v02_recipe.md`。v01 文生图保留为历史草案。
+- 当前输出 `ai_drafts/fig_motivation_v02.png`／SVG。下行紫色 Router 为最大模块，内部标 Support＋Top-K；头框查询接 Router，真实 support 放其下方，右端放实际深层执行选区。上行为全 token 执行范式对照。
+- RGB 来自 `final_inframe3_seed0/assets/vat_multi_00.jpg`；support／mask／索引取对应 case 的 `predictions.independent[person=0]`。核对 mask 32×32、512 个选中位置，索引集合一致，RGB／case SHA 与 manifest 一致。
+- 头框裁剪像素 `[507,64,636,207]`；分别保存 head／support／selected 三张可用于 PPT 的真实素材。原生尺寸 86×75 mm，PNG 600 dpi，所有文字至少 7.5 pt，边界检查通过；Router 为 11 pt。图计划、PPT 指南和 caption 同步，状态 Draft。
+- 已在浏览器查看 `ai_drafts/fig_motivation_v02_print_check.html` 整页截图；SVG 成功加载，86 mm 内容宽约 325.04 CSS px。真实人物、头部裁剪、中心 Router 及下方 support 在单栏中关系清楚。

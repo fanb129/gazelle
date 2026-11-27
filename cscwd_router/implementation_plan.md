@@ -908,3 +908,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：依据阶段确认的引言 v3／方法 v1，为新增引言图一设计两层说明：同一图像切换查询人物导致空间 support 变化；共享全图 prefix 后对照全部位置深算和人物条件选择的共享 sparse suffix。
 - 产出与结果：内置 imagegen 生成 `latex/figures/method_design/ai_drafts/fig_motivation_v01.png`（1224×1285 px），保留实际英文提示词并补充单栏 PPT 指南、中英 caption、预览和资产 SHA。完成 86 mm 缩小检查，当前 Draft／Schematic；数字只标实际空间预算 1024／512。
 - 下一步：用户讨论布局后人工重画；上部优先考虑已有便携真实案例，底部保留原理示意。采用新增动机图时由中文／英文会话顺延图号，原 v07 框架及真实案例语义 ID 不变。
+
+### 2026-11-27 · FIG-MOTIVATION-V2：MM 式 Router 原理图与真实案例
+
+- 任务号：FIG-MOTIVATION-V2。
+- 完成内容：读取 MM 第 1 页图 1 和源 teaser，沿用上下流程、真实照片两端、新增模块居中的组织；按用户要求把 Router 作为视觉重点，真实照片与归档数组直接裁剪／重排。
+- 产出与结果：`latex/figures/method_design/ai_drafts/fig_motivation_v02.png`／SVG、head／support／selected 三张真实素材；新脚本 `code/scripts/render_intro_router_figure.py` 复用本地 case 的 independent P1 支路。case／RGB SHA、512/1024 的 mask／索引、原始像素裁剪和文字边界核对通过；单栏 86×75 mm，最小字号 7.5 pt，SVG 文字可编辑。图计划、PPT 指南、中英 caption、重排配方和资产清单同步，当前 Draft。
+- 下一步：讨论 Router 为中心的 v02 后人工重绘确认；原始案例与历史版本保留，显示图号由正文会话管理。

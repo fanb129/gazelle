@@ -20,13 +20,13 @@
 
 若采用主图 (b) 的机制示意，则使用主图 caption，不把此真实案例图注附在 AI 缩略网格下。
 
-## fig:motivation · 引言图一候选 v01
+## fig:motivation · Router 主导的引言图一 v02
 
-**中文：** 人物查询驱动深层计算分配。（a）同一场景中，查询人物变化对应不同的空间支持分布。（b）全图编码前段覆盖所有位置；全 token 路径让全部空间 patch 继续深算，人物条件路由则在共同预算内选择进入共享稀疏后段的位置。两支为替代路径的对照。K50 从 1024 个空间 patch 中选择 512 个，特殊 token 另行保留；其余位置保留中层表示。场景、support 与缩略网格均为机制示意。
+**中文：** 人物条件化 Router 在编码器中途分配深层计算。（a）全 token 编码对所有空间位置执行深层更新。（b）Router 结合共享中层特征和头框条件预测 support，在固定预算内选择进入稀疏后段的位置。两行使用同一真实 RGB 和查询人物；上行右端示意全选执行，下行 support 与执行 mask 来自归档 VAT-B 的 P1 独立 K50 路径。亮／暗区域表示该位置是否接受深层更新，全图前段仍覆盖所有位置。K50 保留 512/1024 个空间 patch，特殊 token 另计。头部裁剪标识查询人物，头部外观由共享中层网格池化获得。
 
-**English suggestion:** Person queries guide deep computation. (a) Different queried people in the same scene require different spatial support. (b) A dense prefix processes the full image. The full-token path continues deep processing at all locations, whereas person-conditioned routing selects a shared set of positions for a sparse suffix. The two branches compare alternative routes. K50 selects 512 of 1024 spatial patches, with special tokens retained separately; other positions retain intermediate representations. The scenes, supports, and reduced grids are schematic.
+**English suggestion:** A person-conditioned router allocates deep computation inside the encoder. (a) Full-token encoding updates every spatial position at depth. (b) The router predicts support from shared intermediate features and head-box conditions, then selects positions for a sparse suffix under a fixed budget. Both rows use the same real RGB and person query. The upper-right panel illustrates full selection; the lower support and execution mask are archived outputs for the independent P1 K50 route of VAT-B. Bright/dim regions indicate whether positions receive deep updates; the dense prefix still processes the full image. K50 retains 512 of 1024 spatial patches, with special tokens counted separately. The head crop identifies the query; head appearance is pooled from the shared intermediate grid.
 
-本轮按用户的引言图一需求新生成 `ai_drafts/fig_motivation_v01.png`。上部若换用归档 RGB／support，应把最后一句改为“(b) 网格为机制示意”，并在来源记录中登记实际 case；图号由排版确定。
+当前文件 `ai_drafts/fig_motivation_v02.png`／SVG，尺寸 86×75 mm；数据来自 `final_visualizations_inframe3_seed0/cases/vat_multi_00.json::predictions.independent` 的 person index 0。右端为执行位置可视化，来源与重排配方见 `generation_prompts/fig_motivation_v02_recipe.md`；图号由排版确定。
 
 ## 术语与公式
 

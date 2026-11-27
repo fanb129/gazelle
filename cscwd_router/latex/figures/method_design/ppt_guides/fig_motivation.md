@@ -1,62 +1,67 @@
-# fig:motivation · 引言图一布局与 PPT 重绘
+# fig:motivation · Router 主导的引言图一 v02
 
-日期：2026-11-27。阶段 FIG-MOTIVATION-V1。当前草案 `ai_drafts/fig_motivation_v01.png`，状态 **Draft**；实际英文提示词为 `generation_prompts/fig_motivation_v01.txt`。本文件的素材路径以 `method_design/` 为基准。
+日期：2026-11-27。阶段 FIG-MOTIVATION-V2，状态 **Draft**。当前 `ai_drafts/fig_motivation_v02.png`／同名 SVG；v01 保留为历史布局。本文件相对素材路径以 `method_design/` 为基准。
 
-## 一个核心点
+## 核心信息与 MM 风格
 
-**同图不同人物需要不同空间证据，人物条件应参与深层计算分配。**
+**人物条件化 Router 在编码器中途决定哪些位置继续深算。**
 
-引言图表达“为什么要这样分配计算”；v07 框架图继续解释 Router、共享后段、回填及解码的实现。建议动机图在引言“空间路由需要响应具体人物需求”段附近出现，稳定 ID 为 `fig:motivation`。若将它排为图 1，框架及真实定性图的显示编号由中文／英文排版顺延。
+参考 MM 图 1 的上下两行流程、真实输入和结果两端、新增模块居中突出的组织。上行展示全 token 深层执行，下行在同一位置加入紫色 Router，后段只处理选中 patch。完整多层解码、回填和多人 max-union 由 v07 方法图展开。
 
-## 两层布局
+## 真实素材与来源
 
-| 区域 | 怎么画 | 读者应看懂什么 |
-|---|---|---|
-| (a) 上半部 | 两个相同场景，并排分别突出 P1、P2 头框；紫色 support 区域随查询改变 | RGB 相同，人物查询改变所需的空间证据 |
-| (b) 下半部 | 左侧一个蓝色全图 prefix，右侧上下对照全 token 路径和人物条件路由；后者由 Person queries 控制 Select K，再进入一条 shared sparse suffix | 全图前段照常执行；人物条件决定哪些位置继续深层更新 |
+| 素材 | 文件／数据 |
+|---|---|
+| 同一 RGB | `../final_inframe3_seed0/assets/vat_multi_00.jpg`，768×432 |
+| 原查询人物 | VAT `vat_multi_00` 的 P1；真实头框 `[0.66129,0.14949,0.82770,0.47727]` |
+| 头框图标 | `ai_drafts/assets/fig_motivation_v02_head_p1.png`；源图像素裁剪 `[507,64,636,207]` |
+| Router support | `ai_drafts/assets/fig_motivation_v02_support_p1.png`；真实 support 叠加同一 RGB |
+| 选中区域 | `ai_drafts/assets/fig_motivation_v02_selected_p1.png`；真实独立 P1 K50 mask，512/1024 |
+| 便携 case | `../../../results/final_visualizations_inframe3_seed0/cases/vat_multi_00.json` 的 `predictions.independent` |
 
-上／下两支为替代路径的对照；绘制时可在对照区域标 `Alternative deep routes`，避免读成同时运行的两个后段。数量只写 1024 与 K=512 个空间 patch；5 个特殊 token 另计，放 caption。
+support、mask 与索引来自同一个人物路径；人物图标直接裁剪。右端照片展示深层执行位置；上行为全选范式示意，下行为实测 mask。头部裁剪标识人物身份，Router 的头部外观来自共享中层池化。
 
-## PPT 画布与配色
+## PPT 页面、字号与颜色
 
-- 建议最终单栏宽 **86 mm**、高约 **90 mm**；PPT 使用 **17.2×18 cm** 页面，50% 缩小。模块文字 18 pt（最终 9 pt），辅助标签至少 16 pt（8 pt）。
-- 上半部约 48%，下半部约 48%，中间留分隔空白。两张场景图等宽、同一裁切范围；只更换查询框与 support 叠层。
-- P1 珊瑚色 `#D95A49`，P2 蓝色 `#358BCB`；support／条件为紫色 `#7946AE`；prefix 为浅蓝 `#DCECF9`；深层更新为青绿 `#248C79`；仅保留中层的格点用浅灰。
-- 主图用简单矩形、网格与直角箭头，图例只留 Deep update／Intermediate only。PPT 可缩短小标题与结语，让标签保持字号。
+- 最终单栏 **86×75 mm**；PPT 页面 **17.2×15 cm**，50% 缩小。导入 SVG 后可依照其中的矢量模块与文字重绘。
+- 模块正文最终 8–9 pt，Router 11 pt，行标题 9.4 pt，辅助标签至少 7.5 pt；PPT 对应字号均乘 2。
+- Dense prefix／suffix 浅蓝 `#DEECF8`、描边 `#608EB7`；Router 紫色 `#7946AE`／浅底 `#EEE2F8`；sparse suffix 青绿 `#258C79`／浅底 `#DFF2EC`；查询框珊瑚红 `#E64B35`。
+- 上下两行输入使用相同 RGB 和头框。行间以细灰虚线分隔；让下行 Router 成为最大、最醒目的模块。
 
-## 按区域绘制
+## 布局坐标
 
-### (a) 查询改变证据
+以下按最终成图 mm 计，左上为原点；PPT 尺寸按 2 倍换算：
 
-当前 AI 图为人物与场景的机制示意。正式论文优先从 `../final_inframe3_seed0/vat_multi_00_mechanism.png` 对应便携 case 提取真实同图两人查询与 support，建议先看原 P1／P3 两个查询；保留原身份标签和同一色彩映射。出处为 `../../../results/QUALITATIVE_FIGURES.md` 及 `../../../results/final_visualizations_inframe3_seed0/manifest.json`。
+| 元素 | x, y, w, h |
+|---|---|
+| 上行 RGB | 1, 10, 18.5, 10.4 |
+| 上行 prefix | 23, 10.4, 10, 11 |
+| 全 token 特征条 | 37–47, 11.1–20.6 |
+| 上行 suffix | 55, 10.4, 10, 11 |
+| 全选位置照片 | 68, 10.45, 17, 9.56 |
+| 行间分隔线 | y=32 |
+| 下行 RGB | 1, 41, 18.5, 10.4 |
+| 下行 prefix | 23, 41, 10, 11 |
+| 核心 Router | 35.5, 39, 17, 15.8 |
+| 下行 sparse suffix | 55, 41, 10, 11 |
+| 实测选区照片 | 68, 41.45, 17, 9.56 |
+| 真实头部裁剪 | 5, 59.6, 7, 约7.8 |
+| 真实 support 照片 | 35.5, 58.1, 17, 9.56 |
 
-正式重排时，两张底图使用同一 RGB，人物与背景逐像素一致；support 使用归档数组。真实 GT／预测若出现，沿用归档坐标与符号。概念图中的紫色色块只用于确认布局。
+Router 内标题写 **Router**，下面两行 **Support / + Top-K**。人物条件含义由行标题 `Person-conditioned routing`、头框控制箭头及 caption 共同说明，避免长词挤出盒子。
 
-推荐短标题 `Query-dependent evidence`；两幅图分别标查询人物；下方一句 `Same image, different support`。不必把整张四行真实机制图缩进引言。
+## 连线与标签
 
-### (b) 编码深度分配
+- 上行：RGB→dense prefix→全部 patch 条→dense suffix→全选位置照片。
+- 下行：同一 RGB→dense prefix→Router→sparse suffix→实测选区照片。prefix 的中层表示供 Router 获取场景与池化头部外观。
+- 头部裁剪以红色虚线标 `Head box` 接 Router，表示头框查询条件。
+- Router 向下连真实 support 缩略图，说明其预测内容。mask 中暗化位置跳过 suffix，仍具有全图 prefix 的中层表示。
+- 最右侧 1024／512 为空间 patch 数；special tokens 另保留，放在 caption。
 
-1. 左侧满蓝网格标 Full-image prefix，所有位置均有中层特征。
-2. 上支为 Full-token path：全部位置继续深算，标 1024 spatial patches，接 Dense suffix。
-3. 下支为 Person-conditioned route：Person queries→Select K，prefix 特征同时进入 Select K；选中格进入 Shared sparse suffix，标 K = 512 patches。
-4. 网格画成相同 8×8 母组，稀疏示意可用左上与右下两块共 32 格青绿，其余灰色；格点只作缩略示意，真实是 32×32 网格。两个分离的选区表达多人需求在同一预算中协调。
-5. 灰色格表示该位置只保留中层激活；prefix 始终处理全图。解码、原位回填与具体 max／Top-K 细节由 v07 方法图说明。
+全部英文标签：`(a) Full-token encoding`、`(b) Person-conditioned routing`、`RGB + query`、`Dense prefix`、`All patches`、`Dense suffix`、`Full-image deep processing`、`Router`、`Support + Top-K`、`Sparse suffix`、`1024 patches`、`512 patches`、`K = 512`、`Query`、`Head box`、`Router support`、`Select before deep execution`、`Draft`。
 
-## 英文标签
+## 分组与重排
 
-实际 AI 草案标签：
+建议分组：`A_RGB`／`A_Encoder`／`A_Execution`；`B_RGB`／`B_Prefix`／`B_Router`／`B_Query`／`B_Support`／`B_Suffix`／`B_Execution`。照片保留等比缩放，框和 mask 坐标跟随同一图像组。模块是执行原理，真实图和数组由可复现脚本重排。
 
-- `(a) Different queries, different evidence`
-- `Query P1`、`Query P2`、`Same image; query-dependent support`
-- `(b) Allocate deep computation`
-- `Full-image prefix`、`Full-token path`、`1024 spatial patches`、`Dense suffix`
-- `Person-conditioned route`、`Person queries`、`Select K`、`K = 512 patches`、`Shared sparse suffix`
-- `Deep update`、`Intermediate only`
-- `Full-image encoding first; query-aware deep processing`
-- `Draft`、`Schematic`
-
-PPT 可采用更短结语 `Query-aware deep processing`，并在 caption 交代全图 prefix，以提高单栏可读性。
-
-## 重绘顺序与分组
-
-先画两个共享同一底图的场景组 `A_Query1`／`A_Query2`，再加身份框和 support 叠层；下半部按 `B_Prefix`、`B_FullToken`、`B_Selection`、`B_SparseSuffix` 分组。先铺连线、后放盒子与文字，查询控制箭头用紫色。三组网格从同一个母组复制，统一行列与比例。
+脚本：`../../../code/scripts/render_intro_router_figure.py`；命令与数据域见 `generation_prompts/fig_motivation_v02_recipe.md`。当前 SVG 位于 `ai_drafts/`，人工确认后再登记 Approved 与 `final/` 导出。

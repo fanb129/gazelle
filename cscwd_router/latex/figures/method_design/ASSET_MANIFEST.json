@@ -214,28 +214,28 @@
   "outputs": [
     {
       "path": "cscwd_router/latex/figures/method_design/.gitignore",
-      "bytes": 101,
-      "sha256": "66f0723c60eff00e25d1321323c445f2aab7c2290eb8e750b174d398d0ba8696"
+      "bytes": 254,
+      "sha256": "f829aea275d66186563cb6ad4dedae2f589d24ce3307302ec4c37e394b082bbc"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/FIGURE_CAPTIONS.md",
-      "bytes": 7299,
-      "sha256": "ef9d246fe56047e9a684f10b8817c9ef74ec9323b2b895ab45eba67a6910268b"
+      "bytes": 7779,
+      "sha256": "f7420092cd1a244d4eecf596bac8ed41e291d58a42dcc3625bb764a6758db15e"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/FIGURE_PLAN.md",
-      "bytes": 4274,
-      "sha256": "ea00f9e0e30e4c5cc815827366c5cde91b53b838a0cdd8318071622f5c6124c8"
+      "bytes": 4357,
+      "sha256": "8b3f68d77eceaa4c6d53312175bb8e23e420d70e026161e8ef4fedea1582c557"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/GENERATION_LOG.md",
-      "bytes": 6805,
-      "sha256": "6538f5951d209ff9f52c6db9b2830000698a40c059876484590ec1d5ddf6a155"
+      "bytes": 8356,
+      "sha256": "cdc32b4a5cd16a07ec2caf43b29828e4ff9d51a086390684d42ab367fac55011"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/README.md",
-      "bytes": 1693,
-      "sha256": "5cb4d0ea50f05e35a7a3e91ccef9bd5fca4eb811aa346cbe8041ac62cc76544d"
+      "bytes": 1863,
+      "sha256": "d643b384cad1967d04772e7812b457cbc19291da19ccf93e88091a072c75cac4"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/REVIEW_RESPONSE.md",
@@ -246,6 +246,21 @@
       "path": "cscwd_router/latex/figures/method_design/REVIEW_V03.md",
       "bytes": 5438,
       "sha256": "4ef5620988f047f3deac96595cd20eb944aa78838d06a28838c82ed2bfdf8a35"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_head_p1.png",
+      "bytes": 27226,
+      "sha256": "b96bd328223eeb828374efabab6785e5119b993bc0f4f42fd13524cc2a0a0dde"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_selected_p1.png",
+      "bytes": 335039,
+      "sha256": "6ea77deee855520a0ff42debb428eb0ad894430566303b0bf7fecdad2763fbef"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_support_p1.png",
+      "bytes": 281342,
+      "sha256": "547db9a73bffcec71354f1db84be00d7fb8c5eabdf07d45392b693f6dd51c989"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_framework_v01.png",
@@ -303,6 +318,21 @@
       "sha256": "ebe401c0196ad1a37f9871cb6a5c97abe2c59d457bc19ddf87b2a967aa0fa443"
     },
     {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v02.png",
+      "bytes": 1012060,
+      "sha256": "cbb543776ab42b4d7befa6f2a396c9c370bd424c0d79949c564fb27a4b9e3ab8"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v02.svg",
+      "bytes": 83184,
+      "sha256": "943e120a0f25165474603b12b2cddee29d3f8f5998ca979f88acc5e70df0dc86"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v02_print_check.html",
+      "bytes": 681,
+      "sha256": "ae15c21f565e8ad1a30b68848543f4e0155d8b2258705b86b74dddfc90973e49"
+    },
+    {
       "path": "cscwd_router/latex/figures/method_design/generation_prompts/fig_framework_v01.txt",
       "bytes": 6300,
       "sha256": "94b71e1dcdc907fe30c87e31ec5ed2b9c62f42ca2dbdf3a4d30e7fc3d8987a2c"
@@ -343,14 +373,19 @@
       "sha256": "c9f29e949a51cdf02215884ba04a47b72283207c8dfa277c219bf39647434632"
     },
     {
+      "path": "cscwd_router/latex/figures/method_design/generation_prompts/fig_motivation_v02_recipe.md",
+      "bytes": 2233,
+      "sha256": "61968c06b40c68ea9fda274eed55b50dc3a49bdae80e461247508c9698175d07"
+    },
+    {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_framework.md",
       "bytes": 11684,
       "sha256": "348a2fe97faf7b6a69016beef7282b8e6f045124e0b82204ef2364084fd03b09"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_motivation.md",
-      "bytes": 4800,
-      "sha256": "5859f8db5d6cec01948bfce70757cf60d79e125edc2bcdba9c463bdded929421"
+      "bytes": 4578,
+      "sha256": "ba45cec6070519f67dc43d58726222f019024fd2f65966feeb8c5386245a631f"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_union.md",
@@ -471,62 +506,169 @@
     }
   ],
   "motivation": {
-    "phase": "FIG-MOTIVATION-V1",
+    "phase": "FIG-MOTIVATION-V2",
     "date": "2026-11-27",
     "status": "Draft",
-    "current_draft": "ai_drafts/fig_motivation_v01.png",
+    "current_draft": "ai_drafts/fig_motivation_v02.png",
+    "editable_source": "ai_drafts/fig_motivation_v02.svg",
     "semantic_id": "fig:motivation",
-    "tool": "image_gen.imagegen (built-in)",
-    "original_path": "/Users/fanb/.codex/generated_images/01a213bf-43da-7a71-bec2-1090b7729fe2/exec-7172d519-392b-49cb-88ab-b568ea3f0a07.png",
-    "image": {
-      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v01.png",
-      "bytes": 1525599,
-      "sha256": "21af2f15495c1991c4a6f35f84f03a343007ec11f37bb304f4666d2696443ad1"
+    "method": "Native scientific figure composition using user-requested real RGB crop and archived support/mask",
+    "renderer": {
+      "path": "cscwd_router/code/scripts/render_intro_router_figure.py",
+      "bytes": 11550,
+      "sha256": "ddef3f27fef45d76024cf827cca1a5f0e46789189973424a839a33e9016b2779"
     },
-    "dimensions": [
-      1224,
-      1285
-    ],
-    "prompt": "generation_prompts/fig_motivation_v01.txt",
-    "reference_images_in_tool": [],
-    "base_head": "986200d197caf538dbd575163376b5c5e55dd937",
-    "sources": [
+    "recipe": "generation_prompts/fig_motivation_v02_recipe.md",
+    "base_head": "47e3d67dac90b3c031804a41a1ccc94cc012b2bc",
+    "provenance": {
+      "figure": "fig_motivation_v02",
+      "status": "Draft",
+      "source_case": "/Users/fanb/src/gazelle/cscwd_router/results/final_visualizations_inframe3_seed0/cases/vat_multi_00.json",
+      "source_manifest": "/Users/fanb/src/gazelle/cscwd_router/results/final_visualizations_inframe3_seed0/manifest.json",
+      "manifest_sha256": "c746a65a2b177dbe4c95d086ac717ce520216ae9f1f25f6f1877321989627edf",
+      "checkpoint": {
+        "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/best_test.pt",
+        "sha256": "c4268b27989f6a6049918e97ec73c066cba23d06e19f30379b6e7cc72e48309b"
+      },
+      "case_sha256": "f91f0f2b5a81093309dc30ee7233f3f49f65e1ee40a85c07754077594213203b",
+      "source_rgb": "/Users/fanb/src/gazelle/cscwd_router/latex/figures/final_inframe3_seed0/assets/vat_multi_00.jpg",
+      "rgb_sha256": "58381a8127581f74bbf2c017b9c06e68ef4604b5818ffdcc5cd11157401f9409",
+      "rgb_size": [
+        768,
+        432
+      ],
+      "case_id": "vat_multi_00",
+      "prediction_key": "independent",
+      "person_index": 0,
+      "head_bbox_norm": [
+        0.6612926136363636,
+        0.14949494949494954,
+        0.8276988636363637,
+        0.47727272727272735
+      ],
+      "head_crop_xyxy_pixels": [
+        507,
+        64,
+        636,
+        207
+      ],
+      "support_shape": [
+        32,
+        32
+      ],
+      "support_sum": 0.9999997974798349,
+      "support_vmax": 0.1790143847465515,
+      "kept_patch_count": 512,
+      "total_patch_count": 1024,
+      "mask_and_indices_agree": true,
+      "upper_row": "Schematic full-token execution; original RGB with a full grid",
+      "lower_row": "Archived real support and independent-person K50 mask",
+      "selection_display_multiplier": {
+        "selected": 1.0,
+        "unselected": 0.15
+      },
+      "render_size_mm": [
+        86,
+        75
+      ],
+      "png_dpi": 600,
+      "minimum_font_pt": 7.5,
+      "all_text_within_canvas": true,
+      "outputs": {
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v02.png": "cbb543776ab42b4d7befa6f2a396c9c370bd424c0d79949c564fb27a4b9e3ab8",
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v02.svg": "943e120a0f25165474603b12b2cddee29d3f8f5998ca979f88acc5e70df0dc86",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_head_p1.png": "b96bd328223eeb828374efabab6785e5119b993bc0f4f42fd13524cc2a0a0dde",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_selected_p1.png": "6ea77deee855520a0ff42debb428eb0ad894430566303b0bf7fecdad2763fbef",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_support_p1.png": "547db9a73bffcec71354f1db84be00d7fb8c5eabdf07d45392b693f6dd51c989"
+      }
+    },
+    "head_crop_matches_original_pixels": true,
+    "style_references": [
       {
-        "path": "cscwd_router/latex/chinese/sections/01_introduction.md",
-        "bytes": 5393,
-        "sha256": "ba31eb506f01cf47912cf1924ef83981ce65b35818143c41367ad47a41180881"
+        "path": "rebuttal/2026ACMMM-fanb-final-3.pdf",
+        "bytes": 3679342,
+        "sha256": "48fb0bd2bdacd69437442a3765e5a6bb36602137a2fec12164c4a4329d80fdb9"
       },
       {
-        "path": "cscwd_router/latex/chinese/sections/03_method.md",
-        "bytes": 7650,
-        "sha256": "37aef01fba57ce263adfbc39a8126703403363f9d5202c252aa82ca3fa0e6839"
-      },
-      {
-        "path": "cscwd_router/latex/chinese/TABLE_FIGURE_MAP.md",
-        "bytes": 14539,
-        "sha256": "b2f1c880e33ed9f610754e39fde201a1c20a97dfbeb322ca06128f11e7988ca1"
-      },
-      {
-        "path": "cscwd_router/results/QUALITATIVE_FIGURES.md",
-        "bytes": 2757,
-        "sha256": "c651b5143b99ea11fc9643cd812d95fe21a7fba876f142b60fa1f7e2eb2362b5"
+        "path": "icassp2027/2026ACMMM/Figure/teaserV2.pdf",
+        "bytes": 1015214,
+        "sha256": "2e7ac2654b8bd75ce9b21c8325b15bfb7214e9ed1853371f66e2524ff910b2f3"
       }
     ],
     "print_check": {
-      "page": "ai_drafts/fig_motivation_v01_print_check.html",
+      "page": "ai_drafts/fig_motivation_v02_print_check.html",
       "width_mm": 86,
-      "display_css_px": [
-        325.0390625,
-        341.234375
+      "svg_loaded": true,
+      "border_box_css_px": [
+        327.0390625,
+        285.4609375
       ],
-      "loaded": true,
+      "border_width_css_px": 1,
       "full_page_screenshot_reviewed": true,
-      "manual_PPT_actions": [
-        "Shorten labels and takeaway; body 9 pt",
-        "Use same grid master for comparison",
-        "Consider archived real same-image supports for upper panel"
-      ]
+      "minimum_native_font_pt": 7.5
     },
-    "actual_experimental_predictions_used": false
-  }
+    "svg_editable_text_elements": 25,
+    "svg_embedded_images": 3
+  },
+  "motivation_history": [
+    {
+      "phase": "FIG-MOTIVATION-V1",
+      "date": "2026-11-27",
+      "status": "Draft",
+      "current_draft": "ai_drafts/fig_motivation_v01.png",
+      "semantic_id": "fig:motivation",
+      "tool": "image_gen.imagegen (built-in)",
+      "original_path": "/Users/fanb/.codex/generated_images/01a213bf-43da-7a71-bec2-1090b7729fe2/exec-7172d519-392b-49cb-88ab-b568ea3f0a07.png",
+      "image": {
+        "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v01.png",
+        "bytes": 1525599,
+        "sha256": "21af2f15495c1991c4a6f35f84f03a343007ec11f37bb304f4666d2696443ad1"
+      },
+      "dimensions": [
+        1224,
+        1285
+      ],
+      "prompt": "generation_prompts/fig_motivation_v01.txt",
+      "reference_images_in_tool": [],
+      "base_head": "986200d197caf538dbd575163376b5c5e55dd937",
+      "sources": [
+        {
+          "path": "cscwd_router/latex/chinese/sections/01_introduction.md",
+          "bytes": 5393,
+          "sha256": "ba31eb506f01cf47912cf1924ef83981ce65b35818143c41367ad47a41180881"
+        },
+        {
+          "path": "cscwd_router/latex/chinese/sections/03_method.md",
+          "bytes": 7650,
+          "sha256": "37aef01fba57ce263adfbc39a8126703403363f9d5202c252aa82ca3fa0e6839"
+        },
+        {
+          "path": "cscwd_router/latex/chinese/TABLE_FIGURE_MAP.md",
+          "bytes": 14539,
+          "sha256": "b2f1c880e33ed9f610754e39fde201a1c20a97dfbeb322ca06128f11e7988ca1"
+        },
+        {
+          "path": "cscwd_router/results/QUALITATIVE_FIGURES.md",
+          "bytes": 2757,
+          "sha256": "c651b5143b99ea11fc9643cd812d95fe21a7fba876f142b60fa1f7e2eb2362b5"
+        }
+      ],
+      "print_check": {
+        "page": "ai_drafts/fig_motivation_v01_print_check.html",
+        "width_mm": 86,
+        "display_css_px": [
+          325.0390625,
+          341.234375
+        ],
+        "loaded": true,
+        "full_page_screenshot_reviewed": true,
+        "manual_PPT_actions": [
+          "Shorten labels and takeaway; body 9 pt",
+          "Use same grid master for comparison",
+          "Consider archived real same-image supports for upper panel"
+        ]
+      },
+      "actual_experimental_predictions_used": false
+    }
+  ]
 }
