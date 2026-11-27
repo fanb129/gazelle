@@ -915,3 +915,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：读取 MM 第 1 页图 1 和源 teaser，沿用上下流程、真实照片两端、新增模块居中的组织；按用户要求把 Router 作为视觉重点，真实照片与归档数组直接裁剪／重排。
 - 产出与结果：`latex/figures/method_design/ai_drafts/fig_motivation_v02.png`／SVG、head／support／selected 三张真实素材；新脚本 `code/scripts/render_intro_router_figure.py` 复用本地 case 的 independent P1 支路。case／RGB SHA、512/1024 的 mask／索引、原始像素裁剪和文字边界核对通过；单栏 86×75 mm，最小字号 7.5 pt，SVG 文字可编辑。图计划、PPT 指南、中英 caption、重排配方和资产清单同步，当前 Draft。
 - 下一步：讨论 Router 为中心的 v02 后人工重绘确认；原始案例与历史版本保留，显示图号由正文会话管理。
+
+### 2026-11-27 · FRAMEWORK-V08：真实素材三面板精简版
+
+- 任务号：FRAMEWORK-V08。
+- 完成内容：落实用户“总体架构与 v07 相近，仍为 a／b／c，只精简框内细节”的说明。(a)保留共享前段、Gather、Router、共享后段、回填和逐人解码；(b)合并细粒度投影及池化模块，保留真实逐人 support、共享选择；(c)保留三个5×5蓝绿网格、同一S及归一化顺序，移除公式。
+- 产出与结果：`latex/figures/method_design/ai_drafts/fig_framework_v08.png`／SVG、七张真实素材、新脚本 `code/scripts/render_framework_figure.py`；图计划、caption、当前PPT指南与精简对应同步。源 case/RGB SHA、逐位置max、512/1024 mask／索引、v07图片与指南保持一致的检查通过；178×103 mm双栏，文字至少8.5 pt、框内边界和浏览器缩小检查通过，当前Draft。
+- 下一步：用户讨论后人工PPT重绘确认；图的 a／b／c 引用与稳定语义ID继续对应原方法正文。

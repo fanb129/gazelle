@@ -4,11 +4,13 @@
 
 ## fig:framework
 
-**中文：** 人物条件化空间路由框架。（a）共享全图编码前段产生中层特征，路由器由 F5 和真实头框预测共同选择索引 S，用于 patch 收集与回填。选中 patch 携带原始位置编码进入一条共享稀疏后段；深层取样点将激活放回原位，未选位置沿用 raw 路由层激活，再归一化。四层完整网格先复制到人物维度，再进行通道拼接、投影、头框嵌入及解码，输出逐人热图和 VAT 画内／画外预测。（b）同一 predictor 对各人物联合场景、池化头部外观、头框坐标及相对几何，预测空间 softmax support；逐位置最大值聚合后加入来自头框的保留优先项与固定全局探索位置，再执行一次 Top-K，得到共同 mask。（c）同一 S 指定深层激活的回写位置，随后 LN。ViT-B 在 block 5 后路由，取 2/5/8/11 层，均为 0-based；K50 的整数预算 K=512，占 1024 个空间 patch 的 50%，另保留 5 个特殊 token。缩略网格和输入为机制示意，格点数量不代表实际预算。
+**中文（v08）：** 人物条件化空间路由框架。（a）共享全图前段生成中层表示，Router 输出同一位置集合 S，用于收集进入共享稀疏后段的 patch 及后续回填，再由多层逐人 decoder 输出热图与 VAT 画内／画外预测。（b）共享预测器融合场景、池化头部外观、头框与相对几何，产生逐人 support，经 max-union 和预算内优先项后执行一次 Top-K。（c）选中位置使用深层激活，其余位置沿用原始中层激活，恢复完整网格后归一化。四层特征在投影前复制到人物维度。K50 保留512/1024个空间 patch，特殊 token 另计。RGB、support 和热图取自同一真实共享三人案例，(c)为机制示意。
 
-**English suggestion:** Person-conditioned spatial routing. (a) A shared dense prefix produces intermediate features. The router takes F5 and ground-truth head boxes and outputs a shared index set S for gathering and scattering. Selected patches retain their original positional encodings and continue through one shared sparse suffix. At deep feature taps, selected activations replace the corresponding raw route-layer activations before normalization. The four full-grid features are repeated per person before concatenation, projection, head-box embedding, and decoding. (b) A shared predictor combines scene features, pooled head appearance, box coordinates, and relative geometry for each person's spatial softmax support. Pointwise maximum aggregation is followed by within-budget head priorities from the boxes and fixed escape positions, then one Top-K selection yields the shared mask. (c) The same S determines replacement positions, followed by LN. For ViT-B, routing follows block 5 and taps are 2/5/8/11 (0-based). K50 uses integer K=512, 50% of 1024 spatial patches, plus five special tokens. The input and reduced grids are schematic; their cell counts do not represent the actual budget.
+**English suggestion (v08):** Person-conditioned spatial routing. (a) A shared dense prefix produces intermediate representations. The router outputs one index set S for gathering patches into the shared sparse suffix and for subsequent grid restoration, followed by multi-level per-person decoding. (b) A shared predictor combines scene, pooled head, box, and relative geometric cues. Max-union aggregation and within-budget priorities precede a single Top-K selection. (c) Selected positions use deep activations; other positions retain raw intermediate activations before normalization. Four feature grids are repeated per person before projection. K50 retains 512 of 1024 spatial patches, with special tokens counted separately. The RGB, supports, and heatmaps are from the same real shared three-person case; panel (c) is schematic.
 
 **ViT-L 图外短注：** ViT-L 在 block 11 后路由，取层 5/11/17/23；全图前段每图一次；support、projection 与解码随人物执行，后段空间预算保持 K。
+
+当前 `ai_drafts/fig_framework_v08.png`／SVG 保持 (a)/(b)/(c) 分工；精简内容见 `FRAMEWORK_V08_CHANGES.md`。图内合并路由子算子并删去(c)公式，正文中的原始位置 RoPE、恢复公式和四层配置保持实际实现。
 
 ## fig:union · 真实案例候选
 

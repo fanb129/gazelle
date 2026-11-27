@@ -1,10 +1,10 @@
 # AI 草案生成与审阅记录
 
-日期：2026-11-26。当前阶段 W15-FIG-V2，讨论入口 **fig_framework_v07.png**；v01–v07 均为 **Draft**。本轮依据 `REVIEW_V03.md` 修改，逐项落实见 `REVIEW_RESPONSE.md`。
+日期：2026-11-27。框架当前阶段 FRAMEWORK-V08，讨论入口 **fig_framework_v08.png**／SVG；v01–v08 均为 **Draft**。v07 审核记录保留，最新精简对应见 `FRAMEWORK_V08_CHANGES.md`。
 
 ## 实际生成
 
-使用内置 `image_gen.imagegen`，未使用 CLI／API fallback。首次从英文规格生成；后续各版以本地上一版 PNG 为编辑目标。所有版本均保留生成原图字节，未通过绘图脚本改写 AI 图像。
+v01–v07 使用内置 `image_gen.imagegen`。首次从英文规格生成，后续以前一版 PNG 为编辑目标，原图字节均保留。v08 按真实素材与精简模块要求新建原生 SVG／PNG 重排，配方与来源单独登记。
 
 | 版本 | 实际提示词 | 输入参考／目标 | 输出 | 本版变化 |
 |---|---|---|---|---|
@@ -15,6 +15,7 @@
 | v05 | `generation_prompts/fig_framework_v05.txt` | v04，图像编辑目标 | `ai_drafts/fig_framework_v05.png` | 补 predictor 三输出与 head priority 来源；修正四层网格到 Repeat 的唯一路径 |
 | v06 | `generation_prompts/fig_framework_v06.txt` | v05，图像编辑目标 | `ai_drafts/fig_framework_v06.png` | 补头框坐标独立输入箭头，前段特征线移至输入框外 |
 | v07 | `generation_prompts/fig_framework_v07.txt` | v06，图像编辑目标 | `ai_drafts/fig_framework_v07.png` | 删除 raw token 到 Router 的多余竖线，保留 F5／头框两路入口 |
+| v08 | `generation_prompts/fig_framework_v08_recipe.md` | v07 三面板＋真实 VAT 三人 case | `ai_drafts/fig_framework_v08.png`／SVG | 保留 a／b／c；(b)合并路由算子，(c)删除公式；输入、support、输出均用真实案例 |
 
 生成原始文件位于 `/Users/fanb/.codex/generated_images/01a213bf-43da-7a71-bec2-1090b7729fe2/`，原始 basename 和 SHA 登记在 `ASSET_MANIFEST.json`。项目交接使用本目录副本。
 
@@ -65,3 +66,12 @@ v07 缩小检查：1536×1024 px 原图；双栏显示 672.75×448.5 CSS px，�
 - RGB 来自 `final_inframe3_seed0/assets/vat_multi_00.jpg`；support／mask／索引取对应 case 的 `predictions.independent[person=0]`。核对 mask 32×32、512 个选中位置，索引集合一致，RGB／case SHA 与 manifest 一致。
 - 头框裁剪像素 `[507,64,636,207]`；分别保存 head／support／selected 三张可用于 PPT 的真实素材。原生尺寸 86×75 mm，PNG 600 dpi，所有文字至少 7.5 pt，边界检查通过；Router 为 11 pt。图计划、PPT 指南和 caption 同步，状态 Draft。
 - 已在浏览器查看 `ai_drafts/fig_motivation_v02_print_check.html` 整页截图；SVG 成功加载，86 mm 内容宽约 325.04 CSS px。真实人物、头部裁剪、中心 Router 及下方 support 在单栏中关系清楚。
+
+## 2026-11-27 · FRAMEWORK-V08：真实图片与必要模块
+
+- 用户要求换成真实图片，并明确总体与 v07 相近、仍保留 a／b／c，只精简内部。新建 `render_framework_figure.py`，(a)保留共享编码／Gather／路由／回填／解码主线，(b)合并条件与投影子步骤，(c)保留位置回填示意并删除公式。
+- (b) 保留合并的人物条件、共享 predictor、三个真实 support、Max-union + Top-K 和 K=512；特殊 token、RoPE、projection 与恢复公式由 caption 及正文说明。(a) 中同一 S 连 Gather 和 restore，原始中层激活沿蓝线回填。
+- 输入仍为 `vat_multi_00.jpg`，数据改用同 case 的 `predictions.union`，三幅 support 与三个预测热图来自同一共享路径。核对逐位置 max、512 个共同位置和索引一致，色阶与身份色统一。
+- 当前输出 `ai_drafts/fig_framework_v08.png`／SVG；178×103 mm，PNG 600 dpi；文字至少 8.5 pt，文字画布／模块边界检查通过。(c)三个5×5网格的青绿坐标一致。另存七张真实 support／heatmap／mask 素材，原 v07 与其 PPT 指南保留。
+- 图计划、caption、PPT 规范和重排配方同步。稳定 ID 保持 `fig:framework`，原 (a)/(b)/(c) 引用分工不变。
+- 浏览器按178 mm查看真实三面板 SVG，内容显示672.75×389.28 CSS px，已目视检查整页；(a)主流程、(b)合并路由步骤、(c)无公式的蓝绿格点回填均保持对应。

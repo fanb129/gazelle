@@ -251,3 +251,9 @@
 - 完成内容：按用户“重点展示 Router、参考 MM 图、使用本地真实实验图片裁剪”的反馈，将引言图一改为上下编码流程对照，下行 Router 居中突出；使用同一归档 RGB、头框裁剪、真实 support 和实际 K50 选区。
 - 产出与结果：`method_design/ai_drafts/fig_motivation_v02.png`／SVG、三张独立真实素材及可复现脚本 `code/scripts/render_intro_router_figure.py`；同步 PPT 指南、图注、图计划、重排配方和资产清单。核对 case／RGB SHA、512 个 mask 位置与索引一致、头框裁剪像素相同；86×75 mm 单栏，600 dpi，最小字号 7.5 pt、Router 11 pt，浏览器缩小检查通过。
 - 下一步：讨论 v02 的 Router 位置和照片比例，人工 PPT 重绘后确认终图；v01 留作历史布局，当前 v02 保持 Draft。
+
+### 2026-11-27 · FRAMEWORK-V08：保留三面板并精简内部
+
+- 完成内容：按用户明确要求保留 v07 的 a／b／c 总体架构，换用真实 RGB；(b) 将投影／池化等算子合并成人物条件、共享 predictor 和 max-union＋Top-K，(c) 删除公式，仅保留同位置蓝绿格点回填与归一化说明。
+- 产出与结果：`method_design/ai_drafts/fig_framework_v08.png`／SVG、七张真实 support／heatmap／mask 素材、`code/scripts/render_framework_figure.py`。数据统一来自 `vat_multi_00::predictions.union`；max、512 个共同位置及索引一致。原生双栏178×103 mm、600 dpi、最小字号8.5 pt，模块文字与边界、浏览器三面板缩小检查通过；v07 原图与详版指南保留。
+- 下一步：讨论三面板内部简化程度并人工 PPT 重绘；稳定图 ID 和 a／b／c 引用分工保持，当前 v08 为 Draft。

@@ -6,7 +6,7 @@
 
 入口：[一页规划](FIGURE_PLAN.md)、[主图 PPT 重绘规范](ppt_guides/fig_framework.md)、[中英图注](FIGURE_CAPTIONS.md)、[生成与审阅记录](GENERATION_LOG.md)。首选六页方案为一张双栏方法图，合并 Router／union／回填细节；真实案例另并入定性图。
 
-2026-11-26 已按 [v03 修改意见](REVIEW_V03.md) 修订，当前草案为 [v07 PNG](ai_drafts/fig_framework_v07.png)。[审核落实对照](REVIEW_RESPONSE.md) 逐项对应三路条件、三个 support 输出、统一回填、整数预算、优先项来源与逐人计算起点。保留 v01–v06，状态 Draft。
+2026-11-27 方法框架按“真实图片＋保留 a／b／c、精简内部”改为 [v08 PNG](ai_drafts/fig_framework_v08.png)／[SVG](ai_drafts/fig_framework_v08.svg)。(b)合并路由算子，(c)只保留蓝绿回填示意，三面板分工与 v07 相同。当前 [PPT 指南](ppt_guides/fig_framework.md) 和 [精简对应](FRAMEWORK_V08_CHANGES.md) 已同步。原 [v07](ai_drafts/fig_framework_v07.png)、[详版指南](ppt_guides/fig_framework_v07.md) 及 [审核记录](REVIEW_RESPONSE.md) 保留，图稿均为 Draft。
 
 2026-11-27 引言图一按用户反馈改为 Router 主导的 MM 式上下流程：[v02 PNG](ai_drafts/fig_motivation_v02.png)／[可编辑 SVG](ai_drafts/fig_motivation_v02.svg)，配套 [PPT 指南](ppt_guides/fig_motivation.md) 与 [真实素材重排记录](generation_prompts/fig_motivation_v02_recipe.md)。真实 RGB、头部裁剪、support 和实际 mask 直接取自归档 case；v01 保留为历史布局。稳定 ID 为 `fig:motivation`，当前 Draft。
 
