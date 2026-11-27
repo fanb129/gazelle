@@ -901,3 +901,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：确认两条队列全部结束，四个服务器结果提交已取回本地；逐项核对连续history、选模、manifest、源码、35个工件引用SHA、AP冻结路径与GF→VAT继承，并从归档预测重新聚合完整指标。
 - 产出与结果：`results/W20_OVERNIGHT_REVIEW.md`、`overnight_review_20261127.json`、`overnight_backup_20261127.json`。AP-B/L各8轮均未超原模型，最终完整AP仍0.883183／0.891592，权重和逐查询预测与原模型相同；L训练BCE由2.12升至5.18，记录高LR及缺少梯度累积的配置问题。无条件GF-B AUC/Avg/Min L2为0.955625/0.102472/0.043785，VAT-B AUC/L2/AP为0.941937/0.098811/0.871635；full的GF定位较好、VAT的AP较高而定位更差。重聚合最大差小于3.3e-15。21个新工件约347MB已完整备份本地，逐项SHA登记，均不进Git。
 - 下一步：主表和效率保持原权重数值；讨论消融新行及head priority区分，按两数据集真实权衡更新中文／英文。后续AP从原best重新以有效batch32及更低LR适配，本轮不新增训练、前向或计时。
+
+### 2026-11-27 · FIG-MOTIVATION-V1：引言原理图一设计
+
+- 任务号：FIG-MOTIVATION-V1。
+- 完成内容：依据阶段确认的引言 v3／方法 v1，为新增引言图一设计两层说明：同一图像切换查询人物导致空间 support 变化；共享全图 prefix 后对照全部位置深算和人物条件选择的共享 sparse suffix。
+- 产出与结果：内置 imagegen 生成 `latex/figures/method_design/ai_drafts/fig_motivation_v01.png`（1224×1285 px），保留实际英文提示词并补充单栏 PPT 指南、中英 caption、预览和资产 SHA。完成 86 mm 缩小检查，当前 Draft／Schematic；数字只标实际空间预算 1024／512。
+- 下一步：用户讨论布局后人工重画；上部优先考虑已有便携真实案例，底部保留原理示意。采用新增动机图时由中文／英文会话顺延图号，原 v07 框架及真实案例语义 ID 不变。

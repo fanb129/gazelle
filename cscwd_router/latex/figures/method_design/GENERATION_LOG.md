@@ -47,3 +47,12 @@ PPT 连接规范额外明确两个实现细节：scatter 与 Gather 复用同一
 v07 缩小检查：1536×1024 px 原图；双栏显示 672.75×448.5 CSS px，单栏 325.04×216.69 CSS px。两图成功加载并目视整页截图；采用双栏，PPT 按 9–10 pt 正文重排条件小字，单栏拆面板。回填源／结果的青绿坐标按 5 行逐格复查，记录在审核落实表。
 
 稳定 ID 为 `fig:framework`，对应中文 `FIG_ROUTING_OVERVIEW`；独立真实图使用 `fig:union`，对应 `FIG_QUERY_UNION`。本轮不改中文正文与英文模板。`ppt_sources/` 和 `final/` 等待人工重绘稿；确认后登记 Approved 与最终 PDF／SVG／PNG 路径。
+
+## 2026-11-27 · FIG-MOTIVATION-V1：新增引言图一候选
+
+- 使用内置 `image_gen.imagegen` 新图生成，无工具输入参考图；实际英文提示词保存于 `generation_prompts/fig_motivation_v01.txt`，项目图为 `ai_drafts/fig_motivation_v01.png`。
+- 上部使用同一场景的两个人物查询，紫色区域表达查询相关 support；下部用一个全图 prefix 对照全 token 深算和人物条件选择后的共享 sparse suffix。图内标 Draft／Schematic，数字仅使用实际空间预算 1024／512。
+- 审阅确认 prefix 覆盖全图，查询在深层执行前控制选择，特殊 token 数量在 caption 另行说明。网格为缩略示意；PPT 按同一 8×8 母组复制，统一行列。
+- 输出包含动机图 PPT 指南、中英 caption、更新的图计划。上部正式重画可采用既有便携 case 的两个人物真实 support；原始 GT／预测来源保持可追溯。
+- 若独立动机图采用为图一，框架及真实定性图的显示编号由正文会话顺延；语义 ID 保持 `fig:motivation`／`fig:framework`／`fig:union`。
+- 原图 1224×1285 px；浏览器按 86 mm 显示为 325.04×341.23 CSS px，已查看整页缩小效果。两层关系可辨；PPT 用短标题、缩短结语并按 9 pt 重排下半部标签，网格统一母组。预览页为 `ai_drafts/fig_motivation_v01_print_check.html`。

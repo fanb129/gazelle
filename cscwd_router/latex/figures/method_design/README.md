@@ -8,4 +8,6 @@
 
 2026-11-26 已按 [v03 修改意见](REVIEW_V03.md) 修订，当前草案为 [v07 PNG](ai_drafts/fig_framework_v07.png)。[审核落实对照](REVIEW_RESPONSE.md) 逐项对应三路条件、三个 support 输出、统一回填、整数预算、优先项来源与逐人计算起点。保留 v01–v06，状态 Draft。
 
+2026-11-27 新增引言图一候选：[动机图 v01](ai_drafts/fig_motivation_v01.png) 与 [PPT 布局说明](ppt_guides/fig_motivation.md)。两层叙事为“同图不同人物的空间证据”与“全图前段后的深层计算分配”，稳定 ID 为 `fig:motivation`；当前为 Draft。
+
 中文稿位于`/Users/fanb/src/gazelle/cscwd_router/latex/chinese/`，英文稿位于`/Users/fanb/src/gazelle/cscwd_router/latex/ieee_template/IEEEtran/`。保持语义ID和术语一致。已有真实实验图继续使用原`final_seed0/`、`final_inframe3_seed0/`目录，不覆盖其GT或预测。

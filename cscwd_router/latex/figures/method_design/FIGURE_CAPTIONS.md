@@ -1,6 +1,6 @@
 # 图注建议与公式对应
 
-日期：2026-11-26。全部为 Draft；英文稿会话负责最终英文表达。方法正文尚未写出，以下符号与中文术语表对应。
+日期：2026-11-27。图稿及图注建议均为 Draft；英文稿会话负责最终英文表达。方法正文 v1 已获阶段确认，以下符号与中文术语表及方法正文对应。
 
 ## fig:framework
 
@@ -20,13 +20,13 @@
 
 若采用主图 (b) 的机制示意，则使用主图 caption，不把此真实案例图注附在 AI 缩略网格下。
 
-## fig:motivation · 独立成图时的候选
+## fig:motivation · 引言图一候选 v01
 
-**中文：** 人物查询决定所需空间证据。同一图像中的不同人物对应不同的注视支持分布；共享全图编码前段提供共同中层表示，人物条件在进入深层编码前选择后续计算位置。网格为机制示意。
+**中文：** 人物查询驱动深层计算分配。（a）同一场景中，查询人物变化对应不同的空间支持分布。（b）全图编码前段覆盖所有位置；全 token 路径让全部空间 patch 继续深算，人物条件路由则在共同预算内选择进入共享稀疏后段的位置。两支为替代路径的对照。K50 从 1024 个空间 patch 中选择 512 个，特殊 token 另行保留；其余位置保留中层表示。场景、support 与缩略网格均为机制示意。
 
-**English suggestion:** Person queries determine the spatial evidence needed for gaze estimation. Different people in the same image yield different support distributions. A shared dense prefix provides common intermediate features, while person conditions select the locations that continue into deep encoding. Grids are schematic.
+**English suggestion:** Person queries guide deep computation. (a) Different queried people in the same scene require different spatial support. (b) A dense prefix processes the full image. The full-token path continues deep processing at all locations, whereas person-conditioned routing selects a shared set of positions for a sparse suffix. The two branches compare alternative routes. K50 selects 512 of 1024 spatial patches, with special tokens retained separately; other positions retain intermediate representations. The scenes, supports, and reduced grids are schematic.
 
-本轮将其合并到主图，不另外分配正文图号。
+本轮按用户的引言图一需求新生成 `ai_drafts/fig_motivation_v01.png`。上部若换用归档 RGB／support，应把最后一句改为“(b) 网格为机制示意”，并在来源记录中登记实际 case；图号由排版确定。
 
 ## 术语与公式
 

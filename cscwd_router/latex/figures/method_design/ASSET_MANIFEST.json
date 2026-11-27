@@ -219,23 +219,23 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/FIGURE_CAPTIONS.md",
-      "bytes": 6577,
-      "sha256": "b28b20e982be827916e811d798a120e4144c8f5e1346a7432152f8c9d27f6ff1"
+      "bytes": 7299,
+      "sha256": "ef9d246fe56047e9a684f10b8817c9ef74ec9323b2b895ab45eba67a6910268b"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/FIGURE_PLAN.md",
-      "bytes": 3906,
-      "sha256": "30f2729cde02da4ce0006f70202faab5e6badb22faa5d54f682ab756d1f1f8ec"
+      "bytes": 4274,
+      "sha256": "ea00f9e0e30e4c5cc815827366c5cde91b53b838a0cdd8318071622f5c6124c8"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/GENERATION_LOG.md",
-      "bytes": 5423,
-      "sha256": "fb391b0ebd8346a0f74586a62ff0942b7c052b0022aec7e86d6efd1027ec3e61"
+      "bytes": 6805,
+      "sha256": "6538f5951d209ff9f52c6db9b2830000698a40c059876484590ec1d5ddf6a155"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/README.md",
-      "bytes": 1395,
-      "sha256": "65dfe824dfa0c40976b31d486834b7eec313879245dcd948cf87840304565be4"
+      "bytes": 1693,
+      "sha256": "5cb4d0ea50f05e35a7a3e91ccef9bd5fca4eb811aa346cbe8041ac62cc76544d"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/REVIEW_RESPONSE.md",
@@ -293,6 +293,16 @@
       "sha256": "886c98785858c824fd4378c5a5c2f687f53f20e308fa472e90124718149bd827"
     },
     {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v01.png",
+      "bytes": 1525599,
+      "sha256": "21af2f15495c1991c4a6f35f84f03a343007ec11f37bb304f4666d2696443ad1"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v01_print_check.html",
+      "bytes": 650,
+      "sha256": "ebe401c0196ad1a37f9871cb6a5c97abe2c59d457bc19ddf87b2a967aa0fa443"
+    },
+    {
       "path": "cscwd_router/latex/figures/method_design/generation_prompts/fig_framework_v01.txt",
       "bytes": 6300,
       "sha256": "94b71e1dcdc907fe30c87e31ec5ed2b9c62f42ca2dbdf3a4d30e7fc3d8987a2c"
@@ -328,9 +338,19 @@
       "sha256": "af47a2bb05c1a89d62278d0ababbdc3a4dbc98ed09961788b06f77c28fe2a3b5"
     },
     {
+      "path": "cscwd_router/latex/figures/method_design/generation_prompts/fig_motivation_v01.txt",
+      "bytes": 4515,
+      "sha256": "c9f29e949a51cdf02215884ba04a47b72283207c8dfa277c219bf39647434632"
+    },
+    {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_framework.md",
       "bytes": 11684,
       "sha256": "348a2fe97faf7b6a69016beef7282b8e6f045124e0b82204ef2364084fd03b09"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_motivation.md",
+      "bytes": 4800,
+      "sha256": "5859f8db5d6cec01948bfce70757cf60d79e125edc2bcdba9c463bdded929421"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_union.md",
@@ -449,5 +469,64 @@
       "full_page_screenshot_visually_reviewed": true,
       "selected_layout": "double column; enlarge minor labels in manual PPT"
     }
-  ]
+  ],
+  "motivation": {
+    "phase": "FIG-MOTIVATION-V1",
+    "date": "2026-11-27",
+    "status": "Draft",
+    "current_draft": "ai_drafts/fig_motivation_v01.png",
+    "semantic_id": "fig:motivation",
+    "tool": "image_gen.imagegen (built-in)",
+    "original_path": "/Users/fanb/.codex/generated_images/01a213bf-43da-7a71-bec2-1090b7729fe2/exec-7172d519-392b-49cb-88ab-b568ea3f0a07.png",
+    "image": {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v01.png",
+      "bytes": 1525599,
+      "sha256": "21af2f15495c1991c4a6f35f84f03a343007ec11f37bb304f4666d2696443ad1"
+    },
+    "dimensions": [
+      1224,
+      1285
+    ],
+    "prompt": "generation_prompts/fig_motivation_v01.txt",
+    "reference_images_in_tool": [],
+    "base_head": "986200d197caf538dbd575163376b5c5e55dd937",
+    "sources": [
+      {
+        "path": "cscwd_router/latex/chinese/sections/01_introduction.md",
+        "bytes": 5393,
+        "sha256": "ba31eb506f01cf47912cf1924ef83981ce65b35818143c41367ad47a41180881"
+      },
+      {
+        "path": "cscwd_router/latex/chinese/sections/03_method.md",
+        "bytes": 7650,
+        "sha256": "37aef01fba57ce263adfbc39a8126703403363f9d5202c252aa82ca3fa0e6839"
+      },
+      {
+        "path": "cscwd_router/latex/chinese/TABLE_FIGURE_MAP.md",
+        "bytes": 14539,
+        "sha256": "b2f1c880e33ed9f610754e39fde201a1c20a97dfbeb322ca06128f11e7988ca1"
+      },
+      {
+        "path": "cscwd_router/results/QUALITATIVE_FIGURES.md",
+        "bytes": 2757,
+        "sha256": "c651b5143b99ea11fc9643cd812d95fe21a7fba876f142b60fa1f7e2eb2362b5"
+      }
+    ],
+    "print_check": {
+      "page": "ai_drafts/fig_motivation_v01_print_check.html",
+      "width_mm": 86,
+      "display_css_px": [
+        325.0390625,
+        341.234375
+      ],
+      "loaded": true,
+      "full_page_screenshot_reviewed": true,
+      "manual_PPT_actions": [
+        "Shorten labels and takeaway; body 9 pt",
+        "Use same grid master for comparison",
+        "Consider archived real same-image supports for upper panel"
+      ]
+    },
+    "actual_experimental_predictions_used": false
+  }
 }
