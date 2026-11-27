@@ -628,3 +628,10 @@
 - local artifact: `/Users/fanb/src/gazelle/cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitb/official/predictions.jsonl.gz`; SHA256: `371ee5ba7b8b977999e34b40473a8e7358458724af115175064b80875d02e870`; source: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitb/official/predictions.jsonl.gz`
 - local artifact: `/Users/fanb/src/gazelle/cscwd_router/results/local_artifacts_20261125/server/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitb/official/visual_cases.npz`; SHA256: `88246cceccf52607c2dd0543ce67c64e4c77e1e1e7b32cbbe8afb71bcb43ae51`; source: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gooreal_zero_shot_seed0/vitb/official/visual_cases.npz`
 - local artifact: `/Users/fanb/src/gazelle/cscwd_router/results/local_artifacts_20261125/server/newhome/fb/dataset/gooreal_data/testrealhumansNew.pickle`; SHA256: `823cce8febb29cd9840658a3a83d2a80e7c91e6002a603af2a1f8bd1c9a3474d`; source: `/newhome/fb/dataset/gooreal_data/testrealhumansNew.pickle`
+
+## 2026-11-27 · Overnight refinement local return
+
+- Source result commits: `59fb705 / d675318 / 251d736 / 454a77e`; local return: `6e27edb / 673dea3 / ee059ba / 5a2d9d9`.
+- Four completed reports, checkpoint paths and SHA256: `overnight_20261126/RESULT_PROVENANCE.md`.
+- Local backup: `local_artifacts_20261127/`, 21 artifacts (17 PT, 4 prediction gzip), 347,012,988 bytes. Exact server/local paths and individual SHA256: `overnight_backup_20261127.json`; all large files remain ignored.
+- CPU review and raw-prediction reaggregation: `overnight_review_20261127.json`; interpretation: `W20_OVERNIGHT_REVIEW.md`. No new GPU forward, training or timing during this review.

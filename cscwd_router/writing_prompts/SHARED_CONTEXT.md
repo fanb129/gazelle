@@ -12,7 +12,7 @@
 
 实验已收口，现在推进中文正式稿、英文翻译和论文图。写作使用本机报告及归档资料，用户会逐章讨论、人工修改，并用PPT重画AI方法图。写作阶段不自动启动服务器训练或评测。
 
-2026-11-26晚更新：用户已授权今晚立即优化VAT AP并完整移除Router人物条件做新消融。代码与运行命令见`/Users/fanb/src/gazelle/cscwd_router/RUN_OVERNIGHT_REFINEMENT.md`：GPU0为B/L分类MLP固定LR1e-2、8轮适配，GPU1为无头部外观／坐标／几何／head priority的GF-B→VAT-B；decoder仍有头框提示。新结果尚未完成，正文继续已有正式值；完成后按同一完整checkpoint同步AUC/L2/AP及来源。新AP适配与旧消融保持阶段对应，不混称相同配方。写作会话继续推进各自工作。
+2026-11-27结果更新：补充实验全部完成并回传审阅，入口`/Users/fanb/src/gazelle/cscwd_router/results/W20_OVERNIGHT_REVIEW.md`。B/L分类MLP的LR1e-2、8轮适配均未超过原模型，最终权重和AP保持原值0.883183／0.891592，主表与原效率对照保持。新增完整去除Router人物条件的GF-B为AUC/Avg/Min L2=0.955625/0.102472/0.043785、覆盖90.52%；VAT-B为AUC/L2/AP=0.941937/0.098811/0.871635、覆盖95.92%。完整条件在GF定位更好，VAT的AP更高但定位更差，不能写成各指标一致提升。新行去掉head priority，旧三个打分消融保留，纳入表格时同步区别。21个新工件约347MB已备份本机；正式章节本轮保持原样，写作会话据用户讨论同步。
 
 论文围绕冻结DINOv3 ViT-B/16、ViT-L/16上的人物条件化空间路由。DINOv3和多层特征是沿用的基础配置，新增工作集中于实际改变深层token执行的计算分配。默认工作名为gaze-conditioned spatial routing；论文标题和简称随中文会话确认，不把旧目录`stag`当作已确定的方法名。
 

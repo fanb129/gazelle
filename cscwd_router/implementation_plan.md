@@ -894,3 +894,10 @@ git push origin codex/coverage-aware-router
 - 产出与结果：`cscwd_router/latex/ieee_template/IEEEtran/main.tex`、`main.pdf`、`TRANSLATION_NOTES.md`及`Makefile`。本机latexmk/pdfLaTeX/BibTeX完成6页10pt双栏Letter编译，150dpi六页全部目视检查；63项数值／原始JSON／引用／公式／中文源一致性检查通过，无溢出或未定义引用。
 - 图与实验口径：完整引用v07 Draft方法图和真实三人机制图，未改图或数值。继续原有VAT AP、旧三条件消融及同权重K100/K50，不提前加入今晚AP或完整无条件Router的新结论。中文章节、图片、结果和上游模板保持原样；构建临时文件位于忽略的`_build/`。
 - 下一步：按中文实验讨论及新结果的完整来源同步英文关联段落，接收摘要、结论、作者信息和确认终图后继续最终六页排版。
+
+### 2026-11-27 · W20：补充实验完成、回传与审阅
+
+- 任务号：W20-OVERNIGHT-REVIEW。
+- 完成内容：确认两条队列全部结束，四个服务器结果提交已取回本地；逐项核对连续history、选模、manifest、源码、35个工件引用SHA、AP冻结路径与GF→VAT继承，并从归档预测重新聚合完整指标。
+- 产出与结果：`results/W20_OVERNIGHT_REVIEW.md`、`overnight_review_20261127.json`、`overnight_backup_20261127.json`。AP-B/L各8轮均未超原模型，最终完整AP仍0.883183／0.891592，权重和逐查询预测与原模型相同；L训练BCE由2.12升至5.18，记录高LR及缺少梯度累积的配置问题。无条件GF-B AUC/Avg/Min L2为0.955625/0.102472/0.043785，VAT-B AUC/L2/AP为0.941937/0.098811/0.871635；full的GF定位较好、VAT的AP较高而定位更差。重聚合最大差小于3.3e-15。21个新工件约347MB已完整备份本地，逐项SHA登记，均不进Git。
+- 下一步：主表和效率保持原权重数值；讨论消融新行及head priority区分，按两数据集真实权衡更新中文／英文。后续AP从原best重新以有效batch32及更低LR适配，本轮不新增训练、前向或计时。

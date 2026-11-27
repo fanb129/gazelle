@@ -1,0 +1,327 @@
+{
+  "date": "2026-11-27",
+  "scope": "Completed report, source, checkpoint and prediction checks on CPU; no GPU forward or new training",
+  "source_server_commits": [
+    "59fb705",
+    "d675318",
+    "251d736",
+    "454a77e"
+  ],
+  "branches": {
+    "ap/vitb": {
+      "metrics": {
+        "auc": 0.9400325583571667,
+        "l2": 0.10013119593217963,
+        "inout_ap": 0.8831826381014405,
+        "persons": 31978,
+        "inframe_persons": 20655,
+        "precision": "fp32",
+        "query_unit": "person",
+        "keep_ratio": 0.5,
+        "routing_gt_point_coverage": 0.9632534495279593,
+        "routing_hard_coverage": 0.8694837984447039,
+        "routing_soft_coverage": 0.3591852730892633
+      },
+      "epochs": 8,
+      "selection": {
+        "epoch": -1,
+        "origin": "parent",
+        "metric": "inout_ap",
+        "policy": "test_selected",
+        "metrics": {
+          "auc": 0.9398997273428248,
+          "l2": 0.10047474718421423,
+          "inout_ap": 0.8844164890656381,
+          "persons": 5461,
+          "inframe_persons": 3530,
+          "precision": "fp32",
+          "query_unit": "person",
+          "keep_ratio": 0.5,
+          "routing_gt_point_coverage": 0.9626062322946176,
+          "routing_hard_coverage": 0.8691891679345042,
+          "routing_soft_coverage": 0.359505552549981
+        }
+      },
+      "predictions_sha256": "4d8a80e5e303297e1912ed014c1b14ebe4c1f67956f5bc1f562dd6bdc0d33fca",
+      "prediction_count": 31978,
+      "inframe_count": 20655,
+      "metrics_max_reaggregation_error": 8.743006318923108e-16,
+      "new_artifact_and_report_roles_sha_checked": [
+        "best_test_checkpoint",
+        "decoder_resume_checkpoint",
+        "per_query_predictions",
+        "backbone",
+        "parent_summary"
+      ],
+      "local_source_files_sha_checked": 21,
+      "fingerprint_verified": true,
+      "final_model_changed_tensors": [],
+      "last_trained_head_changed_tensors": [
+        "0.weight",
+        "0.bias",
+        "3.weight",
+        "3.bias"
+      ],
+      "optimizer_steps_per_parameter": [
+        11328.0
+      ],
+      "predictions_equal_parent": true,
+      "parent_sampled_ap": 0.8844164890656381,
+      "best_new_sampled_ap": 0.8772470601217491,
+      "classification_bce": [
+        0.5103485361488614,
+        0.5991350919420256,
+        0.49072895458733296,
+        0.5208187371849103,
+        0.5307332632382753,
+        0.513265852855028,
+        0.5053025821439316,
+        0.5054323764718862
+      ],
+      "physical_batch": 16,
+      "gradient_accumulation": 1,
+      "head_lr": 0.01
+    },
+    "ap/vitl": {
+      "metrics": {
+        "auc": 0.9482644118938351,
+        "l2": 0.089676214779225,
+        "inout_ap": 0.8915918880146028,
+        "persons": 31978,
+        "inframe_persons": 20655,
+        "precision": "fp32",
+        "query_unit": "person",
+        "keep_ratio": 0.5,
+        "routing_gt_point_coverage": 0.9532316630355846,
+        "routing_hard_coverage": 0.8377712002705356,
+        "routing_soft_coverage": 0.351366242273175
+      },
+      "epochs": 8,
+      "selection": {
+        "epoch": -1,
+        "origin": "parent",
+        "metric": "inout_ap",
+        "policy": "test_selected",
+        "metrics": {
+          "auc": 0.9480269914680018,
+          "l2": 0.0918637250269061,
+          "inout_ap": 0.8921953525523632,
+          "persons": 5461,
+          "inframe_persons": 3530,
+          "precision": "fp32",
+          "query_unit": "person",
+          "keep_ratio": 0.5,
+          "routing_gt_point_coverage": 0.9526912181303117,
+          "routing_hard_coverage": 0.837614236303497,
+          "routing_soft_coverage": 0.35064115353670994
+        }
+      },
+      "predictions_sha256": "42926e0ab47b2b1a0fa03b2ca27b33a26482702acda66a7eab7d085079bf4a8e",
+      "prediction_count": 31978,
+      "inframe_count": 20655,
+      "metrics_max_reaggregation_error": 1.1102230246251565e-15,
+      "new_artifact_and_report_roles_sha_checked": [
+        "best_test_checkpoint",
+        "decoder_resume_checkpoint",
+        "per_query_predictions",
+        "backbone",
+        "parent_summary"
+      ],
+      "local_source_files_sha_checked": 21,
+      "fingerprint_verified": true,
+      "final_model_changed_tensors": [],
+      "last_trained_head_changed_tensors": [
+        "0.weight",
+        "0.bias",
+        "3.weight",
+        "3.bias"
+      ],
+      "optimizer_steps_per_parameter": [
+        45288.0
+      ],
+      "predictions_equal_parent": true,
+      "parent_sampled_ap": 0.8921953525523632,
+      "best_new_sampled_ap": 0.875291843976169,
+      "classification_bce": [
+        2.1154982622767675,
+        3.4408220877870126,
+        3.8395325281864587,
+        4.552280320746843,
+        4.181322277635879,
+        5.070703687220669,
+        5.195829680704592,
+        5.183016916945648
+      ],
+      "physical_batch": 4,
+      "gradient_accumulation": 1,
+      "head_lr": 0.01
+    },
+    "unconditional/gazefollow/vitb": {
+      "metrics": {
+        "auc": 0.9556247990999287,
+        "avg_l2": 0.10247178103587563,
+        "min_l2": 0.04378481910685123,
+        "persons": 4782,
+        "inframe_persons": 4782,
+        "precision": "fp32",
+        "query_unit": "person",
+        "keep_ratio": 0.5,
+        "routing_gt_point_coverage": 0.9051616845058948,
+        "routing_hard_coverage": 0.7956454906439692,
+        "routing_soft_coverage": 0.33663790235206303
+      },
+      "epochs": 5,
+      "selection": {
+        "epoch": 4,
+        "metric": "min_l2",
+        "metrics": {
+          "auc": 0.9556247990999287,
+          "avg_l2": 0.10247178103587563,
+          "min_l2": 0.04378481910685123,
+          "persons": 4782,
+          "inframe_persons": 4782,
+          "precision": "fp32",
+          "query_unit": "person",
+          "keep_ratio": 0.5,
+          "routing_gt_point_coverage": 0.9051616845058948,
+          "routing_hard_coverage": 0.7956454906439692,
+          "routing_soft_coverage": 0.33663790235206303
+        },
+        "policy": "test_selected",
+        "tie_breakers": [
+          "auc_max",
+          "earliest_epoch"
+        ]
+      },
+      "predictions_sha256": "3706eaa5e9207e8cad86fcfa9bf1e572bd6b238ce90905dbc301143a35ac7863",
+      "prediction_count": 4782,
+      "inframe_count": 4782,
+      "metrics_max_reaggregation_error": 5.551115123125783e-16,
+      "new_artifact_and_report_roles_sha_checked": [
+        "initialization",
+        "backbone",
+        "best_test_checkpoint",
+        "decoder_resume_checkpoint",
+        "per_query_predictions"
+      ],
+      "local_source_files_sha_checked": 22,
+      "fingerprint_verified": true,
+      "inherited_support_epochs": 3,
+      "new_decoder_epochs": 5,
+      "router_equal_inherited_support": true,
+      "decoder_tensors_changed": 39
+    },
+    "unconditional/vat/vitb": {
+      "metrics": {
+        "auc": 0.9419367506898371,
+        "l2": 0.09881100277056533,
+        "inout_ap": 0.8716345105564969,
+        "persons": 31978,
+        "inframe_persons": 20655,
+        "precision": "fp32",
+        "query_unit": "person",
+        "keep_ratio": 0.5,
+        "routing_gt_point_coverage": 0.9591866376180102,
+        "routing_hard_coverage": 0.791596137056106,
+        "routing_soft_coverage": 0.16713529878830943
+      },
+      "epochs": 8,
+      "selection": {
+        "epoch": 0,
+        "metric": "l2",
+        "metrics": {
+          "auc": 0.9420037205760278,
+          "l2": 0.09962320077252697,
+          "inout_ap": 0.8720848826507563,
+          "persons": 5461,
+          "inframe_persons": 3530,
+          "precision": "fp32",
+          "query_unit": "person",
+          "keep_ratio": 0.5,
+          "routing_gt_point_coverage": 0.9606232294617564,
+          "routing_hard_coverage": 0.7928429043833325,
+          "routing_soft_coverage": 0.16747705753016742
+        },
+        "policy": "test_selected",
+        "tie_breakers": [
+          "auc_max",
+          "earliest_epoch"
+        ]
+      },
+      "predictions_sha256": "4e90edb8b9a58c188b79c649289e48043a46db39530beb6d8a0bc2d66400619c",
+      "prediction_count": 31978,
+      "inframe_count": 20655,
+      "metrics_max_reaggregation_error": 3.219646771412954e-15,
+      "new_artifact_and_report_roles_sha_checked": [
+        "gf_summary",
+        "gf_manifest",
+        "gf_checkpoint",
+        "backbone",
+        "initial_checkpoint",
+        "best_test_checkpoint",
+        "decoder_resume_checkpoint",
+        "per_query_predictions",
+        "manifest",
+        "history",
+        "initialization_report",
+        "initial_test_report",
+        "epoch_0",
+        "epoch_1",
+        "epoch_2",
+        "epoch_3",
+        "epoch_4",
+        "epoch_5",
+        "epoch_6",
+        "epoch_7"
+      ],
+      "local_source_files_sha_checked": 25,
+      "fingerprint_verified": true,
+      "gf_shared_tensors_identical": true,
+      "selected_router_equal_gf": true,
+      "warmup_epochs": 1
+    }
+  },
+  "full_minus_unconditional": {
+    "gazefollow": {
+      "auc": 0.0006115150490645371,
+      "avg_l2": -0.0009216661074703814,
+      "min_l2": -0.0003652693516494679,
+      "routing_gt_point_coverage": 0.04061913059220201
+    },
+    "vat": {
+      "auc": -0.0019041923326703625,
+      "routing_gt_point_coverage": 0.004066811909949175,
+      "l2": 0.0013201931616143026,
+      "inout_ap": 0.01154812754494361
+    }
+  },
+  "local_backup": {
+    "manifest": "cscwd_router/results/overnight_backup_20261127.json",
+    "file_count": 21,
+    "total_bytes": 347012988
+  },
+  "server_artifact_checks": {
+    "ap/vitb": {
+      "reference_roles_sha_checked": 5,
+      "mismatches": []
+    },
+    "ap/vitl": {
+      "reference_roles_sha_checked": 5,
+      "mismatches": []
+    },
+    "unconditional/gazefollow/vitb": {
+      "reference_roles_sha_checked": 5,
+      "mismatches": []
+    },
+    "unconditional/vat/vitb": {
+      "reference_roles_sha_checked": 20,
+      "mismatches": []
+    }
+  },
+  "local_result_commits": [
+    "6e27edb",
+    "673dea3",
+    "ee059ba",
+    "5a2d9d9"
+  ]
+}

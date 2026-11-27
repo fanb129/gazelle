@@ -37,3 +37,7 @@ python cscwd_router/code/scripts/summarize_gooreal.py \
 ```
 
 数据同步入口为`../code/scripts/sync_writing_assets.py --include-backbones`和`sync_gooreal_images.py`。服务器维护期间无需重新执行。大文件保持本机归档，不执行`git add -f`；新机器要复制归档目录和Git仓库，并按manifest定位原绝对路径的镜像。
+
+## 2026-11-27 补充备份
+
+补充实验的21个新工件（17个PT、4份预测gzip）已下载至 `local_artifacts_20261127/`，共347,012,988字节，逐项路径／SHA见 `overnight_backup_20261127.json`。四个原始报告位于 `overnight_20261126/`，结论见 `W20_OVERNIGHT_REVIEW.md`；原11月25日备份及清单保留。AP试验最终采用原模型，新增无条件GF/VAT权重、训练末态与逐查询输出均已离线保存。
