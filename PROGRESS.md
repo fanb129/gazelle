@@ -257,3 +257,9 @@
 - 完成内容：按用户明确要求保留 v07 的 a／b／c 总体架构，换用真实 RGB；(b) 将投影／池化等算子合并成人物条件、共享 predictor 和 max-union＋Top-K，(c) 删除公式，仅保留同位置蓝绿格点回填与归一化说明。
 - 产出与结果：`method_design/ai_drafts/fig_framework_v08.png`／SVG、七张真实 support／heatmap／mask 素材、`code/scripts/render_framework_figure.py`。数据统一来自 `vat_multi_00::predictions.union`；max、512 个共同位置及索引一致。原生双栏178×103 mm、600 dpi、最小字号8.5 pt，模块文字与边界、浏览器三面板缩小检查通过；v07 原图与详版指南保留。
 - 下一步：讨论三面板内部简化程度并人工 PPT 重绘；稳定图 ID 和 a／b／c 引用分工保持，当前 v08 为 Draft。
+
+### 2026-11-28 · FIG-TEXT：两张当前图的英文标签核对
+
+- 完成内容：查看动机v02／框架v08原图并逐项提取SVG文字，与方法实现及caption核对。
+- 产出与结果：`cscwd_router/latex/figures/method_design/TEXT_REVIEW_20261128.md`。两图无明显拼写错误，空间patch预算和恢复后归一化顺序正确；优先统一Grid restoration、补priorities、区分Shared mask与Indices S，并明确热图输出。动机图建议将头部裁剪标识与Head-box coordinates输入分清。
+- 下一步：按文字审阅表人工重画，补头框→decoder等输入说明后确认终图；本轮保留原图片与PPT，不产生新实验结果。

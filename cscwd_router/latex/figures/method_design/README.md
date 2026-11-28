@@ -10,4 +10,6 @@
 
 2026-11-27 引言图一按用户反馈改为 Router 主导的 MM 式上下流程：[v02 PNG](ai_drafts/fig_motivation_v02.png)／[可编辑 SVG](ai_drafts/fig_motivation_v02.svg)，配套 [PPT 指南](ppt_guides/fig_motivation.md) 与 [真实素材重排记录](generation_prompts/fig_motivation_v02_recipe.md)。真实 RGB、头部裁剪、support 和实际 mask 直接取自归档 case；v01 保留为历史布局。稳定 ID 为 `fig:motivation`，当前 Draft。
 
+2026-11-28 [两图文字审阅](TEXT_REVIEW_20261128.md)：逐字核对动机v02与框架v08，列出优先替换、可选润色及头框／decoder连接说明。两图没有明显拼写错误，空间预算正确；本轮保留原PNG／SVG供PPT重画时逐项对应。
+
 中文稿位于`/Users/fanb/src/gazelle/cscwd_router/latex/chinese/`，英文稿位于`/Users/fanb/src/gazelle/cscwd_router/latex/ieee_template/IEEEtran/`。保持语义ID和术语一致。已有真实实验图继续使用原`final_seed0/`、`final_inframe3_seed0/`目录，不覆盖其GT或预测。

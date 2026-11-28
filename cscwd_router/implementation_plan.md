@@ -922,3 +922,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：落实用户“总体架构与 v07 相近，仍为 a／b／c，只精简框内细节”的说明。(a)保留共享前段、Gather、Router、共享后段、回填和逐人解码；(b)合并细粒度投影及池化模块，保留真实逐人 support、共享选择；(c)保留三个5×5蓝绿网格、同一S及归一化顺序，移除公式。
 - 产出与结果：`latex/figures/method_design/ai_drafts/fig_framework_v08.png`／SVG、七张真实素材、新脚本 `code/scripts/render_framework_figure.py`；图计划、caption、当前PPT指南与精简对应同步。源 case/RGB SHA、逐位置max、512/1024 mask／索引、v07图片与指南保持一致的检查通过；178×103 mm双栏，文字至少8.5 pt、框内边界和浏览器缩小检查通过，当前Draft。
 - 下一步：用户讨论后人工PPT重绘确认；图的 a／b／c 引用与稳定语义ID继续对应原方法正文。
+
+### 2026-11-28 · FIG-TEXT：动机v02与框架v08文字审核
+
+- 任务号：FIG-TEXT-REVIEW-20261128。
+- 完成内容：逐字查看两张PNG，并提取原生SVG全部标签，对照当前方法正文、图注及Router／backbone／decoder代码核对英文、空间预算、索引／mask和恢复顺序。
+- 产出与结果：`latex/figures/method_design/TEXT_REVIEW_20261128.md`及入口链接。没有明显拼写错误，1024／512／K=512正确；列出Grid restoration、预算内priorities、Shared mask及热图输出标签等优先修订，另给头框坐标／查询人物和可选精确化替换。指出decoder也接收头框，前段特征参与四层融合；保留现有简化三面板。
+- 下一步：用户PPT重画时按文字表替换并补关键条件连线，确认后导出终图。当前PNG／SVG和用户PPT保持原版本，本轮无模型运行或新图片生成。
