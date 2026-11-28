@@ -268,3 +268,8 @@
 
 - 完成内容：补充引言动机图(a)右端的真实照片＋32×32网格＋红色查询框，独立导出PNG／SVG以供PPT使用。
 - 产出与结果：`method_design/ai_drafts/assets/fig_motivation_v02_full_grid_p1.png`／同名SVG；PNG1200 dpi、803×451 px，检查66条网格边界。复用原面板绘制函数，原整图PNG／SVG的SHA保持不变，素材说明与清单同步。
+
+### 2026-11-28 · MOTIVATION-ASSET：独立网格素材去红框
+
+- 完成内容：按用户要求移除1024 patches独立素材的红色头框，保留真实照片与32×32网格。
+- 产出与结果：更新同名PNG／SVG和导出脚本、PPT素材说明及资产清单；目视及SVG检查通过，整张动机图保持原SHA。

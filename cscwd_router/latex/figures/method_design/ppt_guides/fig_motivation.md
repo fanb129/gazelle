@@ -14,7 +14,7 @@
 |---|---|
 | 同一 RGB | `../final_inframe3_seed0/assets/vat_multi_00.jpg`，768×432 |
 | 原查询人物 | VAT `vat_multi_00` 的 P1；真实头框 `[0.66129,0.14949,0.82770,0.47727]` |
-| (a) 1024 patches 全网格图 | `ai_drafts/assets/fig_motivation_v02_full_grid_p1.png`／同名 SVG；32×32 网格＋原红色查询框，2026-11-28 补充独立导出 |
+| (a) 1024 patches 全网格图 | `ai_drafts/assets/fig_motivation_v02_full_grid_p1.png`／同名 SVG；真实照片＋32×32网格，查询框由PPT另加，2026-11-28更新 |
 | 头框图标 | `ai_drafts/assets/fig_motivation_v02_head_p1.png`；源图像素裁剪 `[507,64,636,207]` |
 | Router support | `ai_drafts/assets/fig_motivation_v02_support_p1.png`；真实 support 叠加同一 RGB |
 | 选中区域 | `ai_drafts/assets/fig_motivation_v02_selected_p1.png`；真实独立 P1 K50 mask，512/1024 |

@@ -192,7 +192,7 @@ def render(case_path, output_dir, person=0):
     svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     plt.close(fig)
 
-    # Export the exact upper-right photo tile as a separate PPT asset.
+    # Export the photo and grid; the query box can be added separately in PPT.
     tile_width = 17.0
     tile_height = tile_width * h / w
     tile_fig = plt.figure(figsize=(tile_width / 25.4, tile_height / 25.4),
@@ -201,7 +201,7 @@ def render(case_path, output_dir, person=0):
     tile_ax.set_xlim(0, tile_width)
     tile_ax.set_ylim(tile_height, 0)
     tile_ax.axis("off")
-    photo(rgb, 0, 0, tile_width, grid=True, target=tile_ax)
+    photo(rgb, 0, 0, tile_width, query=False, grid=True, target=tile_ax)
     if len(tile_ax.lines) != 66:
         raise ValueError("Expected 33 horizontal and 33 vertical grid boundaries")
     tile_stem = assets / f"{stem}_full_grid_p{person + 1}"
@@ -229,7 +229,7 @@ def render(case_path, output_dir, person=0):
         "minimum_font_pt": minimum_font, "all_text_within_canvas": True,
         "full_grid_asset": {"png": str(tile_stem.with_suffix(".png").relative_to(ROOT)),
                             "svg": str(tile_svg.relative_to(ROOT)), "grid": [32, 32],
-                            "spatial_patches": 1024, "query_head_box": True,
+                            "spatial_patches": 1024, "query_head_box": False,
                             "dpi": 1200, "uses_same_photo_renderer_as_panel_a": True},
         "outputs": {str(f.relative_to(ROOT)): sha(f) for f in
                     [png, svg, *sorted(assets.glob(stem + "_*.png")),

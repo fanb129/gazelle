@@ -25,4 +25,4 @@
 MPLCONFIGDIR=/private/tmp/cscwd-router-mpl XDG_CACHE_HOME=/private/tmp/cscwd-router-cache python cscwd_router/code/scripts/render_intro_router_figure.py
 ```
 
-输出 `ai_drafts/fig_motivation_v02.png`（600 dpi）、同名 SVG，以及 `ai_drafts/assets/` 下的 head／support／selected 素材和 `fig_motivation_v02_full_grid_p1.png`／SVG。全网格素材于2026-11-28补充独立导出，复用(a)右端同一个绘制函数，含32×32网格和红色查询框，PNG为1200 dpi。可传 `--provenance /private/tmp/intro-router-provenance.json` 导出核对；来源和产出 SHA 同步写入 `ASSET_MANIFEST.json`。
+输出 `ai_drafts/fig_motivation_v02.png`（600 dpi）、同名 SVG，以及 `ai_drafts/assets/` 下的 head／support／selected 素材和 `fig_motivation_v02_full_grid_p1.png`／SVG。全网格素材于2026-11-28补充独立导出，复用(a)右端网格绘制函数，按用户要求仅保留真实照片与32×32网格，查询框可在PPT另加，PNG为1200 dpi。可传 `--provenance /private/tmp/intro-router-provenance.json` 导出核对；来源和产出 SHA 同步写入 `ASSET_MANIFEST.json`。

@@ -934,3 +934,8 @@ git push origin codex/coverage-aware-router
 
 - 完成内容：按用户指出的素材缺项，为motivation图(a)右侧1024 patches照片补充单独PNG／SVG；复用同一真实RGB、33条横／33条竖边界和原红色头框。
 - 产出与结果：`latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_full_grid_p1.png`／SVG，803×451 px、1200 dpi；SVG网格与头框可编辑。目视检查通过，原整张图PNG／SVG逐字节SHA不变，重排脚本、PPT素材表和资产清单同步。
+
+### 2026-11-28 · MOTIVATION-ASSET：独立网格素材去红框
+
+- 完成内容：按用户要求移除1024 patches独立素材的红色头框，保留真实照片与32×32网格。
+- 产出与结果：更新同名PNG／SVG和导出脚本、PPT素材说明及资产清单；目视及SVG检查通过，整张动机图保持原SHA。
