@@ -75,3 +75,9 @@ v07 缩小检查：1536×1024 px 原图；双栏显示 672.75×448.5 CSS px，�
 - 当前输出 `ai_drafts/fig_framework_v08.png`／SVG；178×103 mm，PNG 600 dpi；文字至少 8.5 pt，文字画布／模块边界检查通过。(c)三个5×5网格的青绿坐标一致。另存七张真实 support／heatmap／mask 素材，原 v07 与其 PPT 指南保留。
 - 图计划、caption、PPT 规范和重排配方同步。稳定 ID 保持 `fig:framework`，原 (a)/(b)/(c) 引用分工不变。
 - 浏览器按178 mm查看真实三面板 SVG，内容显示672.75×389.28 CSS px，已目视检查整页；(a)主流程、(b)合并路由步骤、(c)无公式的蓝绿格点回填均保持对应。
+
+## 2026-11-28 · MOTIVATION-ASSET：补齐(a)全网格图片
+
+- 原(a)右端1024 patches照片的网格与查询框只嵌在整图中，本轮补充 `ai_drafts/assets/fig_motivation_v02_full_grid_p1.png`／SVG，便于PPT使用。
+- 复用与原面板相同的照片绘制函数、32×32网格、白线透明度与红色查询框；PNG为1200 dpi（803×451 px），SVG保留网格与头框矢量。
+- 检查33条横边界和33条竖边界、单张真实RGB及无文字标签；已目视独立PNG。原动机图整张PNG／SVG的SHA保持不变。素材表、重排记录与资产清单同步。

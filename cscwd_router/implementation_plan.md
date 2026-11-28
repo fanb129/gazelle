@@ -929,3 +929,8 @@ git push origin codex/coverage-aware-router
 - 完成内容：逐字查看两张PNG，并提取原生SVG全部标签，对照当前方法正文、图注及Router／backbone／decoder代码核对英文、空间预算、索引／mask和恢复顺序。
 - 产出与结果：`latex/figures/method_design/TEXT_REVIEW_20261128.md`及入口链接。没有明显拼写错误，1024／512／K=512正确；列出Grid restoration、预算内priorities、Shared mask及热图输出标签等优先修订，另给头框坐标／查询人物和可选精确化替换。指出decoder也接收头框，前段特征参与四层融合；保留现有简化三面板。
 - 下一步：用户PPT重画时按文字表替换并补关键条件连线，确认后导出终图。当前PNG／SVG和用户PPT保持原版本，本轮无模型运行或新图片生成。
+
+### 2026-11-28 · MOTIVATION-ASSET：全token网格照片独立导出
+
+- 完成内容：按用户指出的素材缺项，为motivation图(a)右侧1024 patches照片补充单独PNG／SVG；复用同一真实RGB、33条横／33条竖边界和原红色头框。
+- 产出与结果：`latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_full_grid_p1.png`／SVG，803×451 px、1200 dpi；SVG网格与头框可编辑。目视检查通过，原整张图PNG／SVG逐字节SHA不变，重排脚本、PPT素材表和资产清单同步。

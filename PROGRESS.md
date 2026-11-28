@@ -263,3 +263,8 @@
 - 完成内容：查看动机v02／框架v08原图并逐项提取SVG文字，与方法实现及caption核对。
 - 产出与结果：`cscwd_router/latex/figures/method_design/TEXT_REVIEW_20261128.md`。两图无明显拼写错误，空间patch预算和恢复后归一化顺序正确；优先统一Grid restoration、补priorities、区分Shared mask与Indices S，并明确热图输出。动机图建议将头部裁剪标识与Head-box coordinates输入分清。
 - 下一步：按文字审阅表人工重画，补头框→decoder等输入说明后确认终图；本轮保留原图片与PPT，不产生新实验结果。
+
+### 2026-11-28 · MOTIVATION-ASSET：补齐1024 patches独立素材
+
+- 完成内容：补充引言动机图(a)右端的真实照片＋32×32网格＋红色查询框，独立导出PNG／SVG以供PPT使用。
+- 产出与结果：`method_design/ai_drafts/assets/fig_motivation_v02_full_grid_p1.png`／同名SVG；PNG1200 dpi、803×451 px，检查66条网格边界。复用原面板绘制函数，原整图PNG／SVG的SHA保持不变，素材说明与清单同步。

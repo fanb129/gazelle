@@ -229,8 +229,8 @@
   "outputs": [
     {
       "path": "cscwd_router/latex/figures/method_design/.gitignore",
-      "bytes": 297,
-      "sha256": "b31bc67711b65b536a183e62edbfa4e23d98dfa69176ee8b91c6613293f5c5f2"
+      "bytes": 351,
+      "sha256": "0023252f64e5c61eede9ff8f8899b1fc9684a681ed9814b79412d86abdec8de5"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/FIGURE_CAPTIONS.md",
@@ -249,13 +249,13 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/GENERATION_LOG.md",
-      "bytes": 10093,
-      "sha256": "cfe1475dd47b2d00dffe0b2b41c89ed8d622669fd1c2180fa4d750424f55cad7"
+      "bytes": 10690,
+      "sha256": "90dab4cc891977e235ae5d41a5d9caea76d9ed2c8e5f4a25e2fcd843e8354966"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/README.md",
-      "bytes": 2074,
-      "sha256": "91016624224b38c255765a9ea168fcdd7a6bdebc852b782be629b6381dd265a9"
+      "bytes": 2346,
+      "sha256": "7aac223c335db5bec78bc5a7e86334bc2642079a35e9b548787bdbd240964b6c"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/REVIEW_RESPONSE.md",
@@ -301,6 +301,16 @@
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v08_support_p3.png",
       "bytes": 281169,
       "sha256": "02042bc5bf16056f8f4e9bdcf4845f6fab14a1b3caccc4c3f19d56b4b0451a4b"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_full_grid_p1.png",
+      "bytes": 455089,
+      "sha256": "a6421dfcea739eda7988a45257f57cdf6799113cb43eaaa09920b3bcba5dbd65"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_full_grid_p1.svg",
+      "bytes": 25082,
+      "sha256": "c05eecc1b46adddab04b9b00517346f45df8aa6f68c1805d11a3c28f80bf69dc"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_head_p1.png",
@@ -449,8 +459,8 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/generation_prompts/fig_motivation_v02_recipe.md",
-      "bytes": 2233,
-      "sha256": "61968c06b40c68ea9fda274eed55b50dc3a49bdae80e461247508c9698175d07"
+      "bytes": 2393,
+      "sha256": "37e0059d22e6853a2153e7758ca315068b02d6e5c265b9709788e1a3d63f4e00"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_framework.md",
@@ -464,8 +474,8 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_motivation.md",
-      "bytes": 4578,
-      "sha256": "ba45cec6070519f67dc43d58726222f019024fd2f65966feeb8c5386245a631f"
+      "bytes": 4751,
+      "sha256": "950ec778e2ca5dd1347f76384f21ac8378462ccdc7169814c2d0bd4f35948bd2"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_union.md",
@@ -611,8 +621,8 @@
     "method": "Native scientific figure composition using user-requested real RGB crop and archived support/mask",
     "renderer": {
       "path": "cscwd_router/code/scripts/render_intro_router_figure.py",
-      "bytes": 11550,
-      "sha256": "ddef3f27fef45d76024cf827cca1a5f0e46789189973424a839a33e9016b2779"
+      "bytes": 13051,
+      "sha256": "ec139abacc503717c22dd7662e274586a82d8a24770c12cdac74db534d844682"
     },
     "recipe": "generation_prompts/fig_motivation_v02_recipe.md",
     "base_head": "47e3d67dac90b3c031804a41a1ccc94cc012b2bc",
@@ -670,12 +680,26 @@
       "png_dpi": 600,
       "minimum_font_pt": 7.5,
       "all_text_within_canvas": true,
+      "full_grid_asset": {
+        "png": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_full_grid_p1.png",
+        "svg": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_full_grid_p1.svg",
+        "grid": [
+          32,
+          32
+        ],
+        "spatial_patches": 1024,
+        "query_head_box": true,
+        "dpi": 1200,
+        "uses_same_photo_renderer_as_panel_a": true
+      },
       "outputs": {
         "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v02.png": "cbb543776ab42b4d7befa6f2a396c9c370bd424c0d79949c564fb27a4b9e3ab8",
         "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v02.svg": "943e120a0f25165474603b12b2cddee29d3f8f5998ca979f88acc5e70df0dc86",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_full_grid_p1.png": "a6421dfcea739eda7988a45257f57cdf6799113cb43eaaa09920b3bcba5dbd65",
         "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_head_p1.png": "b96bd328223eeb828374efabab6785e5119b993bc0f4f42fd13524cc2a0a0dde",
         "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_selected_p1.png": "6ea77deee855520a0ff42debb428eb0ad894430566303b0bf7fecdad2763fbef",
-        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_support_p1.png": "547db9a73bffcec71354f1db84be00d7fb8c5eabdf07d45392b693f6dd51c989"
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_support_p1.png": "547db9a73bffcec71354f1db84be00d7fb8c5eabdf07d45392b693f6dd51c989",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_full_grid_p1.svg": "c05eecc1b46adddab04b9b00517346f45df8aa6f68c1805d11a3c28f80bf69dc"
       }
     },
     "head_crop_matches_original_pixels": true,
@@ -873,5 +897,31 @@
     "v07_image_and_guide_unchanged": true,
     "svg_editable_text_count": 51,
     "removed_panel_c_formulas": true
-  }
+  },
+  "asset_completions": [
+    {
+      "date": "2026-11-28",
+      "kind": "motivation_panel_a_full_grid",
+      "base_head": "381e7faefbe6c1cf7546e304a7adfc010c5579e4",
+      "files": [
+        {
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_full_grid_p1.png",
+          "bytes": 455089,
+          "sha256": "a6421dfcea739eda7988a45257f57cdf6799113cb43eaaa09920b3bcba5dbd65"
+        },
+        {
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_motivation_v02_full_grid_p1.svg",
+          "bytes": 25082,
+          "sha256": "c05eecc1b46adddab04b9b00517346f45df8aa6f68c1805d11a3c28f80bf69dc"
+        }
+      ],
+      "grid": [
+        32,
+        32
+      ],
+      "grid_boundaries": 66,
+      "query_head_box": true,
+      "original_full_png_svg_unchanged": true
+    }
+  ]
 }

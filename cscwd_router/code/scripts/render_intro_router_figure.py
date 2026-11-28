@@ -99,24 +99,25 @@ def render(case_path, output_dir, person=0):
         text(x + width / 2, y + height / 2, label, size, edge,
              "bold" if bold else "normal")
 
-    def photo(pixels, x, y, width, query=True, grid=False):
+    def photo(pixels, x, y, width, query=True, grid=False, target=None):
+        draw_ax = ax if target is None else target
         height = width * pixels.shape[0] / pixels.shape[1]
-        ax.imshow(pixels, extent=(x, x + width, y + height, y), aspect="auto",
-                  interpolation="nearest", zorder=1)
+        draw_ax.imshow(pixels, extent=(x, x + width, y + height, y), aspect="auto",
+                       interpolation="nearest", zorder=1)
         if grid:
             for index in range(33):
-                ax.plot([x + width * index / 32] * 2, [y, y + height],
-                        color="white", linewidth=0.11, alpha=0.35, zorder=2)
-                ax.plot([x, x + width], [y + height * index / 32] * 2,
-                        color="white", linewidth=0.11, alpha=0.35, zorder=2)
-        ax.add_patch(Rectangle((x, y), width, height, fill=False,
-                               edgecolor="#6e7883", linewidth=0.5, zorder=3))
+                draw_ax.plot([x + width * index / 32] * 2, [y, y + height],
+                             color="white", linewidth=0.11, alpha=0.35, zorder=2)
+                draw_ax.plot([x, x + width], [y + height * index / 32] * 2,
+                             color="white", linewidth=0.11, alpha=0.35, zorder=2)
+        draw_ax.add_patch(Rectangle((x, y), width, height, fill=False,
+                                    edgecolor="#6e7883", linewidth=0.5, zorder=3))
         if query:
             bx0, by0, bx1, by1 = box
-            ax.add_patch(Rectangle((x + bx0 * width, y + by0 * height),
-                                   (bx1 - bx0) * width, (by1 - by0) * height,
-                                   fill=False, edgecolor=COLORS["query"],
-                                   linewidth=0.8, zorder=4))
+            draw_ax.add_patch(Rectangle((x + bx0 * width, y + by0 * height),
+                                        (bx1 - bx0) * width, (by1 - by0) * height,
+                                        fill=False, edgecolor=COLORS["query"],
+                                        linewidth=0.8, zorder=4))
         return height
 
     text(1, 4.4, "(a) Full-token encoding", 9.4, weight="bold", ha="left")
@@ -190,6 +191,25 @@ def render(case_path, output_dir, person=0):
     fig.savefig(svg, facecolor="white", metadata={"Date": None})
     svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     plt.close(fig)
+
+    # Export the exact upper-right photo tile as a separate PPT asset.
+    tile_width = 17.0
+    tile_height = tile_width * h / w
+    tile_fig = plt.figure(figsize=(tile_width / 25.4, tile_height / 25.4),
+                          facecolor="white")
+    tile_ax = tile_fig.add_axes([0, 0, 1, 1])
+    tile_ax.set_xlim(0, tile_width)
+    tile_ax.set_ylim(tile_height, 0)
+    tile_ax.axis("off")
+    photo(rgb, 0, 0, tile_width, grid=True, target=tile_ax)
+    if len(tile_ax.lines) != 66:
+        raise ValueError("Expected 33 horizontal and 33 vertical grid boundaries")
+    tile_stem = assets / f"{stem}_full_grid_p{person + 1}"
+    tile_fig.savefig(tile_stem.with_suffix(".png"), dpi=1200, facecolor="white")
+    tile_fig.savefig(tile_stem.with_suffix(".svg"), facecolor="white", metadata={"Date": None})
+    tile_svg = tile_stem.with_suffix(".svg")
+    tile_svg.write_text("\n".join(line.rstrip() for line in tile_svg.read_text().splitlines()) + "\n")
+    plt.close(tile_fig)
     return {
         "figure": stem, "status": "Draft", "source_case": str(case_path),
         "source_manifest": str(case_path.parent.parent / "manifest.json"),
@@ -207,8 +227,13 @@ def render(case_path, output_dir, person=0):
         "selection_display_multiplier": {"selected": 1.0, "unselected": 0.15},
         "render_size_mm": [86, 75], "png_dpi": 600,
         "minimum_font_pt": minimum_font, "all_text_within_canvas": True,
+        "full_grid_asset": {"png": str(tile_stem.with_suffix(".png").relative_to(ROOT)),
+                            "svg": str(tile_svg.relative_to(ROOT)), "grid": [32, 32],
+                            "spatial_patches": 1024, "query_head_box": True,
+                            "dpi": 1200, "uses_same_photo_renderer_as_panel_a": True},
         "outputs": {str(f.relative_to(ROOT)): sha(f) for f in
-                    [png, svg, *sorted(assets.glob(stem + "_*.png"))]}
+                    [png, svg, *sorted(assets.glob(stem + "_*.png")),
+                     *sorted(assets.glob(stem + "_*.svg"))]}
     }
 
 
