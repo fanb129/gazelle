@@ -7,6 +7,7 @@
 - 暂定中文标题：**面向高效注视目标估计的人物条件化空间路由**。
 - 对应英文工作标题：**Gaze-Conditioned Spatial Routing for Efficient Gaze Target Estimation**。
 - 方法工作名：人物条件化空间路由（gaze-conditioned spatial routing）。结果行暂用 Router-B / Router-L，不引入新的方法简称。
+- 关键词v1：注视目标估计；人物条件化空间路由；Token稀疏化；冻结视觉基础模型；多人查询。摘要及关键词记录在 `sections/00_abstract.md`，当前Discussing。
 - 中文“人物条件化”强调查询身份、人物外观与相对空间线索；英文 gaze-conditioned 延续共享交接中的工作名。二者均不表示推理输入已知注视方向或 GT 目标。
 
 ## 核心术语

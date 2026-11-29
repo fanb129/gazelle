@@ -2,9 +2,9 @@
 
 本目录由中文写作会话维护。完整任务见`/Users/fanb/src/gazelle/cscwd_router/writing_prompts/01_CHINESE_DRAFT.md`。
 
-`sections/`为章节编辑源，`manuscript_zh.md`为拼接阅读稿。引言v3、相关工作v1与方法v1沿用2026-11-26阶段确认版本；2026-11-29实验v3按补充消融更新§4.4，增加无人物条件路由与头部优先项列，完整保留GF／VAT指标及权衡分析，当前为Discussing。主表、同权重质量与效率、多人表继续对应原模型。其余章节按人工讨论逐章推进。英文会话以`STATUS.md`中明确人工确认的整稿版本为依据。
+`sections/`为章节编辑源，`manuscript_zh.md`为拼接阅读稿。2026-11-29已按用户要求补齐摘要、关键词与结论，完整初稿含标题、摘要和第1–5章。引言v3、相关工作v1与方法v1沿用阶段确认版本；摘要v1、实验v3及表注修订、结论v1为Discussing。实验数据保持原值，英文会话以`STATUS.md`中明确人工确认的整稿版本为依据。
 
-- 当前正文：`sections/01_introduction.md`至`sections/04_experiments.md`；阅读整稿：`manuscript_zh.md`。
+- 当前正文：`sections/00_abstract.md`至`sections/05_conclusion.md`；阅读整稿：`manuscript_zh.md`。按章节顺序直接拼接，标题由00提供，只出现一次。
 - 标题、目录、贡献表述与人工讨论：`STATUS.md`。
 - 中英术语与符号：`TERMINOLOGY.md`；图表语义ID、方法图文字交接与数字来源：`TABLE_FIGURE_MAP.md`。
 - 引用条目：`references.bib`，正文采用稳定的`[@citation_key]`。
