@@ -1,6 +1,6 @@
 # 中文稿状态与人工确认记录
 
-更新：2026-11-26。引言 v3、相关工作 v1 和方法 v1 已获阶段确认；实验 v2 删去选模段落、主表扩为16行，并明确多人预算比较的含义；消融继续使用真实实测结果，当前讨论实验正文。
+更新：2026-11-29。引言 v3、相关工作 v1 和方法 v1 沿用阶段确认版本；实验 v3 按最新补充结果更新§4.4，新增无人物条件路由及头部优先项列，完整报告GF／VAT的覆盖、定位与AP差异，当前为Discussing。
 
 | 部分 | 状态 | 章节文件 | 人工确认记录 |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | 引言 | Approved（阶段确认） | `sections/01_introduction.md` | 2026-11-26 用户表示“目前引言就先这样”，v3 作为后续稳定上下文 |
 | 相关工作 | Approved（阶段确认） | `sections/02_related_work.md` | 2026-11-26 用户表示“没问题，接下来开始方法部分”，v1 作为稳定上下文 |
 | 方法 | Approved（阶段确认） | `sections/03_method.md` | 2026-11-26 用户表示“确认，现在开始下一节”，v1 作为稳定上下文 |
-| 实验 | Discussing | `sections/04_experiments.md` | 2026-11-26 按用户首轮意见形成v2；主表与多人说明已改，消融证据强度继续讨论 |
+| 实验 | Discussing | `sections/04_experiments.md` | 2026-11-29 用户要求执行补充消融更新提示，形成v3；修订正文待讨论 |
 | 结论 | Not started | `sections/05_conclusion.md` | — |
 | 整稿 | Draft（目前含第 1–4 章） | `manuscript_zh.md` | 按现有章节源拼接；全文尚未确认 |
 
@@ -141,6 +141,17 @@
 - 引用与同步：新增Chong2018、ESCNet、Jin2022、PDP、ChildPlay、GazeHRNet六条已核引用，全稿21条；同步整稿、术语、来源和入口说明，已确认三章正文保持原文。实验继续Discussing，下一步讨论现有覆盖分析是否保留主文及多人段落的表述。
 - 文档检查：16行主表六个指标列与素材表对应行逐项一致，三张其他结果表数值及§4.4全文保持原始版本；两项近期方法比较结论按各指标方向校验通过。21个引用键与IEEEtran BibTeX处理、四章拼接、已确认章节及素材文件逐字保持检查通过。
 
+### 2026-11-29 · W18-EXPERIMENTS-V3：补充无人物条件路由消融
+
+- 任务依据：用户明确要求执行 `writing_prompts/04_CHINESE_ABLATION_UPDATE.md`，依据已回传补充结果直接更新实验、表格和整稿，展示修订正文。读取共享交接、当前正文／索引、W20审阅、旧三个completed行、新GF／VAT summary、support继承及机器可读差值。
+- 正文结果：仅改§4.4，保留一段设置、四行表及两段分析。新增unconditional行与Head priority列，说明其Router仅使用场景打分、不保留头部优先项；旧scene-only、scene+geometry、full均保留该项。四者均保留固定escape和decoder真实头框提示，统一K50，原三个条件指标保持原值。
+- 分析结果：完整条件相对unconditional的GF AUC增加0.000612、Avg／Min L2降低0.000922／0.000365、覆盖增加4.06个百分点；VAT AP与覆盖增加1.15／0.41个百分点，同时无人物条件配置AUC更高0.001904、L2更低0.001320。旧三个保留head priority配置的GF／VAT覆盖收益仍为4.30／1.38个百分点。正文按整体路由条件与优先项的共同作用解释新增对照，未将其归为单独头部外观收益。
+- 训练来源：unconditional继承scene-only已学习3轮的support；head priority仅影响离散选择，support可微损失使用同一场景软分布。GF由support checkpoint中未稀疏适配的原decoder重新适配5轮，再迁移VAT8轮。新GF summary的support=0表示本次未重复训练，已有学习来自继承。正文仅简述继承及适配安排，完整路径、选模与精确差值放图表来源映射，沿用此前删去详细选模段落的篇幅取舍。
+- 主模型对应：AP专项B/L新增8轮均采用原parent作为最终模型，权重及逐查询预测与原值相同；正式AP继续为0.883183／0.891592。主表、同权重K100/K50质量与效率、多人表及原GF→VAT训练设置保持原值。MLP专项LR1e-2配置及分析只保留工作备注，不进入正文配方。
+- 配套与接力：同步四章整稿、术语、图表来源、README及本记录，保持21个引用键和全部图表语义ID。英文会话后续按 `TAB_CONDITION_ABLATION` 同步四行数据、Head priority列、caption和GF／VAT权衡分析，沿用未舍入JSON计算差值；本轮不修改英文LaTeX。新增消融属于Router条件移除，decoder头框提示仍保留。
+- 文档检查：四行32个指标单元逐项核对原JSON，Head priority的×／✓／✓／✓及固定escape／decoder提示与继承记录一致；差值从未舍入值复算并与机器审阅一致。§4.1–4.3、§4.5、主表／效率表／多人表及已确认前三章逐字保持，四章拼接、21个引用键与6个语义ID检查通过，AP专项parent指标与原模型完全对应。
+- 写作状态：实验v3为Discussing，等待用户讨论；已确认前三章及其他实验小节保持原文。本轮仅使用本地小报告，无新服务器任务、训练、推理、计时或图像修改。
+
 ## 本轮引用核对
 
 正文使用 `[@citation_key]`，由 `references.bib` 管理。文献核对日期均为 2026-11-26。
@@ -181,5 +192,6 @@
 - 当前方法方案：W17-METHOD-PLAN-V2，对齐用户指定 v07；方案、图文映射及术语 commit：`00222ead5d0d336b3848820f829781bac1035e7a`（`docs(cscwd): align method outline with framework figure v07`）。
 - 方法稳定版本：W17-METHOD-V1，已获阶段确认；正文及同步文档 commit：`efe992ff43f999650bced0d95e9b183bb3eff77c`（`docs(cscwd): draft method chapter aligned with framework v07`）。
 - 实验初稿：W18-EXPERIMENTS-V1，正文及同步文档 commit：`806fe12f6a0142dcea19b99d8263104ad25e6d52`（`docs(cscwd): draft experiments on routing quality and compute budget`）。
-- 当前实验正文：W18-EXPERIMENTS-V2，16行主表、选模段落删除、多人预算说明澄清，消融数值保持原始实测，Discussing；正文及同步文档 commit：`9add9098b3fe9def2ff3647bb815e3079d82a49d`（`docs(cscwd): expand baselines and clarify multi-query budget evidence`）。
+- 实验第二版：W18-EXPERIMENTS-V2，16行主表、选模段落删除、多人预算说明澄清；正文及同步文档 commit：`9add9098b3fe9def2ff3647bb815e3079d82a49d`（`docs(cscwd): expand baselines and clarify multi-query budget evidence`）。
+- 当前实验正文：W18-EXPERIMENTS-V3，补充无人物条件路由与头部优先项列、GF／VAT权衡及继承说明，Discussing；本轮提交后记录实际版本号。
 - 本轮保留开工时已有目录迁移和其他文件修改；共享进展只追加本轮内容。`CORE_DRAFT_ZH.md` 与旧 `gazelle/` 源码均保持开工状态。

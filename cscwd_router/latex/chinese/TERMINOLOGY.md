@@ -1,6 +1,6 @@
 # 术语、符号与方法工作名
 
-更新：2026-11-26。本表统一中文稿的术语与符号，随逐章讨论更新；方法符号已对齐 v07 图例，实验预算和指标按原始结果区分。
+更新：2026-11-29。本表统一中文稿的术语与符号，随逐章讨论更新；方法符号沿用阶段确认版本，实验 v3 新增无人物条件路由的定义。
 
 ## 标题与方法名
 
@@ -19,6 +19,8 @@
 | 人物外观与相对空间线索 | appearance and relative spatial cues | 概括头部池化外观、头框坐标及相对几何 |
 | 注视支持分布 | gaze support / support distribution | 对每个人物在空间网格上执行 softmax 得到的分布；用于路由，与最终热图区分 |
 | 路由器 | Router | 从已完成的中层激活计算人物 support 和每图选择索引 |
+| 无人物条件路由 | unconditional routing | Router仅用场景打分，移除头部池化外观、绝对头框、相对几何和head priority；保留固定escape及decoder真实头框提示。指Router不使用人物条件，整个模型仍按人物查询预测 |
+| 仅场景打分 | scene-only scoring / scene_only | 学习打分只用场景，仍保留Router的head priority；与unconditional区别在离散选择规则 |
 | 动态视觉计算 | dynamic visual computation | 根据输入内容或任务条件调整实际执行的计算 |
 | Token 稀疏化 | token sparsification | 减少后续参与计算的 token；与仅调整特征权重区分 |
 | 推理计算量 | inference computation / compute cost | 描述实际执行的运算；路由减少参与深层计算的 token，不改变冻结骨干的参数总量 |
