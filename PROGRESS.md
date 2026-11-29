@@ -279,3 +279,9 @@
 - 完成内容：读取当前中文实验章与已完成补充结果，编写现有中文会话的定向修订提示词。
 - 产出与结果：`cscwd_router/writing_prompts/04_CHINESE_ABLATION_UPDATE.md`及入口README。包含四行原始数据、head priority列、真实正反结果、support继承说明、AP原值及章节／整稿同步要求，沿用避免防御性写作的约束。
 - 下一步：中文会话执行并展示新版§4.4供用户讨论，随后英文接力；本轮未改论文正文或运行实验。
+
+### 2026-11-29 · CHINESE-ABLATION-UPDATE：中文实验v3
+
+- 完成内容：执行`writing_prompts/04_CHINESE_ABLATION_UPDATE.md`，依据W20及原始JSON局部更新§4.4；新增无人物条件路由行与Head priority列，区分Router条件移除与decoder真实头框提示，简述3轮support继承及GF5／VAT8适配。
+- 产出与结果：实验章、四章整稿、来源映射、术语、STATUS和README同步，正文commit `07cf1b3d28216fed160301266a3c0fc456722d98`。四行32项数值、优先规则、未舍入差值、21个引用键和6个语义ID核对通过；GF定位改善、VAT AP／覆盖提高及VAT定位反向均按实测陈述。已确认前三章、其他实验小节和三张表逐字保持，主模型AP仍为B0.883183／L0.891592。
+- 下一步：实验v3保持Discussing，展示新版§4.4供用户讨论；英文会话后续同步四行表、caption与权衡分析。本轮未改英文LaTeX或图像，未启动服务器训练、评测或计时。

@@ -946,3 +946,11 @@ git push origin codex/coverage-aware-router
 - 完成内容：对照当前实验v2与W20原始结果，为现有中文会话编写局部修订任务，指定§4.4、表格／caption、来源映射与整稿同步；保留已确认前三章和主模型／效率／多人指标。
 - 产出与结果：`writing_prompts/04_CHINESE_ABLATION_UPDATE.md`及README启动句。提供unconditional、scene-only、scene+geometry、full四行GF/VAT精确数据，明确head priority区别和3轮support继承；按真实差值说明GF定位改善、VAT AP较高但定位反向，AP专项最终仍用原模型。
 - 下一步：用户将入口句发给现有中文会话，直接落地实验修订并讨论，再由英文会话同步；本轮只写提示词，中文正文保持当前版本。
+
+### 2026-11-29 · CHINESE-ABLATION-UPDATE：补充消融写入中文正式稿
+
+- 任务号：W18-EXPERIMENTS-V3。
+- 完成内容：按用户指定提示词直接修订§4.4，旧三个completed条件保持原值，增加unconditional及Head priority列；四者均K50、固定escape、decoder头框提示保留。正文采用一段设置、四行表和两段分析，说明继承3轮场景support、由稀疏适配前decoder重新适配5轮、再迁移VAT8轮。
+- 产出与结果：`latex/chinese/sections/04_experiments.md`、`manuscript_zh.md`及来源／术语／状态／入口，正文commit `07cf1b3d28216fed160301266a3c0fc456722d98`。完整条件对unconditional：GF AUC+0.000612、Avg／Min L2下降0.000922／0.000365、覆盖+4.06个百分点；VAT AP+1.15、覆盖+0.41个百分点，无人物条件的AUC高0.001904、L2低0.001320。新增对照的差异按人物打分与head priority整体作用解释。
+- 文档检查：四行32指标与原JSON逐项一致，VAT使用完整逐帧metrics，差值复算与机器审阅一致；继承及优先规则、整稿拼接、21个引用键及6个语义ID检查通过。前三章和§4.1–4.3／4.5逐字不变，主表、效率和多人表继续对应原模型；AP专项最终采用parent，主模型AP维持B0.883183／L0.891592。
+- 下一步：实验v3为Discussing，等待用户讨论修订正文；英文会话后续按TAB_CONDITION_ABLATION同步四行数据、Head priority列、caption及GF／VAT权衡，详细选模和MLP专项设置仅留工作备注。本轮无新服务器任务或模型运行。
