@@ -1,10 +1,10 @@
 # 中文稿状态与人工确认记录
 
-更新：2026-11-29。摘要、关键词及结论v1已按用户要求写成，整稿已包含标题、摘要和第1–5章。引言v3、相关工作v1与方法v1沿用阶段确认版本；实验v3仅按本轮意见删除主表表注中的来源说明，数据保持原值。摘要、实验、结论均为Discussing，整稿待讨论。
+更新：2026-11-30。摘要v2按用户意见将末尾改为简短效果概述，删去具体数字、骨干规模和测速配置；关键词及结论v1沿用。整稿仍含全部部分，已确认前三章、实验v3及其表注修订保持原文。摘要、实验、结论均为Discussing，整稿待讨论。
 
 | 部分 | 状态 | 章节文件 | 人工确认记录 |
 |---|---|---|---|
-| 标题、摘要、关键词 | Discussing（标题沿用候选，摘要／关键词v1） | `sections/00_abstract.md` | 2026-11-29 用户明确要求完成摘要；正文待讨论 |
+| 标题、摘要、关键词 | Discussing（标题沿用候选，摘要v2／关键词v1） | `sections/00_abstract.md` | 2026-11-30 用户要求摘要末尾简述效果，不列具体数字；已修订 |
 | 引言 | Approved（阶段确认） | `sections/01_introduction.md` | 2026-11-26 用户表示“目前引言就先这样”，v3 作为后续稳定上下文 |
 | 相关工作 | Approved（阶段确认） | `sections/02_related_work.md` | 2026-11-26 用户表示“没问题，接下来开始方法部分”，v1 作为稳定上下文 |
 | 方法 | Approved（阶段确认） | `sections/03_method.md` | 2026-11-26 用户表示“确认，现在开始下一节”，v1 作为稳定上下文 |
@@ -164,6 +164,13 @@
 - 文档检查：六部分拼接、唯一标题、单段摘要／结论与5个关键词检查通过；摘要的MACs与batch8加速区间按原始JSON复算，全部结论对应现有表格。实验章仅删指定句子，四表及其他文字、前三章、参考文献和素材原文保持；全稿仍为21个引用键和6个语义ID。
 - 写作状态与接力：摘要／关键词v1与结论v1为Discussing；实验v3加本轮表注修订仍为Discussing；前三章保持阶段Approved及原文。整稿首次补齐全部部分，等待用户讨论摘要、结论及整稿，再由英文会话翻译同步；本轮未改英文LaTeX、模型、图像或实验工件。
 
+### 2026-11-30 · CHINESE-ABSTRACT-V2：摘要末尾压缩
+
+- 用户意见：摘要末尾不列具体数字，简要说明达到的效果。
+- 已完成：将末尾改为GazeFollow／VAT上的定位竞争力、较低计算开销、批量推理效率，以及目标覆盖和多人固定后段预算下的定位保持；删去数字、骨干规模、保留比例和测速配置。问题、方法、标题与关键词原文保留。
+- 同步与检查：整稿、摘要证据映射及README同步，摘要仍为单段；第1–5章与关键词逐字保持，实验数据、21个引用键和6个语义ID未变。具体指标及测试配置继续保留在实验正文与来源记录。
+- 状态与下一步：摘要v2保持Discussing，供用户继续讨论；本轮不改结论、英文稿、图像或实验工件。
+
 ## 本轮引用核对
 
 正文使用 `[@citation_key]`，由 `references.bib` 管理。文献核对日期均为 2026-11-26。
@@ -206,5 +213,6 @@
 - 实验初稿：W18-EXPERIMENTS-V1，正文及同步文档 commit：`806fe12f6a0142dcea19b99d8263104ad25e6d52`（`docs(cscwd): draft experiments on routing quality and compute budget`）。
 - 实验第二版：W18-EXPERIMENTS-V2，16行主表、选模段落删除、多人预算说明澄清；正文及同步文档 commit：`9add9098b3fe9def2ff3647bb815e3079d82a49d`（`docs(cscwd): expand baselines and clarify multi-query budget evidence`）。
 - 当前实验正文：W18-EXPERIMENTS-V3，补充无人物条件路由与头部优先项列、GF／VAT权衡及继承说明，Discussing；正文及同步文档 commit：`07cf1b3d28216fed160301266a3c0fc456722d98`（`docs(cscwd): update Chinese ablation with unconditional routing results`）。
-- 当前完整初稿：CHINESE-ABSTRACT-CONCLUSION-V1，新增摘要／关键词与结论、实验表注删句，整稿六部分已齐；正文及同步文档 commit：`cde019f0c68cb3ec81e50ade247a94c377c5b527`（`docs(cscwd): complete Chinese abstract and conclusion`）。实验数据和前三章原文沿用上述版本。
+- 完整初稿基版：CHINESE-ABSTRACT-CONCLUSION-V1，新增摘要／关键词与结论、实验表注删句，整稿六部分已齐；正文及同步文档 commit：`cde019f0c68cb3ec81e50ade247a94c377c5b527`（`docs(cscwd): complete Chinese abstract and conclusion`）。实验数据和前三章原文沿用上述版本。
+- 当前摘要：CHINESE-ABSTRACT-V2，末尾改为定性效果概述，Discussing；本轮提交后记录实际版本号。
 - 本轮保留开工时已有目录迁移和其他文件修改；共享进展只追加本轮内容。`CORE_DRAFT_ZH.md` 与旧 `gazelle/` 源码均保持开工状态。

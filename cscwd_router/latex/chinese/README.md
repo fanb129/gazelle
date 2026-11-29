@@ -2,7 +2,7 @@
 
 本目录由中文写作会话维护。完整任务见`/Users/fanb/src/gazelle/cscwd_router/writing_prompts/01_CHINESE_DRAFT.md`。
 
-`sections/`为章节编辑源，`manuscript_zh.md`为拼接阅读稿。2026-11-29已按用户要求补齐摘要、关键词与结论，完整初稿含标题、摘要和第1–5章。引言v3、相关工作v1与方法v1沿用阶段确认版本；摘要v1、实验v3及表注修订、结论v1为Discussing。实验数据保持原值，英文会话以`STATUS.md`中明确人工确认的整稿版本为依据。
+`sections/`为章节编辑源，`manuscript_zh.md`为拼接阅读稿。完整初稿含标题、摘要和第1–5章；2026-11-30摘要v2按用户意见将末尾结果压缩为定性概述，删去具体数字与测速配置。引言v3、相关工作v1与方法v1沿用阶段确认版本；摘要v2、实验v3及表注修订、结论v1为Discussing。实验数据保持原值，英文会话以`STATUS.md`中明确人工确认的整稿版本为依据。
 
 - 当前正文：`sections/00_abstract.md`至`sections/05_conclusion.md`；阅读整稿：`manuscript_zh.md`。按章节顺序直接拼接，标题由00提供，只出现一次。
 - 标题、目录、贡献表述与人工讨论：`STATUS.md`。
