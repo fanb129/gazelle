@@ -954,3 +954,11 @@ git push origin codex/coverage-aware-router
 - 产出与结果：`latex/chinese/sections/04_experiments.md`、`manuscript_zh.md`及来源／术语／状态／入口，正文commit `07cf1b3d28216fed160301266a3c0fc456722d98`。完整条件对unconditional：GF AUC+0.000612、Avg／Min L2下降0.000922／0.000365、覆盖+4.06个百分点；VAT AP+1.15、覆盖+0.41个百分点，无人物条件的AUC高0.001904、L2低0.001320。新增对照的差异按人物打分与head priority整体作用解释。
 - 文档检查：四行32指标与原JSON逐项一致，VAT使用完整逐帧metrics，差值复算与机器审阅一致；继承及优先规则、整稿拼接、21个引用键及6个语义ID检查通过。前三章和§4.1–4.3／4.5逐字不变，主表、效率和多人表继续对应原模型；AP专项最终采用parent，主模型AP维持B0.883183／L0.891592。
 - 下一步：实验v3为Discussing，等待用户讨论修订正文；英文会话后续按TAB_CONDITION_ABLATION同步四行数据、Head priority列、caption及GF／VAT权衡，详细选模和MLP专项设置仅留工作备注。本轮无新服务器任务或模型运行。
+
+### 2026-11-29 · CHINESE-FULL-DRAFT：补齐摘要、关键词与结论
+
+- 任务号：CHINESE-ABSTRACT-CONCLUSION-V1。
+- 完成内容：按用户新指令删去TAB_MAIN表注的来源汇总句；建立00_abstract和05_conclusion，沿用中文标题并写成单段摘要、5关键词及单段结论。整稿改为00至05直接拼接，由00提供唯一标题。
+- 产出与结果：`latex/chinese/sections/00_abstract.md`、`05_conclusion.md`、实验表注及完整整稿、STATUS／README／术语／证据映射，正文commit `cde019f0c68cb3ec81e50ade247a94c377c5b527`。摘要以人物条件计算选择、固定预算共享、完整网格恢复和同权重精度—成本结果组织；结论按最新真实消融说明最终定位／AP影响随数据集而变化，未将多人槽位节省写成稳定加速。
+- 文档检查：完整六部分、单一标题、单段摘要／结论及5关键词核对通过；摘要MACs与batch8速度区间按四组原始JSON复算，实验除指定删句外全部内容和四表不变，已确认前三章、素材与BibTeX原文保持。全稿21个引用键与6个语义ID一致。
+- 下一步：摘要v1、实验v3及表注修订、结论v1均为Discussing；用户讨论中文完整初稿后再英文接力。来源细节继续保留工作映射，本轮无新训练、评测、计时、图像或英文LaTeX修改。

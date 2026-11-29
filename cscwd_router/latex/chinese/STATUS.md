@@ -206,5 +206,5 @@
 - 实验初稿：W18-EXPERIMENTS-V1，正文及同步文档 commit：`806fe12f6a0142dcea19b99d8263104ad25e6d52`（`docs(cscwd): draft experiments on routing quality and compute budget`）。
 - 实验第二版：W18-EXPERIMENTS-V2，16行主表、选模段落删除、多人预算说明澄清；正文及同步文档 commit：`9add9098b3fe9def2ff3647bb815e3079d82a49d`（`docs(cscwd): expand baselines and clarify multi-query budget evidence`）。
 - 当前实验正文：W18-EXPERIMENTS-V3，补充无人物条件路由与头部优先项列、GF／VAT权衡及继承说明，Discussing；正文及同步文档 commit：`07cf1b3d28216fed160301266a3c0fc456722d98`（`docs(cscwd): update Chinese ablation with unconditional routing results`）。
-- 当前完整初稿：CHINESE-ABSTRACT-CONCLUSION-V1，新增摘要／关键词与结论、实验表注删句，整稿六部分已齐；本轮提交后记录实际版本号。实验数据和前三章原文沿用上述版本。
+- 当前完整初稿：CHINESE-ABSTRACT-CONCLUSION-V1，新增摘要／关键词与结论、实验表注删句，整稿六部分已齐；正文及同步文档 commit：`cde019f0c68cb3ec81e50ade247a94c377c5b527`（`docs(cscwd): complete Chinese abstract and conclusion`）。实验数据和前三章原文沿用上述版本。
 - 本轮保留开工时已有目录迁移和其他文件修改；共享进展只追加本轮内容。`CORE_DRAFT_ZH.md` 与旧 `gazelle/` 源码均保持开工状态。
