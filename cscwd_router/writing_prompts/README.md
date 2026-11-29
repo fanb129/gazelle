@@ -34,3 +34,11 @@
 - 各会话仅修改自己负责的正文/图文件；完成本阶段后更新自己的状态，并在项目进展中追加一条简短记录。只提交本会话修改，保留工作区已有用户编辑。
 
 上文表格中的绝对路径为本机位置；后文目录简写均相对于`/Users/fanb/src/gazelle/cscwd_router/`。
+
+## 现有中文会话：补充消融更新
+
+2026-11-29，新增完整去除Router人物条件的GF/VAT消融已完成并审阅。请在现有中文稿会话发送以下一句，按[局部修订提示词](04_CHINESE_ABLATION_UPDATE.md)直接更新实验章、四行消融表及整稿：
+
+```text
+请读取并执行 /Users/fanb/src/gazelle/cscwd_router/writing_prompts/04_CHINESE_ABLATION_UPDATE.md，按照最新已完成的消融数据直接修改中文稿，并展示修订后的表格和分析供我讨论。
+```

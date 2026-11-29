@@ -939,3 +939,10 @@ git push origin codex/coverage-aware-router
 
 - 完成内容：按用户要求移除1024 patches独立素材的红色头框，保留真实照片与32×32网格。
 - 产出与结果：更新同名PNG／SVG和导出脚本、PPT素材说明及资产清单；目视及SVG检查通过，整张动机图保持原SHA。
+
+### 2026-11-29 · CHINESE-ABLATION-HANDOFF：中文稿最新消融修订提示词
+
+- 任务号：CHINESE-ABLATION-HANDOFF-20261129。
+- 完成内容：对照当前实验v2与W20原始结果，为现有中文会话编写局部修订任务，指定§4.4、表格／caption、来源映射与整稿同步；保留已确认前三章和主模型／效率／多人指标。
+- 产出与结果：`writing_prompts/04_CHINESE_ABLATION_UPDATE.md`及README启动句。提供unconditional、scene-only、scene+geometry、full四行GF/VAT精确数据，明确head priority区别和3轮support继承；按真实差值说明GF定位改善、VAT AP较高但定位反向，AP专项最终仍用原模型。
+- 下一步：用户将入口句发给现有中文会话，直接落地实验修订并讨论，再由英文会话同步；本轮只写提示词，中文正文保持当前版本。
