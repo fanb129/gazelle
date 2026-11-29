@@ -1,5 +1,43 @@
 # 英文翻译与本地 LaTeX 记录
 
+## 2026-11-30：完整正文同步与本轮版面
+
+按用户五项要求完成作者、最新正文与图表布局调整。当前 `main.pdf` 为6页，继续使用 IEEEtran conference 默认10pt、双栏Letter、模板边距和行距。
+
+- 作者：以 `IEEEauthorblockN`、`IEEEauthorblockA` 和 `and` 排成四列，四份均为用户提供的 Bin Fan、完整 UESTC 单位及邮箱。第四份姓名加星号，并用模板允许的 `thanks` 标记 Corresponding author；这些重复记录是用户指定的临时作者信息，后续可逐份替换。
+- 正文：补入摘要v2、关键词v1和结论v1，移除旧占位；实验同步v3及删除主表来源汇总句的修订。前三章正文沿用，仅增加动机图引用，并移动方法图声明以安排页位。中文 STATUS 中的阶段确认／Discussing记录原样保留。
+- 实验：补入完整无人物条件Router的GF/VAT真实结果及训练继承说明，区分其关闭head priority与旧三个保留head priority的打分消融。保留GF定位收益、VAT AP／覆盖收益及定位权衡。AP专项采用原模型，主表和同权重效率结果保持不变。
+- 表格：表II转置为“指标×预算”行、四个数据／模型列，全部56个指标单元保留；表III按GF/VAT分块列出四种配置，以上标正负号标记head priority。表IV继续单栏。
+- 浮动：引言图在标题后提前声明，并抑制第一栏顶部浮动，使其进入第一页右上；框架图在相关工作之前声明，以进入第三页双栏顶部。实验图回到多人小节末尾，并在实验后设置 `FloatBarrier`，使其不再插入参考文献。
+
+| 对象 | 当前页位／栏宽 | 源文件 |
+|---|---|---|
+| 图1（动机） | 第1页右上，单栏 | `figures/00_teaser.tex` → 用户指定的 `../../figures/method_design/final/teaser.pdf` |
+| 图2（框架） | 第3页顶部，双栏 | `figures/01_framework.tex` → 图会话当前v08；图内Draft保留；确认终图路径分支保留 |
+| 表I（主比较） | 第5页顶部，双栏 | `tables/01_main.tex` |
+| 表II（质量／效率） | 第5页左栏，邻近§IV-C | `tables/02_efficiency.tex` |
+| 表III（条件消融） | 第5页右栏，紧接§IV-D结果文字 | `tables/03_condition_ablation.tex` |
+| 表IV（多人） | 第6页左栏，邻近§IV-E | `tables/04_multi_query.tex` |
+| 图3（真实多人） | 第6页左栏，单栏，位于结论和参考文献之前 | `sections/04_experiments.tex` → 原始三人机制图 |
+
+本轮来源起点HEAD：`7d4990388fd3a6a9342cb3de811e255f96a29f7c`。新增／更新中文来源：
+
+| 来源 | 最近正文提交 | SHA256 |
+|---|---|---|
+| `00_abstract.md` | `62e342c0950eb95f805db360b772ea65dfac1885` | `716c12d486eedfb14530a265d0275b3362f5113124cb3293721197d4c958b6a8` |
+| `04_experiments.md` | `cde019f0c68cb3ec81e50ade247a94c377c5b527` | `e6be95c15639a936b6a2a38e645265cc9a09af310788c5d0a7be0107f3a96ce6` |
+| `05_conclusion.md` | `cde019f0c68cb3ec81e50ade247a94c377c5b527` | `febc2e61eafb4a58c0604229fd52290c3cca60f442a6672db4d54af79c6cf3df` |
+
+六个中文源章节的SHA256在本轮前后保持一致。动机图直接嵌入用户提供的PDF，未栅格化或编辑；SHA256为 `fa305a01cf34f8d67aa21e0b18cd80fb39a9ca56076516ef373368fc23e7a006`。框架图v08 SHA256为 `16ded46614ed72e4565a4c9920c25fbfd80e62390606552e2e86c6c3287c35b2`。三人机制图内容、预测与数值保持原样。
+
+本地执行 `make pdf`，随后 `pdftoppm -r 150 -png main.pdf _build/layout_20261130/final`，六页预览均已查看。55项核对通过，包括全部中英表值、原始JSON、引用／公式、作者记录、图表页位与栏宽、中文源未改及最终PDF与构建产物一致。日志无Overfull、未定义引用或重复标签，保留4条不影响显示的Underfull hbox提示；正文与公式为嵌入Type 1字体，用户动机PDF中的Calibri为嵌入TrueType字体。临时对照、检查脚本／报告及逐页预览均在忽略的 `_build/layout_20261130/`。
+
+下一步：按用户逐项版面意见继续微调，并在收到正式作者名单与最终方法图时替换对应记录。
+
+---
+
+## 2026-11-26：首次翻译记录（保留原始阶段信息）
+
 日期：2026-11-26。分支：`codex/coverage-aware-router`。
 
 ## 本轮完成

@@ -1,5 +1,4 @@
-% Working translation of chinese/sections/04_experiments.md, discussing v2.
-% Existing completed results only. No overnight AP or unconditional ablations.
+% Source: chinese/sections/04_experiments.md, v3 with revised main-table caption.
 \section{Experiments}
 \label{sec:experiments}
 \subsection{Experimental Setup}
@@ -20,18 +19,16 @@ Each selected model runs with identical weights at K100 or K50. K100 retains the
 
 K50 reduces conventional MACs by 25.7\%--26.2\% and yields $1.25$--$1.31\times$ speedups at batch 8 (Table~\ref{TAB_EFFICIENCY}), including routing and reconstruction overhead. Batch-1 speedups are $1.006$--$1.017\times$, so the current gains primarily concern batched inference. GazeFollow Avg L2 increases by about 0.00107/0.00097 for B/L. Both VAT models have slightly lower L2 than K100, while AP changes differ by scale. Half-budget deep processing thus substantially reduces batched cost with localization close to the full-token path.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{../../figures/final_inframe3_seed0/vat_multi_00_mechanism.png}
-\caption{Real person-conditioned routing. The first three columns show each query's head box/GT, support, and independent K50 selection; the fourth shows max aggregation and shared selection with head/escape priorities. Bottom: shared-route predictions (stars: GT; white crosses: predictions). Dark patches skip the suffix; the prefix processes the full image. Independent/shared routes use 1,536/512 suffix spatial slots, excluding special tokens.}
-\label{fig:union}
-\end{figure*}
+
 
 \subsection{Person Conditions and Budget Allocation}
-At ViT-B/K50 with the same training recipe, we compare scene, scene plus geometry, and full person scoring. Scene-only disables appearance, absolute box coordinates, and relative geometry. Identical head/escape priorities isolate how learned rankings use person information under the same budget and retention rules.
-\input{tables/03_condition_ablation}
+At ViT-B and K50, we compare four router configurations. Unconditional routing uses scene-only scoring and removes pooled appearance, absolute box coordinates, relative geometry, and head priority. Scene-only scoring retains head priority; scene plus geometry adds absolute box and relative geometry inputs; full conditions also use pooled appearance. All retain fixed escape positions and ground-truth head-box prompts in the decoder. The unconditional variant inherits three epochs of scene support learning, adapts the original pre-sparse decoder for five epochs, then transfers to VAT for eight epochs.
 
-Full conditions reach 94.58\%/96.33\% coverage on GazeFollow/VAT, improving scene-only by 4.30/1.38 percentage points. Geometry improves coverage, and appearance adds further gains. Localization remains close without consistent AUC/AP improvement (Table~\ref{TAB_CONDITION_ABLATION}); the benefit is better allocation to person-relevant targets.
+Among the three configurations with head priority, full conditions achieve 94.58\%/96.33\% coverage on GazeFollow/VAT, gains of 4.30/1.38 percentage points over scene-only scoring. Compared with unconditional routing, full conditions improve GazeFollow AUC by 0.000612, lower Avg/Min L2 by 0.000922/0.000365, and raise coverage by 4.06 percentage points.
+
+On VAT, full conditions improve AP and coverage over unconditional routing by 1.15 and 0.41 percentage points, respectively, while unconditional routing has 0.001904 higher AUC and 0.001320 lower L2. Thus target retention and in/out discrimination improve alongside a localization trade-off. This comparison reflects the joint effects of scoring conditions and head priority; the other three configurations isolate scoring inputs while retaining head priority.
+
+\input{tables/03_condition_ablation}
 
 \subsection{Multi-Person Localization under a Fixed Total Budget}
 Using the selected VAT-B model, we take 5,182 test frames with at least three queries. Seed 0 fixes person order for nested one-, two-, and three-person sets. Independent K50 runs a 512-patch suffix per person ($3\times512=1,536$ for three). Shared K50 aggregates supports, selects 512 patches once, and runs one suffix with per-person decoding. Identical weights isolate localization under budget sharing.
@@ -40,3 +37,10 @@ Using the selected VAT-B model, we take 5,182 test frames with at least three qu
 Shared execution preserves localization (Table~\ref{TAB_MULTI_QUERY}). For three people, spatial slots fall by two-thirds (1,536 to 512); L2 changes from 0.11243 to 0.11254 (about 0.00011), with coverage near 96\%. One fixed budget thus serves multiple queries, while support and decoding remain per person. This demonstrates budget reuse relative to independent K50; end-to-end speed also depends on routing, reconstruction, and decoding overhead.
 
 Fig.~\ref{fig:union} shows a real test example with three in-frame targets. Changing the queried person changes high-response support locations. Pointwise maximum aggregation merges them into a common ranking and one K50 selection. Reconstructed grids produce distinct per-person heatmaps, illustrating query-dependent computation selection alongside the coverage and shared-localization results.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=\columnwidth]{../../figures/final_inframe3_seed0/vat_multi_00_mechanism.png}
+\caption{Query-dependent support and shared K50 routing. Columns 1--3: individual queries; column 4: max aggregation and shared selection. Bottom: shared-route predictions (stars: GT; crosses: predictions). Dark patches skip suffix updates. Independent/shared routes use 1,536/512 spatial slots, excluding special tokens.}
+\label{fig:union}
+\end{figure}

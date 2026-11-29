@@ -1,12 +1,15 @@
 \documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
 \usepackage{cite}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
   pdftitle={Gaze-Conditioned Spatial Routing for Efficient Gaze Target Estimation},
-  pdfsubject={English working draft: confirmed Chapters I--III and draft experiments}
+  pdfauthor={Bin Fan, Bin Fan, Bin Fan, Bin Fan},
+  pdfsubject={Gaze target estimation with person-conditioned spatial routing}
 }
 
 % Keep the IEEEtran conference font size, margins, spacing, and column width.
@@ -16,18 +19,36 @@
 \newcommand{\TopK}{\operatorname{TopK}}
 
 \title{Gaze-Conditioned Spatial Routing for Efficient Gaze Target Estimation}
-% Working title from the Chinese terminology file; author policy is unconfirmed.
-\author{\IEEEauthorblockN{Author information pending confirmation}
-\IEEEauthorblockA{Affiliation and contact details pending confirmation}}
+% Four temporary author records, as requested; the fourth is corresponding.
+\newcommand{\AuthorAffiliation}{School of Computer\\Science and Engineering\\
+University of Electronic\\Science and Technology\\of China\\
+Chengdu, Sichuan, China\\
+{\footnotesize 202421080407@std.uestc.edu.cn}}
+\author{\IEEEauthorblockN{Bin Fan}
+\IEEEauthorblockA{\AuthorAffiliation}
+\and
+\IEEEauthorblockN{Bin Fan}
+\IEEEauthorblockA{\AuthorAffiliation}
+\and
+\IEEEauthorblockN{Bin Fan}
+\IEEEauthorblockA{\AuthorAffiliation}
+\and
+\IEEEauthorblockN{Bin Fan\textsuperscript{*}}
+\IEEEauthorblockA{\AuthorAffiliation}
+\thanks{*Corresponding author.}}
 
 \begin{document}
 \bstctlcite{paper:bibliography-control}
 \maketitle
+% The first column starts with the abstract; the teaser floats to column two.
+\suppressfloats[t]
+\input{figures/00_teaser}
 \input{sections/00_abstract}
 \input{sections/01_introduction}
 \input{sections/02_related_work}
 \input{sections/03_method}
 \input{sections/04_experiments}
+\FloatBarrier
 \input{sections/05_conclusion}
 \bibliographystyle{bibtex/IEEEtran}
 \bibliography{references,bibliography_control}

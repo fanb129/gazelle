@@ -2,10 +2,10 @@
 
 输出目录：`/Users/fanb/src/gazelle/cscwd_router/latex/ieee_template/IEEEtran/`。
 
-2026-11-26 已按用户授权完成已确认前三章的英文翻译和实验章英文工作稿。入口为 [main.tex](main.tex)，阅读稿为 [main.pdf](main.pdf)，来源版本、术语、编译与逐页检查见 [TRANSLATION_NOTES.md](TRANSLATION_NOTES.md)。
+2026-11-30已同步最新摘要、关键词、实验v3及结论，并按用户要求调整作者和图表。入口为[main.tex](main.tex)，阅读稿为[main.pdf](main.pdf)，来源及编译记录见[TRANSLATION_NOTES.md](TRANSLATION_NOTES.md)。
 
-当前稿为 IEEEtran conference、10pt、双栏 Letter，共6页。四表保留全部原始结果，21条引用与八组公式检查通过；两张图分别引用 v07 Draft 和既有真实三人案例。摘要、结论和作者信息保留占位，实验章仍是工作稿。今晚正在运行的新AP与无条件消融未写入正文。
+当前为IEEEtran conference默认10pt、双栏Letter，共6页。四份Bin Fan信息按IEEE作者块排版，第四份为通信作者。动机图在第1页右上，方法图在第3页双栏顶部，表I在第5页顶部；表II／III单栏贴近对应讨论，表IV及真实多人图在第6页左栏。实验末尾设置浮动边界，图不进入参考文献。方法图当前使用图会话v08 Draft，用户提供的teaser.pdf直接引用。
 
-本地在本目录运行 `make pdf` 生成阅读稿，`make preview` 另生成150dpi逐页PNG。`_build/`存放临时编译、日志和预览，不入Git。上游类文件、样式及`bare_conf.tex`等示例保持原样。
+在本目录运行 `make pdf` 生成阅读稿，`make preview`另生成150dpi逐页PNG。`_build/`存放临时编译、日志和预览，不入Git。上游类文件、样式及`bare_conf.tex`等示例保持原样。
 
-完整任务要求见 `../../../writing_prompts/02_ENGLISH_LATEX.md`；中文来源为 `../../chinese/`，方法终图由 `../../figures/method_design/final/` 交接。
+完整任务要求见 `../../../writing_prompts/02_ENGLISH_LATEX.md`；中文来源为 `../../chinese/`，方法终图由 `../../figures/method_design/final/`交接。

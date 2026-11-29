@@ -1,0 +1,10 @@
+\begin{figure*}[t]
+\centering
+\IfFileExists{../../figures/method_design/final/fig_framework.pdf}{%
+  \includegraphics[width=\textwidth]{../../figures/method_design/final/fig_framework.pdf}%
+}{%
+  \includegraphics[width=\textwidth]{../../figures/method_design/ai_drafts/fig_framework_v08.png}%
+}
+\caption{Gaze-conditioned spatial routing. (a) Shared encoding, sparse execution, grid restoration, and per-person decoding use one index set $\mathcal S$. (b) Scene, pooled head appearance, box, and geometric cues predict support; max aggregation and within-budget priorities precede one Top-K. (c) Deep activations replace selected locations; others retain raw intermediate activations before LN. Four grids are repeated per person before projection. RGB/support/heatmaps are from one real case; (c) is schematic.}
+\label{fig:framework}
+\end{figure*}

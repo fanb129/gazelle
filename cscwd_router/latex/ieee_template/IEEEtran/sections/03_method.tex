@@ -2,16 +2,7 @@
 \section{Gaze-Conditioned Spatial Routing}
 \label{sec:method}
 
-\begin{figure*}[t]
-\centering
-\IfFileExists{../../figures/method_design/final/fig_framework.pdf}{%
-  \includegraphics[width=\textwidth]{../../figures/method_design/final/fig_framework.pdf}%
-}{%
-  \includegraphics[width=\textwidth]{../../figures/method_design/ai_drafts/fig_framework_v07.png}%
-}
-\caption{Gaze-conditioned spatial routing (v07 working figure). (a) Shared dense encoding, RoPE-preserving gather, one sparse suffix, raw-activation fill before LN, and per-person projection/decoding of four full grids. (b) Scene features, pooled head appearance, box coordinates, and relative geometry predict support distributions; pointwise max, within-budget priorities, and one Top-K yield shared indices $\mathcal S$. (c) Selected locations receive deep activations; others retain route-layer activations. Inputs and reduced grids are schematic.}
-\label{fig:framework}
-\end{figure*}
+
 
 \subsection{Task and Overview}
 Given an RGB frame $I$ and query head boxes $\mathcal B=\{b_i\}_{i=1}^{N}$, we predict heatmaps $\widehat M_i\in[0,1]^{64\times64}$ and, for tasks with out-of-frame gaze, in-frame probabilities $\widehat p_i$. The frozen DINOv3 encoder~\cite{simeoni2025dinov3} comprises a shared dense prefix and sparse suffix (Fig.~\ref{fig:framework}(a)). Processing the full image through route layer $r$ yields raw activations $T^{(r)}\in\mathbb R^{P\times C}$ for $P=H_pW_p$ patches. Normalized $F^{(r)}=\LN(T^{(r)})$ predicts support; raw activations support gathering and reconstruction. The router selects $K$ shared locations for deeper encoding, followed by grid reconstruction and per-person decoding. Inference uses only RGB and ground-truth head boxes.
