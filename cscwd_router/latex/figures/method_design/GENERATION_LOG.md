@@ -93,3 +93,8 @@ v07 缩小检查：1536×1024 px 原图；双栏显示 672.75×448.5 CSS px，�
 - 编码器前后段采用同向梯形，decoder用反向梯形；Gather用token收集符号，恢复用蓝绿叠片，Router用胶囊，条件用立体块，选择用六边形，Fill用圆形。同步Grid restoration、priorities、Indices S／Shared mask及热图标签，补同源头框到decoder的虚线。
 - 输出主图PNG／SVG、八种形状的PNG／SVG图标页、七张真实素材与PPT替换对照；178×103mm、600dpi、最小8.5pt。case／RGB SHA、max-union、512个共同位置及索引检查通过；七张素材与v08逐字节相同，v08所有图像保持原SHA。
 - 在浏览器按178mm检查主图与图标页，两张SVG成功加载，内容宽672.75 CSS px；主图高389.28 CSS px。查看最终整页截图，S连线避开Gather和恢复标签，模块文字边界通过。当前Draft，等待用户PPT重画确认。
+
+## 2026-11-30 · SHARED-MASK-ASSET：真实共享选区照片
+
+- 用户询问Shared mask实物图，补充 `fig_framework_v09_shared_selected.png` 与 `fig_framework_v09_shared_mask_large.png`，分别为768×432真实RGB选区图与1024×1024最近邻放大二值mask。
+- 使用同一case的 `predictions.union.kept_masks[0]`，512/1024位置；逐像素核对选中RGB不变、未选RGB乘0.15，大mask缩回32×32与原mask一致。没有叠加头框；既有主图、图标页及素材SHA保持不变。PPT指南增加真实照片替换方法。

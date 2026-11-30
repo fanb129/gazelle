@@ -981,3 +981,8 @@ git push origin codex/coverage-aware-router
 - 完成内容：按用户要求借鉴pipelineV2.pdf，将全矩形模块改为编码／解码梯形、token收集、特征叠片、立体条件块、Router胶囊、选择六边形和圆形Fill；保留a／b／c和精简内部，c无公式。
 - 产出与结果：`latex/figures/method_design/ai_drafts/fig_framework_v09.png`／SVG、八种可编辑形状图标页、PPT替换对照、指南与配方。原生178×103mm、600dpi、文字至少8.5pt；来源／预算／索引核对与双栏缩小检查通过，七张真实素材和v08图像保持原SHA。
 - 下一步：用户按图标页和替换表在PPT重绘、讨论确认；v09保持Draft，中文／英文正文和用户PPT由各自会话维护。
+
+### 2026-11-30 · SHARED-MASK-ASSET：导出真实共享选区照片
+
+- 完成内容：按用户询问，为方法图Shared mask补充真实RGB叠加版与放大纯二值mask，使用同一归档三人union路由512/1024选区。
+- 产出与结果：`fig_framework_v09_shared_selected.png`（768×432）和`fig_framework_v09_shared_mask_large.png`（1024×1024）；选中像素保持，未选亮度15%，无头框。像素／mask映射核对通过，既有主图与图标页SHA保持不变，素材指南和清单同步。

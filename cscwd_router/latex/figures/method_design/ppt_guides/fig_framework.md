@@ -71,7 +71,15 @@ Prefix浅蓝 `#DEECF8`／`#608EB7`；Router浅紫 `#EEE2F8`／`#7946AE`；suffix
 
 ## 素材与英文标签
 
-RGB、三个头框、三个support、共同mask和三个热图继续来自 `vat_multi_00::predictions.union`；独立素材为 `ai_drafts/assets/fig_framework_v09_*.png`，与v08对应素材逐字节相同。
+### Shared mask的真实照片版
+
+- `ai_drafts/assets/fig_framework_v09_shared_selected.png`：768×432，真实三人共同选区叠加原RGB；选中位置保留原像素，未选位置亮度为15%，不附头框或额外网格。
+- `ai_drafts/assets/fig_framework_v09_shared_mask_large.png`：1024×1024纯二值mask，由真实32×32结果最近邻放大，白色表示选中。
+- 原 `fig_framework_v09_shared_mask.png` 保持32×32原始mask。三者均使用 `predictions.union.kept_masks[0]`，选择512/1024个位置。
+
+PPT可将(b)末端的正方形mask换为真实选区照片，保留16:9比例（例如13×7.31mm），标签可写 `Shared selection`，索引端口仍写 `Indices S`。当前主图保持原版，素材独立提供。
+
+RGB、三个头框、三个support、共同mask和三个热图继续来自 `vat_multi_00::predictions.union`；独立素材为 `ai_drafts/assets/fig_framework_v09_*.png`，原有七张素材与v08对应文件逐字节相同。
 
 - (a)：Overall framework; RGB + queries; Shared dense prefix; 1024 patches; Gather; Shared sparse suffix; 512 patches; Grid restoration (c); Multi-level per-person decoder; Person-conditioned Router (b); Raw route tokens; Head boxes; S; Same S; P1/P2/P3; Heatmaps; VAT in/out; Draft。
 - (b)：Person-conditioned routing; Scene; Head cues; Geometry; Shared support predictor; Max-union; Priorities; Top-K; K = 512; Indices S; Shared mask。

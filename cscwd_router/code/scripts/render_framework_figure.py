@@ -70,6 +70,24 @@ def render(case_path, output_dir, version="v08"):
     mask_path = assets / f"{stem}_shared_mask.png"
     Image.fromarray(mask.astype("uint8") * 255).save(mask_path)
     asset_paths.append(mask_path)
+    shared_selection_asset = None
+    if use_shapes:
+        expanded_mask = np.asarray(Image.fromarray(mask.astype("uint8")).resize(
+            (width, height), Image.Resampling.NEAREST), dtype=bool)
+        selected_rgb = np.round(rgb * np.where(expanded_mask[..., None], 1.0, 0.15)).astype("uint8")
+        selected_path = assets / f"{stem}_shared_selected.png"
+        Image.fromarray(selected_rgb).save(selected_path)
+        large_mask_path = assets / f"{stem}_shared_mask_large.png"
+        Image.fromarray(mask.astype("uint8") * 255).resize(
+            (1024, 1024), Image.Resampling.NEAREST).save(large_mask_path)
+        asset_paths.extend([selected_path, large_mask_path])
+        shared_selection_asset = {
+            "photo": str(selected_path.relative_to(ROOT)),
+            "large_binary_mask": str(large_mask_path.relative_to(ROOT)),
+            "selected_multiplier": 1.0, "unselected_multiplier": 0.15,
+            "head_box_overlay": False, "grid_overlay": False,
+            "selection_source": "predictions.union.kept_masks[0]",
+        }
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "none",
                          "svg.hashsalt": f"framework-real-simplified-{version}"})
@@ -327,6 +345,7 @@ def render(case_path, output_dir, version="v08"):
         "panels": ["a", "b", "c"], "panel_c_has_formulas": False,
         "panel_c_grid_shape": [5, 5],
         "panel_c_selected_positions_1_based": [[r + 1, c + 1] for r, c in sorted(schematic_positions)],
+        "shared_selection_asset": shared_selection_asset,
         "shape_vocabulary": (["encoder_trapezoid", "decoder_trapezoid", "gather_tokens",
                               "feature_stack", "cue_cube", "router_capsule",
                               "selection_hexagon", "fill_circle"] if use_shapes else ["rounded_rectangles"]),

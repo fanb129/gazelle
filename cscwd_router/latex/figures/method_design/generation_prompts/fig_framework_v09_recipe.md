@@ -20,4 +20,6 @@ Use short English labels at least 8.5 pt at the native 178-by-103-mm size. Route
 MPLCONFIGDIR=/private/tmp/cscwd-framework-v09-mpl XDG_CACHE_HOME=/private/tmp/cscwd-framework-v09-cache python cscwd_router/code/scripts/render_framework_figure.py --version v09 --provenance /private/tmp/framework-v09-provenance.json
 ```
 
-`--version v08`保留矩形版入口。公共形状与图标页位于 `code/scripts/framework_shapes.py`。输出为 `ai_drafts/fig_framework_v09.png`／SVG、`fig_framework_v09_shapes.png`／SVG及七张真实素材。指南为 `ppt_guides/fig_framework.md`，参考映射为 `ppt_guides/fig_framework_v09_shapes.md`，状态Draft。
+`--version v08`保留矩形版入口。公共形状与图标页位于 `code/scripts/framework_shapes.py`。输出为 `ai_drafts/fig_framework_v09.png`／SVG、`fig_framework_v09_shapes.png`／SVG及九张真实素材（原七张与新增共享选区照片、放大mask）。指南为 `ppt_guides/fig_framework.md`，参考映射为 `ppt_guides/fig_framework_v09_shapes.md`，状态Draft。
+
+2026-11-30补充共享选区照片：直接将真实union mask最近邻映射到原图，选中RGB保持原值，未选RGB乘0.15；另导出1024×1024纯二值mask。无新增头框与网格绘制，主图及图标页SHA保持不变。
