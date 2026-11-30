@@ -7,7 +7,7 @@
 | 语义 ID | 内容与布局 | 中文章节对应 | 当前产出／状态 |
 |---|---|---|---|
 | `fig:framework` | 双栏 178×103 mm，保持 (a)总体架构／(b)人物条件路由／(c)网格恢复；(b)合并算子细节，(c)保留蓝绿位置示意并删除公式；采用编码／解码梯形、特征叠片等图标，保留真实 RGB、support 与照片叠加热图 | 引言方法概述；方法总览、路由与稀疏执行 | 当前 `ai_drafts/fig_framework_v10.png`／SVG，保留 v01–v09；Draft |
-| `fig:union` | 实验图三精简候选，单栏86×70mm；上部3列×2行展示独立support／mask，下部共同mask＋三个共享输出；参考MM共用行列标签 | 实验§4.5多人／定性分析；方法多人机制的真实实例 | 当前 `ai_drafts/fig_union_v02.png`／SVG；十张PPT素材，原归档图保留；Draft |
+| `fig:union` | 按用户指定四例×四阶段：Input＋queries／Learned support／Shared mask／Final heatmaps；三例单人、一例三人，多人热图同图显示 | 实验定性分析，展示不同输入的路由与预测 | 当前16张PNG位于 `ai_drafts/fig_union_v03_materials/`，同名ZIP；用户自行PPT重排；Draft |
 | `fig:motivation` | 单栏 86×75 mm；参照 MM 图一上下流程，上行全 token 编码，下行紫色 Router 居中，真实头框／support／执行 mask 表达人物条件到深层选择 | 引言中途 Router 与人物条件计算选择段 | 当前 `ai_drafts/fig_motivation_v02.png`／SVG；v01 为历史布局；Draft |
 
 ## 六页合并方案
@@ -34,7 +34,7 @@
 - 风格参考：`../../../../rebuttal/2026ACMMM-fanb-final-3.pdf` 第 4 页图 3 的总览＋模块细节组织，采用白底、浅色几何块与细箭头；旧 PCA 图不用于当前机制。
 - 只读真实入口：`../final_inframe3_seed0/vat_multi_00_mechanism.png`；案例、权重和选样依据见 `../../../results/QUALITATIVE_FIGURES.md`。
 - 框架 v10 重排：`generation_prompts/fig_framework_v10_recipe.md`；当前 PPT 规范：`ppt_guides/fig_framework.md`；中英图注：`FIGURE_CAPTIONS.md`。原v01–v09图稿和v07审核记录保留；v08指南为 `ppt_guides/fig_framework_v08.md`。沿用v09八种形状图标页和 `ppt_guides/fig_framework_v09_shapes.md` 替换对照，借鉴 `icassp2027/2026ACMMM/Figure/pipelineV2.pdf` 的特征堆叠、立体块和模块形状。
-- 实验图三精简排版：`generation_prompts/fig_union_v02_recipe.md`、`ppt_guides/fig_union.md`；移除逐格长标题、L2／p(in)及右下角说明，保留1536→512槽位短注。PPT按17.2×14cm重画后单栏86mm导出，当前英文稿保留原图等待确认。
+- 实验图三当前采用用户指定的四例四阶段方案：`generation_prompts/fig_union_v03_assets_recipe.md`、`ppt_guides/fig_union.md`；只提供16张无文字素材及ZIP，用户PPT重排。v02为历史方案，英文稿保留原图等待确认。
 - 当前引言图：`generation_prompts/fig_motivation_v02_recipe.md`、`ppt_guides/fig_motivation.md`；使用 VAT `vat_multi_00` 的 P1 RGB、头框裁剪与真实独立 K50 support／mask。原生 SVG 保留模块与文字，真实素材分别保存。
 - `ppt_sources/` 供用户保存人工源文件；`final/` 供用户人工导出；当前新框架为Draft。
 - 下一步：讨论主图分区与标签；按反馈迭代 AI 草案，人工 PPT 重绘确认后登记 Approved 和最终引用路径。中文正文与 IEEE 模板由各自会话维护。

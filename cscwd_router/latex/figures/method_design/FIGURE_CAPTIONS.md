@@ -12,15 +12,15 @@
 
 当前 `ai_drafts/fig_framework_v10.png`／SVG 保持 (a)/(b)/(c) 分工；精简内容见 `FRAMEWORK_V10_CHANGES.md`。图内合并路由子算子并删去(c)公式，正文中的原始位置 RoPE、恢复公式和四层配置保持实际实现。
 
-## fig:union · 实验图三精简候选 v02
+## fig:union · 四例四阶段素材候选 v03
 
-当前候选 `ai_drafts/fig_union_v02.png`／SVG，86×70mm单栏，Draft；PPT规范见 `ppt_guides/fig_union.md`。原始归档入口 `../final_inframe3_seed0/vat_multi_00_mechanism.png`／SVG与case保持只读。
+当前交付为 `ai_drafts/fig_union_v03_materials/` 下16张PNG与同名ZIP，由用户PPT排成四行四列，Draft。四列为不同输入，前三列各一个查询，第四列三个查询；原v02排版保留为历史。
 
-**中文：** 人物条件支持与固定预算共享路由。（a）同一图像下三个查询人物的支持分布与独立K50选区，各独立路径保留512个空间patch。（b）共同选区及共享路径的三个人物预测。彩色头框指定查询人物，彩色星号为GT，白色叉号为预测点。共同选区通过逐位置max聚合、预算内优先项和一次Top-K得到；后段空间槽位从独立三人路径的1536降为共享路径的512，特殊token另计。暗化位置跳过后段更新，全图前段仍覆盖所有位置。
+**中文：** 不同输入下的人物条件路由与注视预测。各列为一个真实测试样例，从上至下依次为输入及查询头框、学习到的支持分布、实际共同选区和最终注视热图。多人支持分布按逐位置最大值显示，共同mask在总预算内保留512个空间位置；暗区跳过编码后段。多人最终热图叠加于同一原图，人物颜色与查询框对应，彩色叉号标注预测点。全图前段覆盖所有位置，特殊token另外保留。
 
-**English suggestion:** Query-dependent support and shared K50 routing. (a) Per-person supports and selections for three independent K50 routes, each retaining 512 spatial patches. (b) One shared selection and three corresponding output heatmaps. Colored boxes identify queries; colored stars and white crosses mark GT and predictions. Pointwise max aggregation and within-budget priorities precede one shared Top-K. Sharing reduces suffix spatial slots from 1536 to 512, excluding special tokens. Dark patches skip suffix updates; the prefix covers the full image.
+**English suggestion:** Person-conditioned routing and gaze predictions for different inputs. Columns show four real test examples. Rows show input/query boxes, learned support, shared selection, and final heatmaps. Multi-person support is visualized by a pointwise maximum, with one shared mask retaining 512 spatial positions. Dark regions skip suffix updates. Per-person heatmaps are overlaid on the same RGB using colors matched to query boxes; colored crosses mark predictions. The dense prefix covers all positions, with special tokens retained separately.
 
-本版上部support和mask来自independent分支，下部mask和输出来自union分支。采用后需将英文图三的图片路径与原“四行四列”caption同时更新；当前英文稿继续引用原图，等待PPT人工重排确认。
+实际GT和原始预测可追溯，素材内不绘制GT。采用该四例方案后需同步实验正文和原单案例图注；当前不改英文稿或用户PPT。
 
 ## fig:motivation · Router 主导的引言图一 v02
 

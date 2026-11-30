@@ -998,3 +998,9 @@ git push origin codex/coverage-aware-router
 - 完成内容：解释原图四行与右下角共享预算说明，参考MM第7页图4共用行列标签，改为“独立support／mask”和“共享mask／输出”两组，避免独立选区与共享输出串成同一路径。
 - 产出与结果：`latex/figures/method_design/ai_drafts/fig_union_v02.png`／SVG、十张PPT独立素材及17.2×14cm重绘坐标指南、配方与caption。单栏86×70mm、600dpi、文字至少7.5pt，图中文字项148→26、图片15→10；来源、1536／512预算、峰值与单栏显示核对通过。原归档图和方法图v10保持原SHA。
 - 下一步：用户在PPT重排后确认图三，再由英文会话同步新图片与两面板caption。当前v02为Draft，英文稿、用户PPT及原始实验工件保持。
+
+### 2026-11-30 · FIG-UNION-V03-ASSETS：四个不同输入的16张素材
+
+- 完成内容：按用户修正改为四列案例、四行阶段，只准备Input＋queries／Learned support／Shared mask／最终热图；多人最终热图合在同一张图中。
+- 产出与结果：`latex/figures/method_design/ai_drafts/fig_union_v03_materials/`恰好16张1024×576 PNG及ZIP，三个单人场景与一个三人场景，按行列编号，无标题或指标。四例来源、共同512选区、预测峰值、画面比例与16项打包核对通过；内部QA已逐张查看，原预测／GT／既有图稿保持。
+- 下一步：用户直接用16张素材PPT排版；现有v02作为历史，待人工稿确认后同步实验正文与图注。当前只交付素材，英文稿和用户PPT保持。

@@ -112,3 +112,10 @@ v07 缩小检查：1536×1024 px 原图；双栏显示 672.75×448.5 CSS px，�
 - 新增 `render_union_figure.py`，生成单栏86×70mm `ai_drafts/fig_union_v02.png`／SVG。上部三列两行采用independent的support／mask；下部采用union的共同mask和三个输出，保留彩框、GT星与预测叉，移除输入重复行、逐格标题、L2／p(in)、连线和右下角说明段。
 - 导出十张1200dpi独立PNG，提供PPT17.2×14cm的坐标、字号与素材清单；正文图注和图计划同步为候选。按空格统计的图中文字项由148降为26，图片15张减至10张。
 - 核对case／RGB SHA、逐位置max、三个独立512预算和共享512／索引、原始预测峰值及坐标；原归档图与v10方法图全部输出SHA保持。浏览器按86mm查看SVG，加载成功，显示325.04×264.56 CSS px；查看完整截图，最小7.5pt和文字边界通过。当前Draft，英文稿及用户PPT保持原版。
+
+## 2026-11-30 · FIG-UNION-V03-ASSETS：按四例四阶段交付16张素材
+
+- 用户修正实验图目标：展示四个不同输入，包含单人与多人；四行固定为Input＋queries、Learned support、Shared mask、最终热图，多人最终热图同图显示，只准备16张素材。当前方案改为素材包，v02完整排版作为历史保留。
+- 选择gf_single_00、vat_single_00、vat_single_01、vat_multi_01四个不同输入，查询数1／1／1／3；逐例使用真实union分支的support、共同512 mask与最终逐人预测。多人热图以人物颜色层合在一张原图，叉号为原始预测位置。
+- 输出 `ai_drafts/fig_union_v03_materials/` 恰好16张1024×576无标题PNG及同名ZIP，按r行号／c列号命名。全图不裁剪，保留纵横比，第一例需要时左右留白。内部QA拼图仅位于临时目录。
+- 逐张查看16张素材，核对四个RGB SHA互异、case／RGB SHA、pointwise max、512 mask／索引、预测峰值、PNG尺寸及ZIP恰好16项且逐文件相同。原始GT／预测与既有图稿保持；素材索引、候选图注和清单同步，英文稿及用户PPT未改。
