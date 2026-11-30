@@ -12,12 +12,14 @@ import numpy as np
 from PIL import Image
 
 from render_intro_router_figure import COLORS, DESIGN, ROOT, sha
+from framework_shapes import cue_cube, feature_stack, gather_tokens, module_shape, render_shape_key
 
 
 PERSON_COLORS = ("#e64b35", "#4dbbd5", "#00a087")
 
 
-def render(case_path, output_dir):
+def render(case_path, output_dir, version="v08"):
+    use_shapes = version == "v09"
     case_path = Path(case_path).resolve()
     manifest_path = case_path.parent.parent / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
@@ -46,7 +48,7 @@ def render(case_path, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
     assets = output_dir / "assets"
     assets.mkdir(exist_ok=True)
-    stem = "fig_framework_v08"
+    stem = f"fig_framework_{version}"
     height, width = rgb.shape[:2]
     support_vmax = float(supports.max())
     heatmap_vmax = float(heatmaps.max())
@@ -70,7 +72,7 @@ def render(case_path, output_dir):
     asset_paths.append(mask_path)
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "none",
-                         "svg.hashsalt": "framework-real-simplified-v08"})
+                         "svg.hashsalt": f"framework-real-simplified-{version}"})
     fig = plt.figure(figsize=(178 / 25.4, 103 / 25.4), facecolor="white")
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 178)
@@ -118,46 +120,75 @@ def render(case_path, output_dir):
     photo(rgb, 2, 16.5, 24, all_heads=True)
     text(14, 32.8, "RGB + queries", 8.5)
 
-    panel(31, 15, 20, 18, COLORS["blue"], COLORS["blue_edge"])
+    def module(x, y, w, h, fill, edge, kind):
+        if use_shapes:
+            module_shape(ax, x, y, w, h, fill, edge, kind)
+        else:
+            panel(x, y, w, h, fill, edge)
+
+    module(31, 15, 20, 18, COLORS["blue"], COLORS["blue_edge"], "encoder")
     text(41, 24, "Shared\ndense\nprefix", 9.2, COLORS["blue_edge"], "bold",
          bounds=(31, 15, 20, 18))
     text(41, 35.6, "1024 patches", 8.5, COLORS["blue_edge"])
-    panel(56, 19, 12, 10, "#f7f8fa", "#65717d")
-    text(62, 24, "Gather", 8.5, bounds=(56, 19, 12, 10))
-    panel(74, 15, 21, 18, COLORS["teal_fill"], COLORS["teal"])
+    if use_shapes:
+        gather_tokens(ax, 56, 19, 12, 10)
+        text(62, 32.5, "Gather", 8.5)
+    else:
+        panel(56, 19, 12, 10, "#f7f8fa", "#65717d")
+        text(62, 24, "Gather", 8.5, bounds=(56, 19, 12, 10))
+    module(74, 15, 21, 18, COLORS["teal_fill"], COLORS["teal"], "encoder")
     text(84.5, 24, "Shared\nsparse\nsuffix", 9.2, COLORS["teal"], "bold",
          bounds=(74, 15, 21, 18))
     text(84.5, 35.6, "512 patches", 8.5, COLORS["teal"])
-    panel(104, 15, 21, 18, "#edf3f8", COLORS["blue_edge"])
-    text(114.5, 24, "Grid restore\n(c)", 9.0, COLORS["blue_edge"],
-         bounds=(104, 15, 21, 18))
-    panel(136, 15, 21, 18, "#fce6cb", "#a46b30")
+    schematic_positions = {(0, 1), (1, 3), (1, 4), (2, 0), (3, 2)}
+    if use_shapes:
+        feature_stack(ax, 104, 15, 21, 18, schematic_positions)
+        text(114.5, 37.3, "Grid restoration\n(c)", 8.5, COLORS["blue_edge"])
+    else:
+        panel(104, 15, 21, 18, "#edf3f8", COLORS["blue_edge"])
+        text(114.5, 24, "Grid restore\n(c)", 9.0, COLORS["blue_edge"],
+             bounds=(104, 15, 21, 18))
+    module(136, 15, 21, 18, "#fce6cb", "#a46b30", "decoder")
     text(146.5, 24, "Multi-level\nper-person\ndecoder", 8.8, "#8b5e2c",
          bounds=(136, 15, 21, 18))
     for a, b in [((26.2, 24), (30.8, 24)), ((51.2, 24), (55.8, 24)),
-                 ((68.2, 24), (73.8, 24)), ((95.2, 24), (103.8, 24)),
-                 ((125.2, 24), (135.8, 24))]:
+                 ((68.2, 24), (73.8, 24)),
+                 ((95.2, 24), (105.3 if use_shapes else 103.8, 24)),
+                 ((123.7 if use_shapes else 125.2, 24), (135.8, 24))]:
         arrow(a, b)
 
-    panel(45, 38, 39, 13, COLORS["purple_fill"], COLORS["purple"])
+    module(45, 38, 39, 13, COLORS["purple_fill"], COLORS["purple"], "router")
     text(64.5, 44.5, "Person-conditioned\nRouter (b)", 9.7,
          COLORS["purple"], "bold", bounds=(45, 38, 39, 13))
-    ax.plot([31, 29.5, 29.5], [32.5, 32.5, 44.5],
+    ax.plot([31, 29.5, 29.5], [32.0 if use_shapes else 32.5, 32.0 if use_shapes else 32.5, 44.5],
             color=COLORS["blue_edge"], linewidth=0.85)
     arrow((29.5, 44.5), (44.8, 44.5), COLORS["blue_edge"])
     ax.plot([26, 28, 28], [29.8, 29.8, 48.5], color="#a56d67",
             linewidth=0.8, linestyle="--")
     arrow((28, 48.5), (44.8, 48.5), "#a56d67", dashed=True)
-    text(25, 53.3, "Head boxes", 8.5, "#a56d67")
-    arrow((62, 37.8), (62, 29.2), COLORS["purple"])
-    text(65.5, 34.2, "S", 8.5, COLORS["purple"])
-    ax.plot([84.2, 114.5], [44.5, 44.5], color=COLORS["purple"], linewidth=0.85)
-    arrow((114.5, 44.5), (114.5, 33.2), COLORS["purple"])
+    text(25, 54.0 if use_shapes else 53.3, "Head boxes", 8.5, "#a56d67")
+    if use_shapes:
+        ax.plot([28, 28, 146.5], [48.5, 52.0, 52.0], color="#a56d67",
+                linewidth=0.8, linestyle="--")
+        arrow((146.5, 52.0), (146.5, 33.2), "#a56d67", dashed=True)
+        ax.plot([70, 70], [37.8, 27.0], color=COLORS["purple"], linewidth=0.85)
+        arrow((70, 27.0), (68.2, 26.0), COLORS["purple"])
+        text(67.5, 35.7, "S", 8.5, COLORS["purple"])
+    else:
+        arrow((62, 37.8), (62, 29.2), COLORS["purple"])
+        text(65.5, 34.2, "S", 8.5, COLORS["purple"])
+    if use_shapes:
+        ax.plot([84.2, 129, 129], [44.5, 44.5, 30.0], color=COLORS["purple"], linewidth=0.85)
+        arrow((129, 30.0), (123.7, 30.0), COLORS["purple"])
+    else:
+        ax.plot([84.2, 114.5], [44.5, 44.5], color=COLORS["purple"], linewidth=0.85)
+        arrow((114.5, 44.5), (114.5, 33.2), COLORS["purple"])
     text(101, 48.3, "Same S", 8.5, COLORS["purple"])
-    ax.plot([53, 53, 114.5], [24, 10.0, 10.0],
+    ax.plot([51, 53, 53, 114.5] if use_shapes else [53, 53, 114.5],
+            [24, 24, 10.0, 10.0] if use_shapes else [24, 10.0, 10.0],
             color=COLORS["blue_edge"], linewidth=0.85)
     arrow((114.5, 10.0), (114.5, 14.8), COLORS["blue_edge"])
-    text(83.5, 7.8, "Intermediate fill", 8.5, COLORS["blue_edge"])
+    text(83.5, 7.8, "Raw route tokens" if use_shapes else "Intermediate fill", 8.5, COLORS["blue_edge"])
     arrow((157.2, 24), (164, 24), "#8b5e2c")
     ax.plot([164, 164], [14.75, 39.75], color="#8b5e2c", linewidth=0.8)
     for person, y in enumerate((10.5, 23.0, 35.5)):
@@ -165,13 +196,18 @@ def render(case_path, output_dir):
              "bold", ha="right")
         photo(heatmap_images[person], 166, y, 8.5)
         arrow((164, y + 4.25), (165.8, y + 4.25), "#8b5e2c")
-    text(170, 48.5, "VAT in/out", 8.5)
+    text(168.5 if use_shapes else 170, 49.3 if use_shapes else 48.5,
+         "Heatmaps\nVAT in/out" if use_shapes else "VAT in/out", 8.5)
 
     text(2.5, 61.5, "(b) Person-conditioned routing", 10.2,
          weight="bold", ha="left")
-    panel(4, 72, 18, 20, "#f3eef8", "#ad94c3")
-    text(13, 82, "Scene\nHead cues\nGeometry", 8.5, COLORS["purple"],
-         bounds=(4, 72, 18, 20))
+    if use_shapes:
+        cue_cube(ax, 6.8, 69.5, 10, 2.4)
+        text(13, 88.0, "Scene\nHead cues\nGeometry", 8.5, COLORS["purple"])
+    else:
+        panel(4, 72, 18, 20, "#f3eef8", "#ad94c3")
+        text(13, 82, "Scene\nHead cues\nGeometry", 8.5, COLORS["purple"],
+             bounds=(4, 72, 18, 20))
     panel(26, 72, 21, 20, COLORS["purple_fill"], COLORS["purple"])
     text(36.5, 82, "Shared\nsupport\npredictor", 9.2, COLORS["purple"],
          bounds=(26, 72, 21, 20))
@@ -190,22 +226,23 @@ def render(case_path, output_dir):
     for center in centers:
         arrow((52, center), (60.8, center), COLORS["purple"])
         ax.plot([74.2, 78], [center, center], color=COLORS["purple"], linewidth=0.8)
-    panel(82, 72, 23, 20, COLORS["purple_fill"], COLORS["purple"])
+    module(82, 72, 23, 20, COLORS["purple_fill"], COLORS["purple"], "selection")
     arrow((78, 82), (81.8, 82), COLORS["purple"])
-    text(93.5, 78.8, "Max-union\n+ Top-K", 9.4, COLORS["purple"], "bold",
+    text(93.5, 82.0 if use_shapes else 78.8,
+         "Max-union\nPriorities\nTop-K" if use_shapes else "Max-union\n+ Top-K",
+         9.2 if use_shapes else 9.4, COLORS["purple"], "bold",
          bounds=(82, 72, 23, 20))
-    text(93.5, 87.4, "K = 512", 8.5, COLORS["purple"],
-         bounds=(82, 72, 23, 20))
+    text(93.5, 96.0 if use_shapes else 87.4, "K = 512", 8.5, COLORS["purple"],
+         bounds=None if use_shapes else (82, 72, 23, 20))
     shared_mask_rgb = np.where(mask[..., None],
                               np.array([37, 140, 121]), np.array([240, 242, 245])).astype("uint8")
     photo(shared_mask_rgb, 111, 77.5, 8)
     arrow((105.2, 82), (110.8, 82), COLORS["purple"])
-    text(115, 74.0, "S", 8.5, COLORS["purple"])
-    text(115, 89.2, "Shared S", 8.5, COLORS["purple"])
+    text(114.5 if use_shapes else 115, 74.0, "Indices S" if use_shapes else "S", 8.5, COLORS["purple"])
+    text(115, 91.0 if use_shapes else 89.2, "Shared\nmask" if use_shapes else "Shared S", 8.5, COLORS["purple"])
 
     text(125.5, 61.5, "(c) Grid restoration", 10.2,
          weight="bold", ha="left")
-    schematic_positions = {(0, 1), (1, 3), (1, 4), (2, 0), (3, 2)}
 
     def schematic_grid(x, y, mode):
         size = 11 / 5
@@ -230,17 +267,20 @@ def render(case_path, output_dir):
     text(132.5, 65.8, "Deep", 8.5, COLORS["teal"])
     text(132.5, 98.3, "Mid-layer", 8.5, COLORS["blue_edge"])
     text(168.5, 73.5, "Full grid", 8.5)
-    panel(145, 77, 13, 9, "white", "#65717d")
-    text(151.5, 81.5, "Fill", 9.3, bounds=(145, 77, 13, 9))
+    if use_shapes:
+        module_shape(ax, 145.5, 75.5, 12, 12, "white", "#65717d", "fill")
+    else:
+        panel(145, 77, 13, 9, "white", "#65717d")
+    text(151.5, 81.5, "Fill", 9.3, bounds=(145, 75.5 if use_shapes else 77, 13, 12 if use_shapes else 9))
     ax.plot([138.2, 141.5, 141.5], [73.5, 73.5, 79.5],
             color=COLORS["teal"], linewidth=0.8)
     arrow((141.5, 79.5), (144.8, 79.5), COLORS["teal"])
     ax.plot([138.2, 141.5, 141.5], [90.5, 90.5, 83.5],
             color=COLORS["blue_edge"], linewidth=0.8)
     arrow((141.5, 83.5), (144.8, 83.5), COLORS["blue_edge"])
-    panel(148, 66, 8, 5, COLORS["purple_fill"], COLORS["purple"])
+    module(148, 66, 8, 5, COLORS["purple_fill"], COLORS["purple"], "router")
     text(152, 68.5, "S", 9.0, COLORS["purple"], bounds=(148, 66, 8, 5))
-    arrow((152, 71.2), (152, 76.8), COLORS["purple"])
+    arrow((152, 71.2), (152, 75.3 if use_shapes else 76.8), COLORS["purple"])
     arrow((158.2, 81.5), (162.8, 81.5))
     text(168.5, 91.0, "Then\nnormalize", 8.5)
     text(151, 98.3, "Schematic", 8.5, color="#65717d")
@@ -269,6 +309,8 @@ def render(case_path, output_dir):
     svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     plt.close(fig)
     outputs = [png, svg, *asset_paths]
+    if use_shapes:
+        outputs.extend(render_shape_key(output_dir))
     return {
         "figure": stem, "status": "Draft", "source_case": str(case_path),
         "case_sha256": sha(case_path), "source_manifest": str(manifest_path),
@@ -285,6 +327,9 @@ def render(case_path, output_dir):
         "panels": ["a", "b", "c"], "panel_c_has_formulas": False,
         "panel_c_grid_shape": [5, 5],
         "panel_c_selected_positions_1_based": [[r + 1, c + 1] for r, c in sorted(schematic_positions)],
+        "shape_vocabulary": (["encoder_trapezoid", "decoder_trapezoid", "gather_tokens",
+                              "feature_stack", "cue_cube", "router_capsule",
+                              "selection_hexagon", "fill_circle"] if use_shapes else ["rounded_rectangles"]),
         "outputs": {str(p.relative_to(ROOT)): sha(p) for p in outputs}
     }
 
@@ -295,8 +340,9 @@ if __name__ == "__main__":
                         "cscwd_router/results/final_visualizations_inframe3_seed0/cases/vat_multi_00.json")
     parser.add_argument("--output-dir", type=Path, default=DESIGN / "ai_drafts")
     parser.add_argument("--provenance", type=Path)
+    parser.add_argument("--version", choices=("v08", "v09"), default="v08")
     args = parser.parse_args()
-    report = render(args.case, args.output_dir)
+    report = render(args.case, args.output_dir, args.version)
     if args.provenance:
         args.provenance.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))

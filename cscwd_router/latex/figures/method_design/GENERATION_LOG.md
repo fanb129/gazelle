@@ -86,3 +86,10 @@ v07 缩小检查：1536×1024 px 原图；双栏显示 672.75×448.5 CSS px，�
 
 - 按用户反馈，独立1024 patches素材去除红色头框，保留原照片与32×32白色网格，与其他PPT素材一致。
 - 更新同名PNG／SVG、渲染脚本、素材说明与资产清单；目视检查通过，SVG不含红框绘制，整张动机图PNG／SVG的SHA保持不变。
+
+## 2026-11-30 · FRAMEWORK-V09：参考MM图形状与图标
+
+- 按用户反馈查看 `icassp2027/2026ACMMM/Figure/pipelineV2.pdf` 完整第1页，借鉴叠片特征、立体特征块、梯形和圆形操作符；用原生矢量生成v09，保留a／b／c与v08内部简化程度。
+- 编码器前后段采用同向梯形，decoder用反向梯形；Gather用token收集符号，恢复用蓝绿叠片，Router用胶囊，条件用立体块，选择用六边形，Fill用圆形。同步Grid restoration、priorities、Indices S／Shared mask及热图标签，补同源头框到decoder的虚线。
+- 输出主图PNG／SVG、八种形状的PNG／SVG图标页、七张真实素材与PPT替换对照；178×103mm、600dpi、最小8.5pt。case／RGB SHA、max-union、512个共同位置及索引检查通过；七张素材与v08逐字节相同，v08所有图像保持原SHA。
+- 在浏览器按178mm检查主图与图标页，两张SVG成功加载，内容宽672.75 CSS px；主图高389.28 CSS px。查看最终整页截图，S连线避开Gather和恢复标签，模块文字边界通过。当前Draft，等待用户PPT重画确认。

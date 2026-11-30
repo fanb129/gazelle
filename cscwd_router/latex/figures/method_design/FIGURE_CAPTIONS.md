@@ -1,16 +1,16 @@
 # 图注建议与公式对应
 
-日期：2026-11-27。图稿及图注建议均为 Draft；英文稿会话负责最终英文表达。方法正文 v1 已获阶段确认，以下符号与中文术语表及方法正文对应。
+日期：2026-11-30。图稿及图注建议均为 Draft；英文稿会话负责最终英文表达。方法正文 v1 已获阶段确认，以下符号与中文术语表及方法正文对应。
 
 ## fig:framework
 
-**中文（v08）：** 人物条件化空间路由框架。（a）共享全图前段生成中层表示，Router 输出同一位置集合 S，用于收集进入共享稀疏后段的 patch 及后续回填，再由多层逐人 decoder 输出热图与 VAT 画内／画外预测。（b）共享预测器融合场景、池化头部外观、头框与相对几何，产生逐人 support，经 max-union 和预算内优先项后执行一次 Top-K。（c）选中位置使用深层激活，其余位置沿用原始中层激活，恢复完整网格后归一化。四层特征在投影前复制到人物维度。K50 保留512/1024个空间 patch，特殊 token 另计。RGB、support 和热图取自同一真实共享三人案例，(c)为机制示意。
+**中文（v09）：** 人物条件化空间路由框架。（a）共享全图前段生成中层表示，Router 输出同一位置集合 S，用于收集进入共享稀疏后段的 patch 及后续回填，再结合前段取层和恢复后的深层取层，由头框条件化的多层逐人 decoder 输出热图与 VAT 画内／画外预测。（b）共享预测器融合场景、池化头部外观、头框与相对几何，产生逐人 support，经 max-union 和预算内优先项后执行一次 Top-K。（c）选中位置使用深层激活，其余位置沿用原始中层激活，恢复完整网格后归一化。四层特征在投影前复制到人物维度。K50 保留512/1024个空间 patch，特殊 token 另计。RGB、support 和热图取自同一真实共享三人案例，(c)为机制示意。梯形与叠片表示模块和特征类型，实际四层特征均为32×32网格。
 
-**English suggestion (v08):** Person-conditioned spatial routing. (a) A shared dense prefix produces intermediate representations. The router outputs one index set S for gathering patches into the shared sparse suffix and for subsequent grid restoration, followed by multi-level per-person decoding. (b) A shared predictor combines scene, pooled head, box, and relative geometric cues. Max-union aggregation and within-budget priorities precede a single Top-K selection. (c) Selected positions use deep activations; other positions retain raw intermediate activations before normalization. Four feature grids are repeated per person before projection. K50 retains 512 of 1024 spatial patches, with special tokens counted separately. The RGB, supports, and heatmaps are from the same real shared three-person case; panel (c) is schematic.
+**English suggestion (v09):** Person-conditioned spatial routing. (a) A shared dense prefix produces intermediate representations. The router outputs one index set S for gathering patches into the shared sparse suffix and for subsequent grid restoration, followed by multi-level fusion and per-person decoding conditioned on head boxes. (b) A shared predictor combines scene, pooled head, box, and relative geometric cues. Max-union aggregation and within-budget priorities precede a single Top-K selection. (c) Selected positions use deep activations; other positions retain raw intermediate activations before normalization. Four feature grids are repeated per person before projection. K50 retains 512 of 1024 spatial patches, with special tokens counted separately. The RGB, supports, and heatmaps are from the same real shared three-person case; panel (c) is schematic. Trapezoids and stacked grids denote module and feature types; all four sampled feature grids have a 32-by-32 spatial resolution.
 
 **ViT-L 图外短注：** ViT-L 在 block 11 后路由，取层 5/11/17/23；全图前段每图一次；support、projection 与解码随人物执行，后段空间预算保持 K。
 
-当前 `ai_drafts/fig_framework_v08.png`／SVG 保持 (a)/(b)/(c) 分工；精简内容见 `FRAMEWORK_V08_CHANGES.md`。图内合并路由子算子并删去(c)公式，正文中的原始位置 RoPE、恢复公式和四层配置保持实际实现。
+当前 `ai_drafts/fig_framework_v09.png`／SVG 保持 (a)/(b)/(c) 分工；精简内容见 `FRAMEWORK_V09_CHANGES.md`。图内合并路由子算子并删去(c)公式，正文中的原始位置 RoPE、恢复公式和四层配置保持实际实现。
 
 ## fig:union · 真实案例候选
 
