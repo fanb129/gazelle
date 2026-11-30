@@ -6,7 +6,7 @@
 
 Export exactly sixteen title-free real-image PNG tiles for four different archived test inputs. Use columns gf_single_00, vat_single_00, vat_single_01, and vat_multi_01, with one, one, one, and three queries. Export four rows: input with query boxes, learned support, the actual shared Top-K mask, and final per-person heatmaps. For multiple people, display all final heatmaps simultaneously on the same original RGB, using colors matched to the query boxes and archived predicted-point crosses.
 
-Preserve the full source image and its aspect ratio on a consistent 1024-by-576 white canvas; use identical placement for all four stages of a case. Do not place titles, stage labels, numeric scores, GT markers, legends, or explanatory paragraphs inside the tiles. Save row/column indices in filenames and create a ZIP containing only the sixteen PNGs.
+Preserve the full source image and its aspect ratio. Following the 2026-12-01 correction, remove only the added side padding from all four first-column tiles, producing 857-by-576 PNGs. Keep the other twelve tiles at 1024 by 576. Use identical image placement across all four stages of each case. Do not place titles, stage labels, numeric scores, GT markers, legends, or explanatory paragraphs inside the tiles. Save row/column indices in filenames and create a ZIP containing only the sixteen PNGs.
 
 ## 数据与显示
 
@@ -24,3 +24,5 @@ MPLCONFIGDIR=/private/tmp/cscwd-union-v03-mpl XDG_CACHE_HOME=/private/tmp/cscwd-
 ```
 
 输出目录：`ai_drafts/fig_union_v03_materials/`，打包：同名.zip。内部QA拼图只保存在临时目录，不作为交付素材。
+
+2026-12-01：第一列四张统一裁掉原左83px／右84px的人工白边，完整内容像素逐一保持不变；其余12张PNG的SHA保持不变。ZIP同步更新，仍恰好16张PNG。

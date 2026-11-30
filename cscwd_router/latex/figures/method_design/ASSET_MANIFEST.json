@@ -295,8 +295,8 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/GENERATION_LOG.md",
-      "bytes": 16062,
-      "sha256": "d06176743f3aa009244870fec68f3c65694dcad3e4b94b4af5dbc637cf337e46"
+      "bytes": 16492,
+      "sha256": "ae18cdbe434570e277f7d49a3e84774ba893b76b4cfa215f9d9dee4d78eb4c52"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/README.md",
@@ -680,13 +680,13 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials.zip",
-      "bytes": 7706908,
-      "sha256": "3fbd009b2e360b362982144364ade4869c254092d6deb9af551b9815cef82361"
+      "bytes": 7681186,
+      "sha256": "65e8da6de19ebd451d9d7a64050821d81561c4962a18c23ea42e1db45de358ac"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r01_c01_input_queries.png",
-      "bytes": 585541,
-      "sha256": "3a5c9441f618dbc0c7a40d64517661e3ff2326a45c2d0931e3d15e941720fbc2"
+      "bytes": 578168,
+      "sha256": "9b51244e0fa1d74d5e8ef7bbed9832603283a41360c5074a0ef9ea678a4c4f57"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r01_c02_input_queries.png",
@@ -705,8 +705,8 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r02_c01_learned_support.png",
-      "bytes": 388908,
-      "sha256": "160e243697d9de2c67b3321ea70ad64eabc0c744cc4c0ee4f84b2d51d4f60182"
+      "bytes": 382821,
+      "sha256": "b175b50085769a7286dfc4b198f615d302b5d9713e56651e8173bb662bc445f0"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r02_c02_learned_support.png",
@@ -725,8 +725,8 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r03_c01_shared_mask.png",
-      "bytes": 495485,
-      "sha256": "e8332e9cf8e92cb8ed983c0cee21bb7828ed47e96ad4d96bd99a7a9c822d2360"
+      "bytes": 489480,
+      "sha256": "eaf20012bbbbdf089ff0e053a700e36e684a681f82f8a5ad569849047251a211"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r03_c02_shared_mask.png",
@@ -745,8 +745,8 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r04_c01_final_heatmaps.png",
-      "bytes": 583144,
-      "sha256": "7c0ad67c5c88bcf69eba0341af33594f4b131278d1dec0d6bd602f45a8059ef6"
+      "bytes": 575752,
+      "sha256": "bf6de7533065ff6e84acf665ffc172023728bd6629eff4396898d7964ce85e7a"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r04_c02_final_heatmaps.png",
@@ -830,8 +830,8 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/generation_prompts/fig_union_v03_assets_recipe.md",
-      "bytes": 2502,
-      "sha256": "7cd2582e470c2ccdefd7e8fbf98a38823960471131e19b80216b8c856c668713"
+      "bytes": 2842,
+      "sha256": "465bedd016363e24d9843db1aae06a7b1f26836658f6f4dee4dd1bbeb13178b6"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_framework.md",
@@ -865,8 +865,8 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_union.md",
-      "bytes": 1677,
-      "sha256": "8080c7e3f46960873cde20b1d703ebbfeeeee47c90e574181ed088842e22763f"
+      "bytes": 1725,
+      "sha256": "dfe9e335d78c701da2173693f799f92abbf917e7985f221bf1b527ecca7dcd37"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_union_v01.md",
@@ -1416,6 +1416,45 @@
       "unselected_multiplier": 0.15,
       "head_box_overlay": false,
       "existing_figure_outputs_unchanged": true
+    },
+    {
+      "date": "2026-12-01",
+      "kind": "remove_first_column_side_padding",
+      "base_head": "d4e80c2d2cf4c9640149b29241b2ab0f40f05bf4",
+      "files": [
+        {
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r01_c01_input_queries.png",
+          "bytes": 578168,
+          "sha256": "9b51244e0fa1d74d5e8ef7bbed9832603283a41360c5074a0ef9ea678a4c4f57"
+        },
+        {
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r02_c01_learned_support.png",
+          "bytes": 382821,
+          "sha256": "b175b50085769a7286dfc4b198f615d302b5d9713e56651e8173bb662bc445f0"
+        },
+        {
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r03_c01_shared_mask.png",
+          "bytes": 489480,
+          "sha256": "eaf20012bbbbdf089ff0e053a700e36e684a681f82f8a5ad569849047251a211"
+        },
+        {
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r04_c01_final_heatmaps.png",
+          "bytes": 575752,
+          "sha256": "bf6de7533065ff6e84acf665ffc172023728bd6629eff4396898d7964ce85e7a"
+        }
+      ],
+      "old_crop_rectangle": [
+        83,
+        0,
+        940,
+        576
+      ],
+      "new_size": [
+        857,
+        576
+      ],
+      "content_pixels_unchanged": true,
+      "other_twelve_png_sha_unchanged": true
     }
   ],
   "framework_v09": {
@@ -1757,7 +1796,7 @@
   },
   "union": {
     "phase": "FIG-UNION-V03-ASSETS",
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "status": "Draft",
     "base_head": "e5fedd24b30cd5c18669e63308ded04471091330",
     "semantic_id": "fig:union",
@@ -1767,13 +1806,13 @@
     "complete_figure_exported": false,
     "renderer": {
       "path": "cscwd_router/code/scripts/export_experiment_figure_assets.py",
-      "bytes": 9072,
-      "sha256": "70a94fe26782d3d197758dbd29b558ccfd34774aa06860c290db057fe9679c87"
+      "bytes": 9506,
+      "sha256": "6ec5b301b48ced1cfc4adbbe4a035fdad876bc8406abceec4472349d0c8c6f48"
     },
     "provenance": {
       "phase": "FIG-UNION-V03-ASSETS",
       "status": "Draft",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "source_manifest": "/Users/fanb/src/gazelle/cscwd_router/results/final_visualizations_inframe3_seed0/manifest.json",
       "manifest_sha256": "c746a65a2b177dbe4c95d086ac717ce520216ae9f1f25f6f1877321989627edf",
       "image_count": 16,
@@ -1784,14 +1823,28 @@
         "shared_mask",
         "final_heatmaps"
       ],
-      "canvas_size": [
-        1024,
-        576
-      ],
+      "image_sizes_by_column": {
+        "1": [
+          857,
+          576
+        ],
+        "2": [
+          1024,
+          576
+        ],
+        "3": [
+          1024,
+          576
+        ],
+        "4": [
+          1024,
+          576
+        ]
+      },
       "titles_or_metric_labels": false,
       "cropping": false,
       "aspect_ratio_preserved": true,
-      "padding": "white, only when needed to preserve the full original image",
+      "padding": "added padding removed from all four first-column images",
       "support_display": "pointwise maximum of per-person learned supports, magma overlay",
       "mask_unselected_multiplier": 0.15,
       "heatmap_display": "identity-colored per-person layers combined on the same RGB",
@@ -1813,7 +1866,7 @@
             336
           ],
           "canvas_offset": [
-            83,
+            0,
             0
           ],
           "canvas_content_size": [
@@ -1821,6 +1874,11 @@
             576
           ],
           "prediction_key": "union",
+          "exported_size": [
+            857,
+            576
+          ],
+          "padding_trimmed": true,
           "selected_patch_count": 512,
           "total_patch_count": 1024,
           "support_vmax": 0.10163875669240952,
@@ -1875,25 +1933,25 @@
               "row": 1,
               "stage": "input_queries",
               "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r01_c01_input_queries.png",
-              "sha256": "3a5c9441f618dbc0c7a40d64517661e3ff2326a45c2d0931e3d15e941720fbc2"
+              "sha256": "9b51244e0fa1d74d5e8ef7bbed9832603283a41360c5074a0ef9ea678a4c4f57"
             },
             {
               "row": 2,
               "stage": "learned_support",
               "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r02_c01_learned_support.png",
-              "sha256": "160e243697d9de2c67b3321ea70ad64eabc0c744cc4c0ee4f84b2d51d4f60182"
+              "sha256": "b175b50085769a7286dfc4b198f615d302b5d9713e56651e8173bb662bc445f0"
             },
             {
               "row": 3,
               "stage": "shared_mask",
               "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r03_c01_shared_mask.png",
-              "sha256": "e8332e9cf8e92cb8ed983c0cee21bb7828ed47e96ad4d96bd99a7a9c822d2360"
+              "sha256": "eaf20012bbbbdf089ff0e053a700e36e684a681f82f8a5ad569849047251a211"
             },
             {
               "row": 4,
               "stage": "final_heatmaps",
               "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r04_c01_final_heatmaps.png",
-              "sha256": "7c0ad67c5c88bcf69eba0341af33594f4b131278d1dec0d6bd602f45a8059ef6"
+              "sha256": "bf6de7533065ff6e84acf665ffc172023728bd6629eff4396898d7964ce85e7a"
             }
           ]
         },
@@ -1919,6 +1977,11 @@
             576
           ],
           "prediction_key": "union",
+          "exported_size": [
+            1024,
+            576
+          ],
+          "padding_trimmed": false,
           "selected_patch_count": 512,
           "total_patch_count": 1024,
           "support_vmax": 0.35238364338874817,
@@ -2001,6 +2064,11 @@
             576
           ],
           "prediction_key": "union",
+          "exported_size": [
+            1024,
+            576
+          ],
+          "padding_trimmed": false,
           "selected_patch_count": 512,
           "total_patch_count": 1024,
           "support_vmax": 0.1010434702038765,
@@ -2083,6 +2151,11 @@
             576
           ],
           "prediction_key": "union",
+          "exported_size": [
+            1024,
+            576
+          ],
+          "padding_trimmed": false,
           "selected_patch_count": 512,
           "total_patch_count": 1024,
           "support_vmax": 0.199868842959404,
@@ -2188,10 +2261,10 @@
       ],
       "bundle": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials.zip",
       "outputs": {
-        "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r01_c01_input_queries.png": "3a5c9441f618dbc0c7a40d64517661e3ff2326a45c2d0931e3d15e941720fbc2",
-        "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r02_c01_learned_support.png": "160e243697d9de2c67b3321ea70ad64eabc0c744cc4c0ee4f84b2d51d4f60182",
-        "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r03_c01_shared_mask.png": "e8332e9cf8e92cb8ed983c0cee21bb7828ed47e96ad4d96bd99a7a9c822d2360",
-        "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r04_c01_final_heatmaps.png": "7c0ad67c5c88bcf69eba0341af33594f4b131278d1dec0d6bd602f45a8059ef6",
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r01_c01_input_queries.png": "9b51244e0fa1d74d5e8ef7bbed9832603283a41360c5074a0ef9ea678a4c4f57",
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r02_c01_learned_support.png": "b175b50085769a7286dfc4b198f615d302b5d9713e56651e8173bb662bc445f0",
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r03_c01_shared_mask.png": "eaf20012bbbbdf089ff0e053a700e36e684a681f82f8a5ad569849047251a211",
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r04_c01_final_heatmaps.png": "bf6de7533065ff6e84acf665ffc172023728bd6629eff4396898d7964ce85e7a",
         "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r01_c02_input_queries.png": "20bce9f7304c72e5e4a5e1e6f23f966755ac3f508e5ab66726976363bc98a964",
         "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r02_c02_learned_support.png": "7c25b0a763e4aa009c82784c4bab8c905c61bc4fcf608d53d27cb87af8fb8a48",
         "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r03_c02_shared_mask.png": "1051965b06d5e2e1e0d79b5236218d59537a0e1ba449bc1a441f4caf4176e57f",
@@ -2204,24 +2277,20 @@
         "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r02_c04_learned_support.png": "2bcd1cfe676054de6d9f5680c1a66cef4289cc8f11394e034fffc98c6075eb92",
         "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r03_c04_shared_mask.png": "a9e39bda72e1fbc4f423d74066c9ef769855b2d4a6e0b6fed19c5fe8e74a7768",
         "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials/r04_c04_final_heatmaps.png": "f1bae04b9afd023d7f8bc2e34e462a4bfaa35a1f25f66a45c7916c20605368f4",
-        "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials.zip": "3fbd009b2e360b362982144364ade4869c254092d6deb9af551b9815cef82361"
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v03_materials.zip": "65e8da6de19ebd451d9d7a64050821d81561c4962a18c23ea42e1db45de358ac"
       },
       "validation": {
         "png_count": 16,
         "zip_png_count": 16,
-        "distinct_input_rgb_count": 4,
-        "queries_per_column": [
-          1,
-          1,
-          1,
-          3
+        "first_column_padding_removed": true,
+        "first_column_content_pixels_unchanged": true,
+        "first_column_size": [
+          857,
+          576
         ],
-        "all_canvases_equal": true,
-        "all_masks_512": true,
+        "other_twelve_png_sha_unchanged": true,
         "archive_sources_sha_verified": true,
-        "original_predictions_and_GT_preserved": true,
-        "previous_figure_outputs_preserved": true,
-        "all_16_tiles_visually_reviewed": true
+        "all_masks_512": true
       }
     },
     "guide": "ppt_guides/fig_union.md"

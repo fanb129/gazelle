@@ -110,6 +110,10 @@ def export(manifest_path, output_dir):
             canvas, offset, size = fit_to_canvas(pixels)
             annotate(canvas, offset, size, case["heads"],
                      predictions=pred["prediction_xy"] if stage == "final_heatmaps" else None)
+            if column == 1:
+                # Remove only the added padding, preserving every content pixel.
+                ox, oy = offset
+                canvas = canvas.crop((ox, oy, ox + size[0], oy + size[1]))
             path = output_dir / f"r{row:02d}_c{column:02d}_{stage}.png"
             canvas.save(path)
             outputs.append(path)
@@ -118,8 +122,10 @@ def export(manifest_path, output_dir):
         records.append({"column": column, "case_id": case_id, "dataset": case["dataset"],
                         "queries": people, "case_path": str(case_path), "case_sha256": sha(case_path),
                         "source_rgb": str(rgb_path), "rgb_sha256": sha(rgb_path),
-                        "rgb_size": [width, height], "canvas_offset": list(offset),
+                        "rgb_size": [width, height],
+                        "canvas_offset": [0, 0] if column == 1 else list(offset),
                         "canvas_content_size": list(size), "prediction_key": "union",
+                        "exported_size": list(canvas.size), "padding_trimmed": column == 1,
                         "selected_patch_count": int(mask.sum()), "total_patch_count": int(mask.size),
                         "support_vmax": support_vmax, "heatmap_vmax": heatmap_vmax,
                         "prediction_xy": pred["prediction_xy"], "inout_scores": pred["inout_scores"],
@@ -131,14 +137,15 @@ def export(manifest_path, output_dir):
     bundle = output_dir.with_suffix(".zip")
     with zipfile.ZipFile(bundle, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for path in sorted(outputs):
-            item = zipfile.ZipInfo(path.name, date_time=(2026, 11, 30, 0, 0, 0))
+            item = zipfile.ZipInfo(path.name, date_time=(2026, 12, 1, 0, 0, 0))
             item.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(item, path.read_bytes())
-    return {"phase": "FIG-UNION-V03-ASSETS", "status": "Draft", "date": "2026-11-30",
+    return {"phase": "FIG-UNION-V03-ASSETS", "status": "Draft", "date": "2026-12-01",
             "source_manifest": str(manifest_path), "manifest_sha256": sha(manifest_path),
-            "image_count": 16, "columns": 4, "rows": list(STAGES), "canvas_size": list(CANVAS),
+            "image_count": 16, "columns": 4, "rows": list(STAGES),
+            "image_sizes_by_column": {str(record["column"]): record["exported_size"] for record in records},
             "titles_or_metric_labels": False, "cropping": False, "aspect_ratio_preserved": True,
-            "padding": "white, only when needed to preserve the full original image",
+            "padding": "added padding removed from all four first-column images",
             "support_display": "pointwise maximum of per-person learned supports, magma overlay",
             "mask_unselected_multiplier": .15,
             "heatmap_display": "identity-colored per-person layers combined on the same RGB",
