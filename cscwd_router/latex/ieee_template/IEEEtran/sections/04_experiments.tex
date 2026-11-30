@@ -36,11 +36,11 @@ Using the selected VAT-B model, we take 5,182 test frames with at least three qu
 
 Shared execution preserves localization (Table~\ref{TAB_MULTI_QUERY}). For three people, spatial slots fall by two-thirds (1,536 to 512); L2 changes from 0.11243 to 0.11254 (about 0.00011), with coverage near 96\%. One fixed budget thus serves multiple queries, while support and decoding remain per person. This demonstrates budget reuse relative to independent K50; end-to-end speed also depends on routing, reconstruction, and decoding overhead.
 
-Fig.~\ref{fig:union} shows a real test example with three in-frame targets. Changing the queried person changes high-response support locations. Pointwise maximum aggregation merges them into a common ranking and one K50 selection. Reconstructed grids produce distinct per-person heatmaps, illustrating query-dependent computation selection alongside the coverage and shared-localization results.
+Fig.~\ref{fig:union} shows four real test examples: three single-person queries and one three-person scene. The rows trace each input through learned support, actual selection, and gaze prediction. In the multi-person example, pointwise maximum aggregation combines supports into one K50 selection, while the reconstructed grid produces distinct per-person heatmaps. These examples illustrate person-conditioned computation allocation alongside the coverage and shared-localization results.
 
 \begin{figure}[!tbp]
 \centering
-\includegraphics[width=\columnwidth]{../../figures/final_inframe3_seed0/vat_multi_00_mechanism.png}
-\caption{Query-dependent support and shared K50 routing. Columns 1--3: individual queries; column 4: max aggregation and shared selection. Bottom: shared-route predictions (stars: GT; crosses: predictions). Dark patches skip suffix updates. Independent/shared routes use 1,536/512 spatial slots, excluding special tokens.}
+\includegraphics[width=\columnwidth]{../../figures/method_design/final/exp.pdf}
+\caption{Person-conditioned routing on four test inputs. Rows: query boxes, learned support, actual mask, and heatmaps. The last column uses max-aggregated support and one shared K50 mask for three people. Colored crosses mark predictions; GT is not drawn. Dark patches skip suffix updates; the prefix covers the full image. Each mask retains 512 spatial positions, with special tokens retained separately.}
 \label{fig:union}
 \end{figure}
