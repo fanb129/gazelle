@@ -12,15 +12,15 @@
 
 当前 `ai_drafts/fig_framework_v10.png`／SVG 保持 (a)/(b)/(c) 分工；精简内容见 `FRAMEWORK_V10_CHANGES.md`。图内合并路由子算子并删去(c)公式，正文中的原始位置 RoPE、恢复公式和四层配置保持实际实现。
 
-## fig:union · 真实案例候选
+## fig:union · 实验图三精简候选 v02
 
-只读来源：`../final_inframe3_seed0/vat_multi_00_mechanism.png`，与同名 SVG、`../../../results/final_visualizations_inframe3_seed0/manifest.json` 对应。该图由原图、GT、模型 support、实际选择与预测构成；本轮不更改其内容或冒充 AI 机制图。
+当前候选 `ai_drafts/fig_union_v02.png`／SVG，86×70mm单栏，Draft；PPT规范见 `ppt_guides/fig_union.md`。原始归档入口 `../final_inframe3_seed0/vat_multi_00_mechanism.png`／SVG与case保持只读。
 
-**中文：** 同图查询变化与多人共享路由。各列在同一 RGB 中切换被查询人物，依次展示 GT、逐人 support 和独立 K50 路径的实际保留区域；共享列展示各人物 support 经逐位置最大值聚合、预算内优先排序及一次 Top-K 后得到的共同选区。最后一行展示共享路径的逐人预测。暗化位置跳过深层后段，全图编码前段仍处理整幅图像。三个独立路径各有 512 个后段空间槽位，共享路径共 512 个；特殊 token 另计。样例选自固定候选池中的三人 GT 均在画内案例。
+**中文：** 人物条件支持与固定预算共享路由。（a）同一图像下三个查询人物的支持分布与独立K50选区，各独立路径保留512个空间patch。（b）共同选区及共享路径的三个人物预测。彩色头框指定查询人物，彩色星号为GT，白色叉号为预测点。共同选区通过逐位置max聚合、预算内优先项和一次Top-K得到；后段空间槽位从独立三人路径的1536降为共享路径的512，特殊token另计。暗化位置跳过后段更新，全图前段仍覆盖所有位置。
 
-**English suggestion:** Query-dependent support and shared routing in the same image. Columns switch the queried person while keeping the RGB input fixed, showing ground truth, per-person support, and the retained regions of separate K50 routes. The shared column shows one selection obtained by pointwise maximum aggregation, within-budget priorities, and a single Top-K operation. The last row presents per-person predictions from the shared route. Darkened positions skip the deep suffix; the dense prefix still processes the full image. Three independent routes each use 512 suffix spatial slots, whereas the shared route uses 512 in total; special tokens are counted separately. The example comes from a fixed candidate pool with all three gaze targets in frame.
+**English suggestion:** Query-dependent support and shared K50 routing. (a) Per-person supports and selections for three independent K50 routes, each retaining 512 spatial patches. (b) One shared selection and three corresponding output heatmaps. Colored boxes identify queries; colored stars and white crosses mark GT and predictions. Pointwise max aggregation and within-budget priorities precede one shared Top-K. Sharing reduces suffix spatial slots from 1536 to 512, excluding special tokens. Dark patches skip suffix updates; the prefix covers the full image.
 
-若采用主图 (b) 的机制示意，则使用主图 caption，不把此真实案例图注附在 AI 缩略网格下。
+本版上部support和mask来自independent分支，下部mask和输出来自union分支。采用后需将英文图三的图片路径与原“四行四列”caption同时更新；当前英文稿继续引用原图，等待PPT人工重排确认。
 
 ## fig:motivation · Router 主导的引言图一 v02
 

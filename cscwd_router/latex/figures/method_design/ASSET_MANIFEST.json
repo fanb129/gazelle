@@ -265,18 +265,18 @@
   "outputs": [
     {
       "path": "cscwd_router/latex/figures/method_design/.gitignore",
-      "bytes": 437,
-      "sha256": "c134f9b223998149656fc4792a245eef38cd0f278f50cd9df4f9273a566c30f4"
+      "bytes": 476,
+      "sha256": "847b1e2f4cb3250a51a6d2c0ce6b2c7d3e6fc68f96da6f6f253f5be9900c7d2e"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/FIGURE_CAPTIONS.md",
-      "bytes": 7752,
-      "sha256": "e165929ccbaf6de61f3b69ea1f535669abe302c82787daa5be273cb9964caad1"
+      "bytes": 7583,
+      "sha256": "ac1c785d0c6f27c5333dacd39c10726c4ac9f6a907df8a6b5a63de2aafb1b35c"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/FIGURE_PLAN.md",
-      "bytes": 4541,
-      "sha256": "eaf27b3d647df506843aeef0bafd0c027aff68bccc24e12c7dd705ceede1db54"
+      "bytes": 4924,
+      "sha256": "638c0d4838c2071381bde5991876a4fe3d3751fb152429d888dc1f371c65aff6"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/FRAMEWORK_V08_CHANGES.md",
@@ -295,8 +295,8 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/GENERATION_LOG.md",
-      "bytes": 13709,
-      "sha256": "694978063a57dfe2eebac442bbd9c206f5cf8b18e14aae0e6a79697dbc46aef2"
+      "bytes": 14905,
+      "sha256": "80f6299a1fd86103f296c89dfc1114d50bc79f476b72ad9249fbce21d7169df5"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/README.md",
@@ -479,6 +479,56 @@
       "sha256": "547db9a73bffcec71354f1db84be00d7fb8c5eabdf07d45392b693f6dd51c989"
     },
     {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_individual_mask_p1.png",
+      "bytes": 425063,
+      "sha256": "ded8d88c6805848a0b21f6da0b15cf79fe7faeb9c0f3a51844f123b6be89a6d1"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_individual_mask_p2.png",
+      "bytes": 425431,
+      "sha256": "6162c5150f1d96c223af2774bd889aaa4af44c76d038728581d3d9109ce610e0"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_individual_mask_p3.png",
+      "bytes": 416288,
+      "sha256": "5ef7d96369a355c42f8891c9105b8d3cd97eefdc0efdb034f17287fdea4b323d"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_shared_mask.png",
+      "bytes": 395934,
+      "sha256": "62fe139df8083273884e85c95848a617061904d27cd72069ff95e8ba6965e158"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_shared_output_p1.png",
+      "bytes": 424047,
+      "sha256": "0525959f4ab7f0fe03f576362a538be2047b4bbd87d6ff606cf4808b12a27a16"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_shared_output_p2.png",
+      "bytes": 415967,
+      "sha256": "a9a2e0c485a55601b95a681ab96d31808548a87344a162a407cfe26d449dd412"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_shared_output_p3.png",
+      "bytes": 420069,
+      "sha256": "41ef16c0f882c1cf21cfe1363ad5a53e2559f4ec1161a4ad3881f01e3281a4d9"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_support_p1.png",
+      "bytes": 364921,
+      "sha256": "fc49673d4a4539e444c6cfd587f6230ca6b7f1ea88f5281e60ccc616488b39d1"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_support_p2.png",
+      "bytes": 365550,
+      "sha256": "53609400f7277cde4a0babe9389b4810a2ce1e34bc7495a65464982d294e91b9"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_support_p3.png",
+      "bytes": 365790,
+      "sha256": "efd9faf27651521de641421894c72e35ba199253a73b2db5eb6f60ba18140036"
+    },
+    {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_framework_v01.png",
       "bytes": 1616163,
       "sha256": "61d922f5ce213e8a4d136f60a6b339b35cb7d1b4459dabc9a4097afbe8505da9"
@@ -614,6 +664,21 @@
       "sha256": "ae15c21f565e8ad1a30b68848543f4e0155d8b2258705b86b74dddfc90973e49"
     },
     {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v02.png",
+      "bytes": 1180429,
+      "sha256": "e7a7a9a5060a23462a8f1a989d55f8c4e2f1b636cbc09dae536b53d9d9faf24e"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v02.svg",
+      "bytes": 1445013,
+      "sha256": "854360ca8899f9c4020f6c51fddcf1f59749ecf7f495128cbed4692447b18bfb"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v02_print_check.html",
+      "bytes": 863,
+      "sha256": "feaff24f583e93b20cde4d988ed5dcbee13a608f9ed77c3fea524149a6fab796"
+    },
+    {
       "path": "cscwd_router/latex/figures/method_design/generation_prompts/fig_framework_v01.txt",
       "bytes": 6300,
       "sha256": "94b71e1dcdc907fe30c87e31ec5ed2b9c62f42ca2dbdf3a4d30e7fc3d8987a2c"
@@ -674,6 +739,11 @@
       "sha256": "3363fa82653086425d9cf76a5b880aaba43fa8d6f242b9bb118129b9d4b9425b"
     },
     {
+      "path": "cscwd_router/latex/figures/method_design/generation_prompts/fig_union_v02_recipe.md",
+      "bytes": 2413,
+      "sha256": "f636141e064030716e24205e55d6784fcb90e84a2162a4bb5536a169f22a4fb1"
+    },
+    {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_framework.md",
       "bytes": 7106,
       "sha256": "87e5ee6b33d9a8c7a65f451f2baa3b40962884c7fc8023d5df52f408e13c7627"
@@ -705,6 +775,11 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_union.md",
+      "bytes": 6350,
+      "sha256": "99581fb7c7cb5f2583dc05cc9117a8c031c28ff77d0d2d702ce89bd6119b757f"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_union_v01.md",
       "bytes": 1630,
       "sha256": "17d02cad367df4a2da29684f21dd086d2f387793674b880ec9960790fa246cc1"
     }
@@ -871,6 +946,20 @@
       ],
       "full_page_screenshot_reviewed": true,
       "minimum_native_font_pt": 8.5
+    },
+    {
+      "date": "2026-11-30",
+      "figure": "fig:union",
+      "version": "v02",
+      "page": "ai_drafts/fig_union_v02_print_check.html",
+      "width_mm": 86,
+      "svg_loaded": true,
+      "content_css_px": [
+        325.0390625,
+        264.5625
+      ],
+      "full_page_screenshot_reviewed": true,
+      "minimum_native_font_pt": 7.5
     }
   ],
   "motivation": {
@@ -1570,5 +1659,228 @@
     "base_layout": "v09",
     "shape_key": "ai_drafts/fig_framework_v09_shapes.svg",
     "changed_region": "panel-a final output thumbnails and their bus"
+  },
+  "union": {
+    "phase": "FIG-UNION-V02",
+    "date": "2026-11-30",
+    "status": "Draft",
+    "base_head": "471454969d51846dc0b6a9d3e38ecf8538cb0a54",
+    "semantic_id": "fig:union",
+    "current_draft": "ai_drafts/fig_union_v02.png",
+    "editable_source": "ai_drafts/fig_union_v02.svg",
+    "renderer": {
+      "path": "cscwd_router/code/scripts/render_union_figure.py",
+      "bytes": 11712,
+      "sha256": "8548f896f3291f9d74576ca49123136dcdfc1179deba056702e3360b26ee1359"
+    },
+    "style_reference": {
+      "path": "rebuttal/2026ACMMM-fanb-final-3.pdf",
+      "bytes": 3679342,
+      "sha256": "48fb0bd2bdacd69437442a3765e5a6bb36602137a2fec12164c4a4329d80fdb9"
+    },
+    "reference_figure_source": {
+      "path": "icassp2027/2026ACMMM/Figure/baseVSspot_compressed.pdf",
+      "bytes": 397003,
+      "sha256": "154e188143b6bd594b24de2288ce19868d54c2b5c832dce0e97225160f5e180f"
+    },
+    "reference_page_1_based": 7,
+    "provenance": {
+      "figure": "fig_union_v02",
+      "status": "Draft",
+      "source_case": "/Users/fanb/src/gazelle/cscwd_router/results/final_visualizations_inframe3_seed0/cases/vat_multi_00.json",
+      "case_sha256": "f91f0f2b5a81093309dc30ee7233f3f49f65e1ee40a85c07754077594213203b",
+      "source_manifest": "/Users/fanb/src/gazelle/cscwd_router/results/final_visualizations_inframe3_seed0/manifest.json",
+      "manifest_sha256": "c746a65a2b177dbe4c95d086ac717ce520216ae9f1f25f6f1877321989627edf",
+      "source_rgb": "/Users/fanb/src/gazelle/cscwd_router/latex/figures/final_inframe3_seed0/assets/vat_multi_00.jpg",
+      "rgb_sha256": "58381a8127581f74bbf2c017b9c06e68ef4604b5818ffdcc5cd11157401f9409",
+      "render_size_mm": [
+        86,
+        70
+      ],
+      "minimum_font_pt": 7.5,
+      "all_text_within_canvas": true,
+      "layout": {
+        "panel_a": "3 columns x 2 rows: independent supports and masks",
+        "panel_b": "1 shared mask + 3 shared-route outputs"
+      },
+      "independent_spatial_slots": 1536,
+      "shared_spatial_slots": 512,
+      "special_tokens_counted_in_slots": false,
+      "support_vmax": 0.1790143847465515,
+      "heatmap_vmax": 0.8226649761199951,
+      "mask_unselected_multiplier": 0.15,
+      "heatmap_overlay_alpha": 0.5,
+      "support_overlay_alpha": 0.7,
+      "support_prediction_key": "independent",
+      "output_prediction_key": "union",
+      "tile_records": [
+        {
+          "id": "support_p1",
+          "source": "predictions.independent.support_probs[0]",
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_support_p1.png",
+          "people": [
+            1
+          ],
+          "prediction_markers": false
+        },
+        {
+          "id": "individual_mask_p1",
+          "source": "predictions.independent.kept_masks[0]",
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_individual_mask_p1.png",
+          "people": [
+            1
+          ],
+          "prediction_markers": false
+        },
+        {
+          "id": "support_p2",
+          "source": "predictions.independent.support_probs[1]",
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_support_p2.png",
+          "people": [
+            2
+          ],
+          "prediction_markers": false
+        },
+        {
+          "id": "individual_mask_p2",
+          "source": "predictions.independent.kept_masks[1]",
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_individual_mask_p2.png",
+          "people": [
+            2
+          ],
+          "prediction_markers": false
+        },
+        {
+          "id": "support_p3",
+          "source": "predictions.independent.support_probs[2]",
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_support_p3.png",
+          "people": [
+            3
+          ],
+          "prediction_markers": false
+        },
+        {
+          "id": "individual_mask_p3",
+          "source": "predictions.independent.kept_masks[2]",
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_individual_mask_p3.png",
+          "people": [
+            3
+          ],
+          "prediction_markers": false
+        },
+        {
+          "id": "shared_mask",
+          "source": "predictions.union.kept_masks[0]",
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_shared_mask.png",
+          "people": [
+            1,
+            2,
+            3
+          ],
+          "prediction_markers": false
+        },
+        {
+          "id": "shared_output_p1",
+          "source": "predictions.union.heatmaps[0]",
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_shared_output_p1.png",
+          "people": [
+            1
+          ],
+          "prediction_markers": true
+        },
+        {
+          "id": "shared_output_p2",
+          "source": "predictions.union.heatmaps[1]",
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_shared_output_p2.png",
+          "people": [
+            2
+          ],
+          "prediction_markers": true
+        },
+        {
+          "id": "shared_output_p3",
+          "source": "predictions.union.heatmaps[2]",
+          "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_shared_output_p3.png",
+          "people": [
+            3
+          ],
+          "prediction_markers": true
+        }
+      ],
+      "shared_prediction_xy": [
+        [
+          0.328125,
+          0.296875
+        ],
+        [
+          0.15625,
+          0.765625
+        ],
+        [
+          0.6875,
+          0.3125
+        ]
+      ],
+      "shared_inout_scores": [
+        0.8804621696472168,
+        0.1218792274594307,
+        0.8444072008132935
+      ],
+      "labels": [
+        "(a) Individual routing",
+        "P1",
+        "P2",
+        "P3",
+        "Support",
+        "Indiv.\nmask",
+        "(b) Shared execution",
+        "1536 → 512 slots",
+        "Shared mask",
+        "P1 output",
+        "P2 output",
+        "P3 output",
+        "GT",
+        "Prediction"
+      ],
+      "outputs": {
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_support_p1.png": "fc49673d4a4539e444c6cfd587f6230ca6b7f1ea88f5281e60ccc616488b39d1",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_individual_mask_p1.png": "ded8d88c6805848a0b21f6da0b15cf79fe7faeb9c0f3a51844f123b6be89a6d1",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_support_p2.png": "53609400f7277cde4a0babe9389b4810a2ce1e34bc7495a65464982d294e91b9",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_individual_mask_p2.png": "6162c5150f1d96c223af2774bd889aaa4af44c76d038728581d3d9109ce610e0",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_support_p3.png": "efd9faf27651521de641421894c72e35ba199253a73b2db5eb6f60ba18140036",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_individual_mask_p3.png": "5ef7d96369a355c42f8891c9105b8d3cd97eefdc0efdb034f17287fdea4b323d",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_shared_mask.png": "62fe139df8083273884e85c95848a617061904d27cd72069ff95e8ba6965e158",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_shared_output_p1.png": "0525959f4ab7f0fe03f576362a538be2047b4bbd87d6ff606cf4808b12a27a16",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_shared_output_p2.png": "a9a2e0c485a55601b95a681ab96d31808548a87344a162a407cfe26d449dd412",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_union_v02_shared_output_p3.png": "41ef16c0f882c1cf21cfe1363ad5a53e2559f4ec1161a4ad3881f01e3281a4d9",
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v02.png": "e7a7a9a5060a23462a8f1a989d55f8c4e2f1b636cbc09dae536b53d9d9faf24e",
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_union_v02.svg": "854360ca8899f9c4020f6c51fddcf1f59749ecf7f495128cbed4692447b18bfb"
+      },
+      "original_experiment_figure_preserved": true,
+      "framework_v10_outputs_preserved": true,
+      "text_comparison": {
+        "original_text_groups": 42,
+        "new_text_groups": 14,
+        "original_word_tokens": 148,
+        "new_word_tokens": 26
+      }
+    },
+    "print_check": {
+      "page": "ai_drafts/fig_union_v02_print_check.html",
+      "width_mm": 86,
+      "svg_loaded": true,
+      "content_css_px": [
+        325.0390625,
+        264.5625
+      ],
+      "full_page_screenshot_reviewed": true,
+      "minimum_native_font_pt": 7.5
+    },
+    "guide": "ppt_guides/fig_union.md",
+    "original_figure": {
+      "path": "cscwd_router/latex/figures/final_inframe3_seed0/vat_multi_00_mechanism.png",
+      "bytes": 1903987,
+      "sha256": "cbd770176e53bcf78eb7f5a7eaf39fe93b92688840698e7d9be4764ecc15d1ee"
+    }
   }
 }
