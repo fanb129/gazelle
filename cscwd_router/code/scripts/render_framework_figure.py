@@ -19,7 +19,8 @@ PERSON_COLORS = ("#e64b35", "#4dbbd5", "#00a087")
 
 
 def render(case_path, output_dir, version="v08"):
-    use_shapes = version == "v09"
+    use_shapes = version in ("v09", "v10")
+    use_photo_heatmaps = version == "v10"
     case_path = Path(case_path).resolve()
     manifest_path = case_path.parent.parent / "manifest.json"
     manifest = json.loads(manifest_path.read_text())
@@ -52,7 +53,7 @@ def render(case_path, output_dir, version="v08"):
     height, width = rgb.shape[:2]
     support_vmax = float(supports.max())
     heatmap_vmax = float(heatmaps.max())
-    support_images, heatmap_images, asset_paths = [], [], []
+    support_images, heatmap_images, heatmap_overlays, asset_paths = [], [], [], []
     for person in range(3):
         upsampled = np.asarray(Image.fromarray(supports[person].astype("float32")).resize(
             (width, height), Image.Resampling.NEAREST))
@@ -62,7 +63,19 @@ def render(case_path, output_dir, version="v08"):
         heatmap_image = np.round(plt.get_cmap("turbo")(
             np.clip(heatmaps[person] / heatmap_vmax, 0, 1))[..., :3] * 255).astype("uint8")
         support_images.append(support_image)
-        heatmap_images.append(heatmap_image)
+        if use_photo_heatmaps:
+            normalized = np.clip(heatmaps[person] / heatmap_vmax, 0, 1)
+            photo_heat = np.asarray(Image.fromarray(normalized.astype("float32")).resize(
+                (width, height), Image.Resampling.BILINEAR))
+            photo_colors = plt.get_cmap("turbo")(photo_heat)[..., :3] * 255
+            overlay = np.round(0.50 * rgb + 0.50 * photo_colors).astype("uint8")
+            overlay_path = assets / f"{stem}_heatmap_overlay_p{person + 1}.png"
+            Image.fromarray(overlay).save(overlay_path)
+            heatmap_overlays.append(overlay)
+            heatmap_images.append(overlay)
+            asset_paths.append(overlay_path)
+        else:
+            heatmap_images.append(heatmap_image)
         for kind, pixels in (("support", support_image), ("heatmap", heatmap_image)):
             path = assets / f"{stem}_{kind}_p{person + 1}.png"
             Image.fromarray(pixels).save(path)
@@ -207,13 +220,20 @@ def render(case_path, output_dir, version="v08"):
             color=COLORS["blue_edge"], linewidth=0.85)
     arrow((114.5, 10.0), (114.5, 14.8), COLORS["blue_edge"])
     text(83.5, 7.8, "Raw route tokens" if use_shapes else "Intermediate fill", 8.5, COLORS["blue_edge"])
-    arrow((157.2, 24), (164, 24), "#8b5e2c")
-    ax.plot([164, 164], [14.75, 39.75], color="#8b5e2c", linewidth=0.8)
+    output_bus_x = 163.0 if use_photo_heatmaps else 164.0
+    arrow((157.2, 24), (output_bus_x, 24), "#8b5e2c")
+    ax.plot([output_bus_x, output_bus_x], [14.75, 39.75], color="#8b5e2c", linewidth=0.8)
     for person, y in enumerate((10.5, 23.0, 35.5)):
-        text(162.5, y + 4.25, f"P{person + 1}", 8.5, PERSON_COLORS[person],
+        text(162.2 if use_photo_heatmaps else 162.5, y + 4.25, f"P{person + 1}", 8.5, PERSON_COLORS[person],
              "bold", ha="right")
-        photo(heatmap_images[person], 166, y, 8.5)
-        arrow((164, y + 4.25), (165.8, y + 4.25), "#8b5e2c")
+        if use_photo_heatmaps:
+            output_width = 11.5
+            output_height = output_width * height / width
+            photo(heatmap_images[person], 164.5, y + 4.25 - output_height / 2, output_width)
+            arrow((output_bus_x, y + 4.25), (164.3, y + 4.25), "#8b5e2c")
+        else:
+            photo(heatmap_images[person], 166, y, 8.5)
+            arrow((164, y + 4.25), (165.8, y + 4.25), "#8b5e2c")
     text(168.5 if use_shapes else 170, 49.3 if use_shapes else 48.5,
          "Heatmaps\nVAT in/out" if use_shapes else "VAT in/out", 8.5)
 
@@ -327,8 +347,24 @@ def render(case_path, output_dir, version="v08"):
     svg.write_text("\n".join(line.rstrip() for line in svg.read_text().splitlines()) + "\n")
     plt.close(fig)
     outputs = [png, svg, *asset_paths]
-    if use_shapes:
+    if version == "v09":
         outputs.extend(render_shape_key(output_dir))
+    if use_photo_heatmaps:
+        preview = plt.figure(figsize=(178 / 25.4, 40 / 25.4), facecolor="white")
+        for person, overlay in enumerate(heatmap_overlays):
+            panel_ax = preview.add_axes([0.006 + person / 3, 0.02, 0.322, 0.82])
+            panel_ax.imshow(overlay, interpolation="nearest")
+            panel_ax.axis("off")
+            panel_ax.set_title(f"P{person + 1}", fontsize=10, weight="bold",
+                               color=PERSON_COLORS[person], pad=4)
+        for extension in ("png", "svg"):
+            preview_path = output_dir / f"{stem}_heatmaps.{extension}"
+            preview.savefig(preview_path, dpi=400, facecolor="white",
+                            metadata={"Date": None} if extension == "svg" else None)
+            if extension == "svg":
+                preview_path.write_text("\n".join(line.rstrip() for line in preview_path.read_text().splitlines()) + "\n")
+            outputs.append(preview_path)
+        plt.close(preview)
     return {
         "figure": stem, "status": "Draft", "source_case": str(case_path),
         "case_sha256": sha(case_path), "source_manifest": str(manifest_path),
@@ -346,6 +382,16 @@ def render(case_path, output_dir, version="v08"):
         "panel_c_grid_shape": [5, 5],
         "panel_c_selected_positions_1_based": [[r + 1, c + 1] for r, c in sorted(schematic_positions)],
         "shared_selection_asset": shared_selection_asset,
+        "heatmap_display": {
+            "source": "predictions.union.heatmaps", "shared_vmin": 0.0,
+            "shared_vmax": heatmap_vmax, "colormap": "turbo",
+            "rgb_overlay": use_photo_heatmaps,
+            "overlay_alpha": 0.50 if use_photo_heatmaps else None,
+            "display_resampling": "bilinear" if use_photo_heatmaps else "native",
+            "head_box_overlay": False,
+            "raw_prediction_xy": pred["prediction_xy"],
+            "raw_heatmap_peaks": heatmaps.max(axis=(1, 2)).tolist(),
+        },
         "shape_vocabulary": (["encoder_trapezoid", "decoder_trapezoid", "gather_tokens",
                               "feature_stack", "cue_cube", "router_capsule",
                               "selection_hexagon", "fill_circle"] if use_shapes else ["rounded_rectangles"]),
@@ -359,7 +405,7 @@ if __name__ == "__main__":
                         "cscwd_router/results/final_visualizations_inframe3_seed0/cases/vat_multi_00.json")
     parser.add_argument("--output-dir", type=Path, default=DESIGN / "ai_drafts")
     parser.add_argument("--provenance", type=Path)
-    parser.add_argument("--version", choices=("v08", "v09"), default="v08")
+    parser.add_argument("--version", choices=("v08", "v09", "v10"), default="v08")
     args = parser.parse_args()
     report = render(args.case, args.output_dir, args.version)
     if args.provenance:

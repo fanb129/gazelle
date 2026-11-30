@@ -98,3 +98,10 @@ v07 缩小检查：1536×1024 px 原图；双栏显示 672.75×448.5 CSS px，�
 
 - 用户询问Shared mask实物图，补充 `fig_framework_v09_shared_selected.png` 与 `fig_framework_v09_shared_mask_large.png`，分别为768×432真实RGB选区图与1024×1024最近邻放大二值mask。
 - 使用同一case的 `predictions.union.kept_masks[0]`，512/1024位置；逐像素核对选中RGB不变、未选RGB乘0.15，大mask缩回32×32与原mask一致。没有叠加头框；既有主图、图标页及素材SHA保持不变。PPT指南增加真实照片替换方法。
+
+## 2026-11-30 · FRAMEWORK-V10：最终热图改为真实照片叠加
+
+- 按用户指出(a)末端热图近黑，核对同一 `vat_multi_00::predictions.union.heatmaps` 的三个64×64真实预测。v09纯色热图仅有局部高响应，本版将原预测统一色阶映射后与原RGB各50%叠加。
+- 输出 `ai_drafts/fig_framework_v10.png`／SVG、三个768×432 `fig_framework_v10_heatmap_overlay_p*.png`、并排预览和纯色热图；主图缩略图宽11.5mm并保持16:9。case／RGB、三个峰值和原始预测坐标保持归档结果；纯色热图与v09逐字节一致。
+- v09全部输出保持原SHA；v10的b／c及(a)输出区之前的像素与v09逐像素一致。178×103mm、600dpi、最小8.5pt，文字边界与来源检查通过。
+- 浏览器按178mm查看主图与并排预览，两张SVG加载成功；宽672.75 CSS px，分别高389.28／151.18 CSS px，已查看整页截图。指南、caption、图计划和资产清单同步，当前Draft。

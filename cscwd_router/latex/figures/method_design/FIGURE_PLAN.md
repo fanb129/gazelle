@@ -1,12 +1,12 @@
 # 方法图一页规划
 
-日期：2026-11-30。框架版本 FRAMEWORK-V09；引言图阶段 FIG-MOTIVATION-V2。按用户要求使用真实图片并精简必要模块；依据已获阶段确认的中文引言 v3、方法 v1，图稿均为 **Draft**。
+日期：2026-11-30。框架版本 FRAMEWORK-V10；引言图阶段 FIG-MOTIVATION-V2。按用户要求使用真实图片并精简必要模块；依据已获阶段确认的中文引言 v3、方法 v1，图稿均为 **Draft**。
 
 **核心点：人物条件在编码器中途选择继续接受深层处理的空间位置；同图多人共享一次固定预算选择与一条稀疏后段。**
 
 | 语义 ID | 内容与布局 | 中文章节对应 | 当前产出／状态 |
 |---|---|---|---|
-| `fig:framework` | 双栏 178×103 mm，保持 (a)总体架构／(b)人物条件路由／(c)网格恢复；(b)合并算子细节，(c)保留蓝绿位置示意并删除公式；采用编码／解码梯形、特征叠片等图标，保留真实 RGB、support 与热图 | 引言方法概述；方法总览、路由与稀疏执行 | 当前 `ai_drafts/fig_framework_v09.png`／SVG，保留 v01–v08；Draft |
+| `fig:framework` | 双栏 178×103 mm，保持 (a)总体架构／(b)人物条件路由／(c)网格恢复；(b)合并算子细节，(c)保留蓝绿位置示意并删除公式；采用编码／解码梯形、特征叠片等图标，保留真实 RGB、support 与照片叠加热图 | 引言方法概述；方法总览、路由与稀疏执行 | 当前 `ai_drafts/fig_framework_v10.png`／SVG，保留 v01–v09；Draft |
 | `fig:union` | 主图 Router 区概括 max-union＋Top-K；3×512／512 槽位关系由真实机制图与多人实验说明 | 方法多人机制；实验多人／定性分析 | 真实来源见下，独立图语义保持；Draft |
 | `fig:motivation` | 单栏 86×75 mm；参照 MM 图一上下流程，上行全 token 编码，下行紫色 Router 居中，真实头框／support／执行 mask 表达人物条件到深层选择 | 引言中途 Router 与人物条件计算选择段 | 当前 `ai_drafts/fig_motivation_v02.png`／SVG；v01 为历史布局；Draft |
 
@@ -18,7 +18,7 @@
 
 | 当前中文占位 | 稳定 LaTeX ID | 使用方式 |
 |---|---|---|
-| `FIG_ROUTING_OVERVIEW` | `fig:framework` | v09 的 (a)/(b)/(c) 保持原分工；详见 `FRAMEWORK_V09_CHANGES.md` |
+| `FIG_ROUTING_OVERVIEW` | `fig:framework` | v10 的 (a)/(b)/(c) 保持原分工；详见 `FRAMEWORK_V10_CHANGES.md` |
 | `FIG_QUERY_UNION` | `fig:union` | 独立真实机制图保留此 ID；主图内引用 Router (b)，不重复 label |
 | 新增引言图一候选 | `fig:motivation` | 采用后在引言注册；框架图显示编号相应顺延 |
 
@@ -33,7 +33,7 @@
 
 - 风格参考：`../../../../rebuttal/2026ACMMM-fanb-final-3.pdf` 第 4 页图 3 的总览＋模块细节组织，采用白底、浅色几何块与细箭头；旧 PCA 图不用于当前机制。
 - 只读真实入口：`../final_inframe3_seed0/vat_multi_00_mechanism.png`；案例、权重和选样依据见 `../../../results/QUALITATIVE_FIGURES.md`。
-- 框架 v09 重排：`generation_prompts/fig_framework_v09_recipe.md`；当前 PPT 规范：`ppt_guides/fig_framework.md`；中英图注：`FIGURE_CAPTIONS.md`。原v01–v08图稿和v07审核记录保留；v08指南为 `ppt_guides/fig_framework_v08.md`。v09另附八种形状图标页和 `ppt_guides/fig_framework_v09_shapes.md` 替换对照，借鉴 `icassp2027/2026ACMMM/Figure/pipelineV2.pdf` 的特征堆叠、立体块和模块形状。
+- 框架 v10 重排：`generation_prompts/fig_framework_v10_recipe.md`；当前 PPT 规范：`ppt_guides/fig_framework.md`；中英图注：`FIGURE_CAPTIONS.md`。原v01–v09图稿和v07审核记录保留；v08指南为 `ppt_guides/fig_framework_v08.md`。沿用v09八种形状图标页和 `ppt_guides/fig_framework_v09_shapes.md` 替换对照，借鉴 `icassp2027/2026ACMMM/Figure/pipelineV2.pdf` 的特征堆叠、立体块和模块形状。
 - 当前引言图：`generation_prompts/fig_motivation_v02_recipe.md`、`ppt_guides/fig_motivation.md`；使用 VAT `vat_multi_00` 的 P1 RGB、头框裁剪与真实独立 K50 support／mask。原生 SVG 保留模块与文字，真实素材分别保存。
 - `ppt_sources/` 供用户保存人工源文件；`final/` 供用户人工导出；当前新框架为Draft。
 - 下一步：讨论主图分区与标签；按反馈迭代 AI 草案，人工 PPT 重绘确认后登记 Approved 和最终引用路径。中文正文与 IEEE 模板由各自会话维护。

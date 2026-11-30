@@ -1,8 +1,8 @@
 {
   "date": "2026-11-30",
-  "phase": "FRAMEWORK-V09",
+  "phase": "FRAMEWORK-V10",
   "status": "Draft",
-  "current_draft": "ai_drafts/fig_framework_v09.png",
+  "current_draft": "ai_drafts/fig_framework_v10.png",
   "tool": "Native editable SVG/PNG composition; earlier imagegen versions retained in history",
   "base_head": "3b9c6130f2a4cf2bd37ebd69808fd6378aba2432",
   "source_snapshot_scope": "Exact local contents read for this figure phase; existing source edits retained.",
@@ -130,6 +130,24 @@
         "b",
         "c"
       ]
+    },
+    {
+      "version": "v10",
+      "status": "Draft",
+      "image": "cscwd_router/latex/figures/method_design/ai_drafts/fig_framework_v10.png",
+      "dimensions": [
+        4204,
+        2433
+      ],
+      "sha256": "f0bad3c63fb460a154aafe5f7d9af0e5ea88b13f1b1c6acb1889b6ae61119892",
+      "recipe": "cscwd_router/latex/figures/method_design/generation_prompts/fig_framework_v10_recipe.md",
+      "base_layout": "v09",
+      "method": "Real archived shared-route heatmaps overlaid on original RGB",
+      "panels": [
+        "a",
+        "b",
+        "c"
+      ]
     }
   ],
   "sources": [
@@ -247,18 +265,18 @@
   "outputs": [
     {
       "path": "cscwd_router/latex/figures/method_design/.gitignore",
-      "bytes": 394,
-      "sha256": "f41ee8853c98af59e8315949d50f01d8650df669b407d3ad764bb4ae4b0a671e"
+      "bytes": 437,
+      "sha256": "c134f9b223998149656fc4792a245eef38cd0f278f50cd9df4f9273a566c30f4"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/FIGURE_CAPTIONS.md",
-      "bytes": 7641,
-      "sha256": "7212ecfb8bbad038a3bfd2d92fd6276cdb56c6b43576b83eded1715647b3ff27"
+      "bytes": 7752,
+      "sha256": "e165929ccbaf6de61f3b69ea1f535669abe302c82787daa5be273cb9964caad1"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/FIGURE_PLAN.md",
-      "bytes": 4529,
-      "sha256": "ecd08012e95d5c6155365ab5165706d4d9fe9e04469d619d59435d10cc565a79"
+      "bytes": 4541,
+      "sha256": "eaf27b3d647df506843aeef0bafd0c027aff68bccc24e12c7dd705ceede1db54"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/FRAMEWORK_V08_CHANGES.md",
@@ -271,9 +289,14 @@
       "sha256": "0a35eee14e66b4669ec0042877e14dcd4c72ed92be392128e5eedd23c39a9b01"
     },
     {
+      "path": "cscwd_router/latex/figures/method_design/FRAMEWORK_V10_CHANGES.md",
+      "bytes": 866,
+      "sha256": "d19a6beb659c8777d2f90acc2be3fe94dedbee2e692e691fb269a1d6063ae8a3"
+    },
+    {
       "path": "cscwd_router/latex/figures/method_design/GENERATION_LOG.md",
-      "bytes": 12735,
-      "sha256": "64cecdfc356a92503d4b4d1f9b30233db1406be943223234afe09b36f0bf70cd"
+      "bytes": 13709,
+      "sha256": "694978063a57dfe2eebac442bbd9c206f5cf8b18e14aae0e6a79697dbc46aef2"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/README.md",
@@ -367,6 +390,66 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v09_support_p3.png",
+      "bytes": 281169,
+      "sha256": "02042bc5bf16056f8f4e9bdcf4845f6fab14a1b3caccc4c3f19d56b4b0451a4b"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_heatmap_overlay_p1.png",
+      "bytes": 347067,
+      "sha256": "a22d8769afb5aca03039ccf8779e368fe026c5cf98d8ca99cb4761dba9929cf4"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_heatmap_overlay_p2.png",
+      "bytes": 340001,
+      "sha256": "7e0988abdebf381f6080a73a29a34590b8eed0c52ae433d07539cc257f81b584"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_heatmap_overlay_p3.png",
+      "bytes": 342335,
+      "sha256": "1726ad2c2f457027853c9ae20eb818a6f6e79f7123c2faaf9423f120ae2ad4a3"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_heatmap_p1.png",
+      "bytes": 1837,
+      "sha256": "5817588ebd2d16483f3326eb19018522d389139b92d7f824e1eec8a22ce78173"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_heatmap_p2.png",
+      "bytes": 1274,
+      "sha256": "59235644cb8a5789ae0e0f504d86b91c5dcde83c8d33f13d323e9a2c54d70674"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_heatmap_p3.png",
+      "bytes": 1280,
+      "sha256": "1a314587f07d7fa6894e6737491adaa659c7a787bf9328ebb9cd98fe13e1985f"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_shared_mask.png",
+      "bytes": 247,
+      "sha256": "fb37a18d0dc88c2d682b0e112c8bfe7008850e58366cb64ce4357822875f4b1d"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_shared_mask_large.png",
+      "bytes": 3520,
+      "sha256": "cdf6dd642479e7c43a88b99fffe8d2ba50248179f4a9d2afa2a9303faf76f793"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_shared_selected.png",
+      "bytes": 337400,
+      "sha256": "b5162cd45d5093d09f0c3edd7a741e30a22a0893f8147c1066214c9f62e1a3ef"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_support_p1.png",
+      "bytes": 281342,
+      "sha256": "547db9a73bffcec71354f1db84be00d7fb8c5eabdf07d45392b693f6dd51c989"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_support_p2.png",
+      "bytes": 282015,
+      "sha256": "a899b3047771a013949ab447244b16fb85909348086043ad62b40eb34f5af0aa"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_support_p3.png",
       "bytes": 281169,
       "sha256": "02042bc5bf16056f8f4e9bdcf4845f6fab14a1b3caccc4c3f19d56b4b0451a4b"
     },
@@ -481,6 +564,31 @@
       "sha256": "db83a3d0984002d339f8cf4dbbe4b80a69b9cbe18575ee23ad2b4038e85b9331"
     },
     {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_framework_v10.png",
+      "bytes": 1302216,
+      "sha256": "f0bad3c63fb460a154aafe5f7d9af0e5ea88b13f1b1c6acb1889b6ae61119892"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_framework_v10.svg",
+      "bytes": 103593,
+      "sha256": "a3b5869041f4ac42e1e384e463d6d863f2d6c03ef179b375bc04c859b9fbfa42"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_framework_v10_heatmaps.png",
+      "bytes": 732939,
+      "sha256": "9ceba944101f65d7528987933e5bbbe614785906dd86c8cadc471b77725bc010"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_framework_v10_heatmaps.svg",
+      "bytes": 1681929,
+      "sha256": "7c42d9e8cdd20e507ba86161f1c4eb0550822b85ccff902e410a9d4481c03681"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_framework_v10_print_check.html",
+      "bytes": 879,
+      "sha256": "f3d67cb7460a142e1c10762b42a035dcd1ace1a51f1bf9daa11ba08c88808f22"
+    },
+    {
       "path": "cscwd_router/latex/figures/method_design/ai_drafts/fig_motivation_v01.png",
       "bytes": 1525599,
       "sha256": "21af2f15495c1991c4a6f35f84f03a343007ec11f37bb304f4666d2696443ad1"
@@ -551,6 +659,11 @@
       "sha256": "1dbb471a69f14495a6095c497934a98ae4382d7112ed99bdfd7009ea16cce1ee"
     },
     {
+      "path": "cscwd_router/latex/figures/method_design/generation_prompts/fig_framework_v10_recipe.md",
+      "bytes": 2239,
+      "sha256": "1914a15def0dab7a385d6e851ab5ff4644496f52530b68f3ef3ca21c9f2a227d"
+    },
+    {
       "path": "cscwd_router/latex/figures/method_design/generation_prompts/fig_motivation_v01.txt",
       "bytes": 4515,
       "sha256": "c9f29e949a51cdf02215884ba04a47b72283207c8dfa277c219bf39647434632"
@@ -562,8 +675,8 @@
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_framework.md",
-      "bytes": 6255,
-      "sha256": "045fa5868bd929d599daf6554f7865ea9a4e0b8ad73f1c2a03c404387785ea04"
+      "bytes": 7106,
+      "sha256": "87e5ee6b33d9a8c7a65f451f2baa3b40962884c7fc8023d5df52f408e13c7627"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_framework_v07.md",
@@ -574,6 +687,11 @@
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_framework_v08.md",
       "bytes": 4693,
       "sha256": "a8392612dc40ff3f3aeefd72c2ad76259d172fb4110e58a6b7655ab04d37641c"
+    },
+    {
+      "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_framework_v09.md",
+      "bytes": 6255,
+      "sha256": "045fa5868bd929d599daf6554f7865ea9a4e0b8ad73f1c2a03c404387785ea04"
     },
     {
       "path": "cscwd_router/latex/figures/method_design/ppt_guides/fig_framework_v09_shapes.md",
@@ -592,17 +710,17 @@
     }
   ],
   "print_check": {
-    "page": "ai_drafts/fig_framework_v09_print_check.html",
+    "page": "ai_drafts/fig_framework_v10_print_check.html",
     "width_mm": 178,
     "main_svg_loaded": true,
-    "shape_key_svg_loaded": true,
+    "heatmap_preview_svg_loaded": true,
     "main_content_css_px": [
       672.75,
       389.28125
     ],
-    "shape_key_content_css_px": [
+    "heatmap_preview_content_css_px": [
       672.75,
-      332.59375
+      151.1796875
     ],
     "full_page_screenshot_reviewed": true,
     "minimum_native_font_pt": 8.5
@@ -732,6 +850,24 @@
       "shape_key_content_css_px": [
         672.75,
         332.59375
+      ],
+      "full_page_screenshot_reviewed": true,
+      "minimum_native_font_pt": 8.5
+    },
+    {
+      "date": "2026-11-30",
+      "version": "v10",
+      "page": "ai_drafts/fig_framework_v10_print_check.html",
+      "width_mm": 178,
+      "main_svg_loaded": true,
+      "heatmap_preview_svg_loaded": true,
+      "main_content_css_px": [
+        672.75,
+        389.28125
+      ],
+      "heatmap_preview_content_css_px": [
+        672.75,
+        151.1796875
       ],
       "full_page_screenshot_reviewed": true,
       "minimum_native_font_pt": 8.5
@@ -1251,5 +1387,188 @@
     },
     "shape_mapping": "ppt_guides/fig_framework_v09_shapes.md",
     "v08_preserved": true
+  },
+  "framework_v10": {
+    "phase": "FRAMEWORK-V10",
+    "date": "2026-11-30",
+    "status": "Draft",
+    "base_head": "5e131eee24e5d1aa233a4bd700dcfc3f97405ea9",
+    "renderer": {
+      "path": "cscwd_router/code/scripts/render_framework_figure.py",
+      "bytes": 21700,
+      "sha256": "bf8ac0ed5acb13839d89692687be83e1a6dfe5c2eb9129e8e95bc43be5e20e64"
+    },
+    "shape_helper": {
+      "path": "cscwd_router/code/scripts/framework_shapes.py",
+      "bytes": 6772,
+      "sha256": "80722234dd4413d57f20ccb3dca7b407514bab44f7049e079c49e5fa33551f8f"
+    },
+    "provenance": {
+      "figure": "fig_framework_v10",
+      "status": "Draft",
+      "source_case": "/Users/fanb/src/gazelle/cscwd_router/results/final_visualizations_inframe3_seed0/cases/vat_multi_00.json",
+      "case_sha256": "f91f0f2b5a81093309dc30ee7233f3f49f65e1ee40a85c07754077594213203b",
+      "source_manifest": "/Users/fanb/src/gazelle/cscwd_router/results/final_visualizations_inframe3_seed0/manifest.json",
+      "manifest_sha256": "c746a65a2b177dbe4c95d086ac717ce520216ae9f1f25f6f1877321989627edf",
+      "source_rgb": "/Users/fanb/src/gazelle/cscwd_router/latex/figures/final_inframe3_seed0/assets/vat_multi_00.jpg",
+      "rgb_sha256": "58381a8127581f74bbf2c017b9c06e68ef4604b5818ffdcc5cd11157401f9409",
+      "checkpoint": {
+        "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/vat_from_gfb_router_k050_joint_seed0/best_test.pt",
+        "sha256": "c4268b27989f6a6049918e97ec73c066cba23d06e19f30379b6e7cc72e48309b"
+      },
+      "prediction_key": "union",
+      "people": 3,
+      "support_shape": [
+        3,
+        32,
+        32
+      ],
+      "heatmap_shape": [
+        3,
+        64,
+        64
+      ],
+      "shared_mask_count": 512,
+      "total_spatial_patches": 1024,
+      "max_union_verified": true,
+      "mask_indices_verified": true,
+      "inout_scores": [
+        0.8804621696472168,
+        0.1218792274594307,
+        0.8444072008132935
+      ],
+      "support_vmax": 0.17901204526424408,
+      "heatmap_vmax": 0.8226649761199951,
+      "render_size_mm": [
+        178,
+        103
+      ],
+      "png_dpi": 600,
+      "minimum_font_pt": 8.5,
+      "all_text_within_canvas": true,
+      "module_labels_within_boxes": true,
+      "panels": [
+        "a",
+        "b",
+        "c"
+      ],
+      "panel_c_has_formulas": false,
+      "panel_c_grid_shape": [
+        5,
+        5
+      ],
+      "panel_c_selected_positions_1_based": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "shared_selection_asset": {
+        "photo": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_shared_selected.png",
+        "large_binary_mask": "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_shared_mask_large.png",
+        "selected_multiplier": 1.0,
+        "unselected_multiplier": 0.15,
+        "head_box_overlay": false,
+        "grid_overlay": false,
+        "selection_source": "predictions.union.kept_masks[0]"
+      },
+      "heatmap_display": {
+        "source": "predictions.union.heatmaps",
+        "shared_vmin": 0.0,
+        "shared_vmax": 0.8226649761199951,
+        "colormap": "turbo",
+        "rgb_overlay": true,
+        "overlay_alpha": 0.5,
+        "display_resampling": "bilinear",
+        "head_box_overlay": false,
+        "raw_prediction_xy": [
+          [
+            0.328125,
+            0.296875
+          ],
+          [
+            0.15625,
+            0.765625
+          ],
+          [
+            0.6875,
+            0.3125
+          ]
+        ],
+        "raw_heatmap_peaks": [
+          0.7435309886932373,
+          0.6977900266647339,
+          0.8226649761199951
+        ]
+      },
+      "shape_vocabulary": [
+        "encoder_trapezoid",
+        "decoder_trapezoid",
+        "gather_tokens",
+        "feature_stack",
+        "cue_cube",
+        "router_capsule",
+        "selection_hexagon",
+        "fill_circle"
+      ],
+      "outputs": {
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_framework_v10.png": "f0bad3c63fb460a154aafe5f7d9af0e5ea88b13f1b1c6acb1889b6ae61119892",
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_framework_v10.svg": "a3b5869041f4ac42e1e384e463d6d863f2d6c03ef179b375bc04c859b9fbfa42",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_heatmap_overlay_p1.png": "a22d8769afb5aca03039ccf8779e368fe026c5cf98d8ca99cb4761dba9929cf4",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_support_p1.png": "547db9a73bffcec71354f1db84be00d7fb8c5eabdf07d45392b693f6dd51c989",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_heatmap_p1.png": "5817588ebd2d16483f3326eb19018522d389139b92d7f824e1eec8a22ce78173",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_heatmap_overlay_p2.png": "7e0988abdebf381f6080a73a29a34590b8eed0c52ae433d07539cc257f81b584",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_support_p2.png": "a899b3047771a013949ab447244b16fb85909348086043ad62b40eb34f5af0aa",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_heatmap_p2.png": "59235644cb8a5789ae0e0f504d86b91c5dcde83c8d33f13d323e9a2c54d70674",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_heatmap_overlay_p3.png": "1726ad2c2f457027853c9ae20eb818a6f6e79f7123c2faaf9423f120ae2ad4a3",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_support_p3.png": "02042bc5bf16056f8f4e9bdcf4845f6fab14a1b3caccc4c3f19d56b4b0451a4b",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_heatmap_p3.png": "1a314587f07d7fa6894e6737491adaa659c7a787bf9328ebb9cd98fe13e1985f",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_shared_mask.png": "fb37a18d0dc88c2d682b0e112c8bfe7008850e58366cb64ce4357822875f4b1d",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_shared_selected.png": "b5162cd45d5093d09f0c3edd7a741e30a22a0893f8147c1066214c9f62e1a3ef",
+        "cscwd_router/latex/figures/method_design/ai_drafts/assets/fig_framework_v10_shared_mask_large.png": "cdf6dd642479e7c43a88b99fffe8d2ba50248179f4a9d2afa2a9303faf76f793",
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_framework_v10_heatmaps.png": "9ceba944101f65d7528987933e5bbbe614785906dd86c8cadc471b77725bc010",
+        "cscwd_router/latex/figures/method_design/ai_drafts/fig_framework_v10_heatmaps.svg": "7c42d9e8cdd20e507ba86161f1c4eb0550822b85ccff902e410a9d4481c03681"
+      },
+      "v09_outputs_preserved": true,
+      "panel_b_c_pixels_identical_to_v09": true,
+      "panel_a_before_output_region_pixels_identical_to_v09": true,
+      "raw_argmax_matches_archived_prediction_xy": true,
+      "pure_heatmaps_identical_to_v09": true
+    },
+    "print_check": {
+      "page": "ai_drafts/fig_framework_v10_print_check.html",
+      "width_mm": 178,
+      "main_svg_loaded": true,
+      "heatmap_preview_svg_loaded": true,
+      "main_content_css_px": [
+        672.75,
+        389.28125
+      ],
+      "heatmap_preview_content_css_px": [
+        672.75,
+        151.1796875
+      ],
+      "full_page_screenshot_reviewed": true,
+      "minimum_native_font_pt": 8.5
+    },
+    "base_layout": "v09",
+    "shape_key": "ai_drafts/fig_framework_v09_shapes.svg",
+    "changed_region": "panel-a final output thumbnails and their bus"
   }
 }

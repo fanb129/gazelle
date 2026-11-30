@@ -1,6 +1,6 @@
-# fig:framework · 形状与图标版 v09
+# fig:framework · 真实热图叠加版 v10
 
-日期：2026-11-30。状态 **Draft**。当前 `ai_drafts/fig_framework_v09.png`／SVG；保留 a／b／c 总体布局和 v08 的内部精简程度。v08指南归档为 `fig_framework_v08.md`。本文路径以 `method_design/` 为基准。
+日期：2026-11-30。状态 **Draft**。当前 `ai_drafts/fig_framework_v10.png`／SVG；保留 a／b／c 总体布局和 v08 的内部精简程度。v08／v09指南分别归档为 `fig_framework_v08.md`／`fig_framework_v09.md`。本文路径以 `method_design/` 为基准。
 
 ## 三面板结构
 
@@ -51,7 +51,7 @@ Prefix浅蓝 `#DEECF8`／`#608EB7`；Router浅紫 `#EEE2F8`／`#7946AE`；suffix
 | 恢复叠片 | 104, 15, 21, 18；标签中心y=37.3 |
 | Decoder梯形 | 136, 15, 21, 18 |
 | Router胶囊 | 45, 38, 39, 13 |
-| 三个真实输出 | x=166，y=10.5／23／35.5，各8.5×8.5 |
+| 三个真实热图叠加输出 | x=164.5，中心y=14.75／27.25／39.75；各11.5×6.46875，保留16:9 |
 | 条件立体块 | 6.8, 69.5，正面10×10，深度2.4 |
 | Shared predictor | 26, 72, 21, 20 |
 | 三个真实support | x=61，y=67／77.5／88，宽13 |
@@ -71,18 +71,25 @@ Prefix浅蓝 `#DEECF8`／`#608EB7`；Router浅紫 `#EEE2F8`／`#7946AE`；suffix
 
 ## 素材与英文标签
 
+### 三个最终真实heatmap
+
+- 当前(a)右端改用 `ai_drafts/assets/fig_framework_v10_heatmap_overlay_p1.png`／p2／p3，每张768×432，三图分别取同一真实共享路径的 `predictions.union.heatmaps[0/1/2]`。
+- 原始64×64预测双线性映射到RGB尺寸，三人统一使用turbo色图、vmin=0、vmax=0.8226649761199951；图像为50%原RGB＋50%热图颜色，无头框、GT点或额外标记。
+- 原始纯色热图也保存为 `fig_framework_v10_heatmap_p1.png`／p2／p3，与v09对应文件逐字节一致。原始预测、峰值位置和in/out值保持归档结果。
+- 三图并排预览为 `ai_drafts/fig_framework_v10_heatmaps.png`／SVG，便于选取PPT素材。主图照片保持16:9比例，输出分支与P1/P2/P3标签已重排。
+
 ### Shared mask的真实照片版
 
-- `ai_drafts/assets/fig_framework_v09_shared_selected.png`：768×432，真实三人共同选区叠加原RGB；选中位置保留原像素，未选位置亮度为15%，不附头框或额外网格。
-- `ai_drafts/assets/fig_framework_v09_shared_mask_large.png`：1024×1024纯二值mask，由真实32×32结果最近邻放大，白色表示选中。
-- 原 `fig_framework_v09_shared_mask.png` 保持32×32原始mask。三者均使用 `predictions.union.kept_masks[0]`，选择512/1024个位置。
+- `ai_drafts/assets/fig_framework_v10_shared_selected.png`：768×432，真实三人共同选区叠加原RGB；选中位置保留原像素，未选位置亮度为15%，不附头框或额外网格。
+- `ai_drafts/assets/fig_framework_v10_shared_mask_large.png`：1024×1024纯二值mask，由真实32×32结果最近邻放大，白色表示选中。
+- 原 `fig_framework_v10_shared_mask.png` 保持32×32原始mask。三者均使用 `predictions.union.kept_masks[0]`，选择512/1024个位置。
 
 PPT可将(b)末端的正方形mask换为真实选区照片，保留16:9比例（例如13×7.31mm），标签可写 `Shared selection`，索引端口仍写 `Indices S`。当前主图保持原版，素材独立提供。
 
-RGB、三个头框、三个support、共同mask和三个热图继续来自 `vat_multi_00::predictions.union`；独立素材为 `ai_drafts/assets/fig_framework_v09_*.png`，原有七张素材与v08对应文件逐字节相同。
+RGB、三个头框、三个support、共同mask和三个热图继续来自 `vat_multi_00::predictions.union`；独立素材为 `ai_drafts/assets/fig_framework_v10_*.png`，原有七张素材与v08对应文件逐字节相同。
 
 - (a)：Overall framework; RGB + queries; Shared dense prefix; 1024 patches; Gather; Shared sparse suffix; 512 patches; Grid restoration (c); Multi-level per-person decoder; Person-conditioned Router (b); Raw route tokens; Head boxes; S; Same S; P1/P2/P3; Heatmaps; VAT in/out; Draft。
 - (b)：Person-conditioned routing; Scene; Head cues; Geometry; Shared support predictor; Max-union; Priorities; Top-K; K = 512; Indices S; Shared mask。
 - (c)：Grid restoration; Deep; Mid-layer; S; Fill; Full grid; Then normalize; Schematic。
 
-稳定ID为 `fig:framework`，a／b／c引用分工保持。脚本 `code/scripts/render_framework_figure.py --version v09`；配方见 `generation_prompts/fig_framework_v09_recipe.md`。本版供PPT人工重画和讨论。
+稳定ID为 `fig:framework`，a／b／c引用分工保持。脚本 `code/scripts/render_framework_figure.py --version v10`；配方见 `generation_prompts/fig_framework_v10_recipe.md`。本版供PPT人工重画和讨论。
