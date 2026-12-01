@@ -4,7 +4,7 @@
 
 2026-12-01已接入最终目录的teaser.pdf、method.pdf、exp.pdf；摘要、关键词、实验v3、结论及作者沿用上一轮同步内容。入口为[main.tex](main.tex)，阅读稿为[main.pdf](main.pdf)，来源及编译记录见[TRANSLATION_NOTES.md](TRANSLATION_NOTES.md)。
 
-当前为IEEEtran conference默认10pt、双栏Letter，共6页。作者依次为Bin Fan、Wenqing Ji、Zhixiang Fu、通信作者Yalan Ye，均按IEEE作者块排版。动机图在第1页右上，方法图在第3页双栏顶部，表I在第5页顶部；表II／III单栏贴近对应讨论，表IV及真实多人图在第6页左栏。实验末尾设置浮动边界，图不进入参考文献。三图均原样直接引用最终PDF；实验图正文与图注已同步为四个真实输入的四阶段展示。
+当前为IEEEtran conference默认10pt、双栏Letter，共6页。作者依次为Bin Fan、Wenqing Ji、Zhixiang Fu、通信作者Yalan Ye，均按IEEE作者块排版。动机图在第1页右上，方法图在第3页双栏顶部，表I在第5页顶部；表II／III单栏贴近对应讨论，表III采用9pt字号并铺满栏宽，表IV及真实多人图在第6页左栏。实验末尾设置浮动边界，图不进入参考文献；References标题与全部21条文献从第6页右栏顶部起排。三图均原样直接引用最终PDF；实验图正文与图注已同步为四个真实输入的四阶段展示。
 
 主文条件消融现聚焦GazeFollow，表III保留四种Router及AUC／Avg L2／Min L2／覆盖率，正文直接陈述目标覆盖与定位收益；摘要／引言／结论概括固定预算下的目标覆盖改善，不单独点名某个数据集。既有VAT消融结果及指标权衡完整留在翻译记录和原始结果文件。表II按指标增加组间留白，表IV按人数加横线，两表只加粗组内最优值；表I／III继续标出最优与次优。
 

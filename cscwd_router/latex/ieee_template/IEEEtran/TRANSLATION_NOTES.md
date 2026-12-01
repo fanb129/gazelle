@@ -1,5 +1,15 @@
 # 英文翻译与本地 LaTeX 记录
 
+## 2026-12-01：放大表III与参考文献右栏起排
+
+按用户要求，表III由`footnotesize`改为`small`（8pt→9pt），使用整栏宽度的`tabular*`分配列间留白，列距设为4pt、行距系数1.1。四种Router、16个数值及最优／次优标记逐项保持。
+
+结论后加入一次换栏，将References标题和全部21条参考文献统一从第6页右栏顶部开始；未修改IEEEtran类或BST。图三、表IV和结论留在第6页左栏，其他图表既定页位保持。
+
+本地`make pdf`成功，仍为6页IEEE Letter。150dpi第1–4页PNG与上一轮已目视检查稿逐字节一致，第5／6页已重新目视检查，表III字体和留白更清晰，参考文献标题不再留在左栏末尾。24项数据／文件／字体尺寸／参考文献坐标／输出核对通过；正文、其余三表和参考文献内容保持，无溢出或未定义引用。临时预览、原稿快照与核对结果位于忽略的`_build/table3_references_layout_20261201/`。
+
+---
+
 ## 2026-12-01：概述中的条件收益统一省略数据集名称
 
 按用户最新意见，摘要、引言实验概述／贡献及结论的条件消融总结统一省略数据集名称，不再单独点名GazeFollow。当前概括为`Person conditions improve fixed-budget target coverage`或`Ablations show that person conditions improve fixed-budget target coverage`；结论中的GF相对无条件Router的小幅定位增益概述同时删去。介绍总体实验的句子仍并列GazeFollow和VideoAttentionTarget。
