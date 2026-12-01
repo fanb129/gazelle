@@ -21,20 +21,15 @@ K50 reduces conventional MACs by 25.7\%--26.2\% and yields $1.25$--$1.31\times$ 
 
 
 
-\subsection{Person Conditions and Budget Allocation}
-At ViT-B/K50, we compare four routers. Unconditional routing uses scene-only scoring without pooled appearance, box coordinates, relative geometry, or head priority. Scene-only scoring retains head priority; scene plus geometry adds box and relative geometry inputs; full conditions add pooled appearance. All retain fixed escape positions and decoder head-box prompts. The unconditional variant inherits three epochs of scene support learning, adapts the original pre-sparse decoder for five epochs, then transfers to VAT for eight.
+\subsection{Person Conditions and Budget Allocation on GazeFollow}
+On GazeFollow, we compare four routers with ViT-B at K50. Unconditional routing uses scene-only scoring without pooled appearance, box coordinates, relative geometry, or head priority. Scene-only scoring retains head priority; scene plus geometry adds box and relative geometry inputs; full conditions add pooled appearance. All retain fixed escape positions and decoder head-box prompts. The unconditional variant inherits three epochs of scene support learning and adapts the original pre-sparse decoder for five epochs.
 
-With head priority fixed, full conditions reach 94.58\% coverage on GazeFollow and 96.33\% on VAT, gains of 4.30 and 1.38 percentage points over scene-only scoring. Against unconditional routing, GazeFollow coverage rises by 4.06 percentage points, AUC improves by 0.000612, and Avg/Min L2 falls by 0.000922/0.000365.
-
-On VAT, full conditions improve AP and coverage over unconditional routing by 1.15 and 0.41 percentage points, respectively, while unconditional routing has 0.001904 higher AUC and 0.001320 lower L2, showing a localization trade-off.
-
-GT point coverage measures whether target locations receive deep updates, rather than final localization accuracy. Unselected locations remain available to the decoder through route-layer fill and dense early-layer features. Thus coverage and localization need not improve together. The unconditional comparison also changes head priority; the other three configurations isolate scoring inputs.
+Full conditions achieve 94.58\% GT point coverage (Table~\ref{TAB_CONDITION_ABLATION}), a gain of 4.30 percentage points over scene-only scoring with head priority fixed. Relative to unconditional routing, coverage increases by 4.06 percentage points, AUC improves by 0.000612, and Avg/Min L2 decreases by 0.000922/0.000365. Person-conditioned scoring thus directs more of the fixed deep budget to target locations and supports accurate gaze localization on GazeFollow.
 
 \input{tables/03_condition_ablation}
 
 \subsection{Multi-Person Localization under a Fixed Total Budget}
 Using the selected VAT-B model, we take 5,182 test frames with at least three queries. Seed 0 fixes person order for nested one-, two-, and three-person sets. Independent K50 runs a 512-patch suffix per person ($3\times512=1,536$ for three). Shared K50 aggregates supports, selects 512 patches once, and runs one suffix with per-person decoding. Identical weights isolate localization under budget sharing.
-\input{tables/04_multi_query}
 
 \begin{figure}[!tbp]
 \centering
@@ -46,3 +41,4 @@ Using the selected VAT-B model, we take 5,182 test frames with at least three qu
 Shared execution preserves localization (Table~\ref{TAB_MULTI_QUERY}). For three people, spatial slots fall by two-thirds (1,536 to 512); L2 changes from 0.11243 to 0.11254 (about 0.00011), with coverage near 96\%. Support and decoding remain per person. These savings concern budget reuse relative to independent K50; end-to-end speed also depends on routing, reconstruction, and decoding overhead.
 
 Fig.~\ref{fig:union} shows four real test examples: three single-person queries and one three-person scene. Rows trace inputs, learned support, actual selection, and gaze prediction. In the multi-person example, pointwise maximum aggregation produces one K50 selection, and the reconstructed grid supports distinct per-person heatmaps.
+\input{tables/04_multi_query}

@@ -1,22 +1,17 @@
 \begin{table}[!htbp]
-\caption{Router ablation at K50. U: unconditional; S: scene; G: geometry. $+/-$: head priority on/off. All retain escape positions and decoder head-box prompts. GF L2: Avg L2; Min: Min L2; Cov.: GT point coverage (\%). Rankings are within each dataset.}
+\caption{Router ablation on GazeFollow with ViT-B at K50. U: unconditional; S: scene; G: geometry. $+/-$: head priority on/off. All retain escape positions and decoder head-box prompts. Cov.: GT point coverage (\%). Best values are bold; second-best values are underlined.}
 \label{TAB_CONDITION_ABLATION}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3pt}
-\begin{tabular}{llccccc}
+\begin{tabular}{lcccc}
 \toprule
-Data & Router & AUC $\uparrow$ & L2 $\downarrow$ & Min $\downarrow$ & AP $\uparrow$ & Cov.\ $\uparrow$\\
+Router & AUC $\uparrow$ & Avg L2 $\downarrow$ & Min L2 $\downarrow$ & Cov.\ $\uparrow$\\
 \midrule
-GF & U$^-$ & 0.9556 & 0.1025 & 0.0438 & --- & 90.52\\
- & S$^+$ & \textbf{0.9562} & \underline{0.1016} & \textbf{0.0434} & --- & 90.27\\
- & (S+G)$^+$ & \underline{0.9560} & \textbf{0.1015} & \underline{0.0436} & --- & \underline{91.39}\\
- & Full$^+$ & \textbf{0.9562} & \underline{0.1016} & \textbf{0.0434} & --- & \textbf{94.58}\\
-\midrule
-VAT & U$^-$ & \textbf{0.9419} & \textbf{0.0988} & --- & 0.8716 & \underline{95.92}\\
- & S$^+$ & \underline{0.9406} & 0.1007 & --- & \underline{0.8863} & 94.95\\
- & (S+G)$^+$ & 0.9404 & 0.1009 & --- & \textbf{0.8866} & 95.27\\
- & Full$^+$ & 0.9400 & \underline{0.1001} & --- & 0.8832 & \textbf{96.33}\\
+U$^-$ & 0.9556 & 0.1025 & 0.0438 & 90.52\\
+S$^+$ & \textbf{0.9562} & \underline{0.1016} & \textbf{0.0434} & 90.27\\
+(S+G)$^+$ & \underline{0.9560} & \textbf{0.1015} & \underline{0.0436} & \underline{91.39}\\
+Full$^+$ & \textbf{0.9562} & \underline{0.1016} & \textbf{0.0434} & \textbf{94.58}\\
 \bottomrule
 \end{tabular}
 \end{table}

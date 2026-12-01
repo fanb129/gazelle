@@ -1,5 +1,28 @@
 # 英文翻译与本地 LaTeX 记录
 
+## 2026-12-01：GF条件消融的主文范围与正向表述
+
+在GF／VAT消融均已审阅后，按用户本轮要求，将主文表III及对应小节聚焦GazeFollow，移出VAT消融行及其正文讨论。此为报告范围调整，既有GF／VAT实验和原始结果保持。主实验、同权重效率与多人实验继续保留原有VAT结果。
+
+主文删除“覆盖率不必与定位同步改善”及其回填解释段，改为直接报告GF的实测收益：Full覆盖率94.58%，相对保留head priority的scene-only提高4.30个百分点；相对完全无条件配置提高4.06个百分点，AUC增加0.000612，Avg／Min L2降低0.000922／0.000365。四种Router的输入和head priority开关、decoder头框提示及无条件GF训练继承继续交代。表III保留全部16个GF数值与原显示精度／最优次优标记，移除冗余Data和无适用值的AP列。
+
+同步摘要、引言实验概述／贡献和结论，将条件消融的收益明确写为GazeFollow结果。当前英文总结为：`GazeFollow ablations show that person conditions improve fixed-budget target coverage, with modest localization gains over unconditional routing.` 对应中文为“GazeFollow消融显示，人物条件提高固定预算下的目标覆盖，并相对无条件路由带来小幅定位收益”。方法章节的完整网格回填机制与八组公式保持。
+
+从主文移出的VAT消融结果继续在此保留，来源为`results/final_ablation_seed0/summary.json`和`results/overnight_20261126/unconditional/vat/vitb/summary.json`，完整审阅见`results/W7D_ABLATION_REVIEW.md`及`results/W20_OVERNIGHT_REVIEW.md`：
+
+| VAT Router | AUC ↑ | L2 ↓ | AP ↑ | GT点覆盖率 ↑ |
+|---|---:|---:|---:|---:|
+| U− | 0.941937 | 0.098811 | 0.871635 | 95.92% |
+| S+ | 0.940565 | 0.100693 | 0.886334 | 94.95% |
+| (S+G)+ | 0.940438 | 0.100879 | 0.886571 | 95.27% |
+| Full+ | 0.940033 | 0.100131 | 0.883183 | 96.33% |
+
+VAT上Full相对U的覆盖率／AP增加0.41／1.15个百分点，AUC低0.001904、L2高0.001320；该结果中的定位权衡保持记录。正文新的GF消融结论以GF为范围。
+
+本地`make pdf`使用pdfLaTeX成功生成6页Letter稿。150dpi六页均已目视检查，无溢出、字体回退或未定义引用。43项GF值／显示标记／原始JSON／范围／输出核对通过；GF16个数值与标记保持，其余三表全部数据保持，原始GF／VAT结果SHA不变。图1仍第1页右上，图2第3页顶部双栏，表I第5页顶部，表II／III第5页单栏；多人表IV延后声明并允许就近放置，与实验图均在第6页左栏，实验浮动边界保持。临时原稿、预览与核对结果位于忽略的`_build/gf_ablation_scope_20261201/`。
+
+---
+
 ## 2026-12-01：删去图三GT说明并解释现有消融
 
 按用户要求，从图三caption中删去`GT is not drawn`，相邻句改为`Colored crosses mark predictions.`。消融正文、表III与全部实验数值保持。为中文解释核对四种Router条件、head priority开关、共享训练／评估设置，以及GF／VAT的完整指标和差值：Full相对U的GF覆盖增加4.06个百分点、定位轻微改善；VAT覆盖／AP增加0.41／1.15个百分点，AUC／L2存在权衡。明确S仅在学习打分中不使用人物条件，S仍保留head priority；U关闭Router显式人物条件及head priority，但decoder仍保留头框提示。固定priority的三组用于比较打分输入，缺少scene+appearance完整分支，不将其写成完整二因素消融。
