@@ -1,5 +1,47 @@
 # 英文翻译与本地 LaTeX 记录
 
+## 2026-12-01：全部21条参考文献复核
+
+按用户要求重新在线核查英文稿全部参考文献，起点为`dbea8cc`。核对作者全名及顺序、题名、年份、正式出处、卷期、页码／文章编号、已有DOI、arXiv身份与版本，并核对正文／表格引用键和最终编号。来源使用会议／出版社官网、作者arXiv及出版社提交的Crossref记录；CVF网页在浏览工具中返回403时，使用本机直接读取的同一官方页面和BibTeX完成核对。
+
+结果：21条均可对应到真实的一手记录，作者、题名、年份及既有卷页／DOI未发现身份错配。完成以下出版信息与显示更新：
+
+- [6] Mi等：找到已于2026-09-14上线的ECCV 2026正式章，页156–174、DOI `10.1007/978-3-032-36839-3_9`。由arXiv条目更新为正式会议条目，正文引用键／编号保持；已核读的arXiv v1来源通过注释和eprint字段保留。
+- [11] ViTGaze的31、[16] GazeHRNet的4799、[19] Jin等的104924是文章编号。源条目改存`eid`并用`note`输出`art. no.`，避免IEEEtran将其误排为单页`p.`；未改上游BST。
+- [1] NeurIPS 2015官网BibTeX的页码字段为空，保留卷28／年份，不补造页码。[9] DINOv3保留原始技术报告引用；[13] OmniGF固定arXiv v2，记录页标注NeurIPS 2026 Spotlight，本轮未以未经核实的正式论文集卷页替换。
+
+下表编号与当前PDF一致；每项的题名、完整作者列表及顺序均已核对。页范围中的连字符表示起讫页，单个文章号不作页码。
+
+| 编号／引用键 | 核实的出版记录 | 一手依据与处理 |
+|---|---|---|
+| [1] `recasens2015where` | Recasens等4人；NeurIPS 2015，卷28 | [会议官网及BibTeX](https://proceedings.neurips.cc/paper/2015/hash/ec8956637a99787bd197eacd77acce5e-Abstract.html)，页码为空；保持 |
+| [2] `fujita2025group` | Fujita等5人；CSCWD 2025，1362–1367 | [IEEE提交的Crossref记录](https://api.crossref.org/works/10.1109/CSCWD64889.2025.11033359)、作者机构成果页及已归档作者PDF；DOI与引言中的互视识别描述对应；保持 |
+| [3] `fang2021dual` | Fang等7人；CVPR 2021，11390–11399 | [CVF页面／BibTeX](https://openaccess.thecvf.com/content/CVPR2021/html/Fang_Dual_Attention_Guided_Gaze_Target_Detection_in_the_Wild_CVPR_2021_paper.html)；保持 |
+| [4] `gupta2022modular` | Gupta、Tafasca、Odobez；CVPR Workshops 2022，5041–5050 | [CVF页面／BibTeX](https://openaccess.thecvf.com/content/CVPR2022W/GAZE/html/Gupta_A_Modular_Multimodal_Architecture_for_Gaze_Target_Prediction_Application_to_CVPRW_2022_paper.html)；准确保留Workshops身份 |
+| [5] `ryan2025gaze` | Ryan等6人；CVPR 2025，28874–28884 | [CVF页面／BibTeX](https://openaccess.thecvf.com/content/CVPR2025/html/Ryan_Gaze-LLE_Gaze_Target_Estimation_via_Large-Scale_Learned_Encoders_CVPR_2025_paper.html)及归档正式论文；冻结DINOv2与人物位置提示的正文引用对应；保持 |
+| [6] `mi2026objectaware` | Mi、Liu、Song、Chen；ECCV 2026，156–174 | [Springer正式章](https://link.springer.com/chapter/10.1007/978-3-032-36839-3_9)与Crossref；更新正式会议身份／页码／DOI |
+| [7] `rao2021dynamicvit` | Rao等6人；NeurIPS 2021，卷34，13937–13949 | [会议官网及BibTeX](https://proceedings.neurips.cc/paper_files/paper/2021/hash/747d3443e319a22747fbb873e8b2f9f2-Abstract.html)；保持 |
+| [8] `rao2023spatial` | Rao等5人；TPAMI 45(9)，10883–10897，2023 | [IEEE提交的Crossref记录](https://api.crossref.org/works/10.1109/TPAMI.2023.3263826)与[作者v2](https://arxiv.org/abs/2207.01580v2)；保持正式期刊身份 |
+| [9] `simeoni2025dinov3` | Siméoni等26人；arXiv:2508.10104，2025 | [作者技术报告v1](https://arxiv.org/abs/2508.10104v1)；26位作者及重音拼写保持 |
+| [10] `tafasca2024sharingan` | Tafasca、Gupta、Odobez；CVPR 2024，2008–2017 | [CVF页面／BibTeX](https://openaccess.thecvf.com/content/CVPR2024/html/Tafasca_Sharingan_A_Transformer_Architecture_for_Multi-Person_Gaze_Following_CVPR_2024_paper.html)；保持 |
+| [11] `song2024vitgaze` | Song等6人；Visual Intelligence 2，文章31，2024 | [Springer正式全文](https://link.springer.com/article/10.1007/s44267-024-00064-9)及Crossref；文章号显示修正 |
+| [12] `she2026textgaze` | She等7人；第35届IJCAI 2026，1586–1594 | [IJCAI官网](https://www.ijcai.org/proceedings/2026/177)及Crossref；正式年份／页码／DOI一致，保持 |
+| [13] `miao2026omnigf` | Miao、Wu、Xu、Hoai、Samaras；arXiv:2605.26399v2，2026 | [作者v2记录](https://arxiv.org/abs/2605.26399v2)，2026-11-09更新；保留固定v2身份 |
+| [14] `zhang2025sparsevlm` | Zhang等11人；ICML 2025，PMLR267，74840–74857 | [PMLR正式条目及BibTeX](https://proceedings.mlr.press/v267/zhang25s.html)；11位作者及系列／卷页保持 |
+| [15] `chong2020detecting` | Chong、Wang、Ruiz、Rehg；CVPR 2020，5396–5406 | [CVF页面／BibTeX](https://openaccess.thecvf.com/content_CVPR_2020/html/Chong_Detecting_Attended_Visual_Targets_in_Video_CVPR_2020_paper.html)；VAT数据集引用对应，保持 |
+| [16] `nan2026gazehrnet` | Nan等6人；Sensors 26(15)，文章4799，2026 | [MDPI正式全文](https://www.mdpi.com/1424-8220/26/15/4799)及Crossref；文章号显示修正 |
+| [17] `chong2018connecting` | Chong等6人；ECCV 2018，383–398 | [ECVA正式页面／BibTeX](https://www.ecva.net/papers/eccv_2018/papers_ECCV/html/Eunji_Chong_Connecting_Gaze_Scene_ECCV_2018_paper.php)；保持 |
+| [18] `bao2022escnet` | Bao、Liu、Yu；CVPR 2022，14126–14135 | [CVF页面／BibTeX](https://openaccess.thecvf.com/content/CVPR2022/html/Bao_ESCNet_Gaze_Target_Detection_With_the_Understanding_of_3D_Scenes_CVPR_2022_paper.html)；保持 |
+| [19] `jin2022depth` | Jin等7人；EAAI113，文章104924，2022 | [Elsevier页面](https://www.sciencedirect.com/science/article/pii/S0952197622001464)及[出版方Crossref记录](https://api.crossref.org/works/10.1016/j.engappai.2022.104924)；文章号显示修正 |
+| [20] `miao2023patch` | Miao、Hoai、Samaras；WACV 2023，880–889 | [CVF页面／BibTeX](https://openaccess.thecvf.com/content/WACV2023/html/Miao_Patch-Level_Gaze_Distribution_Prediction_for_Gaze_Following_WACV_2023_paper.html)；保持 |
+| [21] `tafasca2023childplay` | Tafasca、Gupta、Odobez；ICCV 2023，20935–20946 | [CVF页面／BibTeX](https://openaccess.thecvf.com/content/ICCV2023/html/Tafasca_ChildPlay_A_New_Benchmark_for_Understanding_Childrens_Gaze_Behaviour_ICCV_2023_paper.html)；引用的是该论文，表I所列为其GF／VAT结果，保持 |
+
+引用对应关系：21个唯一学术条目均被正文或表格引用，最终`main.bbl`恰好输出21条，编号顺序逐项保持，无缺失、重复或未引用条目。引言／相关工作中的数据集和方法描述与一手记录相符。表I传统指标沿用已确认的Gaze-LLE正式Table 3汇总口径；本轮不改既定数值或实验解释。
+
+编译验证：`make pdf`成功，仍为6页IEEE Letter；无BibTeX警告、未定义引用、字体回退或溢出。143项元数据／完整作者顺序／引用键／编号／文章号／输出检查通过。第1–5页150dpi PNG与上一轮已目视检查版本逐字节相同，第6页已重新目视检查，参考文献未遮挡实验图。所有正文、四表数值、作者信息、图文件与模板保持原样。原始一手网页／JSON／BibTeX快照、修订前PDF和核对脚本放在忽略的`_build/reference_audit_20261201/`。
+
+---
+
 ## 2026-12-01：消融解释与表II／IV分组
 
 按用户本轮意见直接修订英文稿，来源起点为`a72df4d`。消融结果后补充GT point coverage衡量目标位置是否获得深层更新，而最终定位还使用未选位置的route-layer fill及早层稠密特征，因此覆盖率与定位指标不必同步改善。保留GF相对无条件配置的4.06个百分点覆盖收益与轻微定位改善，以及VAT覆盖率／AP收益和AUC／L2权衡；保留完整移除对照同时关闭head priority、其他三配置固定head priority的比较范围。引言的动机、实验概述与贡献表述统一围绕人物条件的预算分配和目标覆盖，并注明最终精度随数据集和指标变化。

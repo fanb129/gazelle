@@ -8,6 +8,8 @@
 
 消融解释已连接目标覆盖与深层更新、route-layer fill及早层稠密特征；人物条件收益按预算分配／覆盖和GF／VAT实际指标分别陈述。表II按指标增加组间留白，表IV按人数加横线，两表只加粗组内最优值；表I／III继续标出最优与次优。
 
+全部21条参考文献已于2026-12-01对照一手来源复核；Mi等更新为ECCV 2026正式条目，ViTGaze／GazeHRNet／Jin等的文章编号按`art. no.`显示。逐条来源和核查结果见翻译记录，引用编号保持。
+
 使用 **pdfLaTeX** 编译；当前XeLaTeX会使ptm字体回退为Latin Modern，得到不同分页。项目`.latexmkrc`默认指定pdfLaTeX和`_build`输出，源码也标明编译引擎。在本目录运行 `make pdf` 生成阅读稿，`make preview`另生成150dpi逐页PNG。`_build/`存放临时编译、日志和预览，不入Git。上游类文件、样式及`bare_conf.tex`等示例保持原样。
 
 完整任务要求见 `../../../writing_prompts/02_ENGLISH_LATEX.md`；中文来源为 `../../chinese/`，方法终图由 `../../figures/method_design/final/`交接。
