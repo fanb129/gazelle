@@ -1,5 +1,13 @@
 # 英文翻译与本地 LaTeX 记录
 
+## 2026-12-01：确认第四位通信作者
+
+按用户提供信息，将第四位作者替换为 **Yalan Ye**，单位为 School of Computer Science and Engineering, University of Electronic Science and Technology of China，地址 Chengdu, Sichuan, China，邮箱 `yalanye@uestc.edu.cn`。保留第四位星号与Corresponding author脚注；前三位继续使用此前临时Bin Fan记录。PDF作者元数据同步更新。
+
+本地 `make pdf` 成功，仍为6页。首页150dpi预览已查看，姓名、单位、邮箱及通信标记正确；第2–6页渲染PNG与上一版逐字节一致。正文、图表与最优／次优标记均保持。临时文件位于 `_build/corresponding_author_20261201/`。
+
+---
+
 ## 2026-12-01：实验表格最优与次优标记
 
 按用户要求，四张实验表的最优值加粗、次优值加下划线，表注补充标记及比较范围。数值保持原来的显示精度，按指标箭头方向排名：AUC／AP／覆盖率／加速比越高越好，距离／MACs／延迟／空间槽位越低越好。显示值并列时同等标记，次优取下一档不同的显示值；仅有一档数值时只标最优，未报告的破折号不排名。
