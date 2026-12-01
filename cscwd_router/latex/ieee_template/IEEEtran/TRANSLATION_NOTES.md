@@ -1,5 +1,24 @@
 # 英文翻译与本地 LaTeX 记录
 
+## 2026-12-01：定位七页原因并统一编译引擎
+
+用户将第二、三位作者更新为Wenqing Ji和Zhixiang Fu后发现输出七页。检查当前根目录PDF的Producer为xdvipdfmx、根目录日志为XeTeX；日志明确报告 `TU/ptm/m/n` 未定义，改用 `TU/lmr/m/n`，PDF字体为Latin Modern。此前验证稿使用pdfLaTeX与IEEEtran的Times字体，字体度量不同导致重新断行和分页。
+
+以同一份用户已修改作者的源码，在独立临时目录完成多轮对照编译：
+
+| 引擎 | 页数 | 正文字体 |
+|---|---:|---|
+| pdfLaTeX | 6 | IEEEtran的Times／Nimbus Roman |
+| XeLaTeX | 7 | ptm不可用后回退Latin Modern |
+
+由此确认作者修改本身可正常保持六页。本轮保留用户第二、三位作者与邮箱，并同步PDF元数据为Bin Fan、Wenqing Ji、Zhixiang Fu、Yalan Ye。源码加入pdfLaTeX编辑器提示；新增项目 `.latexmkrc`，设置 `$pdf_mode=1` 及 `_build` 输出目录，默认文件为main.tex；编辑器若显式选择XeLaTeX仍需改为pdfLaTeX。现有Makefile的 `make pdf`继续显式使用 `latexmk -pdf`，并复制阅读稿到main.pdf。`.xdv`加入构建忽略项，已有文件未删除。
+
+配置依据：[latexmk引擎选项](https://github.com/debian-tex/latexmk/blob/master/_autodocs/api-reference/command-line.md)与[项目配置](https://github.com/debian-tex/latexmk/blob/master/_autodocs/configuration.md)，通过Context7解析 `/debian-tex/latexmk` 后读取，并与本机latexmk 4.88帮助和实际双引擎编译对照。
+
+重新执行 `make pdf`，确认Producer为pdfTeX、6页，四位作者和邮箱及通信标记正确；无字体替换、溢出或未定义引用。默认 `latexmk`已读取项目配置并以 `_build/main.pdf` 为目标。150dpi首页目视通过，第2–6页PNG与之前已检查的六页版本逐字节一致；交付PDF与构建产物一致。没有修改正文、表格、图尺寸、字号、边距或行距。原七页PDF、原源码和日志以及双引擎对照保存在忽略的 `_build/engine_diagnosis_20261201/`。
+
+---
+
 ## 2026-12-01：确认第四位通信作者
 
 按用户提供信息，将第四位作者替换为 **Yalan Ye**，单位为 School of Computer Science and Engineering, University of Electronic Science and Technology of China，地址 Chengdu, Sichuan, China，邮箱 `yalanye@uestc.edu.cn`。保留第四位星号与Corresponding author脚注；前三位继续使用此前临时Bin Fan记录。PDF作者元数据同步更新。

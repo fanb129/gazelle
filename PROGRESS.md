@@ -356,3 +356,9 @@
 
 - 完成内容：按用户提供信息，将第四位作者替换为Yalan Ye、邮箱yalanye@uestc.edu.cn，沿用所给UESTC计算机学院及Chengdu／Sichuan／China地址；保留通信星号并同步PDF作者元数据。
 - 产出与检查：本地编译仍为6页，首页150dpi目视通过，作者／邮箱／通信脚注核对通过；第2–6页PNG与上一版逐字节一致，前三位临时作者及正文图表保持。
+
+### 2026-12-01 · EN-ENGINE-FIX：七页源于编译器与字体回退
+
+- 定位结果：同一份含Wenqing Ji、Zhixiang Fu的源码，pdfLaTeX实编6页、XeLaTeX实编7页。用户七页PDF由xdvipdfmx生成，日志显示TU/ptm未定义并回退Latin Modern，字宽差异造成分页变化。
+- 完成内容：保留四位作者及邮箱，更新PDF作者元数据，加入pdfLaTeX编辑器提示与项目`.latexmkrc`，忽略临时xdv；Makefile继续显式pdfLaTeX。原始七页文件及双引擎对照放忽略的诊断目录。
+- 验证结果：恢复6页，无字体替换或溢出；作者、邮箱和通信标记正确，首页150dpi目视通过，第2–6页与既有六页版本PNG逐字节一致。正文、图表、字号和边距均未改动。
