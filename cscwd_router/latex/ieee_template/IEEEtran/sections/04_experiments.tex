@@ -22,11 +22,13 @@ K50 reduces conventional MACs by 25.7\%--26.2\% and yields $1.25$--$1.31\times$ 
 
 
 \subsection{Person Conditions and Budget Allocation}
-At ViT-B and K50, we compare four router configurations. Unconditional routing uses scene-only scoring and removes pooled appearance, absolute box coordinates, relative geometry, and head priority. Scene-only scoring retains head priority; scene plus geometry adds absolute box and relative geometry inputs; full conditions also use pooled appearance. All retain fixed escape positions and ground-truth head-box prompts in the decoder. The unconditional variant inherits three epochs of scene support learning, adapts the original pre-sparse decoder for five epochs, then transfers to VAT for eight epochs.
+At ViT-B/K50, we compare four routers. Unconditional routing uses scene-only scoring without pooled appearance, box coordinates, relative geometry, or head priority. Scene-only scoring retains head priority; scene plus geometry adds box and relative geometry inputs; full conditions add pooled appearance. All retain fixed escape positions and decoder head-box prompts. The unconditional variant inherits three epochs of scene support learning, adapts the original pre-sparse decoder for five epochs, then transfers to VAT for eight.
 
-Among the three configurations with head priority, full conditions achieve 94.58\%/96.33\% coverage on GazeFollow/VAT, gains of 4.30/1.38 percentage points over scene-only scoring. Compared with unconditional routing, full conditions improve GazeFollow AUC by 0.000612, lower Avg/Min L2 by 0.000922/0.000365, and raise coverage by 4.06 percentage points.
+With head priority fixed, full conditions reach 94.58\% coverage on GazeFollow and 96.33\% on VAT, gains of 4.30 and 1.38 percentage points over scene-only scoring. Against unconditional routing, GazeFollow coverage rises by 4.06 percentage points, AUC improves by 0.000612, and Avg/Min L2 falls by 0.000922/0.000365.
 
-On VAT, full conditions improve AP and coverage over unconditional routing by 1.15 and 0.41 percentage points, respectively, while unconditional routing has 0.001904 higher AUC and 0.001320 lower L2. Thus target retention and in/out discrimination improve alongside a localization trade-off. This comparison reflects the joint effects of scoring conditions and head priority; the other three configurations isolate scoring inputs while retaining head priority.
+On VAT, full conditions improve AP and coverage over unconditional routing by 1.15 and 0.41 percentage points, respectively, while unconditional routing has 0.001904 higher AUC and 0.001320 lower L2, showing a localization trade-off.
+
+GT point coverage measures whether target locations receive deep updates, rather than final localization accuracy. Unselected locations remain available to the decoder through route-layer fill and dense early-layer features. Thus coverage and localization need not improve together. The unconditional comparison also changes head priority; the other three configurations isolate scoring inputs.
 
 \input{tables/03_condition_ablation}
 
@@ -34,13 +36,13 @@ On VAT, full conditions improve AP and coverage over unconditional routing by 1.
 Using the selected VAT-B model, we take 5,182 test frames with at least three queries. Seed 0 fixes person order for nested one-, two-, and three-person sets. Independent K50 runs a 512-patch suffix per person ($3\times512=1,536$ for three). Shared K50 aggregates supports, selects 512 patches once, and runs one suffix with per-person decoding. Identical weights isolate localization under budget sharing.
 \input{tables/04_multi_query}
 
-Shared execution preserves localization (Table~\ref{TAB_MULTI_QUERY}). For three people, spatial slots fall by two-thirds (1,536 to 512); L2 changes from 0.11243 to 0.11254 (about 0.00011), with coverage near 96\%. One fixed budget thus serves multiple queries, while support and decoding remain per person. This demonstrates budget reuse relative to independent K50; end-to-end speed also depends on routing, reconstruction, and decoding overhead.
-
-Fig.~\ref{fig:union} shows four real test examples: three single-person queries and one three-person scene. The rows trace each input through learned support, actual selection, and gaze prediction. In the multi-person example, pointwise maximum aggregation combines supports into one K50 selection, while the reconstructed grid produces distinct per-person heatmaps. These examples illustrate person-conditioned computation allocation alongside the coverage and shared-localization results.
-
 \begin{figure}[!tbp]
 \centering
 \includegraphics[width=\columnwidth]{../../figures/method_design/final/exp.pdf}
 \caption{Person-conditioned routing on four test inputs. Rows: query boxes, learned support, actual mask, and heatmaps. The last column uses max-aggregated support and one shared K50 mask for three people. Colored crosses mark predictions; GT is not drawn. Dark patches skip suffix updates; the prefix covers the full image. Each mask retains 512 spatial positions, with special tokens retained separately.}
 \label{fig:union}
 \end{figure}
+
+Shared execution preserves localization (Table~\ref{TAB_MULTI_QUERY}). For three people, spatial slots fall by two-thirds (1,536 to 512); L2 changes from 0.11243 to 0.11254 (about 0.00011), with coverage near 96\%. Support and decoding remain per person. These savings concern budget reuse relative to independent K50; end-to-end speed also depends on routing, reconstruction, and decoding overhead.
+
+Fig.~\ref{fig:union} shows four real test examples: three single-person queries and one three-person scene. Rows trace inputs, learned support, actual selection, and gaze prediction. In the multi-person example, pointwise maximum aggregation produces one K50 selection, and the reconstructed grid supports distinct per-person heatmaps.

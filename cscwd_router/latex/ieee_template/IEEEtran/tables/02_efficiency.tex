@@ -1,5 +1,5 @@
 \begin{table}[!tbp]
-\caption{Same-weight quality and cost: Full-token control (ours, K100) versus Routed (ours, K50). GF L2 is Avg L2. Quality: FP32; timing: FP16. B1/B8: complete-batch ms; speedup: B8 relative to K100. Rankings compare K100/K50 within each data/model.}
+\caption{Full-token control (ours, K100) versus Routed (ours, K50), with identical weights. Quality: FP32; timing: FP16. GF L2: Avg L2. B1/B8: complete-batch ms; speedup: B8 vs K100. Best values are bold per data/model and metric.}
 \label{TAB_EFFICIENCY}
 \label{TAB_BUDGET_QUALITY}
 \centering
@@ -9,20 +9,25 @@
 \toprule
 Metric & Budget & GF-B & GF-L & VAT-B & VAT-L\\
 \midrule
-AUC $\uparrow$ & K100 & \textbf{0.9572} & \textbf{0.9616} & \textbf{0.9402} & \underline{0.9473}\\
- & K50 & \underline{0.9562} & \underline{0.9600} & \underline{0.9400} & \textbf{0.9483}\\
-L2 $\downarrow$ & K100 & \textbf{0.1005} & \textbf{0.0931} & \underline{0.1006} & \underline{0.0903}\\
- & K50 & \underline{0.1016} & \underline{0.0941} & \textbf{0.1001} & \textbf{0.0897}\\
-AP $\uparrow$ & K100 & --- & --- & \underline{0.8785} & \textbf{0.8987}\\
- & K50 & --- & --- & \textbf{0.8832} & \underline{0.8916}\\
+AUC $\uparrow$ & K100 & \textbf{0.9572} & \textbf{0.9616} & \textbf{0.9402} & 0.9473\\
+ & K50 & 0.9562 & 0.9600 & 0.9400 & \textbf{0.9483}\\
+\addlinespace[3pt]
+L2 $\downarrow$ & K100 & \textbf{0.1005} & \textbf{0.0931} & 0.1006 & 0.0903\\
+ & K50 & 0.1016 & 0.0941 & \textbf{0.1001} & \textbf{0.0897}\\
+\addlinespace[3pt]
+AP $\uparrow$ & K100 & --- & --- & 0.8785 & \textbf{0.8987}\\
+ & K50 & --- & --- & \textbf{0.8832} & 0.8916\\
 \midrule
-GMACs $\downarrow$ & K100 & \underline{112.890} & \underline{369.304} & \underline{112.896} & \underline{369.310}\\
+GMACs $\downarrow$ & K100 & 112.890 & 369.304 & 112.896 & 369.310\\
  & K50 & \textbf{83.852} & \textbf{272.542} & \textbf{83.857} & \textbf{272.547}\\
-B1 ms $\downarrow$ & K100 & \underline{23.317} & \underline{36.530} & \underline{21.860} & \underline{39.437}\\
+\addlinespace[3pt]
+B1 ms $\downarrow$ & K100 & 23.317 & 36.530 & 21.860 & 39.437\\
  & K50 & \textbf{22.923} & \textbf{36.067} & \textbf{21.732} & \textbf{38.786}\\
-B8 ms $\downarrow$ & K100 & \underline{67.378} & \underline{179.804} & \underline{63.217} & \underline{181.835}\\
+\addlinespace[3pt]
+B8 ms $\downarrow$ & K100 & 67.378 & 179.804 & 63.217 & 181.835\\
  & K50 & \textbf{53.818} & \textbf{137.826} & \textbf{50.337} & \textbf{138.557}\\
-B8 speedup $\uparrow$ & K100 & \underline{$1.000\times$} & \underline{$1.000\times$} & \underline{$1.000\times$} & \underline{$1.000\times$}\\
+\addlinespace[3pt]
+B8 speedup $\uparrow$ & K100 & $1.000\times$ & $1.000\times$ & $1.000\times$ & $1.000\times$\\
  & K50 & $\boldsymbol{1.252\times}$ & $\boldsymbol{1.305\times}$ & $\boldsymbol{1.256\times}$ & $\boldsymbol{1.312\times}$\\
 \bottomrule
 \end{tabular}

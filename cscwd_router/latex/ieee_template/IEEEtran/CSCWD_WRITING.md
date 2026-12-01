@@ -6,6 +6,8 @@
 
 当前为IEEEtran conference默认10pt、双栏Letter，共6页。作者依次为Bin Fan、Wenqing Ji、Zhixiang Fu、通信作者Yalan Ye，均按IEEE作者块排版。动机图在第1页右上，方法图在第3页双栏顶部，表I在第5页顶部；表II／III单栏贴近对应讨论，表IV及真实多人图在第6页左栏。实验末尾设置浮动边界，图不进入参考文献。三图均原样直接引用最终PDF；实验图正文与图注已同步为四个真实输入的四阶段展示。
 
+消融解释已连接目标覆盖与深层更新、route-layer fill及早层稠密特征；人物条件收益按预算分配／覆盖和GF／VAT实际指标分别陈述。表II按指标增加组间留白，表IV按人数加横线，两表只加粗组内最优值；表I／III继续标出最优与次优。
+
 使用 **pdfLaTeX** 编译；当前XeLaTeX会使ptm字体回退为Latin Modern，得到不同分页。项目`.latexmkrc`默认指定pdfLaTeX和`_build`输出，源码也标明编译引擎。在本目录运行 `make pdf` 生成阅读稿，`make preview`另生成150dpi逐页PNG。`_build/`存放临时编译、日志和预览，不入Git。上游类文件、样式及`bare_conf.tex`等示例保持原样。
 
 完整任务要求见 `../../../writing_prompts/02_ENGLISH_LATEX.md`；中文来源为 `../../chinese/`，方法终图由 `../../figures/method_design/final/`交接。

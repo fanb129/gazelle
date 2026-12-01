@@ -1,5 +1,5 @@
 \begin{table}[!tbp]
-\caption{Independent/shared K50 on 5,182 frames, with per-person metrics. Suffix slots sum spatial inputs per frame, excluding special tokens and depth multiplication. Coverage is in percent. Rankings are within each query count.}
+\caption{Independent/shared K50 on 5,182 frames, with per-person metrics. Suffix slots sum spatial inputs per frame, excluding special tokens and depth multiplication. Coverage is in percent. Best values are bold within each query count.}
 \label{TAB_MULTI_QUERY}
 \centering
 \footnotesize
@@ -10,10 +10,12 @@ $N$ & K50 strategy & Slots $\downarrow$ & AUC $\uparrow$ & L2 $\downarrow$ & AP 
 \midrule
 1 & Independent & \textbf{512} & \textbf{0.9296} & \textbf{0.1100} & \textbf{0.8480} & \textbf{95.83}\\
 1 & Shared & \textbf{512} & \textbf{0.9296} & \textbf{0.1100} & \textbf{0.8480} & \textbf{95.83}\\
-2 & Independent & \underline{1,024} & \textbf{0.9298} & \textbf{0.1112} & \underline{0.8509} & \textbf{95.75}\\
-2 & Shared & \textbf{512} & \underline{0.9297} & \underline{0.1117} & \textbf{0.8514} & \underline{95.60}\\
-3 & Independent & \underline{1,536} & \underline{0.9297} & \textbf{0.1124} & \underline{0.8482} & \underline{95.81}\\
-3 & Shared & \textbf{512} & \textbf{0.9299} & \underline{0.1125} & \textbf{0.8498} & \textbf{95.94}\\
+\midrule
+2 & Independent & 1,024 & \textbf{0.9298} & \textbf{0.1112} & 0.8509 & \textbf{95.75}\\
+2 & Shared & \textbf{512} & 0.9297 & 0.1117 & \textbf{0.8514} & 95.60\\
+\midrule
+3 & Independent & 1,536 & 0.9297 & \textbf{0.1124} & 0.8482 & 95.81\\
+3 & Shared & \textbf{512} & \textbf{0.9299} & 0.1125 & \textbf{0.8498} & \textbf{95.94}\\
 \bottomrule
 \end{tabular}
 \end{table}
