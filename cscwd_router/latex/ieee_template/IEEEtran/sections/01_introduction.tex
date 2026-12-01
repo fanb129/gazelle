@@ -13,9 +13,9 @@ We propose \emph{gaze-conditioned spatial routing}, which predicts a person-spec
 
 For full-grid decoding, deep activations are scattered back while unselected locations retain route-layer activations, followed by normalization. We use frozen DINOv3 ViT-B/16 and ViT-L/16~\cite{simeoni2025dinov3}, retaining direct four-layer concatenation and projection for decoding. Inference takes RGB and ground-truth head boxes; shared intermediate features provide head appearance, and gaze-location supervision trains support. Person-conditioned token selection preserves per-person heatmap and in/out prediction interfaces.
 
-Experiments show competitive gaze localization with lower computation and batched inference cost than our own full-token path. GazeFollow ablations show improved fixed-budget target coverage from person conditions. Multiple queries reuse one sparse deep path. Our contributions are:
+Experiments show competitive gaze localization with lower computation and batched inference cost than our own full-token path. Ablations show improved fixed-budget target coverage from person conditions. Multiple queries reuse one sparse deep path. Our contributions are:
 \begin{itemize}
 \item Person-conditioned deep computation allocation using shared scene/head features and relative spatial cues, without a separate head-image encoder.
 \item Fixed-budget shared sparse execution using max aggregation, one Top-K, and intermediate fill for full-grid per-person decoding.
-\item Competitive localization with lower computation and batched cost than the same-weight full-token path, and improved fixed-budget target coverage from person conditions on GazeFollow.
+\item Competitive localization with lower computation and batched cost than the same-weight full-token path, and improved fixed-budget target coverage from person conditions.
 \end{itemize}

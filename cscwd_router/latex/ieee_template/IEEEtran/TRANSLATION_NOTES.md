@@ -1,5 +1,13 @@
 # 英文翻译与本地 LaTeX 记录
 
+## 2026-12-01：概述中的条件收益统一省略数据集名称
+
+按用户最新意见，摘要、引言实验概述／贡献及结论的条件消融总结统一省略数据集名称，不再单独点名GazeFollow。当前概括为`Person conditions improve fixed-budget target coverage`或`Ablations show that person conditions improve fixed-budget target coverage`；结论中的GF相对无条件Router的小幅定位增益概述同时删去。介绍总体实验的句子仍并列GazeFollow和VideoAttentionTarget。
+
+表III和具体消融小节保持GF四组设置／数据，VAT完整记录保持，全部表值、实验正文、方法和参考文献均未改动。本地`make pdf`使用pdfLaTeX生成6页Letter稿，六页150dpi预览全部目视通过；16项定向检查通过，无溢出或未定义引用，阅读稿与构建产物一致。临时快照、日志、预览及核对记录位于忽略的`_build/summary_dataset_neutral_20261201/`。
+
+---
+
 ## 2026-12-01：GF条件消融的主文范围与正向表述
 
 在GF／VAT消融均已审阅后，按用户本轮要求，将主文表III及对应小节聚焦GazeFollow，移出VAT消融行及其正文讨论。此为报告范围调整，既有GF／VAT实验和原始结果保持。主实验、同权重效率与多人实验继续保留原有VAT结果。
