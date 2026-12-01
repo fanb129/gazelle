@@ -1,5 +1,13 @@
 # 英文翻译与本地 LaTeX 记录
 
+## 2026-12-01：删去图三GT说明并解释现有消融
+
+按用户要求，从图三caption中删去`GT is not drawn`，相邻句改为`Colored crosses mark predictions.`。消融正文、表III与全部实验数值保持。为中文解释核对四种Router条件、head priority开关、共享训练／评估设置，以及GF／VAT的完整指标和差值：Full相对U的GF覆盖增加4.06个百分点、定位轻微改善；VAT覆盖／AP增加0.41／1.15个百分点，AUC／L2存在权衡。明确S仅在学习打分中不使用人物条件，S仍保留head priority；U关闭Router显式人物条件及head priority，但decoder仍保留头框提示。固定priority的三组用于比较打分输入，缺少scene+appearance完整分支，不将其写成完整二因素消融。
+
+本地`make pdf`编译仍为6页Letter，无溢出或未定义引用；第1–5页150dpi PNG与上轮已检查稿逐字节一致，第6页已目视检查，删除后的图注清晰、参考文献完整。交付PDF与构建产物一致，快照、预览与用于解释的原始消融数值摘录位于忽略的`_build/caption_gt_removed_20261201/`。
+
+---
+
 ## 2026-12-01：全部21条参考文献复核
 
 按用户要求重新在线核查英文稿全部参考文献，起点为`dbea8cc`。核对作者全名及顺序、题名、年份、正式出处、卷期、页码／文章编号、已有DOI、arXiv身份与版本，并核对正文／表格引用键和最终编号。来源使用会议／出版社官网、作者arXiv及出版社提交的Crossref记录；CVF网页在浏览工具中返回403时，使用本机直接读取的同一官方页面和BibTeX完成核对。
