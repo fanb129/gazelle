@@ -1,5 +1,13 @@
 # CSCWD 2027 LaTeX
 
+## 当前稿件与图源
+
+2026-12-15整理：现有英文论文PDF归档为 [cscwdV1.pdf](ieee_template/IEEEtran/cscwdV1.pdf)，与改名前的 `main.pdf` 逐字节一致。可编辑入口仍为 [main.tex](ieee_template/IEEEtran/main.tex)；在该目录执行 `make pdf` 会生成忽略的本地阅读稿 `main.pdf`。
+
+三份人工绘制PPT保存在 [ppt_sources/](figures/method_design/ppt_sources/)：`teaser.pptx`、`pipeline(1).pptx`、`exp.pptx`。LaTeX继续使用 `figures/method_design/final/` 中的PDF图。
+
+## 模板准备记录
+
 2026-11-25已核对[会议投稿页](https://cscwd2027.dailyeliteevents.com.au/submission.html)：英文，IEEE proceedings格式，最多6页，包含图表与参考文献；官网延期投稿日为2026-11-30，未给出截止时刻/时区。本次只准备模板，不提交论文。
 
 模板位于 [ieee_template/IEEEtran/bare_conf.tex](ieee_template/IEEEtran/bare_conf.tex)，类文件为 [IEEEtran.cls](ieee_template/IEEEtran/IEEEtran.cls)，BibTeX样式为 [IEEEtran.bst](ieee_template/IEEEtran/bibtex/IEEEtran.bst)。上游文件原样保留，版权和LPPL说明未改。
