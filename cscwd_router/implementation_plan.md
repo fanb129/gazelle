@@ -6,7 +6,6 @@
 > 2026-11-25 W8：8组CPU MACs完成，B/L相对自身K100降低25.72%/26.20%；效率主对照改为本文K100/K50。CSCWD 2027 IEEE conference模板已下载并编译验收，英文总计6页。GPU尚未启动新任务。
 > 2026-11-25 W7-D：scene-only GF/VAT已完整完成并回传；14:31按用户决定停止scene-head及队列，不再等待训练。表4只列scene-only、scene＋geometry、full。四组K100、多人精度与两组真实图均完成；多人计时仍待独占GPU。
 > 2026-11-24 W5：维护前固定K50，删除完整预算扫描；原表5/6为新表4/5。新增训练集中三个B打分消融，各自GF→VAT；真实多人N=1/2/3、K100单次精度和可视化导出接续。见 `PRE_SHUTDOWN_PLAN.md`，本轮尚未启动GPU任务。
-> 2026-11-24 R1：按用户新决定对VAT-L做三指标综合复选。8轮rate-6记录首选第3轮（AP较第1轮高1.1004个百分点、L2增加0.7152%），第5轮AP最高。已准备Pareto第1/2/3/5/8轮的逐帧复评入口，4个本机CPU规则检查通过；完整GPU0命令 `RUN_VATL_EPOCH_COMPARISON.md`。尚未启动GPU复评，正式表暂保留原第1轮。
 > 2026-11-24 W4：`latex/CORE_DRAFT_ZH.md` 已加入MM式六张具体表：21行主性能、完整效率、速度/显存变化、预算、条件化勾选消融、多人共享。补回并审查GF-L原有效率后，填入四组精度和24个variant×batch效率汇总项；B/L任务模块参数为GF/VAT `3.88/3.91M`、`4.27/4.31M`，未完成的消融留“—”。
 > 2026-11-24 W3核心中文稿已整理：`latex/CORE_DRAFT_ZH.md`。主线为“训练参数效率→稠密推理缺口→人物条件化计算选择”；核对Mi的head/eye→direction→FOV作用，明确当前Router没有直接复用该模块。实验按主性能、效率、预算曲线、条件化消融、真实多人组织，已有数值与待补实验分列。
 > 2026-11-24 E3-L VAT效率完成：用户实际使用GPU0，四单元/六份报告经 `afcc39e` 回传审查。VAT-L B1/B8相对官方speedup `0.8630/1.0652×`，相对同权重K100为 `1.0168/1.3123×`；B8延迟低6.12%、峰值显存高28.11%。详见 `results/E3_VATL_EFFICIENCY_REVIEW.md`。本轮未重跑GPU任务，后续接近期强方法推理比较。
@@ -308,13 +307,6 @@ GazeLLE 原生已共享多人场景编码；新多人主张是共享稀疏 suffi
 - **完成内容**：读取并渲染MM第6/8页，核对主表字段和勾选消融布局；对照官方GazeLLE第6页Table3确认B/L及传统方法的文献数值。将核心稿改为六张具体实验表，按来源填入近期方法、本文四组精度/效率与条件化full行覆盖率。补表时发现GF-L原矩阵已完整完成，经 `5e64c45` 将六报告及CPU检查push/pull，核对25份版本化源码、两份native源码树、五来源/权重、八张RGB、12组token trace和汇总通过。未将旧MM的GazeSpot消融数字填作Router结果。
 - **产出文件与数字**：`latex/CORE_DRAFT_ZH.md`、`results/E3_GFL_EFFICIENCY_REVIEW.md`、`results/e3_gfl_efficiency_server_checks.json`、`results/efficiency_dinov3_seed0_20261124/gazefollow/vitl/`。主表21行，GF/VAT各三指标；效率含24个已测variant×batch汇总项；预算8行、条件化勾选4行、多人策略3行。补回GF-L B1/B8相对官方 `0.9177/1.0722×`，B8相对routed K100 `1.3046×`。本文任务参数GF/VAT：B `3,879,681/3,912,962`，L `4,272,897/4,306,178`，来自Router、decoder、in/out实际训练参数数。PaGE更强公开值及其额外训练范围保留。没有新增训练、模型forward或GPU计时。
 - **下一步**：按表4/5填充预算精度与同预算条件化消融；表6使用真实同帧多人子集评测。四组原效率矩阵均已审查；近期强方法同机测速完成后再补对应表项，当前不预填。
-
-### 2026-11-24 · R1：VAT-L三指标综合比较与全量复评入口
-
-- **任务号**：R1。
-- **完成内容**：提取8轮同次训练的rate-6 AUC/L2/AP，先做Pareto筛选，再用三指标相对最优值的损失等权比较作为辅助排序。新建独立逐帧复评入口，加载已保存epoch，复用原第1轮全量结果，其他候选分别评测；保存每轮完整三指标和导出SHA，不覆盖旧best，不将rate-6与rate-1指标混排。
-- **产出文件与数字**：`results/VATL_EPOCH_SELECTION_REVIEW.md`、`results/vatl_epoch_selection_history.json`、`code/stag/vat_epoch_selection.py`、`code/scripts/compare_vat_epochs.py`、`RUN_VATL_EPOCH_COMPARISON.md`。rate-6 Pareto为1/2/3/5/8；第3轮 `0.947861/0.092521/0.903199`，第5轮 `0.947453/0.093317/0.904636`。第4/6/7轮被第3轮三指标全面支配。4个本机CPU选择规则检查通过，脚本语法检查通过；没有新GPU精度。
-- **下一步**：部署并做服务器CPU预检；用户手动在GPU0运行候选的统一逐帧test（第1轮复用，新增第2/3/5/8轮），回传后依据完整三项确定正式模型，再导出与核对其效率。
 
 ### 2026-11-24 · W5：维护前最小实验闭环
 
@@ -1073,3 +1065,10 @@ git push origin codex/coverage-aware-router
 - 完成内容：表III由8pt放大至9pt，铺满单栏宽度并略增行距；四种Router、16个数值及显示标记保持。结论后换栏，References标题和全部21条文献从第6页右栏顶部开始。
 - 编译与检查：本地pdfLaTeX仍为6页Letter，无溢出或未定义引用。第1–4页渲染与既有检查稿逐字节一致，第5／6页重新目视通过；24项数值／字体尺寸／右栏坐标／输出检查通过。正文、其他表格、图源、文献内容与上游模板保持。
 - 下一步：继续按用户最终排版意见微调。
+
+### 2026-12-15 · REPO-SYNC：整理当前修改并同步远端
+
+- 任务号：REPO-SYNC-20261215。
+- 完成内容：按旧实验归档、已撤下VAT复选流程清理、论文与PPT源文件、ICASSP审稿材料四类整理当前修改；旧`cscwd/`迁至`cscwd_v1/`，保留历史运行路径；删除已撤下的epoch比较入口与对应说明，保留既有结果。停止跟踪Finder的`.DS_Store`，本地文件继续保留。
+- 产出与核对：旧目录28个已有文件迁移前后逐字节一致（README随后补充归档说明）；论文`main.pdf`改名为`cscwdV1.pdf`，SHA256为`944abb02740577be453f9b694be208fe0a5de033d7e06fe72b501dca72383631`且内容不变；三份PPT归档完整性通过。论文目录说明与生成文件忽略规则同步。候选文本扫描40份，未发现匹配的凭据；待推送的既有75个提交中没有超过10MB的blob。未新增训练、评测或实验数字，大型工件与缓存继续忽略。
+- 下一步：将分类整理提交与既有本地提交一并push到`origin/codex/coverage-aware-router`，核对远端HEAD与工作区状态。
