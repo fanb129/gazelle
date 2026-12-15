@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "created_at_utc": "2026-11-20T17:38:36.504689+00:00",
+  "git_commit": "97b3fab7fcae4d9cd34bd96b90e7add5dc658397",
+  "command": "/home/fb/anaconda3/envs/py310/bin/python cscwd/code/scripts/build_failure_review.py --data-root /newhome/fb/dataset/videoattentiontarget --train-cache /newhome/fb/dataset/videoattentiontarget/cscwd_cache/gazespot_vitb_epoch7/r1_train_predictions --test-cache /newhome/fb/dataset/videoattentiontarget/cscwd_cache/gazespot_vitb_epoch7/test --output-dir /home/fb/src/paper/gazelleV1/experiments/cscwd_failure_review_v1/failure_review_v1_20261121_013441 --report-dir /home/fb/src/paper/gazelleV1/cscwd/results/failure_review_v1_20261121_013441 --provenance /home/fb/src/paper/gazelleV1/cscwd/results/RESULT_PROVENANCE.md --seed 0 --history-frames 16 --max-history-frames 64 --large-l2-cases 16 --fn-cases 8 --fp-cases 8 --medium-cases 8 --control-cases 8 --score-threshold 0.5 --large-l2-quantile 0.9 --max-per-track 2 --max-per-video 6 --image-max-side 768 --jpeg-quality 85 --archive",
+  "package_id": "gazespot-review-75c32f5e927b0d2f8cff",
+  "protocol": {
+    "purpose": "human_review_of_frozen_GazeSpot_single_frame_failures_and_controls",
+    "splits": [
+      "train",
+      "test"
+    ],
+    "validation_split": null,
+    "test_used_for_manual_analysis": true,
+    "test_used_for_method_development": true,
+    "test_is_independent_validation": false,
+    "sampling": "stratified_examples_not_population_failure_prevalence",
+    "history": "same_person_contiguous_original_frames_current_and_past_only",
+    "gt_usage": "offline_case_selection_and_reveal_for_human_review_only",
+    "inout_threshold_usage": "case_selection_only_not_AP_optimization",
+    "heatmap_preview": "uint8_round_255_times_original_probability_no_per_frame_normalization",
+    "image_preview": "aspect_preserving_resize_no_crop_no_GT_baked_into_images",
+    "head_preview": "raw_head_box_expanded_30_percent_each_side_original_RGB_max_side_192"
+  },
+  "sources": {
+    "train": {
+      "path": "/newhome/fb/dataset/videoattentiontarget/cscwd_cache/gazespot_vitb_epoch7/r1_train_predictions",
+      "index_sha256": "aadb2646d5b99ac57191025f88155e767fc203999b71ee05ea60edce72da7770",
+      "metadata": {
+        "model": "gazelle_dinov3_vitb16_inout",
+        "checkpoint": {
+          "path": "/home/fb/src/paper/gazelleV1/experiments/train_vat_sasa_ggsf/2026-03-12_19-24-13/epoch_7.pt",
+          "sha256": "058793f58a1ad3f6e08a721d776a2a0412a2f0ebc5917b11dd0f78b29672f9ea"
+        },
+        "backbone_checkpoint": {
+          "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth",
+          "sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+        },
+        "track_json": {
+          "path": "/newhome/fb/dataset/videoattentiontarget/cscwd_tracks/train_preprocessed_tracks.json",
+          "sha256": "96e2392c6b4470c6101525921b8e2ab5b03f326a26bb0fccf7b2650099a78fff"
+        },
+        "protocol": {
+          "modality": "RGB",
+          "boxes": "T1_current_frame_raw_ground_truth",
+          "spatial_prior": "ggsf",
+          "fusion": "sasa",
+          "aux": false,
+          "precision": "float32; no_autocast; tf32_disabled",
+          "temporal_context": "none",
+          "labels_used_in_forward": false,
+          "all_parameters_frozen": true,
+          "training": false
+        }
+      },
+      "person_frames": 132563,
+      "files": {
+        "heatmap": {
+          "path": "/newhome/fb/dataset/videoattentiontarget/cscwd_cache/gazespot_vitb_epoch7/r1_train_predictions/heatmap.npy",
+          "shape": [
+            132563,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "a26d901918e5969cea32d3e1d22f6fcc84ebef47d44baff742a7672ef6d9b0a6",
+          "values_sha256": "bf6f8c5e4095e45ae0d240958fc1a87b4f97617474970b8342b4a0fda31d2f11",
+          "sha256_verified": true
+        },
+        "inout": {
+          "path": "/newhome/fb/dataset/videoattentiontarget/cscwd_cache/gazespot_vitb_epoch7/r1_train_predictions/inout.npy",
+          "shape": [
+            132563
+          ],
+          "dtype": "float32",
+          "sha256": "9910c4811b1ac24d4a7f444ded3e77c301f54817657e648d06fe12b2381ce533",
+          "values_sha256": "0c556fae0e53035821dfb38626b6baee4d9f84756acdc2831bd7ba12bb2f75a4",
+          "sha256_verified": true
+        },
+        "argmax_xy": {
+          "path": "/newhome/fb/dataset/videoattentiontarget/cscwd_cache/gazespot_vitb_epoch7/r1_train_predictions/argmax_xy.npy",
+          "shape": [
+            132563,
+            2
+          ],
+          "dtype": "float32",
+          "sha256": "56f7743df02018f7570911e2d3b59fef4fe749104911854bb88753956e33ce6c",
+          "values_sha256": "9e437f5e6672993c3af13a0a7a60de07e6e2b6e6ed95dd250d0c9dec1be9b91e",
+          "sha256_verified": true
+        }
+      }
+    },
+    "test": {
+      "path": "/newhome/fb/dataset/videoattentiontarget/cscwd_cache/gazespot_vitb_epoch7/test",
+      "index_sha256": "57b161c434a0760322c1707a2e57269b0977f3bd58b3f7814cfd7618c2f175f6",
+      "metadata": {
+        "model": "gazelle_dinov3_vitb16_inout",
+        "checkpoint": {
+          "path": "/home/fb/src/paper/gazelleV1/experiments/train_vat_sasa_ggsf/2026-03-12_19-24-13/epoch_7.pt",
+          "sha256": "058793f58a1ad3f6e08a721d776a2a0412a2f0ebc5917b11dd0f78b29672f9ea"
+        },
+        "backbone_checkpoint": {
+          "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth",
+          "sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+        },
+        "track_json": {
+          "path": "/newhome/fb/dataset/videoattentiontarget/cscwd_tracks/test_preprocessed_tracks.json",
+          "sha256": "ee3a7514aa72507849c04c299f0394ee4b31721c3fbb1d05147708196cc4de82"
+        },
+        "protocol": {
+          "modality": "RGB",
+          "boxes": "T1_current_frame_raw_ground_truth",
+          "spatial_prior": "ggsf",
+          "fusion": "sasa",
+          "aux": false,
+          "precision": "float32; no_autocast; tf32_disabled",
+          "temporal_context": "none",
+          "labels_used_in_forward": false,
+          "all_parameters_frozen": true,
+          "training": false
+        }
+      },
+      "person_frames": 31978,
+      "files": {
+        "heatmap": {
+          "path": "/newhome/fb/dataset/videoattentiontarget/cscwd_cache/gazespot_vitb_epoch7/test/heatmap.npy",
+          "shape": [
+            31978,
+            64,
+            64
+          ],
+          "dtype": "float32",
+          "sha256": "092fef89534b93892fa6d5caa3cfb22dc136d91a93869f4a3f99287a8a0ce01c",
+          "values_sha256": "264f30951d32814e8f5859eb2dccb41e11554c5dc63c732d0453ba43dfe08cec",
+          "sha256_verified": true
+        },
+        "inout": {
+          "path": "/newhome/fb/dataset/videoattentiontarget/cscwd_cache/gazespot_vitb_epoch7/test/inout.npy",
+          "shape": [
+            31978
+          ],
+          "dtype": "float32",
+          "sha256": "234dbab7f8310e9f330b3d1ea21a2066de576d1277f69a34e5df2b6a9335fcbd",
+          "values_sha256": "221e4d78b3182ac2ebda1851185f5929cd47d14c15dc3f88e66543bd27b3d185",
+          "sha256_verified": true
+        },
+        "argmax_xy": {
+          "path": "/newhome/fb/dataset/videoattentiontarget/cscwd_cache/gazespot_vitb_epoch7/test/argmax_xy.npy",
+          "shape": [
+            31978,
+            2
+          ],
+          "dtype": "float32",
+          "sha256": "1bb588501a83258e6854f98836d2662fd386caa01571b034281ea4bd7729c9cc",
+          "values_sha256": "274666a4c566a2c03b9635464560f425d156659b2ce2b507ada0c3b37e75f45a",
+          "sha256_verified": true
+        }
+      }
+    }
+  },
+  "selection": {
+    "train": {
+      "summary": {
+        "split": "train",
+        "person_frames": 132563,
+        "track_count": 1033,
+        "video_count": 40,
+        "in_frame_person_frames": 88919,
+        "out_of_frame_person_frames": 43644,
+        "confusion": {
+          "TP": 86162,
+          "TN": 29797,
+          "FP": 13847,
+          "FN": 2757
+        },
+        "l2_mean": 0.09431258271942627,
+        "l2_quantiles": {
+          "p00": 0.0,
+          "p25": 0.01479289941720144,
+          "p40": 0.02077485471736303,
+          "p50": 0.02694400258264553,
+          "p60": 0.03916691292278772,
+          "p75": 0.10765255849581304,
+          "p90": 0.29577221898878314,
+          "p95": 0.4214598794963492,
+          "p100": 0.9387495691186483
+        },
+        "large_l2_threshold": 0.29577221898878314,
+        "categories": {
+          "large_l2": {
+            "candidate_count": 8893,
+            "requested": 16,
+            "selected": 16,
+            "shortfall": 0,
+            "skipped_by_constraint": {
+              "overlapping_history_window": 2
+            }
+          },
+          "inout_false_negative": {
+            "candidate_count": 2757,
+            "requested": 8,
+            "selected": 8,
+            "shortfall": 0,
+            "skipped_by_constraint": {
+              "overlapping_history_window": 1
+            }
+          },
+          "inout_false_positive": {
+            "candidate_count": 13847,
+            "requested": 8,
+            "selected": 8,
+            "shortfall": 0,
+            "skipped_by_constraint": {}
+          },
+          "medium_l2": {
+            "candidate_count": 17793,
+            "requested": 8,
+            "selected": 8,
+            "shortfall": 0,
+            "skipped_by_constraint": {}
+          },
+          "correct_control": {
+            "candidate_count": 51709,
+            "requested": 8,
+            "selected": 8,
+            "shortfall": 0,
+            "skipped_by_constraint": {}
+          }
+        },
+        "selected_total": 48,
+        "requested_total": 48,
+        "shortfall_total": 0,
+        "selected_tracks": 48,
+        "selected_videos": 29,
+        "correct_control_in_frame": 4,
+        "correct_control_out_of_frame": 4
+      },
+      "config": {
+        "split": "train",
+        "seed": 0,
+        "counts": {
+          "large_l2": 16,
+          "inout_false_negative": 8,
+          "inout_false_positive": 8,
+          "medium_l2": 8,
+          "correct_control": 8
+        },
+        "history_frames": 16,
+        "max_history_frames": 64,
+        "max_per_track": 2,
+        "max_per_video": 6,
+        "large_l2_quantile": 0.9,
+        "score_threshold": 0.5,
+        "medium_l2_quantiles": [
+          0.4,
+          0.6
+        ],
+        "correct_in_frame_l2_max_quantile": 0.25,
+        "selection_order": [
+          "large_l2",
+          "inout_false_negative",
+          "inout_false_positive",
+          "medium_l2",
+          "correct_control"
+        ],
+        "selection_schedule": "round_robin_categories",
+        "display_order": "seeded_shuffle_after_selection",
+        "history_policy": "current_and_past_same_person_contiguous_original_frame_numbers",
+        "overlap_policy": "maximum_included_history_windows_disjoint_within_each_track",
+        "video_grouping": "track_id_first_two_components_split_and_annotation_video",
+        "sampling_note": "stratified_review_cases_are_not_population_failure_frequencies"
+      }
+    },
+    "test": {
+      "summary": {
+        "split": "test",
+        "person_frames": 31978,
+        "track_count": 298,
+        "video_count": 10,
+        "in_frame_person_frames": 20655,
+        "out_of_frame_person_frames": 11323,
+        "confusion": {
+          "TP": 18873,
+          "TN": 6864,
+          "FP": 4459,
+          "FN": 1782
+        },
+        "l2_mean": 0.09899483221303321,
+        "l2_quantiles": {
+          "p00": 0.00023148148148149916,
+          "p25": 0.014579198563130313,
+          "p40": 0.022167298058707853,
+          "p50": 0.02906742063912589,
+          "p60": 0.04084896116458474,
+          "p75": 0.12786372882908256,
+          "p90": 0.297529407208889,
+          "p95": 0.43032533483069946,
+          "p100": 0.8515827322675793
+        },
+        "large_l2_threshold": 0.297529407208889,
+        "categories": {
+          "large_l2": {
+            "candidate_count": 2066,
+            "requested": 16,
+            "selected": 16,
+            "shortfall": 0,
+            "skipped_by_constraint": {
+              "overlapping_history_window": 6,
+              "max_per_video": 24
+            }
+          },
+          "inout_false_negative": {
+            "candidate_count": 1782,
+            "requested": 8,
+            "selected": 8,
+            "shortfall": 0,
+            "skipped_by_constraint": {
+              "overlapping_history_window": 1,
+              "max_per_video": 1
+            }
+          },
+          "inout_false_positive": {
+            "candidate_count": 4459,
+            "requested": 8,
+            "selected": 8,
+            "shortfall": 0,
+            "skipped_by_constraint": {
+              "max_per_track": 1,
+              "max_per_video": 1
+            }
+          },
+          "medium_l2": {
+            "candidate_count": 4132,
+            "requested": 8,
+            "selected": 8,
+            "shortfall": 0,
+            "skipped_by_constraint": {
+              "max_per_video": 1
+            }
+          },
+          "correct_control": {
+            "candidate_count": 11698,
+            "requested": 8,
+            "selected": 8,
+            "shortfall": 0,
+            "skipped_by_constraint": {
+              "overlapping_history_window": 1,
+              "max_per_video": 1
+            }
+          }
+        },
+        "selected_total": 48,
+        "requested_total": 48,
+        "shortfall_total": 0,
+        "selected_tracks": 46,
+        "selected_videos": 10,
+        "correct_control_in_frame": 5,
+        "correct_control_out_of_frame": 3
+      },
+      "config": {
+        "split": "test",
+        "seed": 0,
+        "counts": {
+          "large_l2": 16,
+          "inout_false_negative": 8,
+          "inout_false_positive": 8,
+          "medium_l2": 8,
+          "correct_control": 8
+        },
+        "history_frames": 16,
+        "max_history_frames": 64,
+        "max_per_track": 2,
+        "max_per_video": 6,
+        "large_l2_quantile": 0.9,
+        "score_threshold": 0.5,
+        "medium_l2_quantiles": [
+          0.4,
+          0.6
+        ],
+        "correct_in_frame_l2_max_quantile": 0.25,
+        "selection_order": [
+          "large_l2",
+          "inout_false_negative",
+          "inout_false_positive",
+          "medium_l2",
+          "correct_control"
+        ],
+        "selection_schedule": "round_robin_categories",
+        "display_order": "seeded_shuffle_after_selection",
+        "history_policy": "current_and_past_same_person_contiguous_original_frame_numbers",
+        "overlap_policy": "maximum_included_history_windows_disjoint_within_each_track",
+        "video_grouping": "track_id_first_two_components_split_and_annotation_video",
+        "sampling_note": "stratified_review_cases_are_not_population_failure_frequencies"
+      }
+    }
+  },
+  "output_dir": "/home/fb/src/paper/gazelleV1/experiments/cscwd_failure_review_v1/failure_review_v1_20261121_013441",
+  "image_max_side": 768,
+  "jpeg_quality": 85,
+  "case_count": 96,
+  "case_manifest_sha256": "72afc7a1cf55377b27733b7d670e4a9c2c01253738ca2e4420b9ade2a6d2a71b",
+  "index_html_sha256": "860c3749f851108bd71211e0b0bb2cd571d19c7aa0cbe0062f02f046d5c9c98f",
+  "archive": {
+    "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_failure_review_v1/failure_review_v1_20261121_013441.zip",
+    "sha256": "019f5451093185a1c260498343196864ded44b50ffbf46de4cbbe8eb41dd49be",
+    "bytes": 242917760
+  }
+}

@@ -1,5 +1,7 @@
 # CSCWD：GazeSpot + ConvLSTM
 
+2026-12-15整理：本目录由 `cscwd/` 原样归档到 `cscwd_v1/`。下文代码入口、命令和服务器路径保留历史运行时的名称；当前单帧 Router 论文与实验维护在 `../cscwd_router/`。
+
 2026-11-20，从新目录开始。目标是在GazeSpot上加入因果时序模块，提高VAT的AUC、L2、AP，保持官方train/test。
 
 ConvLSTM先作为时序基线。基线有效后，再围绕具体不足设计一个新模块，以新增收益支撑创新点。
