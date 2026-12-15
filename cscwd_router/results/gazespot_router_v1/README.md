@@ -1,0 +1,42 @@
+# 完整 GazeSpot + Router v1：学位论文扩展实验
+
+本目录独立于 CSCWD 正式方法（`none/raw_concat + Router`）。MM 与 ICASSP 是同一项完整 GazeSpot 工作。本实验显式使用 `spatial_prior="ggsf"`、`fusion="sasa"`；现有 GGSF 即论文后称 HCSG 的空间门，没有新增同义模块。保留四层网格、SASA、投影、Transformer decoder。只做 DINOv3 ViT-B/16、seed0、GF→VAT，不写正文，不新增 dense 训练或模块消融。
+
+当前状态：代码及本机工程检查见 `local_checks.json`；**未启动服务器任务，尚无本组合的真实精度、GPU 耗时或计算量结果**。本机完整 GazeSpot 历史 GF/VAT 权重未收录于 OFFLINE_WRITING_MANIFEST，不能用旧 raw-concat 权重代替。
+
+## 配方与历史来源
+
+| 项目 | 旧 seed0 真实记录 | 本实验首轮 |
+|---|---|---|
+| GF 来源 | `results/testselected_k050_seed0/gazefollow/vitb/manifest.json`，raw-concat dense 初始化 | 完整 GazeSpot-GF `train_gazefollow_sasa_ggsf/2026-02-26_15-51-06/epoch_14.pt`，服务器预检后才接受 |
+| GF support | 3 epochs，只训 Router；K25；LR 1e-3；每步 16 人 | 沿用；任务模块及 BN buffers 固定 |
+| GF 任务适配 | 5 epochs，K100→K75→K50→K50→K50；LR 1e-4 | 沿用；骨干和 Router 固定，更新 GGSF/SASA/投影/decoder |
+| VAT 来源 | `results/vat_from_gfb_router_k050_joint_seed0/manifest.json`，旧 GF Router 迁移 | 只继承本次 GF 选中 checkpoint 的完整共享参数，随机新增 in/out 5 tensors；不使用历史 VAT 初始化 |
+| VAT 适配 | 8 epochs K50；首轮 Router 固定，后 7 轮联合更新；Router LR 1e-4 | 8 epochs K50；Router 全程固定、无联合更新，无 support 重训 |
+| VAT LR | decoder 1e-5、in/out 1e-3 | 沿用 |
+| 优化 | AdamW，weight_decay=0；各阶段 CosineAnnealingLR；clip_norm=1 | 沿用；GF 全局裁剪，VAT 按 decoder/inout 参数组裁剪 |
+| batch | train/eval 16；任务适配 accumulation=2，等效 32 人 | 沿用；support accumulation=1 |
+| Router | hidden=256，temperature=1，escape=8；coverage loss 默认各项，budget_weight=.05 | 沿用；任务适配只用原热图 BCE / VAT in/out BCE，Router 固定 |
+| 数据 | GF train 113458、test 4782；VAT rate6 train 22641、test 5461 | 预检核对真实计数与标注 SHA，不匹配即停止 |
+| 采样与选模 | GF 完整 test 按 Min L2；VAT rate6 test 按 L2；同值按 AUC 高、再最早 epoch | 沿用 `test_selected`；support 不参与最终选模；全部指标使用同一个选中 checkpoint |
+| 最终 test | GF rate1；VAT rate1、31978 查询为历史记录 | 两数据集独立 rate1 复评，实际计数以新输出为准 |
+
+实际差异：增加 GGSF/SASA 的继承与适配；GF 改为完整 GazeSpot 初始化；VAT 全程固定 Router，并省去无作用的 Router loss 前向；采用独立格式与 provenance，不改变旧记录。GF support 的 K25 与任务阶段 K100→K75→K50 是两种不同预算设置。
+
+预检将登记历史权重的文件存在性、SHA、任务 keys/shape/dtype、实际构建配置、骨干 SHA/源码树、冻结状态与数据来源。旧任务权重若没有模型元数据或骨干 tensors，只能证明任务结构精确兼容；报告会明确历史配置/骨干来源未编码，不能把当前外部骨干 SHA 宣称为已从旧权重中恢复。
+
+## 对照和口径
+
+| 对照 | 权重 | Router | 空间 patch |
+|---|---|---|---|
+| A | 经预检的历史完整 GazeSpot GF/VAT | 无 | 1024 |
+| B | 本次每个数据集唯一选中 checkpoint | 有 | 1024 |
+| C | 与 B 完全相同 checkpoint | 有 | 512 |
+
+B/C 只改变预算；A/C 的任务适配经历不同。旧 CSCWD 仅作历史参照，本轮不加入直接效率比较。精度 FP32；效率默认 FP16、相同输入 512²、每图 1 个真实 GT 头框，同卡 B1/B8 分别测量；50 warmup、每次 200 latency iterations、500 throughput iterations、5 repeats，正反序各一个新进程。完整 forward 包含 Router、Top-K、gather/scatter、回填、GGSF、SASA 和 decoder，预处理/H2D 在计时外。保存全部原始 latency samples 和 throughput 持续时间。GPU 必须独占，报告 UUID 和测前/测后状态。B1 不预设加速。
+
+计算量使用实际前向的算子计数并补齐 CPU fused SDPA：1 MAC=2 FLOPs。统计矩阵乘、卷积等已登记算子，不声称覆盖所有逐元素操作。K50 仅后六个 blocks 的空间 patch 减半，保留 5 个特殊 token，前六层与完整任务模块仍运行，不能解释成整网减半。
+
+预测 gzip/PT 保留服务器；小 JSON/MD 由 Git 回传。逐查询保存 path/head_index、预测坐标（argmax/grid size）、GT、in/out、AUC/L2、实际 patch 数、GT 点命中/总数与归一化热图熵，不存全量热图。CPU audit 对照实际完整 test 身份/GT、从坐标重算 L2、从分数重算 AP、重聚合逐查询 AUC、覆盖率和 token 数，并核对单 checkpoint 选模、B/C 工件、源码、计算量和四组计时。没有热图时不能独立重算逐查询 AUC，报告明确这一限制。
+
+运行命令见 [RUN_SERVER.md](RUN_SERVER.md)。结果写 `{dataset}/vitb/seed0/{run_id}/`，大工件写 `experiments/cscwd_router/gazespot_router_v1/{dataset}/vitb/seed0/{run_id}/`。固定源码执行；配置或来源不一致必须新建 run_id，不覆盖旧结果。

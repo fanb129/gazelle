@@ -9,6 +9,10 @@
 | CSCWD 新主线 | `cscwd_router/` | GF/VAT×B/L精度与效率四组齐全，GF-L效率已补回；L的GF/VAT B8相对官方speedup为1.0722/1.0652×。维护前固定K50，集中B消融、真实多人和可视化 |
 | CSCWD 旧工作 | `cscwd_v0/`、`cscwd_v1/` | 全量归档（v0=STAG 时序探索；v1=ConvLSTM 时序基线 + 失败分析，均已证伪"冻结底座 + 时序"） |
 
+## 学位论文扩展实验：完整 GazeSpot + Router v1（2026-12-15）
+
+独立于 CSCWD `none/raw_concat + Router`，只做 DINOv3 ViT-B/16、seed0、GF→VAT。新增 `gazespot_*` 训练、严格权重加载、迁移、服务器预检、A/B/C 精度/计算量/原始 GPU 计时和 CPU audit；显式 `ggsf/sasa`，骨干始终冻结，GF support3＋任务适配5，VAT 固定 Router 8 轮。`gazelle/`、旧方法/命令/结果未改。26 项本机工程检查通过，小型原生 DINOv3 的 GF/VAT K100 与同任务权重 dense 输出误差为 0；不作为真实精度/速度结果。完整历史 GazeSpot 权重当前存在性、SHA/内部来源与真实 GPU 结果仍待服务器确认。本机不启动远程任务、不 push。配置与状态见 `cscwd_router/results/gazespot_router_v1/README.md`，完整手动命令见同目录 `RUN_SERVER.md`，核验记录见 `local_checks.json`。下一步由用户预检、GF→VAT 训练和 A/B/C 评测，回传小报告后继续核查并判断第 4 章主模型价值。
+
 ## 当前目标
 
 在冻结的 DINOv3 ViT-B/16、ViT-L/16 多层表示上做 gaze-conditioned spatial routing：中层联合场景、头部外观和相对几何预测 support，后段只处理选中 patch，多人 max-union 共享 sparse suffix，未选位置回填以维持完整解码网格。**新贡献是人物条件化计算分配；DINOv3 和多层表示作为沿用的基础配置。** 2026-11-24按用户决定，将重点改为近期强方法的精度—成本比较，Mi ECCV2026为精度参照，TextGaze/OmniGF为可获取官方权重的推理对照；保留GazeLLE既有结果，不新增dense训练，旧matched dense保留原协议。

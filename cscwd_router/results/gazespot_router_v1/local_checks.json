@@ -1,0 +1,163 @@
+{
+  "format": "gazespot_router_v1_local_engineering_checks",
+  "date": "2026-12-15",
+  "status": "implemented_and_locally_checked_server_pending",
+  "scope": "Miniature native DINOv3 (12 blocks, 32 channels, 4x4 patches, actual RoPE/gather/scatter) with original GGSF/SASA/Transformer decoder and generated data. No real-data accuracy, GPU efficiency, or full historical GazeSpot weight verification.",
+  "tests": {
+    "passed": 26,
+    "failed": 0,
+    "new_integration_checks": 12,
+    "related_regression_checks": 14,
+    "command": "PYTHONPATH=/private/tmp/gazespot-router-deps /private/tmp/gazelle-cscwd-check/bin/python -m pytest -q cscwd_router/code/stag/test_gazespot_router.py cscwd_router/code/stag/test_complexity.py tests/test_routed_backbone_utils.py tests/test_coverage_router.py --disable-warnings --junitxml=/private/tmp/gazespot-router-tests.xml"
+  },
+  "runtime": {
+    "python": "3.10.20",
+    "torch": "2.12.0",
+    "timm": "1.0.15",
+    "scikit_learn": "1.7.2",
+    "device": "cpu",
+    "temporary_extra_dependencies": "/private/tmp/gazespot-router-deps"
+  },
+  "checks": [
+    {
+      "heading": "1. 完整任务权重及 GGSF/SASA 前向",
+      "status": "passed_generated_task_state",
+      "evidence": "exact key/shape/dtype load; reject raw-concat, missing/extra keys and wrong shapes; forward hooks"
+    },
+    {
+      "heading": "2. K100 与原 dense 一致性",
+      "status": "passed_miniature_native",
+      "evidence": {
+        "test_strict_dense_task_load_and_k100_forward[gazefollow]": {
+          "max_absolute_errors": {
+            "heatmap": 0.0,
+            "geo_mask": 0.0,
+            "layer_weights": 0.0
+          },
+          "atol": 2e-05,
+          "rtol": 0.0002,
+          "module_forward_calls": {
+            "ggsf": 1,
+            "sasa": 1
+          }
+        },
+        "test_strict_dense_task_load_and_k100_forward[vat]": {
+          "max_absolute_errors": {
+            "heatmap": 0.0,
+            "inout": 0.0,
+            "geo_mask": 0.0,
+            "layer_weights": 0.0
+          },
+          "atol": 2e-05,
+          "rtol": 0.0002,
+          "module_forward_calls": {
+            "ggsf": 1,
+            "sasa": 1
+          }
+        }
+      }
+    },
+    {
+      "heading": "3. K50 后段 token、RoPE、回填",
+      "status": "passed_miniature_native",
+      "evidence": {
+        "prefix_block_inputs": [
+          21,
+          21,
+          21,
+          21,
+          21,
+          21
+        ],
+        "suffix_block_inputs": [
+          13,
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "spatial_patches": [
+          16,
+          8
+        ],
+        "special_tokens": 5,
+        "four_feature_shapes": [
+          2,
+          32,
+          4,
+          4
+        ],
+        "unselected_refill": "exact route-layer fallback"
+      }
+    },
+    {
+      "heading": "4. support 仅 Router 更新",
+      "status": "passed",
+      "evidence": "actual coverage-loss support3 run plus changed-tensor/buffer assertions"
+    },
+    {
+      "heading": "5. 任务适配冻结与梯度",
+      "status": "passed",
+      "evidence": "backbone/Router unchanged; GGSF/SASA/projection/transformer/heatmap gradients and updates; VAT all eight epochs frozen Router"
+    },
+    {
+      "heading": "6. GF→VAT 配置与共享继承",
+      "status": "passed",
+      "evidence": "ggsf/sasa inherited; every GF shared tensor equal at initialization; exactly five new in/out tensors; raw-concat config rejected"
+    },
+    {
+      "heading": "7. checkpoint 保存、恢复、独立加载",
+      "status": "passed",
+      "evidence": "GF3+5→VAT8 generated-data chain; committed-epoch interruption/recovery identical; standalone selected model metrics identical; changed resume config rejected"
+    }
+  ],
+  "additional_checks": {
+    "query_identity_GT_validation": true,
+    "L2_AP_and_query_AUC_reaggregation": true,
+    "mixed_checkpoint_timing_matrix_rejected": true,
+    "server_driver_invocations_parsed": 18,
+    "bash_syntax": true,
+    "python_compile": true,
+    "protected_files_unchanged": {
+      "gazelle/model.py": true,
+      "gazelle/routing/model.py": true,
+      "gazelle/routing/backbone.py": true,
+      "cscwd_router/code/stag/dinov3_run.py": true,
+      "cscwd_router/code/stag/dinov3_engine.py": true,
+      "cscwd_router/code/stag/dinov3_transfer.py": true,
+      "cscwd_router/code/stag/dinov3_efficiency.py": true,
+      "cscwd_router/code/scripts/train_router_dinov3.py": true,
+      "cscwd_router/results/RESULT_PROVENANCE.md": true,
+      "icassp2027/RESULT_PROVENANCE.md": true
+    }
+  },
+  "source_sha256": {
+    "cscwd_router/code/scripts/audit_gazespot_router.py": "e01263342bb994eb7827de3c92e981abcd78849a7dd6b898e4dee16986cf662f",
+    "cscwd_router/code/scripts/eval_gazespot_router.py": "3388df9b6b374877f485b502d312e7c037abcd83f04b73d854aded22eaad825c",
+    "cscwd_router/code/scripts/preflight_gazespot_router.py": "7e9555190a81daea6e28cac2607939c918a7ac50e79c374838058bee5be2cb96",
+    "cscwd_router/code/scripts/run_gazespot_router.sh": "74fb70a2a7aacf3612824b1c108796a2f9bc1c25e96e7782893e1d23f6e3537a",
+    "cscwd_router/code/scripts/train_gazespot_router.py": "697f475f6b2fdc0fdec7743fedcb06e9576c62c9ecd07a90e19e5e82a4681188",
+    "cscwd_router/code/stag/gazespot_audit.py": "d562ee7caae63d3836564f837b90fe86c90b85260a07eb2d2d49ae37d4b4f842",
+    "cscwd_router/code/stag/gazespot_engine.py": "205f6062eb904b9e5b7011b45bea45ef588c944d86224b29908733c31080a31f",
+    "cscwd_router/code/stag/gazespot_evaluation.py": "a8fcce8a7c100513c67a7cb366b80ab6193d272a461021e49e6a2961da37b33b",
+    "cscwd_router/code/stag/gazespot_model.py": "25409064141065720c7219e208e46d13b0b3d578613380807cf7f2ac8fdda1ac",
+    "cscwd_router/code/stag/gazespot_preflight.py": "15bcf9ed4d7bf744c1388c593ab646efcb12360233967a7e61cc0ad1ab35372e",
+    "cscwd_router/code/stag/gazespot_run.py": "5bf01bb180816befb446fe8876035bd96a2935c7a480030d4ec83ad3d755d2df",
+    "cscwd_router/code/stag/test_gazespot_router.py": "45f4c1f4a608c06cf05f99491cf5b2b03e00396bcdad6368141596055e5b2fa8"
+  },
+  "starting_commit": "ee95cee7c4579d878613681f04d7f02b55b1b40e",
+  "pending_server": [
+    "complete historical GF/VAT files present, SHA and task structures",
+    "legacy metadata/backbone provenance gap inspection",
+    "native full-size dense/K100 consistency and K50 token trace",
+    "GF3+5 and frozen-Router VAT8 real training",
+    "A/B/C rate1 accuracy and CPU operator complexity",
+    "RTX3090 B1/B8 forward/reverse raw timings",
+    "artifact/config/checkpoint/query audit and thesis-model judgement"
+  ],
+  "real_data_training_performed": false,
+  "real_GPU_timing_performed": false,
+  "remote_tasks_started": false,
+  "large_artifacts_downloaded": false
+}
