@@ -20,22 +20,17 @@
 
 包含服务器核查元数据的后续本机文档提交未上传：自动审批拒绝了该 push。实验代码本身已在远端，因此同步使用现有远端版本完成。没有启动模型前向、训练或评测。下一步交接一项完整历史权重的 CPU 预检，不一次展开后续实验。
 
-## 当前一步：修复后重跑 CPU 预检
+## 当前状态：CPU 预检通过，待指定 GPU 做前向预检
 
-首轮 CPU 预检因旧骨干加载器没有 CPU 映射而退出，未生成 `preflight_cpu.json`。独立 CPU 加载适配已同步到服务器 `247c7d9`，27 项本机检查通过；`gazelle/` 保留原样。首轮日志保留，重试使用独立日志。
+用户手动启动 retry1 后，助手通过 SSH 确认日志 `PREFLIGHT COMPLETE`、进程结束、`structural_checks_passed=true`、`forward_checks_performed=false`。完整 GF/VAT 任务权重分别严格加载 53/58 tensors，无新增任务 keys，ggsf/sasa 及当前骨干冻结状态正确。标注 SHA、GF/VAT rate6 样本数、首个 train/test RGB 读取均通过；35 项源码记录与原生 DINOv3 源码树 SHA 核对通过。
 
-```bash
-nohup env CUDA_VISIBLE_DEVICES="" \
-  GAZESPOT_PYTHON=/home/fb/anaconda3/envs/py310/bin/python \
-  GAZESPOT_GF_DATA=/newhome/fb/dataset/gazefollow_extended \
-  GAZESPOT_VAT_DATA=/newhome/fb/dataset/videoattentiontarget \
-  OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 \
-  bash /home/fb/src/paper/gazelleV1/cscwd_router/code/scripts/run_gazespot_router.sh \
-  cpu-preflight 20261217_v1 \
-  > /tmp/gazespot_router_cpu_preflight_20261217_v1_retry1.log 2>&1 < /dev/null &
-```
+- 输出：`/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight_cpu.json`
+- SHA256：`7e28464034e1594d43636411b41c63908f2fec22f5036595a90402727f61c9d9`
+- 执行代码：`247c7d9b98789b1cba4feb7a72ce25433dd41f3a`
+- 日志：`/tmp/gazespot_router_cpu_preflight_20261217_v1_retry1.log`
+- 本机核查：[cpu_preflight_review_20261217.json](cpu_preflight_review_20261217.json)
 
-由用户手动启动，助手再通过 SSH 读取日志与输出 JSON。暂不交接 GPU forward、训练或其他评测。
+下一步只做完整尺寸的 dense/K100 一致性及 K50 后段 token 前向预检。查询时四张卡均有计算进程，待用户指定可用或允许共用的 GPU 后，再交接这一项的 nohup 命令。此处不预先指定正在被占用的卡，也不安排训练队列。CPU 结构预检不替代模型前向或真实数据评测。
 
 ## 后续交接约定
 

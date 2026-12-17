@@ -11,6 +11,8 @@
 
 ## 学位论文扩展实验：完整 GazeSpot + Router v1（2026-12-15）
 
+**CPU预检重试通过（2026-12-17）**：用户手动启动 retry1 后，SSH确认进程已正常结束、日志PREFLIGHT COMPLETE。完整GF/VAT任务权重53/58 tensors严格加载成功，均为ggsf/sasa、无新增任务keys，当前骨干冻结；GF train/test=113458/4782、VAT rate6=22641/5461，标注SHA与seed0一致，首项RGB均为3×512×512。报告源码35项无差异、原生DINOv3树SHA匹配。报告服务器路径 `cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight_cpu.json`，SHA `7e28464034e1594d43636411b41c63908f2fec22f5036595a90402727f61c9d9`；本机核查 `cpu_preflight_review_20261217.json`。本步未做模型forward或精度/速度评测；下一步全尺寸dense/K100一致性及K50 token前向预检，当前四卡均有计算进程，待用户指定可用或允许共用的GPU。
+
 **CPU预检首轮失败与修复（2026-12-17）**：用户手动启动后，助手SSH确认首轮在骨干加载处退出：旧 `torch.load` 未指定 CPU 映射，CUDA 标记权重在隐藏GPU环境下无法恢复，未生成预检报告。新增独立 `gazespot_backbone.py`，使用 `map_location="cpu"`、`weights_only=True`、`strict=True`，继承原 dense/sparse 前向，不改 `gazelle/`。新增CUDA标记权重回归，27项本机检查通过。代码经独立纯代码分支 `codex/gazespot-router-cpu-load` 推送，服务器已快进至 `247c7d9`，与本机文件SHA核对一致；助手没有重启实验。首轮失败日志保留，下一步由用户用独立 retry1 日志手动重跑 CPU 预检。核验报告 `cscwd_router/results/gazespot_router_v1/cpu_load_fix_local_checks_20261217.json`。
 
 **执行交接更新（2026-12-17）**：常规服务器状态、文件与日志由助手直接通过 SSH 只读检查；仅需运行实验时，每次给用户当前一步的完整 nohup 后台命令，收到结果并核对后再继续。已实查服务器停在 `4162da7`，尚无本次入口；四张3090均有计算进程。完整GF/VAT历史权重存在，含53/58个任务tensors及GGSF/SASA；已记录SHA，当前骨干与四份数据标注SHA匹配seed0。旧权重没有model_config或骨干状态，历史骨干来源与冻结状态仍不能从中恢复。未修改服务器文件、未启动forward/训练/评测；详见 `cscwd_router/results/gazespot_router_v1/server_status_20261217.json`。
