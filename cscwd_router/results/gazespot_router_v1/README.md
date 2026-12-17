@@ -39,4 +39,4 @@ B/C 只改变预算；A/C 的任务适配经历不同。旧 CSCWD 仅作历史�
 
 预测 gzip/PT 保留服务器；小 JSON/MD 由 Git 回传。逐查询保存 path/head_index、预测坐标（argmax/grid size）、GT、in/out、AUC/L2、实际 patch 数、GT 点命中/总数与归一化热图熵，不存全量热图。CPU audit 对照实际完整 test 身份/GT、从坐标重算 L2、从分数重算 AP、重聚合逐查询 AUC、覆盖率和 token 数，并核对单 checkpoint 选模、B/C 工件、源码、计算量和四组计时。没有热图时不能独立重算逐查询 AUC，报告明确这一限制。
 
-按用户 2026-12-17 的执行约定，每次只提供当前一步的 nohup 后台命令，收到日志并核对后再继续；当前一步见 [RUN_SERVER.md](RUN_SERVER.md)。结果写 `{dataset}/vitb/seed0/{run_id}/`，大工件写 `experiments/cscwd_router/gazespot_router_v1/{dataset}/vitb/seed0/{run_id}/`。固定源码执行；配置或来源不一致必须新建 run_id，不覆盖旧结果。
+按用户 2026-12-17 的执行约定，常规状态与日志由助手直接通过 SSH 只读检查，仅实验启动交给用户手动执行；每次只提供当前一步的 nohup 后台命令，核对结果后再继续。当前状态见 [RUN_SERVER.md](RUN_SERVER.md)。结果写 `{dataset}/vitb/seed0/{run_id}/`，大工件写 `experiments/cscwd_router/gazespot_router_v1/{dataset}/vitb/seed0/{run_id}/`。固定源码执行；配置或来源不一致必须新建 run_id，不覆盖旧结果。

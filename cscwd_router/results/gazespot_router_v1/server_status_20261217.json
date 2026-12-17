@@ -1,0 +1,899 @@
+{
+  "format": "gazespot_router_v1_ssh_readonly_status",
+  "observed_at_utc": "2026-12-17T10:17:42.065181+00:00",
+  "host": "fb@3090.lab",
+  "repository": "/home/fb/src/paper/gazelleV1",
+  "git": {
+    "branch": "codex/coverage-aware-router",
+    "head": "4162da79223fc1db8df0d606b06669fdbd3a55c4",
+    "status_porcelain": [
+      "?? .cscwd_eval_deps/",
+      "?? cscwd/results/convlstm_v1_seed0_20261120_130802/",
+      "?? cscwd/results/failure_review_v1_20261121_013441/",
+      "?? cscwd_router/latex/figures/",
+      "?? cscwd_router/results/efficiency_dinov3_seed0_20261124/",
+      "?? cscwd_router/results/efficiency_dinov3_seed0_20261124_vatfix/",
+      "?? cscwd_router/results/efficiency_dinov3_vatl_seed0_20261124/",
+      "?? cscwd_router/results/final_ablation_seed0/",
+      "?? cscwd_router/results/final_k100_seed0/",
+      "?? cscwd_router/results/final_multi_seed0/",
+      "?? cscwd_router/results/final_visualizations_inframe3_seed0/",
+      "?? cscwd_router/results/final_visualizations_seed0/",
+      "?? cscwd_router/results/gooreal_zero_shot_seed0/",
+      "?? cscwd_router/results/self_multi_timing_seed0/",
+      "?? cscwd_router/results/t4_gf_fulltrain_seed3106/accuracy/matched_dense.json",
+      "?? cscwd_router/results/t4_gf_fulltrain_seed3106/accuracy/sparse_decoder.json",
+      "?? cscwd_router/results/t4_gf_fulltrain_seed3106/manifest.json",
+      "?? cscwd_router/results/t4_gf_fulltrain_seed3106/training/",
+      "?? cscwd_router/results/vat_from_gfl_router_k050_joint_seed0/",
+      "?? logs/"
+    ]
+  },
+  "runtime": {
+    "python": "3.10.19",
+    "torch": "2.6.0+cu124"
+  },
+  "weights": {
+    "gf": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_sasa_ggsf/2026-02-26_15-51-06/epoch_14.pt",
+      "exists": true,
+      "bytes": 15127280,
+      "sha256": "eaa68dc62e7deaabeaeb13bfc2715926f99269fb4674273acb06959b47906305",
+      "model_config": null,
+      "tensor_count": 53,
+      "module_tensor_counts": {
+        "backbone": 0,
+        "router": 0,
+        "ggsf": 9,
+        "sasa": 4,
+        "linear": 2,
+        "transformer": 33,
+        "heatmap_head": 3,
+        "inout_token": 0,
+        "inout_head": 0
+      },
+      "task_schema": {
+        "pos_embed": {
+          "shape": [
+            256,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        "linear.weight": {
+          "shape": [
+            256,
+            3072,
+            1,
+            1
+          ],
+          "dtype": "torch.float32"
+        },
+        "linear.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "sasa.scale_attention.0.weight": {
+          "shape": [
+            128,
+            768
+          ],
+          "dtype": "torch.float32"
+        },
+        "sasa.scale_attention.0.bias": {
+          "shape": [
+            128
+          ],
+          "dtype": "torch.float32"
+        },
+        "sasa.scale_attention.3.weight": {
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        },
+        "sasa.scale_attention.3.bias": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.0.weight": {
+          "shape": [
+            32,
+            4,
+            1,
+            1
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.0.bias": {
+          "shape": [
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.1.weight": {
+          "shape": [
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.1.bias": {
+          "shape": [
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.1.running_mean": {
+          "shape": [
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.1.running_var": {
+          "shape": [
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.1.num_batches_tracked": {
+          "shape": [],
+          "dtype": "torch.int64"
+        },
+        "ggsf.geo_mlp.4.weight": {
+          "shape": [
+            1,
+            32,
+            1,
+            1
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.4.bias": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32"
+        },
+        "head_token.weight": {
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.norm1.weight": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.norm1.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.attn.qkv.weight": {
+          "shape": [
+            768,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.attn.proj.weight": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.attn.proj.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.norm2.weight": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.norm2.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.mlp.fc1.weight": {
+          "shape": [
+            1024,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.mlp.fc1.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.mlp.fc2.weight": {
+          "shape": [
+            256,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.mlp.fc2.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.norm1.weight": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.norm1.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.attn.qkv.weight": {
+          "shape": [
+            768,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.attn.proj.weight": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.attn.proj.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.norm2.weight": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.norm2.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.mlp.fc1.weight": {
+          "shape": [
+            1024,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.mlp.fc1.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.mlp.fc2.weight": {
+          "shape": [
+            256,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.mlp.fc2.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.norm1.weight": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.norm1.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.attn.qkv.weight": {
+          "shape": [
+            768,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.attn.proj.weight": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.attn.proj.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.norm2.weight": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.norm2.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.mlp.fc1.weight": {
+          "shape": [
+            1024,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.mlp.fc1.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.mlp.fc2.weight": {
+          "shape": [
+            256,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.mlp.fc2.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "heatmap_head.0.weight": {
+          "shape": [
+            256,
+            256,
+            2,
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        "heatmap_head.0.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "heatmap_head.1.weight": {
+          "shape": [
+            1,
+            256,
+            1,
+            1
+          ],
+          "dtype": "torch.float32"
+        }
+      }
+    },
+    "vat": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_vat_sasa_ggsf/2026-03-12_19-24-13/epoch_7.pt",
+      "exists": true,
+      "bytes": 15261416,
+      "sha256": "058793f58a1ad3f6e08a721d776a2a0412a2f0ebc5917b11dd0f78b29672f9ea",
+      "model_config": null,
+      "tensor_count": 58,
+      "module_tensor_counts": {
+        "backbone": 0,
+        "router": 0,
+        "ggsf": 9,
+        "sasa": 4,
+        "linear": 2,
+        "transformer": 33,
+        "heatmap_head": 3,
+        "inout_token": 1,
+        "inout_head": 4
+      },
+      "task_schema": {
+        "pos_embed": {
+          "shape": [
+            256,
+            32,
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        "linear.weight": {
+          "shape": [
+            256,
+            3072,
+            1,
+            1
+          ],
+          "dtype": "torch.float32"
+        },
+        "linear.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "sasa.scale_attention.0.weight": {
+          "shape": [
+            128,
+            768
+          ],
+          "dtype": "torch.float32"
+        },
+        "sasa.scale_attention.0.bias": {
+          "shape": [
+            128
+          ],
+          "dtype": "torch.float32"
+        },
+        "sasa.scale_attention.3.weight": {
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        },
+        "sasa.scale_attention.3.bias": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.0.weight": {
+          "shape": [
+            32,
+            4,
+            1,
+            1
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.0.bias": {
+          "shape": [
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.1.weight": {
+          "shape": [
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.1.bias": {
+          "shape": [
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.1.running_mean": {
+          "shape": [
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.1.running_var": {
+          "shape": [
+            32
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.1.num_batches_tracked": {
+          "shape": [],
+          "dtype": "torch.int64"
+        },
+        "ggsf.geo_mlp.4.weight": {
+          "shape": [
+            1,
+            32,
+            1,
+            1
+          ],
+          "dtype": "torch.float32"
+        },
+        "ggsf.geo_mlp.4.bias": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32"
+        },
+        "head_token.weight": {
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "inout_token.weight": {
+          "shape": [
+            1,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.norm1.weight": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.norm1.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.attn.qkv.weight": {
+          "shape": [
+            768,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.attn.proj.weight": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.attn.proj.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.norm2.weight": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.norm2.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.mlp.fc1.weight": {
+          "shape": [
+            1024,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.mlp.fc1.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.mlp.fc2.weight": {
+          "shape": [
+            256,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.0.mlp.fc2.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.norm1.weight": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.norm1.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.attn.qkv.weight": {
+          "shape": [
+            768,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.attn.proj.weight": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.attn.proj.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.norm2.weight": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.norm2.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.mlp.fc1.weight": {
+          "shape": [
+            1024,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.mlp.fc1.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.mlp.fc2.weight": {
+          "shape": [
+            256,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.1.mlp.fc2.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.norm1.weight": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.norm1.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.attn.qkv.weight": {
+          "shape": [
+            768,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.attn.proj.weight": {
+          "shape": [
+            256,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.attn.proj.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.norm2.weight": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.norm2.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.mlp.fc1.weight": {
+          "shape": [
+            1024,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.mlp.fc1.bias": {
+          "shape": [
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.mlp.fc2.weight": {
+          "shape": [
+            256,
+            1024
+          ],
+          "dtype": "torch.float32"
+        },
+        "transformer.2.mlp.fc2.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "heatmap_head.0.weight": {
+          "shape": [
+            256,
+            256,
+            2,
+            2
+          ],
+          "dtype": "torch.float32"
+        },
+        "heatmap_head.0.bias": {
+          "shape": [
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "heatmap_head.1.weight": {
+          "shape": [
+            1,
+            256,
+            1,
+            1
+          ],
+          "dtype": "torch.float32"
+        },
+        "inout_head.0.weight": {
+          "shape": [
+            128,
+            256
+          ],
+          "dtype": "torch.float32"
+        },
+        "inout_head.0.bias": {
+          "shape": [
+            128
+          ],
+          "dtype": "torch.float32"
+        },
+        "inout_head.3.weight": {
+          "shape": [
+            1,
+            128
+          ],
+          "dtype": "torch.float32"
+        },
+        "inout_head.3.bias": {
+          "shape": [
+            1
+          ],
+          "dtype": "torch.float32"
+        }
+      }
+    },
+    "backbone": {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth",
+      "exists": true,
+      "bytes": 342860279,
+      "sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+    }
+  },
+  "data": {
+    "gazefollow": {
+      "train": {
+        "path": "/newhome/fb/dataset/gazefollow_extended/train_preprocessed.json",
+        "exists": true,
+        "bytes": 40751242,
+        "sha256": "44f1b1e76da9e7acc2b44bd5e1d97b957bea756bd9e1c1c116457b7daa99e0e9"
+      },
+      "test": {
+        "path": "/newhome/fb/dataset/gazefollow_extended/test_preprocessed.json",
+        "exists": true,
+        "bytes": 3349559,
+        "sha256": "f83dcbceef9d4443e34b6544d161e02b5d437cece59231b6ba915567c1d562ab"
+      }
+    },
+    "vat": {
+      "train": {
+        "path": "/newhome/fb/dataset/videoattentiontarget/train_preprocessed.json",
+        "exists": true,
+        "bytes": 42972643,
+        "sha256": "9831fe491277083dfc82cb843729a37e622c88c510e9c2c9e345158c03389e43"
+      },
+      "test": {
+        "path": "/newhome/fb/dataset/videoattentiontarget/test_preprocessed.json",
+        "exists": true,
+        "bytes": 10318375,
+        "sha256": "75c1097ac5ba417326b158f5f177720ae1c834b00d82f2588b3c28abc3b2c4aa"
+      }
+    }
+  },
+  "code_files": {
+    "cscwd_router/code/scripts/run_gazespot_router.sh": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/code/scripts/run_gazespot_router.sh",
+      "exists": false
+    },
+    "cscwd_router/code/scripts/preflight_gazespot_router.py": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/code/scripts/preflight_gazespot_router.py",
+      "exists": false
+    },
+    "cscwd_router/results/OFFLINE_NATIVE_SOURCE_MANIFEST.json": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/OFFLINE_NATIVE_SOURCE_MANIFEST.json",
+      "exists": false
+    }
+  },
+  "new_experiment_root_exists": false,
+  "gpu_inventory_csv": [
+    "0, NVIDIA GeForce RTX 3090, GPU-9abd86a3-e5fb-bca1-4843-b29aefbfbd46, 13503 MiB, 24576 MiB, 99 %",
+    "1, NVIDIA GeForce RTX 3090, GPU-2a918114-c4d4-6fc2-23fb-e065099e45cb, 3018 MiB, 24576 MiB, 46 %",
+    "2, NVIDIA GeForce RTX 3090, GPU-685a94d3-6485-ef42-c5a5-63d112b04098, 4106 MiB, 24576 MiB, 45 %",
+    "3, NVIDIA GeForce RTX 3090, GPU-87edac17-70b3-879d-62d4-826791c67e44, 4106 MiB, 24576 MiB, 43 %"
+  ],
+  "gpu_compute_processes_csv": [
+    "GPU-9abd86a3-e5fb-bca1-4843-b29aefbfbd46, 823923, /usr/bin/python3, 4096 MiB",
+    "GPU-9abd86a3-e5fb-bca1-4843-b29aefbfbd46, 839673, /usr/bin/python3, 9392 MiB",
+    "GPU-2a918114-c4d4-6fc2-23fb-e065099e45cb, 829004, /usr/bin/python3, 3008 MiB",
+    "GPU-685a94d3-6485-ef42-c5a5-63d112b04098, 733758, /usr/bin/python3, 4096 MiB",
+    "GPU-87edac17-70b3-879d-62d4-826791c67e44, 734011, /usr/bin/python3, 4096 MiB"
+  ],
+  "remote_mutations_performed": false,
+  "gpu_forward_performed": false,
+  "training_or_evaluation_started": false,
+  "local_task_schema_checks": {
+    "gf": {
+      "exact_keys_shapes_dtypes_match": true,
+      "tensors": 53,
+      "scope": "schema only; no weight download, backbone construction or model forward"
+    },
+    "vat": {
+      "exact_keys_shapes_dtypes_match": true,
+      "tensors": 58,
+      "scope": "schema only; no weight download, backbone construction or model forward"
+    }
+  },
+  "data_sha_match_seed0": {
+    "gazefollow": {
+      "train": true,
+      "test": true
+    },
+    "vat": {
+      "train": true,
+      "test": true
+    }
+  },
+  "historical_provenance_limit": "Both legacy checkpoints contain task tensors only, with no model_config, backbone or Router. Exact GGSF/SASA task schema is verified; historical backbone source and freezing are not encoded."
+}
