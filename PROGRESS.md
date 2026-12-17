@@ -11,6 +11,8 @@
 
 ## 学位论文扩展实验：完整 GazeSpot + Router v1（2026-12-15）
 
+**GF训练已启动并核对初始化（2026-12-17）**：用户在GPU3手动启动GF3+5，主进程870607；SSH确认support第1/3轮推进至batch100/7092，loss2.402448、K25，未见异常。manifest为ggsf/sasa、seed0、batch16，初始化为指定完整GazeSpot-GF。只读加载initial.pt与原权重逐tensor比较，53个共享任务tensors全部一致，仅新增12个Router tensors；initial配置/fingerprint、预检SHA和当前源码均匹配。initial SHA `465f2ee64cacf9621d4897f50c53f1aab1bd9494f22477507a7274dfe66179e1`，manifest SHA `9e897e51de0455f41d9fc929805f999d410e8d976c9578b173b3c49f3c066460`。核查位于 `results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/startup_review.json`。首个support epoch尚未提交，实际阶段tensor变化核对待checkpoint产生后执行；当前没有新精度或效率结论。下一步让GF继续运行，勿重复启动，完成并核对后再交接VAT。
+
 **GPU3前向预检通过（2026-12-17）**：用户指定3卡并手动启动，SSH确认日志PREFLIGHT COMPLETE。实际完整GazeSpot-GF/VAT权重下，K100相对dense的热图、空间门、SASA层权重及VAT in/out最大绝对误差均0（atol2e-5/rtol2e-4）；GGSF/SASA hook各触发1次。K50保留512空间patch＋5特殊tokens，前六层1029、后六层517，四层输出索引2/5/8/11，热图1×64×64。CPU/GPU报告中的数据、骨干、任务权重与源码均一致；当前源码及原生DINOv3树SHA核对通过。预检报告SHA `12405477ea77015a44db66667080039e4c1b65cf7c1c1eab243b4e35b2bd27ce`，本机核查 `gpu_preflight_review_20261217.json`。这是随机输入的工程前向检查，不是精度或耗时结果。下一步只交接GPU3 GF support3＋任务适配5轮，run_id=20261217_v1，目录与日志尚不存在；VAT等待GF完成核对后再交接。
 
 **CPU预检重试通过（2026-12-17）**：用户手动启动 retry1 后，SSH确认进程已正常结束、日志PREFLIGHT COMPLETE。完整GF/VAT任务权重53/58 tensors严格加载成功，均为ggsf/sasa、无新增任务keys，当前骨干冻结；GF train/test=113458/4782、VAT rate6=22641/5461，标注SHA与seed0一致，首项RGB均为3×512×512。报告源码35项无差异、原生DINOv3树SHA匹配。报告服务器路径 `cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight_cpu.json`，SHA `7e28464034e1594d43636411b41c63908f2fec22f5036595a90402727f61c9d9`；本机核查 `cpu_preflight_review_20261217.json`。本步未做模型forward或精度/速度评测；下一步全尺寸dense/K100一致性及K50 token前向预检，当前四卡均有计算进程，待用户指定可用或允许共用的GPU。

@@ -2,7 +2,7 @@
 
 本目录独立于 CSCWD 正式方法（`none/raw_concat + Router`）。MM 与 ICASSP 是同一项完整 GazeSpot 工作。本实验显式使用 `spatial_prior="ggsf"`、`fusion="sasa"`；现有 GGSF 即论文后称 HCSG 的空间门，没有新增同义模块。保留四层网格、SASA、投影、Transformer decoder。只做 DINOv3 ViT-B/16、seed0、GF→VAT，不写正文，不新增 dense 训练或模块消融。
 
-当前状态：代码及本机工程检查见 `local_checks.json`；**未启动服务器任务，尚无本组合的真实精度、GPU 耗时或计算量结果**。本机完整 GazeSpot 历史 GF/VAT 权重未收录于 OFFLINE_WRITING_MANIFEST，不能用旧 raw-concat 权重代替。
+当前状态（2026-12-17）：CPU与GPU3原生前向预检已通过，GF support3＋任务适配5轮已由用户在GPU3启动；初始化来源与53个共享任务tensors逐值核对通过。**尚无本组合训练完成后的真实精度、GPU耗时或计算量结果**。初始本机检查见 `local_checks.json`，CPU加载修复及27项检查见 `cpu_load_fix_local_checks_20261217.json`，运行状态见 `RUN_SERVER.md`。完整GazeSpot历史权重只在服务器核查，未下载，仍不在本机OFFLINE_WRITING_MANIFEST中。
 
 ## 配方与历史来源
 

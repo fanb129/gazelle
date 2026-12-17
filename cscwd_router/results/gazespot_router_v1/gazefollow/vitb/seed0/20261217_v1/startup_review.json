@@ -1,0 +1,65 @@
+{
+  "format": "gazespot_router_v1_training_startup_review",
+  "date": "2026-12-17",
+  "dataset": "gazefollow",
+  "size": "b",
+  "seed": 0,
+  "run_id": "20261217_v1",
+  "status": "training_running_support_epoch1",
+  "main_pid": 870607,
+  "cuda_visible_devices": "3",
+  "execution_commit": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "log": "/tmp/gazespot_router_gf_gpu3_20261217_v1.log",
+  "latest_observed_log": {
+    "stage": "support",
+    "epoch_one_based": 1,
+    "total_support_epochs": 3,
+    "batch_zero_based": 100,
+    "batches_per_epoch": 7092,
+    "loss": 2.402448,
+    "train_keep_ratio": 0.25
+  },
+  "context_fingerprint": "5798ad128119a48d6a1af0abf9ff8e5c33a6eabc0fb2e263b6bed2c5bc873dff",
+  "manifest_sha256": "9e897e51de0455f41d9fc929805f999d410e8d976c9578b173b3c49f3c066460",
+  "initial_checkpoint": {
+    "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/initial.pt",
+    "sha256": "465f2ee64cacf9621d4897f50c53f1aab1bd9494f22477507a7274dfe66179e1"
+  },
+  "initialization": {
+    "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_sasa_ggsf/2026-02-26_15-51-06/epoch_14.pt",
+    "sha256": "eaa68dc62e7deaabeaeb13bfc2715926f99269fb4674273acb06959b47906305",
+    "shared_task_tensors": 53,
+    "new_router_tensors": 12,
+    "every_shared_tensor_equal_to_historical_full_gazespot_gf": true,
+    "initial_config_and_fingerprint_match_manifest": true
+  },
+  "configuration": {
+    "model": "gazelle_dinov3_vitb16",
+    "spatial_prior": "ggsf",
+    "fusion": "sasa",
+    "router_stage": "backbone_sparse",
+    "route_after_block": 5,
+    "support_epochs": 3,
+    "task_epochs": 5,
+    "support_keep_ratio": 0.25,
+    "task_curriculum": [
+      1.0,
+      0.75,
+      0.5
+    ],
+    "selection_keep_ratio": 0.5,
+    "batch_size": 16,
+    "grad_accumulation_task": 2,
+    "support_router_lr": 0.001,
+    "task_lr": 0.0001,
+    "backbone_frozen": true,
+    "router_frozen_in_task_stage": true
+  },
+  "preflight_sha_matches_manifest": true,
+  "source_mismatches": [],
+  "summary_exists": false,
+  "support_history_exists_at_review": false,
+  "stage_freezing_evidence": "Verified configuration and current code; first real epoch tensor-change audit remains pending.",
+  "scope_limit": "Startup and initialization audit only. Finite training loss is not evidence of achieved gaze accuracy or efficiency.",
+  "next_step": "Keep the GF job running; inspect committed support checkpoints and later selected GF summary before VAT handoff. Do not launch a duplicate GF job."
+}

@@ -30,7 +30,9 @@ CPU 预检报告 SHA256：`7e28464034e1594d43636411b41c63908f2fec22f5036595a9040
 - 日志：`/tmp/gazespot_router_gpu3_preflight_20261217_v1.log`
 - 本机核查：[gpu_preflight_review_20261217.json](gpu_preflight_review_20261217.json)
 
-## 当前一步：GPU3 的 GF support3＋任务适配5轮
+## 当前状态：GF 已在 GPU3 运行，勿重复启动
+
+已按以下命令启动，主进程 `870607`；此处保留执行记录，无需再次执行。
 
 ```bash
 nohup env CUDA_VISIBLE_DEVICES=3 \
@@ -44,7 +46,7 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 
 GF从已核实的完整GazeSpot-GF任务权重初始化，先仅训练Router3轮，再固定Router与骨干适配GGSF/SASA/投影/decoder5轮，按K100→K75→K50课程。沿用batch16、任务阶段accumulation2、seed0，最终在K50按完整test Min L2选中一个checkpoint。权重写 `experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/`，小报告写同构的 `cscwd_router/results/gazespot_router_v1/` 路径。交接前已确认两个目录及日志均不存在。
 
-用户手动启动后由助手SSH核对初始化manifest、进程、阶段冻结和日志。此命令只运行GF，不自动排队VAT；GF完成并核对后再交接VAT。
+启动核查已完成：support第1/3轮推进至batch100/7092、loss2.402448、K25；53个共享任务tensors与完整GazeSpot-GF初始权重逐值一致，仅新增12个Router tensors。初始化manifest、预检SHA和源码均匹配。核查见 [startup_review.json](gazefollow/vitb/seed0/20261217_v1/startup_review.json)。当前尚无首个epoch checkpoint，阶段tensor变化待实际保存后核对。让此GF进程继续运行；GF完成并核对后再交接VAT，不启动重复任务。
 
 ## 后续交接约定
 
