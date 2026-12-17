@@ -2,8 +2,9 @@
 from pathlib import Path
 import torch
 
-from gazelle.model import get_gazelle_model
-from gazelle.routing.model import get_coverage_router_model
+from gazelle.model import GazeLLE
+from gazelle.routing.model import CoverageAwareGazeLLE
+from cscwd_router.code.stag.gazespot_backbone import GazeSpotBackbone
 from cscwd_router.code.stag.checkpoint import sha256, state_sha256
 from cscwd_router.code.stag.dinov3_run import task_state
 
@@ -27,14 +28,18 @@ def build_model(dataset, *, config=None, dense=False):
     name = BASE + ("_inout" if dataset == "vat" else "")
     if config is not None:
         validate_config(config, dataset=dataset)
+    backbone = GazeSpotBackbone()
+    transform = backbone.get_transform((512, 512))
     if dense:
-        model, transform = get_gazelle_model(name, spatial_prior="ggsf", fusion="sasa")
+        model = GazeLLE(backbone, inout=dataset == "vat", spatial_prior="ggsf", fusion="sasa")
     else:
         config = config or dict(model=name, router_stage="backbone_sparse", route_after_block=5,
             keep_ratio=.5, router_hidden_dim=256, router_temperature=1., escape_tokens=8,
             spatial_prior="ggsf", fusion="sasa")
-        model, transform = get_coverage_router_model(**dict(model_name=config["model"],
-            **{k: v for k, v in config.items() if k != "model"}))
+        model = CoverageAwareGazeLLE(backbone, inout=dataset == "vat",
+            **{k: v for k, v in config.items() if k != "model"})
+        model.model_name = config["model"]
+        model.set_trainable_backbone_suffix(False)
         if model.get_model_config() != config:
             raise ValueError("constructed model configuration differs")
     model.backbone.requires_grad_(False).eval()

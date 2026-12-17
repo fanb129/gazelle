@@ -10,8 +10,6 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from gazelle import model as dense_native
-from gazelle.routing import model as routed_native
 from gazelle.routing.backbone import RoutedDinoV3Backbone
 from cscwd_router.code.stag import gazespot_run as runner
 from cscwd_router.code.stag import gazespot_model as models
@@ -55,8 +53,7 @@ class MiniData(TinyData):
 @pytest.fixture(autouse=True)
 def miniature(monkeypatch):
     torch.set_num_threads(1)
-    monkeypatch.setattr(dense_native, 'DinoV3Backbone', MiniBackbone)
-    monkeypatch.setattr(routed_native, 'RoutedDinoV3Backbone', MiniBackbone)
+    monkeypatch.setattr(models, 'GazeSpotBackbone', MiniBackbone)
 
 
 def inputs():
@@ -263,3 +260,34 @@ def test_raw_timing_matrix_audit_rejects_mixed_sources():
     assert report['batches']['8']['c_speedup_vs_a']==1
     cells[-1]['request']['checkpoint']='wrong'
     with pytest.raises(ValueError,match='differ'): summarize_timings(cells)
+
+
+def test_backbone_maps_cuda_tagged_checkpoint_to_cpu_and_keeps_strict_keys(tmp_path, monkeypatch):
+    import zipfile
+    from cscwd_router.code.stag.gazespot_backbone import GazeSpotBackbone
+    native=MiniBackbone().model
+    original=tmp_path/'cpu.pt'
+    torch.save(native.state_dict(),original)
+    path=tmp_path/'checkpoints/dinov3_vitb16_pretrain.pth'
+    path.parent.mkdir()
+    # Reproduce a CUDA-saved storage tag without requiring an available GPU.
+    with zipfile.ZipFile(original) as source, zipfile.ZipFile(path,'w') as target:
+        for info in source.infolist():
+            data=source.read(info.filename)
+            if info.filename.endswith('/data.pkl'):
+                assert b'X\x03\x00\x00\x00cpu' in data
+                data=data.replace(b'X\x03\x00\x00\x00cpu',b'X\x06\x00\x00\x00cuda:0')
+            target.writestr(info,data)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(torch.cuda,'is_available',lambda:False)
+    monkeypatch.setattr(torch.hub,'load',lambda *a,**kw:deepcopy(native))
+    with pytest.raises(RuntimeError,match='CUDA'):
+        torch.load(path,weights_only=True)
+    loaded=GazeSpotBackbone()
+    assert loaded.out_indices==[2,5,8,11]
+    assert all(v.device.type=='cpu' and torch.equal(v,native.state_dict()[k]) for k,v in loaded.model.state_dict().items())
+    assert all(not p.requires_grad for p in loaded.parameters())
+    bad=dict(native.state_dict());bad.pop(next(iter(bad)))
+    torch.save(bad,path)
+    with pytest.raises(RuntimeError,match='Missing key'):
+        GazeSpotBackbone()
