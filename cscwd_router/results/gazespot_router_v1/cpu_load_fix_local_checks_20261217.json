@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-17",
+  "format": "gazespot_router_v1_cpu_load_fix_checks",
+  "initial_server_cpu_preflight": "failed_before_model_construction_completed",
+  "initial_error": "Attempting to deserialize object on a CUDA device but torch.cuda.is_available() is False",
+  "cause": "Legacy backbone constructor torch.load omitted map_location for CUDA-tagged storages",
+  "fix": "Independent GazeSpotBackbone loads the same native architecture and weights with map_location=cpu, weights_only=True, strict=True; existing dense/sparse forward methods are inherited unchanged",
+  "tests": {
+    "passed": 27,
+    "failed": 0,
+    "new_regression": "CUDA-tagged checkpoint loads on CPU; no-map load reproduces failure; missing native keys still fail",
+    "command": "PYTHONPATH=/private/tmp/gazespot-router-deps /private/tmp/gazelle-cscwd-check/bin/python -m pytest -q cscwd_router/code/stag/test_gazespot_router.py cscwd_router/code/stag/test_complexity.py tests/test_routed_backbone_utils.py tests/test_coverage_router.py --disable-warnings --junitxml=/private/tmp/gazespot-router-cpu-load-tests.xml"
+  },
+  "runtime": {
+    "python": "3.10.20",
+    "torch": "2.12.0",
+    "device": "cpu"
+  },
+  "source_sha256": {
+    "cscwd_router/code/scripts/audit_gazespot_router.py": "e01263342bb994eb7827de3c92e981abcd78849a7dd6b898e4dee16986cf662f",
+    "cscwd_router/code/scripts/eval_gazespot_router.py": "3388df9b6b374877f485b502d312e7c037abcd83f04b73d854aded22eaad825c",
+    "cscwd_router/code/scripts/preflight_gazespot_router.py": "7e9555190a81daea6e28cac2607939c918a7ac50e79c374838058bee5be2cb96",
+    "cscwd_router/code/scripts/run_gazespot_router.sh": "74fb70a2a7aacf3612824b1c108796a2f9bc1c25e96e7782893e1d23f6e3537a",
+    "cscwd_router/code/scripts/train_gazespot_router.py": "697f475f6b2fdc0fdec7743fedcb06e9576c62c9ecd07a90e19e5e82a4681188",
+    "cscwd_router/code/stag/gazespot_audit.py": "d562ee7caae63d3836564f837b90fe86c90b85260a07eb2d2d49ae37d4b4f842",
+    "cscwd_router/code/stag/gazespot_backbone.py": "c5ac618f160790d42afe4b65da3303304b3aee1c704f0fe90e375cb50dbe9cee",
+    "cscwd_router/code/stag/gazespot_engine.py": "205f6062eb904b9e5b7011b45bea45ef588c944d86224b29908733c31080a31f",
+    "cscwd_router/code/stag/gazespot_evaluation.py": "a8fcce8a7c100513c67a7cb366b80ab6193d272a461021e49e6a2961da37b33b",
+    "cscwd_router/code/stag/gazespot_model.py": "c75106965aee5367561001c0e0b5df73ab86c9b654f02a06295a60c7a381d626",
+    "cscwd_router/code/stag/gazespot_preflight.py": "15bcf9ed4d7bf744c1388c593ab646efcb12360233967a7e61cc0ad1ab35372e",
+    "cscwd_router/code/stag/gazespot_run.py": "5bf01bb180816befb446fe8876035bd96a2935c7a480030d4ec83ad3d755d2df",
+    "cscwd_router/code/stag/test_gazespot_router.py": "660cf2969314a06f075612da6d942634dd2b3924c4c8ab2cc7405edbccc8a473"
+  },
+  "gazelle_package_modified": false,
+  "server_experiment_restarted_by_assistant": false,
+  "full_size_server_loading_and_forward": "pending_user_retry",
+  "public_code_branch": "codex/gazespot-router-cpu-load",
+  "public_code_commit": "247c7d9",
+  "local_code_commit": "b919468",
+  "documentation_source": "https://github.com/pytorch/pytorch/blob/v2.6.0/docs/source/notes/serialization.rst",
+  "server_deployment_verification": {
+    "head": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+    "sha256": {
+      "cscwd_router/code/stag/gazespot_backbone.py": "c5ac618f160790d42afe4b65da3303304b3aee1c704f0fe90e375cb50dbe9cee",
+      "cscwd_router/code/stag/gazespot_model.py": "c75106965aee5367561001c0e0b5df73ab86c9b654f02a06295a60c7a381d626",
+      "cscwd_router/code/stag/test_gazespot_router.py": "660cf2969314a06f075612da6d942634dd2b3924c4c8ab2cc7405edbccc8a473",
+      "gazelle/model.py": "3e74fa14933ec408efaa0ee7937c395652f7f0eb8acd8599c44d206522484d56",
+      "gazelle/backbone.py": "d9b90538e7754e6619c42af3fec986a4e6c9be8975e224ab45aa2ff7fa25bd8a",
+      "gazelle/routing/backbone.py": "6fb704ce1e0c0b94581e1f2b8ee36496164b9a948e1de89ea5b811c5d58d3b28"
+    },
+    "cpu_preflight_report_exists": false,
+    "initial_failure_log_preserved": true,
+    "retry_log_exists": false
+  }
+}
