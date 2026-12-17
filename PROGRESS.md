@@ -13,6 +13,8 @@
 
 **执行交接更新（2026-12-17）**：常规服务器状态、文件与日志由助手直接通过 SSH 只读检查；仅需运行实验时，每次给用户当前一步的完整 nohup 后台命令，收到结果并核对后再继续。已实查服务器停在 `4162da7`，尚无本次入口；四张3090均有计算进程。完整GF/VAT历史权重存在，含53/58个任务tensors及GGSF/SASA；已记录SHA，当前骨干与四份数据标注SHA匹配seed0。旧权重没有model_config或骨干状态，历史骨干来源与冻结状态仍不能从中恢复。未修改服务器文件、未启动forward/训练/评测；详见 `cscwd_router/results/gazespot_router_v1/server_status_20261217.json`。
 
+**Git代码同步完成（2026-12-17）**：按用户授权，服务器从 `4162da7` 快进到已在远端的 `0bbc67a`；25份实验/依赖源码与清单的SHA和本机一致。147个同名未跟踪旧结果/图件与入站内容完全相同，更新前移入同级备份目录，更新后逐文件核对原路径及备份内容一致；服务器tracked工作区干净，其他未跟踪工件保留。没有启动forward或实验。含服务器核查元数据的两份后续文档提交被自动审批拒绝push，留本机；不影响实验代码同步。receipt见 `cscwd_router/results/gazespot_router_v1/server_sync_20261217.json`。
+
 独立于 CSCWD `none/raw_concat + Router`，只做 DINOv3 ViT-B/16、seed0、GF→VAT。新增 `gazespot_*` 训练、严格权重加载、迁移、服务器预检、A/B/C 精度/计算量/原始 GPU 计时和 CPU audit；显式 `ggsf/sasa`，骨干始终冻结，GF support3＋任务适配5，VAT 固定 Router 8 轮。`gazelle/`、旧方法/命令/结果未改。26 项本机工程检查通过，小型原生 DINOv3 的 GF/VAT K100 与同任务权重 dense 输出误差为 0；不作为真实精度/速度结果。完整历史 GazeSpot 权重当前存在性、SHA/内部来源与真实 GPU 结果仍待服务器确认。本机不启动远程任务、不 push。配置与状态见 `cscwd_router/results/gazespot_router_v1/README.md`，完整手动命令见同目录 `RUN_SERVER.md`，核验记录见 `local_checks.json`。下一步由用户预检、GF→VAT 训练和 A/B/C 评测，回传小报告后继续核查并判断第 4 章主模型价值。
 
 ## 当前目标

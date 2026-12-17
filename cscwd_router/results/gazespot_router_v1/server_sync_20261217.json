@@ -1,0 +1,38 @@
+{
+  "format": "gazespot_router_v1_git_sync",
+  "date": "2026-12-17",
+  "host": "fb@3090.lab",
+  "repository": "/home/fb/src/paper/gazelleV1",
+  "status": "complete",
+  "before_head": "4162da79223fc1db8df0d606b06669fdbd3a55c4",
+  "after_head": "0bbc67ae467150c42ac7cf741a7744865253c8c3",
+  "backup_path": "/home/fb/src/paper/gazelleV1_git_sync_backup_20261217_102350_163724",
+  "preserved_identical_files": 147,
+  "preserved_bytes": 79089558,
+  "tracked_changes_after": [],
+  "remaining_untracked_status": [
+    "?? .cscwd_eval_deps/",
+    "?? cscwd/",
+    "?? cscwd_router/results/final_ablation_seed0/scene_head/",
+    "?? cscwd_router/results/t4_gf_fulltrain_seed3106/accuracy/matched_dense.json",
+    "?? cscwd_router/results/t4_gf_fulltrain_seed3106/accuracy/sparse_decoder.json",
+    "?? cscwd_router/results/t4_gf_fulltrain_seed3106/manifest.json",
+    "?? cscwd_router/results/t4_gf_fulltrain_seed3106/training/",
+    "?? logs/"
+  ],
+  "verification": {
+    "source_files_checked": 25,
+    "all_source_sha256_match_local": true,
+    "bash_syntax_passed": true,
+    "tracked_worktree_clean": true,
+    "experiments_started": false
+  },
+  "local_only_documents": {
+    "commits": [
+      "2244a4c",
+      "7cc497c"
+    ],
+    "push_status": "rejected_by_automatic_approval_review",
+    "reason": "Server paths, GPU process and weight/data metadata in inspection JSON were not explicitly authorized for upload to GitHub; code was instead synchronized from the already-published origin commit."
+  }
+}
