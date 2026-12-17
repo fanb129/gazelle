@@ -20,17 +20,31 @@
 
 包含服务器核查元数据的后续本机文档提交未上传：自动审批拒绝了该 push。实验代码本身已在远端，因此同步使用现有远端版本完成。没有启动模型前向、训练或评测。下一步交接一项完整历史权重的 CPU 预检，不一次展开后续实验。
 
-## 当前状态：CPU 预检通过，待指定 GPU 做前向预检
+## 当前状态：CPU 与 GPU3 前向预检均通过
 
-用户手动启动 retry1 后，助手通过 SSH 确认日志 `PREFLIGHT COMPLETE`、进程结束、`structural_checks_passed=true`、`forward_checks_performed=false`。完整 GF/VAT 任务权重分别严格加载 53/58 tensors，无新增任务 keys，ggsf/sasa 及当前骨干冻结状态正确。标注 SHA、GF/VAT rate6 样本数、首个 train/test RGB 读取均通过；35 项源码记录与原生 DINOv3 源码树 SHA 核对通过。
+CPU 预检报告 SHA256：`7e28464034e1594d43636411b41c63908f2fec22f5036595a90402727f61c9d9`。完整 GF/VAT 任务权重严格加载、骨干冻结、标注 SHA、样本数及首项 RGB 读取均通过。
 
-- 输出：`/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight_cpu.json`
-- SHA256：`7e28464034e1594d43636411b41c63908f2fec22f5036595a90402727f61c9d9`
-- 执行代码：`247c7d9b98789b1cba4feb7a72ce25433dd41f3a`
-- 日志：`/tmp/gazespot_router_cpu_preflight_20261217_v1_retry1.log`
-- 本机核查：[cpu_preflight_review_20261217.json](cpu_preflight_review_20261217.json)
+用户在 GPU3 启动原生前向预检后，日志 `PREFLIGHT COMPLETE`，报告 SHA256：`12405477ea77015a44db66667080039e4c1b65cf7c1c1eab243b4e35b2bd27ce`。GF/VAT 的 K100 与 dense 对应输出最大绝对误差均为0；GGSF/SASA确实前向。K50实际前六层1029 tokens、后六层517 tokens，输出64×64热图。CPU/GPU的数据、骨干、任务权重及源码一致，源码和原生DINOv3树SHA核对通过。执行代码 `247c7d9b98789b1cba4feb7a72ce25433dd41f3a`。这只证明工程前向正确，尚无新训练精度/效率结果。
 
-下一步只做完整尺寸的 dense/K100 一致性及 K50 后段 token 前向预检。查询时四张卡均有计算进程，待用户指定可用或允许共用的 GPU 后，再交接这一项的 nohup 命令。此处不预先指定正在被占用的卡，也不安排训练队列。CPU 结构预检不替代模型前向或真实数据评测。
+- 原生前向报告：`/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json`
+- 日志：`/tmp/gazespot_router_gpu3_preflight_20261217_v1.log`
+- 本机核查：[gpu_preflight_review_20261217.json](gpu_preflight_review_20261217.json)
+
+## 当前一步：GPU3 的 GF support3＋任务适配5轮
+
+```bash
+nohup env CUDA_VISIBLE_DEVICES=3 \
+  GAZESPOT_PYTHON=/home/fb/anaconda3/envs/py310/bin/python \
+  GAZESPOT_GF_DATA=/newhome/fb/dataset/gazefollow_extended \
+  OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 \
+  bash /home/fb/src/paper/gazelleV1/cscwd_router/code/scripts/run_gazespot_router.sh \
+  gf 20261217_v1 \
+  > /tmp/gazespot_router_gf_gpu3_20261217_v1.log 2>&1 < /dev/null &
+```
+
+GF从已核实的完整GazeSpot-GF任务权重初始化，先仅训练Router3轮，再固定Router与骨干适配GGSF/SASA/投影/decoder5轮，按K100→K75→K50课程。沿用batch16、任务阶段accumulation2、seed0，最终在K50按完整test Min L2选中一个checkpoint。权重写 `experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/`，小报告写同构的 `cscwd_router/results/gazespot_router_v1/` 路径。交接前已确认两个目录及日志均不存在。
+
+用户手动启动后由助手SSH核对初始化manifest、进程、阶段冻结和日志。此命令只运行GF，不自动排队VAT；GF完成并核对后再交接VAT。
 
 ## 后续交接约定
 

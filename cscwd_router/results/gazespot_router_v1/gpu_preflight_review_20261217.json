@@ -1,0 +1,118 @@
+{
+  "format": "gazespot_router_v1_gpu_preflight_review",
+  "date": "2026-12-17",
+  "run_id": "20261217_v1",
+  "status": "native_forward_preflight_passed",
+  "review_method": "SSH read-only report, log, source and CPU/GPU provenance comparison",
+  "source_report": {
+    "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json",
+    "sha256": "12405477ea77015a44db66667080039e4c1b65cf7c1c1eab243b4e35b2bd27ce"
+  },
+  "execution_commit": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "user_launch_cuda_visible_devices": "3",
+  "report_forward_device": "cuda",
+  "structural_checks_passed": true,
+  "forward_checks_performed": true,
+  "cpu_gpu_sources_equal": true,
+  "cpu_gpu_data_equal": true,
+  "cpu_gpu_backbone_equal": true,
+  "cpu_gpu_task_weights_equal": true,
+  "source_mismatches": [],
+  "native_source_sha_matches": true,
+  "datasets": {
+    "gazefollow": {
+      "backbone_frozen": true,
+      "dense_k100_max_absolute_errors": {
+        "heatmap": 0.0,
+        "geo_mask": 0.0,
+        "layer_weights": 0.0
+      },
+      "tolerance": {
+        "atol": 2e-05,
+        "rtol": 0.0002
+      },
+      "module_forward_calls": {
+        "ggsf": 1,
+        "sasa": 1
+      },
+      "k50_kept_spatial_patches": 512,
+      "special_tokens": 5,
+      "k50_block_input_tokens": [
+        1029,
+        1029,
+        1029,
+        1029,
+        1029,
+        1029,
+        517,
+        517,
+        517,
+        517,
+        517,
+        517
+      ],
+      "heatmap_shapes": [
+        [
+          1,
+          64,
+          64
+        ]
+      ],
+      "out_indices": [
+        2,
+        5,
+        8,
+        11
+      ]
+    },
+    "vat": {
+      "backbone_frozen": true,
+      "dense_k100_max_absolute_errors": {
+        "heatmap": 0.0,
+        "geo_mask": 0.0,
+        "layer_weights": 0.0,
+        "inout": 0.0
+      },
+      "tolerance": {
+        "atol": 2e-05,
+        "rtol": 0.0002
+      },
+      "module_forward_calls": {
+        "ggsf": 1,
+        "sasa": 1
+      },
+      "k50_kept_spatial_patches": 512,
+      "special_tokens": 5,
+      "k50_block_input_tokens": [
+        1029,
+        1029,
+        1029,
+        1029,
+        1029,
+        1029,
+        517,
+        517,
+        517,
+        517,
+        517,
+        517
+      ],
+      "heatmap_shapes": [
+        [
+          1,
+          64,
+          64
+        ]
+      ],
+      "out_indices": [
+        2,
+        5,
+        8,
+        11
+      ]
+    }
+  },
+  "scope_limit": "Generated B1 inputs with verified full-size native DINOv3 and historical complete GazeSpot task weights. This is engineering forward validation, not real-data accuracy, training success or a latency/MAC measurement.",
+  "next_step": "User manually launches GF support3+task5 on GPU3 with fixed run_id 20261217_v1. GF output/report/log absent at handoff; VAT not queued.",
+  "training_started_by_assistant": false
+}

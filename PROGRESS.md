@@ -11,6 +11,8 @@
 
 ## 学位论文扩展实验：完整 GazeSpot + Router v1（2026-12-15）
 
+**GPU3前向预检通过（2026-12-17）**：用户指定3卡并手动启动，SSH确认日志PREFLIGHT COMPLETE。实际完整GazeSpot-GF/VAT权重下，K100相对dense的热图、空间门、SASA层权重及VAT in/out最大绝对误差均0（atol2e-5/rtol2e-4）；GGSF/SASA hook各触发1次。K50保留512空间patch＋5特殊tokens，前六层1029、后六层517，四层输出索引2/5/8/11，热图1×64×64。CPU/GPU报告中的数据、骨干、任务权重与源码均一致；当前源码及原生DINOv3树SHA核对通过。预检报告SHA `12405477ea77015a44db66667080039e4c1b65cf7c1c1eab243b4e35b2bd27ce`，本机核查 `gpu_preflight_review_20261217.json`。这是随机输入的工程前向检查，不是精度或耗时结果。下一步只交接GPU3 GF support3＋任务适配5轮，run_id=20261217_v1，目录与日志尚不存在；VAT等待GF完成核对后再交接。
+
 **CPU预检重试通过（2026-12-17）**：用户手动启动 retry1 后，SSH确认进程已正常结束、日志PREFLIGHT COMPLETE。完整GF/VAT任务权重53/58 tensors严格加载成功，均为ggsf/sasa、无新增任务keys，当前骨干冻结；GF train/test=113458/4782、VAT rate6=22641/5461，标注SHA与seed0一致，首项RGB均为3×512×512。报告源码35项无差异、原生DINOv3树SHA匹配。报告服务器路径 `cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight_cpu.json`，SHA `7e28464034e1594d43636411b41c63908f2fec22f5036595a90402727f61c9d9`；本机核查 `cpu_preflight_review_20261217.json`。本步未做模型forward或精度/速度评测；下一步全尺寸dense/K100一致性及K50 token前向预检，当前四卡均有计算进程，待用户指定可用或允许共用的GPU。
 
 **CPU预检首轮失败与修复（2026-12-17）**：用户手动启动后，助手SSH确认首轮在骨干加载处退出：旧 `torch.load` 未指定 CPU 映射，CUDA 标记权重在隐藏GPU环境下无法恢复，未生成预检报告。新增独立 `gazespot_backbone.py`，使用 `map_location="cpu"`、`weights_only=True`、`strict=True`，继承原 dense/sparse 前向，不改 `gazelle/`。新增CUDA标记权重回归，27项本机检查通过。代码经独立纯代码分支 `codex/gazespot-router-cpu-load` 推送，服务器已快进至 `247c7d9`，与本机文件SHA核对一致；助手没有重启实验。首轮失败日志保留，下一步由用户用独立 retry1 日志手动重跑 CPU 预检。核验报告 `cscwd_router/results/gazespot_router_v1/cpu_load_fix_local_checks_20261217.json`。
