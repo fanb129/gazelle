@@ -11,6 +11,8 @@
 
 ## 学位论文扩展实验：完整 GazeSpot + Router v1（2026-12-15）
 
+**执行交接更新（2026-12-17）**：按用户要求参照“cscwd_router主”聊天，每次只给当前一步的完整 nohup 后台命令，等用户反馈日志、核对通过后再继续。当前先核对服务器仓库状态，尚未启动预检、训练或 GPU 评测；当前命令在 `cscwd_router/results/gazespot_router_v1/RUN_SERVER.md`。
+
 独立于 CSCWD `none/raw_concat + Router`，只做 DINOv3 ViT-B/16、seed0、GF→VAT。新增 `gazespot_*` 训练、严格权重加载、迁移、服务器预检、A/B/C 精度/计算量/原始 GPU 计时和 CPU audit；显式 `ggsf/sasa`，骨干始终冻结，GF support3＋任务适配5，VAT 固定 Router 8 轮。`gazelle/`、旧方法/命令/结果未改。26 项本机工程检查通过，小型原生 DINOv3 的 GF/VAT K100 与同任务权重 dense 输出误差为 0；不作为真实精度/速度结果。完整历史 GazeSpot 权重当前存在性、SHA/内部来源与真实 GPU 结果仍待服务器确认。本机不启动远程任务、不 push。配置与状态见 `cscwd_router/results/gazespot_router_v1/README.md`，完整手动命令见同目录 `RUN_SERVER.md`，核验记录见 `local_checks.json`。下一步由用户预检、GF→VAT 训练和 A/B/C 评测，回传小报告后继续核查并判断第 4 章主模型价值。
 
 ## 当前目标
