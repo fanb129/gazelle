@@ -2,7 +2,7 @@
 
 本目录独立于 CSCWD 正式方法（`none/raw_concat + Router`）。MM 与 ICASSP 是同一项完整 GazeSpot 工作。本实验显式使用 `spatial_prior="ggsf"`、`fusion="sasa"`；现有 GGSF 即论文后称 HCSG 的空间门，没有新增同义模块。保留四层网格、SASA、投影、Transformer decoder。只做 DINOv3 ViT-B/16、seed0、GF→VAT，不写正文，不新增 dense 训练或模块消融。
 
-当前状态（2026-12-18）：GF support3＋任务适配5轮已完成并审核通过。选任务第4轮K50，AUC/Avg L2/Min L2=`0.956257087/0.103449469/0.044907124`，4,782查询；详见 [GF审核报告](gazefollow/vitb/seed0/20261217_v1/REVIEW.md)。原始小报告已通过直连服务器的Git回传，本机未下载权重或预测gzip。VAT8轮已由用户在GPU3启动：65个GF共享tensors逐值继承，仅新增5个in/out tensors，固定骨干和Router、K50，当前在第1轮。A/B/C同协议比较、算量与真实GPU耗时仍待后续测量。
+当前状态（2026-12-18）：GF与VAT均完成并审核通过。GF第4轮K50完整test AUC/Avg L2/Min L2=`0.956257087/0.103449469/0.044907124`；VAT按rate6 L2选第2轮，该权重rate1完整test AUC/L2/AP=`0.939373860/0.100359675/0.871406018`。审核见 [GF报告](gazefollow/vitb/seed0/20261217_v1/REVIEW.md)、[VAT报告](vat/vitb/seed0/20261217_v1/REVIEW.md)。原始小报告已通过SSH直连Git回本机，未下载权重或预测gzip。A/B/C统一精度、计算量与B1/B8实际GPU耗时仍待评测；当前不能据单点判断第4章主模型价值。
 
 ## 配方与历史来源
 

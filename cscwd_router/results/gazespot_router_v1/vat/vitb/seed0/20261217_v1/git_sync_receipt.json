@@ -1,0 +1,31 @@
+{
+  "result_branch": "refs/heads/codex/gazespot-vat-results-20261218",
+  "result_commit": "3afefcb37f7c4572e78a884eed36586449a21916",
+  "execution_head_unchanged": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "files": {
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/manifest.json": {
+      "bytes": 8156,
+      "sha256": "d371d6941c2f0becd1bc941eb0401b2d251bf62c7ad8557d83bbbe0a399330db"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder_history.json": {
+      "bytes": 7402,
+      "sha256": "99a56d1314334ea18f6005a988146135c270c5b42f61c6ba6eda3364ce9ffea3"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/summary.json": {
+      "bytes": 7096,
+      "sha256": "4cd95f77edc06bca361d2b15dd398a868540f39d98bdd9479526494d82e37a1d"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/RESULT_PROVENANCE.md": {
+      "bytes": 4268,
+      "sha256": "db83bd0f999bdb0559a45decda9ca4491d18aa6c0151b9a9024d2d1733da0e62"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/server_review.json": {
+      "bytes": 14238,
+      "sha256": "d056bb24cca67d31152a2cba898e0e3afb7059dc9f3d70464dd76188bd21f916"
+    }
+  },
+  "transfer_route": "direct Git fetch from user server to local workspace; no GitHub push",
+  "large_artifacts_included": false,
+  "local_import_commit": "cdef308",
+  "date": "2026-12-18"
+}
