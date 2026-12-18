@@ -11,6 +11,8 @@
 
 ## 学位论文扩展实验：完整 GazeSpot + Router v1（2026-12-15）
 
+**A/B/C统一精度交接（2026-12-18）**：用户要求进入下一步，SSH确认GF第4轮/VAT第2轮选中权重、历史完整dense参照和预检SHA均匹配，源码无差异，两个evaluation目录及日志均不存在。只交接GPU3、FP32、batch16、rate1完整test的六个单元（GF A/B/C→VAT A/B/C）；A无Router，B/C保持同checkpoint仅改K100/K50预算。命令见 `results/gazespot_router_v1/RUN_SERVER.md`，日志 `/tmp/gazespot_router_abc_accuracy_gpu3_20261217_v1.log`。本机bash语法核对通过，助手未启动评测；待用户nohup启动后SSH核对，算量和真实耗时不并入本步。
+
 **VAT完成、回传与审核通过（2026-12-18）**：VAT固定骨干/Router、K50共8轮完成，按rate6采样test L2选第2轮。该checkpoint的rate1完整test AUC/L2/AP=`0.939373860/0.100359675/0.871406018`，31978查询（画内20655/画外11323），GT点覆盖0.959331881。5份小JSON/MD经SSH直连Git回本机（服务器结果3afefcb，本机导入cdef308），不经GitHub，权重与预测gzip留服务器。18项工件SHA、65个GF共享tensors初始继承、8轮Router逐位不变及每轮57个任务tensors/buffers更新均通过；单checkpoint与rate6/rate1口径核对、31978查询身份/GT、坐标L2及全部分数AP重算通过，最大聚合差4.16e-17、AP差0。独立严格加载与优化器恢复通过；本机34份源码、执行commit和原生DINOv3镜像SHA匹配。采样AP第7轮较高，但正式AP仍来自L2选定第2轮，不拼接最佳列。报告 `results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/REVIEW.md`。下一步A/B/C统一精度、算量和B1/B8计时；本次未启动新评测，尚不能判断第4章主模型价值。
 
 **VAT已启动并核对GF继承（2026-12-18）**：用户在GPU3手动启动VAT8轮，主进程1416070，当前第1/8轮batch50/1416、loss1.379020、K50，未见异常。initial.pt与本次GF选中第4轮checkpoint逐tensor核对，65个共享tensors全部一致，仅新增5个in/out tensors；ggsf/sasa等完整配置继承、fingerprint及源码匹配。固定骨干/Router、Router LR0、任务LR1e-5/inout LR1e-3、无Router联合更新，train/test选模rate6、最终rate1。initial SHA `4880c725b49e3f60755449dca96a61332154db085a14828bf68ff2669d4003b7`，manifest SHA `d371d6941c2f0becd1bc941eb0401b2d251bf62c7ad8557d83bbbe0a399330db`；核查 `results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/startup_review.json`。首个epoch尚未提交，实际Router逐位不变检查待checkpoint产生后执行；当前不作VAT精度/AP结论。下一步保持该任务运行，完成后审核选模、rate1逐查询结果及冻结状态，勿重复启动。
