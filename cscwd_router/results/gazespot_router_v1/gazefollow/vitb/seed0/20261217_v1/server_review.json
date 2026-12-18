@@ -1,0 +1,363 @@
+{
+  "format": "gazespot_router_v1_gf_training_review",
+  "date": "2026-12-18",
+  "verified": true,
+  "dataset": "gazefollow",
+  "size": "b",
+  "seed": 0,
+  "run_id": "20261217_v1",
+  "execution_commit": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "source_summary": {
+    "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/summary.json",
+    "sha256": "daaf3c95fad21933ed07d88f01400148f76c9aebe980695faad9e67ed783d669"
+  },
+  "source_manifest": {
+    "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/manifest.json",
+    "sha256": "9e897e51de0455f41d9fc929805f999d410e8d976c9578b173b3c49f3c066460"
+  },
+  "checks": {
+    "source_config_checkpoint_and_all_artifact_sha": true,
+    "complete_support3_task5": true,
+    "initial53_shared_task_tensors_identical_to_full_gazespot": true,
+    "support_only_router_tensors_changed": true,
+    "task_router_tensors_unchanged_all5_epochs": true,
+    "ggsf_sasa_projection_transformer_heatmap_updated_all5_epochs": true,
+    "single_checkpoint_selection_reconstructed": true,
+    "selected_best_last_embedded_best_and_epoch_weights_identical": true,
+    "test_identity_GT_and_query_count_match_annotations": true,
+    "L2_recomputed_from_coordinates": true,
+    "query_AUC_coverage_and_token_counts_reaggregated": true,
+    "standalone_strict_checkpoint_load": true,
+    "GF_to_VAT_full_configuration_shared_weights_and_5_new_inout_tensors": true
+  },
+  "selection": {
+    "epoch": 3,
+    "metric": "min_l2",
+    "metrics": {
+      "auc": 0.9562570867306992,
+      "avg_l2": 0.10344946866886008,
+      "min_l2": 0.044907123694601384,
+      "persons": 4782,
+      "inframe_persons": 4782,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 44191,
+      "gt_point_hits": 41696.0,
+      "routing_gt_point_coverage": 0.9435405399289448,
+      "routing_hard_coverage": 0.8696201853750142,
+      "routing_soft_coverage": 0.4706322314698344
+    },
+    "policy": "test_selected",
+    "tie_breakers": [
+      "auc_max",
+      "earliest_epoch"
+    ]
+  },
+  "selected_epoch_one_based": 4,
+  "metrics": {
+    "auc": 0.9562570867306992,
+    "avg_l2": 0.10344946866886008,
+    "min_l2": 0.044907123694601384,
+    "persons": 4782,
+    "inframe_persons": 4782,
+    "precision": "fp32",
+    "query_unit": "person",
+    "keep_ratio": 0.5,
+    "actual_kept_patches_mean": 512.0,
+    "gt_point_count": 44191,
+    "gt_point_hits": 41696.0,
+    "routing_gt_point_coverage": 0.9435405399289448,
+    "routing_hard_coverage": 0.8696201853750142,
+    "routing_soft_coverage": 0.4706322314698344
+  },
+  "per_query_aggregation_differences": {
+    "auc": -2.220446049250313e-16,
+    "avg_l2": -2.7755575615628914e-17,
+    "min_l2": 4.163336342344337e-17,
+    "persons": 0.0,
+    "inframe_persons": 0.0,
+    "gt_point_hits": 0.0,
+    "gt_point_count": 0.0,
+    "routing_gt_point_coverage": 0.0,
+    "actual_kept_patches_mean": 0.0
+  },
+  "per_query_identity_count": 4782,
+  "phase_parameter_checks": [
+    {
+      "stage": "support",
+      "epoch_one_based": 1,
+      "changed_router_tensors": 12,
+      "changed_task_tensors": 0,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 463105,
+        "decoder_and_inout": 0
+      }
+    },
+    {
+      "stage": "support",
+      "epoch_one_based": 2,
+      "changed_router_tensors": 12,
+      "changed_task_tensors": 0,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 463105,
+        "decoder_and_inout": 0
+      }
+    },
+    {
+      "stage": "support",
+      "epoch_one_based": 3,
+      "changed_router_tensors": 12,
+      "changed_task_tensors": 0,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 463105,
+        "decoder_and_inout": 0
+      }
+    },
+    {
+      "stage": "sparse_decoder",
+      "epoch_one_based": 1,
+      "changed_router_tensors": 0,
+      "changed_task_tensors": 52,
+      "changed_tensors_by_group": {
+        "ggsf": 9,
+        "sasa": 4,
+        "linear": 2,
+        "transformer": 33,
+        "heatmap_head": 3,
+        "head_token": 1
+      },
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3515394
+      }
+    },
+    {
+      "stage": "sparse_decoder",
+      "epoch_one_based": 2,
+      "changed_router_tensors": 0,
+      "changed_task_tensors": 52,
+      "changed_tensors_by_group": {
+        "ggsf": 9,
+        "sasa": 4,
+        "linear": 2,
+        "transformer": 33,
+        "heatmap_head": 3,
+        "head_token": 1
+      },
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3515394
+      }
+    },
+    {
+      "stage": "sparse_decoder",
+      "epoch_one_based": 3,
+      "changed_router_tensors": 0,
+      "changed_task_tensors": 52,
+      "changed_tensors_by_group": {
+        "ggsf": 9,
+        "sasa": 4,
+        "linear": 2,
+        "transformer": 33,
+        "heatmap_head": 3,
+        "head_token": 1
+      },
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3515394
+      }
+    },
+    {
+      "stage": "sparse_decoder",
+      "epoch_one_based": 4,
+      "changed_router_tensors": 0,
+      "changed_task_tensors": 52,
+      "changed_tensors_by_group": {
+        "ggsf": 9,
+        "sasa": 4,
+        "linear": 2,
+        "transformer": 33,
+        "heatmap_head": 3,
+        "head_token": 1
+      },
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3515394
+      }
+    },
+    {
+      "stage": "sparse_decoder",
+      "epoch_one_based": 5,
+      "changed_router_tensors": 0,
+      "changed_task_tensors": 52,
+      "changed_tensors_by_group": {
+        "ggsf": 9,
+        "sasa": 4,
+        "linear": 2,
+        "transformer": 33,
+        "heatmap_head": 3,
+        "head_token": 1
+      },
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3515394
+      }
+    }
+  ],
+  "epoch_selection_table": [
+    {
+      "epoch_one_based": 1,
+      "train_keep_ratio": 1.0,
+      "auc": 0.9137245206966991,
+      "avg_l2": 0.16741183106781127,
+      "min_l2": 0.10067283091758894
+    },
+    {
+      "epoch_one_based": 2,
+      "train_keep_ratio": 0.75,
+      "auc": 0.9534912084160087,
+      "avg_l2": 0.10719923993758745,
+      "min_l2": 0.04726628586723221
+    },
+    {
+      "epoch_one_based": 3,
+      "train_keep_ratio": 0.5,
+      "auc": 0.9562343613007437,
+      "avg_l2": 0.10455237002696777,
+      "min_l2": 0.04542239667422314
+    },
+    {
+      "epoch_one_based": 4,
+      "train_keep_ratio": 0.5,
+      "auc": 0.9562570867306992,
+      "avg_l2": 0.10344946866886008,
+      "min_l2": 0.044907123694601384
+    },
+    {
+      "epoch_one_based": 5,
+      "train_keep_ratio": 0.5,
+      "auc": 0.9560205722044038,
+      "avg_l2": 0.10386299903158416,
+      "min_l2": 0.045122863148137925
+    }
+  ],
+  "VAT_structural_transfer_check": {
+    "loaded_tensors": 65,
+    "new_keys": [
+      "inout_head.0.bias",
+      "inout_head.0.weight",
+      "inout_head.3.bias",
+      "inout_head.3.weight",
+      "inout_token.weight"
+    ],
+    "loaded_state_sha256": "f056ff498cb7a203c2766a56a9e3ad389d0d0aa911d5c2da5b9819e4cc07b8b1",
+    "shared_tensors_identical": true,
+    "new_inout_keys": [
+      "inout_head.0.bias",
+      "inout_head.0.weight",
+      "inout_head.3.bias",
+      "inout_head.3.weight",
+      "inout_token.weight"
+    ],
+    "gf_router_sha256": "ad8be9338f69d44301007157a85cf827202229dfde993c4aecdb2ddda75d1c92"
+  },
+  "artifacts": {
+    "backbone": {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth",
+      "sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+    },
+    "initial_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/initial.pt",
+      "sha256": "465f2ee64cacf9621d4897f50c53f1aab1bd9494f22477507a7274dfe66179e1"
+    },
+    "preflight": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json",
+      "sha256": "12405477ea77015a44db66667080039e4c1b65cf7c1c1eab243b4e35b2bd27ce"
+    },
+    "dense_initialization": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_sasa_ggsf/2026-02-26_15-51-06/epoch_14.pt",
+      "sha256": "eaa68dc62e7deaabeaeb13bfc2715926f99269fb4674273acb06959b47906305"
+    },
+    "support_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/support/final.pt",
+      "sha256": "25c55e905e1317576ae68f2ba2b5581014c2db2cdf45f8ed5be0ea852a07cc41"
+    },
+    "support_resume_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/support/last.pt",
+      "sha256": "0ad0df3345c1591681ee7f0fe744217af72b5a259df6f5c8c7c68aa9f3705a6e"
+    },
+    "best_test_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder/best_test.pt",
+      "sha256": "91e32469e55d1effd569ceb7b9c7203d24f185374a7e412dc718461c4f047d0a"
+    },
+    "decoder_resume_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder/last.pt",
+      "sha256": "ff57c700b78c36dab1a3f9e5c81757fde79354e1c297303380f1b3e5f7b4f0db"
+    },
+    "per_query_predictions": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/predictions.jsonl.gz",
+      "sha256": "503e54baad48543f6b15952a676849298c27c45622e42c895386325f2fe92127"
+    },
+    "manifest": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/manifest.json",
+      "sha256": "9e897e51de0455f41d9fc929805f999d410e8d976c9578b173b3c49f3c066460"
+    },
+    "support/epoch_2.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/support/epoch_2.pt",
+      "sha256": "06f4672bbb6e575115a492108c9e4e218472bc6d6630c81e8e16156ca189299d"
+    },
+    "support/epoch_1.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/support/epoch_1.pt",
+      "sha256": "da7d2ae550297ed0f7dade7aebe79348cb2b731d019c2b4abe096367ac802c6f"
+    },
+    "support/epoch_0.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/support/epoch_0.pt",
+      "sha256": "43a2c2c362b5fadd4aeb7066393bf4fc749419d1f270b4d10cd6df36db857ea0"
+    },
+    "sparse_decoder/epoch_2.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder/epoch_2.pt",
+      "sha256": "c6db3d74d91954d6d950f843fe8b3a461e14a0c73a3d2d2f68d34dcd9f409e3b"
+    },
+    "sparse_decoder/epoch_1.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder/epoch_1.pt",
+      "sha256": "f806b5b0c41335e9b36579bd3a4ac5c8b18711d8fc864be762238c2da69c8508"
+    },
+    "sparse_decoder/epoch_0.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder/epoch_0.pt",
+      "sha256": "ed4c13f4c8ce5a94382aab3726000137c4f0f92828b89e1ebf0422324b1634b1"
+    },
+    "sparse_decoder/epoch_3.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder/epoch_3.pt",
+      "sha256": "807a2898e0f98a00ce646bea8b95a9dea0c7efb794fc8a3f21305acfcc86bf6c"
+    },
+    "sparse_decoder/epoch_4.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder/epoch_4.pt",
+      "sha256": "74c4ae5031f6bca0889ae775f41881f2d94905c7c0d0b923e41bc4c4ce61abf1"
+    },
+    "support_history.json": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/support_history.json",
+      "sha256": "f7c76a12a71852dcca6049ca846abf9722be0f6d08463eb2b1eee9223fac4c85"
+    },
+    "sparse_decoder_history.json": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder_history.json",
+      "sha256": "a7824a46a9ebb4615a8e238f1f78e2e5add5335374d77b87470495d616cac720"
+    }
+  },
+  "scope_limits": [
+    "No new model forward, backward, training or GPU timing performed by audit.",
+    "AUC reaggregated from stored per-query AUC; independent heatmap AUC recomputation requires replay.",
+    "Compact checkpoints omit backbone tensors; freezing is supported by verified source, preflight flags and all stage parameter logs, rather than embedded before/after backbone tensors.",
+    "A/B/C matched dense/K100/K50 final accuracy, MACs and B1/B8 latency still pending; historical rounded dense numbers are not treated as a matched new baseline."
+  ],
+  "next_step": "VAT fixed-backbone/fixed-Router K50 adaptation for 8 epochs from this selected GF checkpoint; no historical VAT task initialization and no joint Router updates."
+}
