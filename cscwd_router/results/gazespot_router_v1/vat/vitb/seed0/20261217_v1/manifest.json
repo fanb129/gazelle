@@ -1,0 +1,161 @@
+{
+  "format": "gazespot_router_v1",
+  "recipe": {
+    "dataset": "vat",
+    "preflight": "cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json",
+    "data_path": "/newhome/fb/dataset/videoattentiontarget",
+    "gf_summary": "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/summary.json",
+    "batch_size": 16,
+    "eval_batch_size": 16,
+    "grad_accumulation": 2,
+    "workers": 8,
+    "device": "cuda",
+    "support_epochs": 0,
+    "decoder_epochs": 8,
+    "keep_ratio": 0.5,
+    "seed": 0,
+    "size": "b",
+    "router_lr": 0.0,
+    "decoder_lr": 1e-05,
+    "inout_lr": 0.001,
+    "weight_decay": 0.0,
+    "clip_norm": 1.0,
+    "budget_weight": 0.05,
+    "router_hidden_dim": 256,
+    "router_temperature": 1.0,
+    "escape_tokens": 8,
+    "train_frame_rate": 6,
+    "test_frame_rate": 6,
+    "log_every": 50
+  },
+  "model_config": {
+    "model": "gazelle_dinov3_vitb16_inout",
+    "router_stage": "backbone_sparse",
+    "route_after_block": 5,
+    "keep_ratio": 0.5,
+    "router_hidden_dim": 256,
+    "router_temperature": 1.0,
+    "escape_tokens": 8,
+    "spatial_prior": "ggsf",
+    "fusion": "sasa"
+  },
+  "data": {
+    "strategy": "official_train_test",
+    "selection_policy": "test_selected",
+    "validation_fraction": 0.0,
+    "train_split": "train",
+    "evaluation_split": "test",
+    "query_unit": "person",
+    "train_persons": 22641,
+    "test_persons": 5461,
+    "train_frame_sample_every": 6,
+    "test_frame_sample_every": 6,
+    "train_annotation": {
+      "path": "/newhome/fb/dataset/videoattentiontarget/train_preprocessed.json",
+      "sha256": "9831fe491277083dfc82cb843729a37e622c88c510e9c2c9e345158c03389e43"
+    },
+    "test_annotation": {
+      "path": "/newhome/fb/dataset/videoattentiontarget/test_preprocessed.json",
+      "sha256": "75c1097ac5ba417326b158f5f177720ae1c834b00d82f2588b3c28abc3b2c4aa"
+    }
+  },
+  "initialization": {
+    "loaded_tensors": 65,
+    "new_keys": [
+      "inout_head.0.bias",
+      "inout_head.0.weight",
+      "inout_head.3.bias",
+      "inout_head.3.weight",
+      "inout_token.weight"
+    ],
+    "loaded_state_sha256": "f056ff498cb7a203c2766a56a9e3ad389d0d0aa911d5c2da5b9819e4cc07b8b1",
+    "shared_tensors_identical": true,
+    "new_inout_keys": [
+      "inout_head.0.bias",
+      "inout_head.0.weight",
+      "inout_head.3.bias",
+      "inout_head.3.weight",
+      "inout_token.weight"
+    ],
+    "gf_router_sha256": "ad8be9338f69d44301007157a85cf827202229dfde993c4aecdb2ddda75d1c92",
+    "gf_summary": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/summary.json",
+      "sha256": "daaf3c95fad21933ed07d88f01400148f76c9aebe980695faad9e67ed783d669"
+    },
+    "gf_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder/best_test.pt",
+      "sha256": "91e32469e55d1effd569ceb7b9c7203d24f185374a7e412dc718461c4f047d0a"
+    }
+  },
+  "backbone": {
+    "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth",
+    "sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+  },
+  "preflight": {
+    "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json",
+    "sha256": "12405477ea77015a44db66667080039e4c1b65cf7c1c1eab243b4e35b2bd27ce"
+  },
+  "sources": {
+    "gazelle/backbone.py": "d9b90538e7754e6619c42af3fec986a4e6c9be8975e224ab45aa2ff7fa25bd8a",
+    "gazelle/model.py": "3e74fa14933ec408efaa0ee7937c395652f7f0eb8acd8599c44d206522484d56",
+    "gazelle/dataloader.py": "cdcf007e6fa462b476b86053ea597148634a21a6d841cd72d0ca0ea514560870",
+    "gazelle/utils.py": "0d609b25241913603a7b4ae8f87d3340075748fd608bb76274b6f6441d77717c",
+    "gazelle/routing/backbone.py": "6fb704ce1e0c0b94581e1f2b8ee36496164b9a948e1de89ea5b811c5d58d3b28",
+    "gazelle/routing/model.py": "b34af29355e8086cad1f3b30d46247dbb2686e6f2033c017e21224be721097aa",
+    "gazelle/routing/router.py": "29597a02b64d0142faa9da97b989f5c819ab627fb8cb17aaab870ee415b000e9",
+    "gazelle/routing/losses.py": "cae6ec31165dca64cda039b149aecb00d6bbafe43f96ad6195ea3714caf8d993",
+    "scripts/train_coverage_router.py": "75e8e4be137076fda05ffa7da39e76bd5a04dd077dd1480292ab855d6eeed8d1",
+    "cscwd_router/code/data_prep/gazefollow.py": "aceb179f987f8484bab8efe19ad8733b7b1400f4e056f7eb2d39ac9f40669403",
+    "cscwd_router/code/stag/checkpoint.py": "c39890245d9b24e22f3310567dd388561a6b7588c665864eaccb79c8bb5779dd",
+    "cscwd_router/code/stag/engine.py": "3275c287207f4e02969acdcc2ea8679a0bb90e2834fd7c5720c1e80821025cd7",
+    "cscwd_router/code/data_prep/train_test.py": "6551f1ce40a742ca66f67aee084b920d1b113a15726a75fb38d95231f2ae9725",
+    "cscwd_router/code/stag/dinov3_engine.py": "a40ab0383db33e7af820a0ebbeafe6a2316b9dfabb62f375a26889d0cbd89db5",
+    "cscwd_router/code/stag/dinov3_run.py": "b20a71e643696b326fa5cdf943c39cecddf18fb204e0a07d5ad1526e03278a77",
+    "cscwd_router/code/stag/dinov3_initializers.py": "c88ed0232669d585189749768efcd7e8461989075dbf31f926d567e9d2e6a676",
+    "cscwd_router/code/scripts/run_router_dinov3_queue.py": "ac21398f0b0c60f61f362ceb8ab16b044af4f2fd83d26cae4980a691c30d5ccd",
+    "cscwd_router/code/scripts/train_router_dinov3.py": "90e897913cb329be466de66ae0570a3fa4f1ef886dd159cfac9890a86a4d7262",
+    "native_dinov3_source_tree": "4c147dfa46d31cc9956d30766f7f9fd52ab12cb31b08324ee9a1cd34eeb47039",
+    "cscwd_router/code/stag/gazespot_backbone.py": "c5ac618f160790d42afe4b65da3303304b3aee1c704f0fe90e375cb50dbe9cee",
+    "cscwd_router/code/stag/gazespot_engine.py": "205f6062eb904b9e5b7011b45bea45ef588c944d86224b29908733c31080a31f",
+    "cscwd_router/code/stag/gazespot_audit.py": "d562ee7caae63d3836564f837b90fe86c90b85260a07eb2d2d49ae37d4b4f842",
+    "cscwd_router/code/stag/gazespot_evaluation.py": "a8fcce8a7c100513c67a7cb366b80ab6193d272a461021e49e6a2961da37b33b",
+    "cscwd_router/code/stag/gazespot_preflight.py": "15bcf9ed4d7bf744c1388c593ab646efcb12360233967a7e61cc0ad1ab35372e",
+    "cscwd_router/code/stag/gazespot_run.py": "5bf01bb180816befb446fe8876035bd96a2935c7a480030d4ec83ad3d755d2df",
+    "cscwd_router/code/stag/gazespot_model.py": "c75106965aee5367561001c0e0b5df73ab86c9b654f02a06295a60c7a381d626",
+    "cscwd_router/code/scripts/run_gazespot_router.sh": "74fb70a2a7aacf3612824b1c108796a2f9bc1c25e96e7782893e1d23f6e3537a",
+    "cscwd_router/code/scripts/audit_gazespot_router.py": "e01263342bb994eb7827de3c92e981abcd78849a7dd6b898e4dee16986cf662f",
+    "cscwd_router/code/scripts/eval_gazespot_router.py": "3388df9b6b374877f485b502d312e7c037abcd83f04b73d854aded22eaad825c",
+    "cscwd_router/code/scripts/train_gazespot_router.py": "697f475f6b2fdc0fdec7743fedcb06e9576c62c9ecd07a90e19e5e82a4681188",
+    "cscwd_router/code/scripts/preflight_gazespot_router.py": "7e9555190a81daea6e28cac2607939c918a7ac50e79c374838058bee5be2cb96",
+    "gazelle/ablation_variants.py": "bed475342ae040115d8834474887209a2b3bbd95af8ca1035832805aa0cba528",
+    "cscwd_router/code/stag/complexity.py": "c1101681676761394e77687f812fe64346b9f632add9d95688fb713ca4d685a2",
+    "cscwd_router/code/stag/dinov3_efficiency.py": "6a6b3d5165d13d0e9089ca1884b42be21f18d3925e695878cc97f82e6fa78ed4",
+    "cscwd_router/code/scripts/benchmark_router_dinov2.py": "dad0bd1a8601203feeb9dc464a049e61a43f59db34bcba331bf98742b58a776e"
+  },
+  "torch_version": "2.6.0+cu124",
+  "stage_policy": {
+    "backbone_frozen": true,
+    "router_frozen_during_task_adaptation": true,
+    "vat_joint_router_updates": false,
+    "gf_task_curriculum": [
+      1.0,
+      0.75,
+      0.5
+    ],
+    "gf_support_budget": 0.25,
+    "vat_budget": 0.5,
+    "gradient_clipping": "per_optimizer_group",
+    "optimizer": "AdamW",
+    "scheduler": "CosineAnnealingLR_each_stage"
+  },
+  "fingerprint": "13b8dcf39cdc25bbacc971c95f5bb1e5fbf2850800d3301f110976d74a1f572b",
+  "runtime": {
+    "python": "3.10.19",
+    "torch": "2.6.0+cu124",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "cuda_visible_devices": "3",
+    "cuda": "12.4",
+    "git_commit": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a"
+  }
+}

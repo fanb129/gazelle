@@ -1,0 +1,164 @@
+{
+  "format": "gazespot_router_v1",
+  "completed": true,
+  "dataset": "vat",
+  "size": "b",
+  "model_config": {
+    "model": "gazelle_dinov3_vitb16_inout",
+    "router_stage": "backbone_sparse",
+    "route_after_block": 5,
+    "keep_ratio": 0.5,
+    "router_hidden_dim": 256,
+    "router_temperature": 1.0,
+    "escape_tokens": 8,
+    "spatial_prior": "ggsf",
+    "fusion": "sasa"
+  },
+  "selection": {
+    "epoch": 1,
+    "metric": "l2",
+    "metrics": {
+      "auc": 0.9389945679811327,
+      "l2": 0.10159709921269792,
+      "inout_ap": 0.8728996748137301,
+      "persons": 5461,
+      "inframe_persons": 3530,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 3530,
+      "gt_point_hits": 3390.0,
+      "routing_gt_point_coverage": 0.9603399433427762,
+      "routing_hard_coverage": 0.8611230861321725,
+      "routing_soft_coverage": 0.3556058271964827
+    },
+    "policy": "test_selected",
+    "tie_breakers": [
+      "auc_max",
+      "earliest_epoch"
+    ]
+  },
+  "selection_policy": "test_selected",
+  "selection_test_frame_rate": 6,
+  "final_test_frame_rate": 1,
+  "metrics": {
+    "auc": 0.9393738598544296,
+    "l2": 0.10035967493972225,
+    "inout_ap": 0.871406018030715,
+    "persons": 31978,
+    "inframe_persons": 20655,
+    "precision": "fp32",
+    "query_unit": "person",
+    "keep_ratio": 0.5,
+    "actual_kept_patches_mean": 512.0,
+    "gt_point_count": 20655,
+    "gt_point_hits": 19815.0,
+    "routing_gt_point_coverage": 0.9593318809005084,
+    "routing_hard_coverage": 0.8609840976329093,
+    "routing_soft_coverage": 0.35520225555169144
+  },
+  "artifacts": {
+    "backbone": {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth",
+      "sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+    },
+    "initial_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/initial.pt",
+      "sha256": "4880c725b49e3f60755449dca96a61332154db085a14828bf68ff2669d4003b7"
+    },
+    "preflight": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json",
+      "sha256": "12405477ea77015a44db66667080039e4c1b65cf7c1c1eab243b4e35b2bd27ce"
+    },
+    "gf_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder/best_test.pt",
+      "sha256": "91e32469e55d1effd569ceb7b9c7203d24f185374a7e412dc718461c4f047d0a"
+    },
+    "gf_summary": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/summary.json",
+      "sha256": "daaf3c95fad21933ed07d88f01400148f76c9aebe980695faad9e67ed783d669"
+    },
+    "best_test_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/best_test.pt",
+      "sha256": "dfa35e061388c096d227478126f1884f46eef5e87a597461b0930686b23a5a09"
+    },
+    "decoder_resume_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/last.pt",
+      "sha256": "f6f9bd386d777caf728b37f29b5f87165c45ef91624ed8abb85a1232fbe39782"
+    },
+    "per_query_predictions": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/predictions.jsonl.gz",
+      "sha256": "c22ad55831cf5f54c42cfceb62359ef3c79120015dd938e0a839ac56b28e5a22"
+    },
+    "manifest": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/manifest.json",
+      "sha256": "d371d6941c2f0becd1bc941eb0401b2d251bf62c7ad8557d83bbbe0a399330db"
+    },
+    "sparse_decoder/epoch_2.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_2.pt",
+      "sha256": "20603cf84cfd42eb8a938054f048ef8d14a178c95c136616b41e854368b54818"
+    },
+    "sparse_decoder/epoch_1.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_1.pt",
+      "sha256": "598ac0e0a36f4d10baaf0dfe89a8f93ad4f2633dc789f1ae712043ac664f4252"
+    },
+    "sparse_decoder/epoch_0.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_0.pt",
+      "sha256": "7dc2d2a1e7368a5ed1017d6075c6210d994d458e6d3a57f266a4bab34b60a174"
+    },
+    "sparse_decoder/epoch_7.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_7.pt",
+      "sha256": "0903c1e999c525cdf66c54936e189724aa5537ec728ceaf18bae023fc101e122"
+    },
+    "sparse_decoder/epoch_5.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_5.pt",
+      "sha256": "2f5a8ff5bc349aba32376c0e22046fd7ec0698fc7a04e1d883a599ab602b7977"
+    },
+    "sparse_decoder/epoch_6.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_6.pt",
+      "sha256": "436a14682489a84659044f652fab748c8a7c48271aa8f823ada6d061c35ae357"
+    },
+    "sparse_decoder/epoch_3.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_3.pt",
+      "sha256": "2eaee5c105b8aa5b74911e583403bc229b87355784cb431001fbde15703dce68"
+    },
+    "sparse_decoder/epoch_4.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_4.pt",
+      "sha256": "49b59788c0b58d203f845947654091d36d6caade3afb761458137a8005c70052"
+    },
+    "sparse_decoder_history.json": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder_history.json",
+      "sha256": "99a56d1314334ea18f6005a988146135c270c5b42f61c6ba6eda3364ce9ffea3"
+    }
+  },
+  "context_fingerprint": "13b8dcf39cdc25bbacc971c95f5bb1e5fbf2850800d3301f110976d74a1f572b",
+  "training_epochs": {
+    "support": 0,
+    "sparse_decoder": 8
+  },
+  "runtime": {
+    "python": "3.10.19",
+    "torch": "2.6.0+cu124",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3090",
+    "cuda_visible_devices": "3",
+    "cuda": "12.4",
+    "git_commit": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a"
+  },
+  "stage_policy": {
+    "backbone_frozen": true,
+    "router_frozen_during_task_adaptation": true,
+    "vat_joint_router_updates": false,
+    "gf_task_curriculum": [
+      1.0,
+      0.75,
+      0.5
+    ],
+    "gf_support_budget": 0.25,
+    "vat_budget": 0.5,
+    "gradient_clipping": "per_optimizer_group",
+    "optimizer": "AdamW",
+    "scheduler": "CosineAnnealingLR_each_stage"
+  }
+}

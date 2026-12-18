@@ -1,0 +1,22 @@
+
+## DINOv3 test-selected · vat / b
+- report: `cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/summary.json`; SHA256: `4cd95f77edc06bca361d2b15dd398a868540f39d98bdd9479526494d82e37a1d`
+- protocol: official train/test, no validation; FP32 accuracy; frozen backbone
+- backbone: `/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth`; SHA256: `73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c`
+- initial_checkpoint: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/initial.pt`; SHA256: `4880c725b49e3f60755449dca96a61332154db085a14828bf68ff2669d4003b7`
+- preflight: `/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json`; SHA256: `12405477ea77015a44db66667080039e4c1b65cf7c1c1eab243b4e35b2bd27ce`
+- gf_checkpoint: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder/best_test.pt`; SHA256: `91e32469e55d1effd569ceb7b9c7203d24f185374a7e412dc718461c4f047d0a`
+- gf_summary: `/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/summary.json`; SHA256: `daaf3c95fad21933ed07d88f01400148f76c9aebe980695faad9e67ed783d669`
+- best_test_checkpoint: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/best_test.pt`; SHA256: `dfa35e061388c096d227478126f1884f46eef5e87a597461b0930686b23a5a09`
+- decoder_resume_checkpoint: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/last.pt`; SHA256: `f6f9bd386d777caf728b37f29b5f87165c45ef91624ed8abb85a1232fbe39782`
+- per_query_predictions: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/predictions.jsonl.gz`; SHA256: `c22ad55831cf5f54c42cfceb62359ef3c79120015dd938e0a839ac56b28e5a22`
+- manifest: `/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/manifest.json`; SHA256: `d371d6941c2f0becd1bc941eb0401b2d251bf62c7ad8557d83bbbe0a399330db`
+- sparse_decoder/epoch_2.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_2.pt`; SHA256: `20603cf84cfd42eb8a938054f048ef8d14a178c95c136616b41e854368b54818`
+- sparse_decoder/epoch_1.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_1.pt`; SHA256: `598ac0e0a36f4d10baaf0dfe89a8f93ad4f2633dc789f1ae712043ac664f4252`
+- sparse_decoder/epoch_0.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_0.pt`; SHA256: `7dc2d2a1e7368a5ed1017d6075c6210d994d458e6d3a57f266a4bab34b60a174`
+- sparse_decoder/epoch_7.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_7.pt`; SHA256: `0903c1e999c525cdf66c54936e189724aa5537ec728ceaf18bae023fc101e122`
+- sparse_decoder/epoch_5.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_5.pt`; SHA256: `2f5a8ff5bc349aba32376c0e22046fd7ec0698fc7a04e1d883a599ab602b7977`
+- sparse_decoder/epoch_6.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_6.pt`; SHA256: `436a14682489a84659044f652fab748c8a7c48271aa8f823ada6d061c35ae357`
+- sparse_decoder/epoch_3.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_3.pt`; SHA256: `2eaee5c105b8aa5b74911e583403bc229b87355784cb431001fbde15703dce68`
+- sparse_decoder/epoch_4.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/epoch_4.pt`; SHA256: `49b59788c0b58d203f845947654091d36d6caade3afb761458137a8005c70052`
+- sparse_decoder_history.json: `/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder_history.json`; SHA256: `99a56d1314334ea18f6005a988146135c270c5b42f61c6ba6eda3364ce9ffea3`
