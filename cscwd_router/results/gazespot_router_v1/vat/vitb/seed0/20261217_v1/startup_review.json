@@ -1,0 +1,67 @@
+{
+  "format": "gazespot_router_v1_vat_training_startup_review",
+  "date": "2026-12-18",
+  "dataset": "vat",
+  "size": "b",
+  "seed": 0,
+  "run_id": "20261217_v1",
+  "status": "training_running_task_epoch1",
+  "main_pid": 1416070,
+  "cuda_visible_devices": "3",
+  "execution_commit": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "log": "/tmp/gazespot_router_vat_gpu3_20261217_v1.log",
+  "latest_observed_log": {
+    "epoch_one_based": 1,
+    "total_epochs": 8,
+    "batch_zero_based": 50,
+    "batches_per_epoch": 1416,
+    "loss": 1.37902,
+    "keep_ratio": 0.5
+  },
+  "context_fingerprint": "13b8dcf39cdc25bbacc971c95f5bb1e5fbf2850800d3301f110976d74a1f572b",
+  "manifest_sha256": "d371d6941c2f0becd1bc941eb0401b2d251bf62c7ad8557d83bbbe0a399330db",
+  "initial_checkpoint": {
+    "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/initial.pt",
+    "sha256": "4880c725b49e3f60755449dca96a61332154db085a14828bf68ff2669d4003b7"
+  },
+  "gf_source": {
+    "selected_epoch_one_based": 4,
+    "checkpoint_sha256": "91e32469e55d1effd569ceb7b9c7203d24f185374a7e412dc718461c4f047d0a",
+    "summary_sha256": "daaf3c95fad21933ed07d88f01400148f76c9aebe980695faad9e67ed783d669",
+    "shared_tensor_count": 65,
+    "every_shared_tensor_identical_at_initialization": true
+  },
+  "new_inout_keys": [
+    "inout_head.0.bias",
+    "inout_head.0.weight",
+    "inout_head.3.bias",
+    "inout_head.3.weight",
+    "inout_token.weight"
+  ],
+  "full_config_inherited": true,
+  "initial_context_matches_manifest": true,
+  "configuration": {
+    "spatial_prior": "ggsf",
+    "fusion": "sasa",
+    "keep_ratio": 0.5,
+    "task_epochs": 8,
+    "support_epochs": 0,
+    "router_lr": 0.0,
+    "task_lr": 1e-05,
+    "inout_lr": 0.001,
+    "batch_size": 16,
+    "grad_accumulation": 2,
+    "train_frame_rate": 6,
+    "selection_test_frame_rate": 6,
+    "final_test_frame_rate": 1,
+    "backbone_frozen_policy": true,
+    "router_frozen_policy": true,
+    "joint_router_updates": false
+  },
+  "source_mismatches": [],
+  "summary_exists": false,
+  "first_epoch_committed": false,
+  "freeze_verification_scope": "Verified source/configuration and zero Router LR. Before/after real Router tensor audit remains pending until committed epoch checkpoints exist.",
+  "next_step": "Keep this VAT job running. Audit selected checkpoint, full rate1 test, AP/L2 aggregation and Router invariance after completion; do not duplicate the job.",
+  "large_artifacts_downloaded": false
+}
