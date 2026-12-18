@@ -30,23 +30,25 @@ CPU 预检报告 SHA256：`7e28464034e1594d43636411b41c63908f2fec22f5036595a9040
 - 日志：`/tmp/gazespot_router_gpu3_preflight_20261217_v1.log`
 - 本机核查：[gpu_preflight_review_20261217.json](gpu_preflight_review_20261217.json)
 
-## 当前状态：GF 已在 GPU3 运行，勿重复启动
+## 当前状态：GF完成、审核通过，小报告已回本机
 
-已按以下命令启动，主进程 `870607`；此处保留执行记录，无需再次执行。
+GF完成support3＋任务适配5轮，按K50完整test Min L2选任务第4轮；AUC/Avg L2/Min L2=`0.956257087/0.103449469/0.044907124`。4782查询身份/GT、L2重算与指标聚合、20项工件SHA、选中状态及阶段参数更新均通过，最大聚合差2.22e-16。原始小报告与审核结果通过直连服务器的Git回传，不经GitHub，不传PT/NPY/预测gzip。详见 [GF审核报告](gazefollow/vitb/seed0/20261217_v1/REVIEW.md)。
+
+## 当前一步：GPU3 的 GF→VAT 固定 Router K50 适配8轮
 
 ```bash
 nohup env CUDA_VISIBLE_DEVICES=3 \
   GAZESPOT_PYTHON=/home/fb/anaconda3/envs/py310/bin/python \
-  GAZESPOT_GF_DATA=/newhome/fb/dataset/gazefollow_extended \
+  GAZESPOT_VAT_DATA=/newhome/fb/dataset/videoattentiontarget \
   OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 \
   bash /home/fb/src/paper/gazelleV1/cscwd_router/code/scripts/run_gazespot_router.sh \
-  gf 20261217_v1 \
-  > /tmp/gazespot_router_gf_gpu3_20261217_v1.log 2>&1 < /dev/null &
+  vat 20261217_v1 \
+  > /tmp/gazespot_router_vat_gpu3_20261217_v1.log 2>&1 < /dev/null &
 ```
 
-GF从已核实的完整GazeSpot-GF任务权重初始化，先仅训练Router3轮，再固定Router与骨干适配GGSF/SASA/投影/decoder5轮，按K100→K75→K50课程。沿用batch16、任务阶段accumulation2、seed0，最终在K50按完整test Min L2选中一个checkpoint。权重写 `experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/`，小报告写同构的 `cscwd_router/results/gazespot_router_v1/` 路径。交接前已确认两个目录及日志均不存在。
+初始化只使用本轮GF summary指向的选中checkpoint，完整继承Router、GGSF/SASA、投影和热图decoder，新增5个in/out tensors。CPU结构迁移已经审核；当前配置固定骨干/Router、固定K50、8轮、任务LR1e-5、in/out LR1e-3、seed0、batch16/accumulation2，不启用旧配方后7轮Router联合更新，不加载历史完整GazeSpot-VAT任务权重初始化。
 
-启动核查已完成：support第1/3轮推进至batch100/7092、loss2.402448、K25；53个共享任务tensors与完整GazeSpot-GF初始权重逐值一致，仅新增12个Router tensors。初始化manifest、预检SHA和源码均匹配。核查见 [startup_review.json](gazefollow/vitb/seed0/20261217_v1/startup_review.json)。当前尚无首个epoch checkpoint，阶段tensor变化待实际保存后核对。让此GF进程继续运行；GF完成并核对后再交接VAT，不启动重复任务。
+每轮使用rate6 test按L2选同一个checkpoint，完成后rate1完整test导出全部VAT指标及逐查询输出。权重留 `experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/`，小报告写同构 `cscwd_router/results/gazespot_router_v1/` 路径。交接前已确认VAT工件目录、报告目录和日志均不存在。用户手动启动后，助手SSH核对初始继承与Router冻结状态；当前没有自动启动VAT或排队其他实验。
 
 ## 后续交接约定
 

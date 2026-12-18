@@ -1,0 +1,43 @@
+{
+  "result_branch": "refs/heads/codex/gazespot-gf-results-20261218",
+  "result_commit": "f8a9279461ba998a92e7d1e12b7b80d510e0273a",
+  "execution_head_unchanged": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "files": {
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/manifest.json": {
+      "bytes": 14975,
+      "sha256": "9e897e51de0455f41d9fc929805f999d410e8d976c9578b173b3c49f3c066460"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/support_history.json": {
+      "bytes": 2694,
+      "sha256": "f7c76a12a71852dcca6049ca846abf9722be0f6d08463eb2b1eee9223fac4c85"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder_history.json": {
+      "bytes": 4534,
+      "sha256": "a7824a46a9ebb4615a8e238f1f78e2e5add5335374d77b87470495d616cac720"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/summary.json": {
+      "bytes": 7666,
+      "sha256": "daaf3c95fad21933ed07d88f01400148f76c9aebe980695faad9e67ed783d669"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/RESULT_PROVENANCE.md": {
+      "bytes": 4782,
+      "sha256": "53071c91a906bdabad39cfec5c9e3962bccdb722b8743972ed323958f8017d5f"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/server_review.json": {
+      "bytes": 13640,
+      "sha256": "90c1cac632c432a9613feb366ae71c159aa32a78fd5ab45b1208f3fb7fece6c9"
+    },
+    "cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight_cpu.json": {
+      "bytes": 27580,
+      "sha256": "7e28464034e1594d43636411b41c63908f2fec22f5036595a90402727f61c9d9"
+    },
+    "cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json": {
+      "bytes": 31253,
+      "sha256": "12405477ea77015a44db66667080039e4c1b65cf7c1c1eab243b4e35b2bd27ce"
+    }
+  },
+  "transfer_route": "direct Git fetch from user server to local workspace; no GitHub push",
+  "large_artifacts_included": false,
+  "local_import_commit": "db10cc7",
+  "date": "2026-12-18"
+}

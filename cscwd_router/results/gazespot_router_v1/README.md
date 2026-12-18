@@ -2,7 +2,7 @@
 
 本目录独立于 CSCWD 正式方法（`none/raw_concat + Router`）。MM 与 ICASSP 是同一项完整 GazeSpot 工作。本实验显式使用 `spatial_prior="ggsf"`、`fusion="sasa"`；现有 GGSF 即论文后称 HCSG 的空间门，没有新增同义模块。保留四层网格、SASA、投影、Transformer decoder。只做 DINOv3 ViT-B/16、seed0、GF→VAT，不写正文，不新增 dense 训练或模块消融。
 
-当前状态（2026-12-17）：CPU与GPU3原生前向预检已通过，GF support3＋任务适配5轮已由用户在GPU3启动；初始化来源与53个共享任务tensors逐值核对通过。**尚无本组合训练完成后的真实精度、GPU耗时或计算量结果**。初始本机检查见 `local_checks.json`，CPU加载修复及27项检查见 `cpu_load_fix_local_checks_20261217.json`，运行状态见 `RUN_SERVER.md`。完整GazeSpot历史权重只在服务器核查，未下载，仍不在本机OFFLINE_WRITING_MANIFEST中。
+当前状态（2026-12-18）：GF support3＋任务适配5轮已完成并审核通过。选任务第4轮K50，AUC/Avg L2/Min L2=`0.956257087/0.103449469/0.044907124`，4,782查询；详见 [GF审核报告](gazefollow/vitb/seed0/20261217_v1/REVIEW.md)。原始小报告已通过直连服务器的Git回传，本机未下载权重或预测gzip。下一步为用户手动启动GPU3的VAT8轮，固定骨干和Router、K50。A/B/C同协议比较、算量与真实GPU耗时仍待后续测量。
 
 ## 配方与历史来源
 
