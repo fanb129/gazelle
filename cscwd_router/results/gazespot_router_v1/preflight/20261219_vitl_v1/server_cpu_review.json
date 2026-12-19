@@ -1,0 +1,106 @@
+{
+  "format": "gazespot_router_v1_vitl_cpu_preflight_review",
+  "date": "2026-12-19",
+  "verified_at_utc": "2026-12-19T10:14:43.489053+00:00",
+  "verified": true,
+  "size": "l",
+  "seed": 0,
+  "run_id": "20261219_vitl_v1",
+  "source_report": {
+    "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight_cpu.json",
+    "sha256": "db4b8ef2a745df08228e9e01db24294e53c722e87e8363e8f5a2a8b41baf6c29"
+  },
+  "log": {
+    "path": "/tmp/gazespot_router_vitl_cpu_preflight_20261219_v1.log",
+    "sha256": "3a41d704864667fa0a1185b6f1adf9625d322cad463beff55dbb30b096e4accf"
+  },
+  "execution_commit": "856076701ead8a744614418229f770dea80525fb",
+  "main_B_commit_unchanged": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "source_files_verified": 34,
+  "native_source_tree_sha256": "4c147dfa46d31cc9956d30766f7f9fd52ab12cb31b08324ee9a1cd34eeb47039",
+  "structural_checks_passed": true,
+  "forward_checks_performed": false,
+  "backbone": {
+    "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth",
+    "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
+  },
+  "datasets": {
+    "gazefollow": {
+      "loaded_task_tensors": 53,
+      "new_keys": [],
+      "ggsf_tensors": 9,
+      "sasa_tensors": 4,
+      "inout_tensors": 0,
+      "spatial_prior": "ggsf",
+      "fusion": "sasa",
+      "backbone_frozen": true,
+      "out_indices": [
+        5,
+        11,
+        17,
+        23
+      ],
+      "data": {
+        "strategy": "official_train_test",
+        "selection_policy": "test_selected",
+        "validation_fraction": 0.0,
+        "train_split": "train",
+        "evaluation_split": "test",
+        "query_unit": "person",
+        "train_persons": 113458,
+        "test_persons": 4782,
+        "train_frame_sample_every": 1,
+        "test_frame_sample_every": 1,
+        "train_annotation": {
+          "path": "/newhome/fb/dataset/gazefollow_extended/train_preprocessed.json",
+          "sha256": "44f1b1e76da9e7acc2b44bd5e1d97b957bea756bd9e1c1c116457b7daa99e0e9"
+        },
+        "test_annotation": {
+          "path": "/newhome/fb/dataset/gazefollow_extended/test_preprocessed.json",
+          "sha256": "f83dcbceef9d4443e34b6544d161e02b5d437cece59231b6ba915567c1d562ab"
+        }
+      },
+      "all_artifact_and_annotation_SHA_match": true
+    },
+    "vat": {
+      "loaded_task_tensors": 58,
+      "new_keys": [],
+      "ggsf_tensors": 9,
+      "sasa_tensors": 4,
+      "inout_tensors": 5,
+      "spatial_prior": "ggsf",
+      "fusion": "sasa",
+      "backbone_frozen": true,
+      "out_indices": [
+        5,
+        11,
+        17,
+        23
+      ],
+      "data": {
+        "strategy": "official_train_test",
+        "selection_policy": "test_selected",
+        "validation_fraction": 0.0,
+        "train_split": "train",
+        "evaluation_split": "test",
+        "query_unit": "person",
+        "train_persons": 22641,
+        "test_persons": 5461,
+        "train_frame_sample_every": 6,
+        "test_frame_sample_every": 6,
+        "train_annotation": {
+          "path": "/newhome/fb/dataset/videoattentiontarget/train_preprocessed.json",
+          "sha256": "9831fe491277083dfc82cb843729a37e622c88c510e9c2c9e345158c03389e43"
+        },
+        "test_annotation": {
+          "path": "/newhome/fb/dataset/videoattentiontarget/test_preprocessed.json",
+          "sha256": "75c1097ac5ba417326b158f5f177720ae1c834b00d82f2588b3c28abc3b2c4aa"
+        }
+      },
+      "all_artifact_and_annotation_SHA_match": true
+    }
+  },
+  "scope_limit": "Strict complete-model task loading and current freeze/data checks only. Legacy task-only weights omit historical backbone/config metadata. No full-size forward, training, accuracy or timing evidence.",
+  "next_step": "User manually launches full-size ViT-L GF/VAT dense/K100 and K50 forward preflight on GPU3; this is not a timing measurement.",
+  "new_experiment_launched_by_assistant": false
+}
