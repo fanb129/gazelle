@@ -33,11 +33,11 @@ SSH只读文件/CPU tensor元数据核查已确认：
 
 GF/VAT分别有53/58个任务tensors，含GGSF9/SASA4，均无Router；投影shape `[256,4096,1,1]`、SASA首层 `[128,1024]`。本地`help.md`记录了完整L训练命令及GF→VAT的这条历史初始化路径；旧CSCWD raw-concat的初始化目录不同。本次新VAT将从新GF迁移，上面的历史VAT权重只供dense参照。
 
-这些旧文件是裸任务state_dict，没有内部model_config或骨干tensors，不能恢复历史骨干冻结状态等未编码元数据。尚待正式CPU预检严格加载完整L模型、确认实际标注和数据读取；随后再做全尺寸前向预检。未下载这些权重。
+这些旧文件是裸任务state_dict，没有内部model_config或骨干tensors，不能恢复历史骨干冻结状态等未编码元数据。正式CPU预检已完成，完整L模型严格加载、当前骨干冻结、标注SHA/计数及首项数据读取核对通过；尚待全尺寸前向预检。未下载这些权重。
 
-## 当前只运行：CPU结构/来源预检
+## 已完成：CPU结构/来源预检
 
-服务器独立工作树和上述共享链接已准备。交接前确认输出、日志不存在；助手没有启动预检、训练、评测或GPU forward。请在服务器执行这一条：
+以下命令已由用户启动并完成，不要重复执行；原始命令保留：
 
 ```bash
 nohup env CUDA_VISIBLE_DEVICES="" \
@@ -50,10 +50,28 @@ nohup env CUDA_VISIBLE_DEVICES="" \
   > /tmp/gazespot_router_vitl_cpu_preflight_20261219_v1.log 2>&1 < /dev/null &
 ```
 
-该步隐藏GPU，不执行模型forward。输出新工作树`cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight_cpu.json`。用户启动后由助手SSH核对，再逐步交接全尺寸前向预检及GF训练，当前不并入其他命令。L没有任何新精度或时间结果，B1/B8真实速度仍等待可独占GPU。
+该步隐藏GPU，不执行模型forward。输出新工作树`cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight_cpu.json`。日志PREFLIGHT COMPLETE，GF/VAT完整任务53/58 tensors严格加载、ggsf/sasa、当前骨干冻结、实际标注/计数和首项RGB读取均通过。两份JSON已通过SSH直连Git回本机（服务器d505626，本机84ef741），34份源码/原生DINOv3与权重SHA匹配。完整核查见[CPU审核](preflight/20261219_vitl_v1/CPU_REVIEW.md)。
+
+## 当前只运行：3卡全尺寸前向预检
+
+沿用用户既定3卡，当前该卡有其他计算任务，仅共用作工程输出检查；B/L真实计时仍需独占GPU。本步使用已核实的完整L GF/VAT权重，比较同任务权重的原dense和Router K100输出、确认GGSF/SASA hook，并验证K50在后12层减少实际tokens、RoPE/回填和热图输出。输入为生成的512×512单人查询，不是精度或速度评测。
+
+```bash
+nohup env CUDA_VISIBLE_DEVICES=3 \
+  GAZESPOT_PYTHON=/home/fb/anaconda3/envs/py310/bin/python \
+  GAZESPOT_GF_DATA=/newhome/fb/dataset/gazefollow_extended \
+  GAZESPOT_VAT_DATA=/newhome/fb/dataset/videoattentiontarget \
+  OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 \
+  bash /home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/code/scripts/run_gazespot_router.sh \
+  preflight 20261219_vitl_v1 l \
+  > /tmp/gazespot_router_vitl_gpu3_preflight_20261219_v1.log 2>&1 < /dev/null &
+```
+
+输出新工作树`cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json`。交接前输出和日志均不存在；助手未自动启动。用户启动后由助手SSH核对，通过后再交接GF support3＋任务适配5。当前L没有新训练、精度或时间结果。
 
 ## 核查文件
 
 - [历史完整权重只读清单](preflight/20261219_vitl_v1/weight_inventory.json)
 - [本机25项集成检查](preflight/20261219_vitl_v1/local_checks.json)
 - [独立服务器代码同步回执](preflight/20261219_vitl_v1/server_sync.json)
+- [CPU预检与回传审核](preflight/20261219_vitl_v1/CPU_REVIEW.md)

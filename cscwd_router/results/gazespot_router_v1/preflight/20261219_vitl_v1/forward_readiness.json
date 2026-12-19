@@ -1,0 +1,11 @@
+{
+  "checked_at_utc": "2026-12-19T10:17:41.395931+00:00",
+  "full_forward_report_exists": false,
+  "full_forward_log_exists": false,
+  "execution_head": "856076701ead8a744614418229f770dea80525fb",
+  "main_B_head": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "gpu3": "3, GPU-87edac17-70b3-879d-62d4-826791c67e44, 1386 MiB, 24576 MiB, 31 %\n",
+  "gpu3_processes": "2882195, /home/sxy/anaconda3/envs/LightM-UNet/bin/python, 1376 MiB\n",
+  "scope": "Shared GPU3 is used only for generated-input full-size engineering forward preflight; exclusive GPU is still required for all formal timings.",
+  "next_experiment_launched_by_assistant": false
+}

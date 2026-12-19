@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-19",
+  "result_branch": "refs/heads/codex/gazespot-vitl-cpu-results-20261219",
+  "result_commit": "d5056269c8b7b5688fc88196e6bf9ab48f9da73f",
+  "execution_head_unchanged": "856076701ead8a744614418229f770dea80525fb",
+  "server_checkout": "/home/fb/src/paper/gazelleV1_gazespot_vitl",
+  "files": {
+    "cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight_cpu.json": {
+      "bytes": 27645,
+      "sha256": "db4b8ef2a745df08228e9e01db24294e53c722e87e8363e8f5a2a8b41baf6c29"
+    },
+    "cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/server_cpu_review.json": {
+      "bytes": 3969,
+      "sha256": "6c47beee767b6c459c71621cbdff41008f37b282cd8a030e88833793d75a5d39"
+    }
+  },
+  "transfer_route": "direct SSH Git fetch; no GitHub push",
+  "large_artifacts_included": false,
+  "local_import_commit": "84ef741cb182067f536c13a0298de5483d56cbfc",
+  "local_verification": {
+    "all_file_SHA_and_sizes_match": true,
+    "source_files_verified": 34,
+    "native_source_mirror_matches": true,
+    "full_weight_inventory_matches": true,
+    "full_forward_performed": false
+  }
+}
