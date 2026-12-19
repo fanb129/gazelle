@@ -1,0 +1,38 @@
+{
+  "format": "gazespot_router_v1_accuracy_startup_review",
+  "date": "2026-12-19",
+  "run_id": "20261217_v1",
+  "status": "running_first_gazefollow_dense_cell",
+  "driver_pid": 2748752,
+  "first_GF_child_pid": 2748754,
+  "cuda_visible_devices": "3",
+  "log": "/tmp/gazespot_router_abc_accuracy_gpu3_20261217_v1.log",
+  "source_execution_commit": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "observed_log": [
+    "Init GazeLLE: Fusion=sasa, SpatialPrior=ggsf, AUX=False, RawDim=768",
+    "TEST batch=0/299 persons=16 keep=1.0"
+  ],
+  "observed_prediction_partial": "experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/a_dense_predictions.jsonl.gz.tmp",
+  "completed_cells_at_inspection": {
+    "gazefollow": [],
+    "vat": []
+  },
+  "protocol": {
+    "precision": "fp32",
+    "eval_batch_size": 16,
+    "test_frame_sample_every": 1,
+    "order": [
+      "gazefollow/a_dense",
+      "gazefollow/b_k100",
+      "gazefollow/c_k50",
+      "vat/a_dense",
+      "vat/b_k100",
+      "vat/c_k50"
+    ],
+    "a_dense": "verified historical full GazeSpot, no Router",
+    "b_c": "same per-dataset selected Router checkpoint; only budget K100/K50 differs"
+  },
+  "scope_limit": "Startup only. First GF dense forward/test batch completed. No final cell metrics yet; VAT has not started, so its live source loading is checked when its subprocess begins. This accuracy job is not a latency/MAC measurement.",
+  "next_step": "Let the single manual-launched accuracy job continue; audit/sync all six cells after completion. Do not duplicate or start complexity/timing yet.",
+  "gpu_forward_or_evaluation_started_by_assistant": false
+}

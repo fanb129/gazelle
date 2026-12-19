@@ -52,11 +52,13 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 
 每轮使用rate6 test按L2选同一个checkpoint，完成后rate1完整test导出全部VAT指标及逐查询输出。权重留 `experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/`，小报告写同构 `cscwd_router/results/gazespot_router_v1/` 路径。交接前已确认VAT工件目录、报告目录和日志均不存在。完成审核通过：8轮Router逐位不变，任务模块与in/out模块每轮正常更新；按rate6 test L2选第2轮，该checkpoint的rate1完整test AUC/L2/AP=`0.939373860/0.100359675/0.871406018`，31978条查询。工件SHA、单checkpoint选模、身份/GT、L2坐标重算与AP重算均通过；5份小报告已通过SSH直连Git回本机，权重和预测gzip留服务器。完整核查见 [VAT REVIEW.md](vat/vitb/seed0/20261217_v1/REVIEW.md)。
 
-## 当前一步：GPU3 的 GF/VAT A/B/C 统一精度复评
+## 当前状态：A/B/C 精度复评已在 GPU3 运行
 
 2026-12-18交接前已通过SSH核对：GF选第4轮、VAT选第2轮，选中权重SHA、历史完整dense参照权重SHA、预检SHA均匹配，源码无差异；两个数据集的evaluation报告/工件目录以及本次日志均不存在。服务器执行代码仍为 `247c7d9`。
 
 A使用已核实的历史完整GazeSpot，无Router；B/C使用各数据集同一个新选中checkpoint，只改变K100/K50预算，B仍含Router。统一GPU3、FP32、batch16、rate1完整test，顺序执行GF的A/B/C，再执行VAT的A/B/C，共六个单元，不重新选择checkpoint。
+
+该命令已于2026-12-19由用户启动：队列脚本PID `2748752`，首个GF子进程 `2748754`。以下保留执行记录，勿重复启动。
 
 ```bash
 nohup env CUDA_VISIBLE_DEVICES=3 \
@@ -69,7 +71,7 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
   > /tmp/gazespot_router_abc_accuracy_gpu3_20261217_v1.log 2>&1 < /dev/null &
 ```
 
-用户手动启动后，助手SSH检查实际case、权重SHA及进度。小报告写每数据集 `cscwd_router/results/gazespot_router_v1/{dataset}/vitb/seed0/20261217_v1/evaluation/`，逐查询gzip留同构的 `experiments/cscwd_router/gazespot_router_v1/` 工件目录，不保存大热图。本步只做精度，不测MACs或耗时，不启动训练。精度完成、回传并核对后，再逐项交接MACs/FLOPs和B1/B8正反序计时。
+启动核查已完成：GF A（无Router的原完整dense）首批测试通过，日志 `TEST batch=0/299 persons=16 keep=1.0`，尚无完成单元JSON。详见 [accuracy_startup_review_20261219.json](accuracy_startup_review_20261219.json)。保持该任务运行，之后依次GF B/C和VAT A/B/C；VAT进程实际加载后再检查其来源，不把排队状态写成已验证完成。小报告写每数据集 `cscwd_router/results/gazespot_router_v1/{dataset}/vitb/seed0/20261217_v1/evaluation/`，逐查询gzip留同构的 `experiments/cscwd_router/gazespot_router_v1/` 工件目录，不保存大热图。本步只做精度，不测MACs或耗时，不启动训练。精度完成、回传并核对后，再逐项交接MACs/FLOPs和B1/B8正反序计时。
 
 
 ## 后续交接约定
