@@ -1,0 +1,103 @@
+{
+  "format": "gazespot_router_v1_complexity_review",
+  "date": "2026-12-19",
+  "verified_at_utc": "2026-12-19T09:51:18.613340+00:00",
+  "verified": true,
+  "dataset": "vat",
+  "size": "b",
+  "seed": 0,
+  "run_id": "20261217_v1",
+  "execution_head": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "complexity_report": {
+    "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/complexity.json",
+    "sha256": "63f420c61f378b4a7a3283b6910699c3a952d8ce71bf3df706239039b534aa73"
+  },
+  "accuracy_report": {
+    "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/accuracy.json",
+    "sha256": "889c3101d54e3ecdb3d259bdd3538142175da03ec9cfe5d109c3d91cf51753b5"
+  },
+  "prior_weight_and_parameter_audit": {
+    "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/server_accuracy_review.json",
+    "sha256": "53ccc5894add8b37e0477c6aa7539896c56f47a99cd489c65463290462304332"
+  },
+  "references_verified": {
+    "source_summary": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/summary.json",
+      "sha256": "4cd95f77edc06bca361d2b15dd398a868540f39d98bdd9479526494d82e37a1d"
+    },
+    "preflight": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json",
+      "sha256": "12405477ea77015a44db66667080039e4c1b65cf7c1c1eab243b4e35b2bd27ce"
+    },
+    "router_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/best_test.pt",
+      "sha256": "dfa35e061388c096d227478126f1884f46eef5e87a597461b0930686b23a5a09"
+    },
+    "dense_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_vat_sasa_ggsf/2026-03-12_19-24-13/epoch_7.pt",
+      "sha256": "058793f58a1ad3f6e08a721d776a2a0412a2f0ebc5917b11dd0f78b29672f9ea"
+    },
+    "backbone": {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth",
+      "sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+    }
+  },
+  "source_files_verified": 34,
+  "native_source_tree_sha256": "4c147dfa46d31cc9956d30766f7f9fd52ab12cb31b08324ee9a1cd34eeb47039",
+  "profile_inputs": {
+    "batch_size": 1,
+    "people_per_image": 1,
+    "input_hw": [
+      512,
+      512
+    ],
+    "device": "cpu",
+    "precision": "fp32",
+    "synthetic_input": true
+  },
+  "checks": {
+    "same_request_weights_selection_sources_and_data_path_as_accuracy": true,
+    "reference_files_and_execution_source_SHA_match": true,
+    "all_operator_sums_and_MAC_FLOP_conversion_exact": true,
+    "absolute_MACs_match_independent_architecture_formula": true,
+    "fused_attention_count_matches_QK_and_AV_formula": true,
+    "suffix_token_graph_and_full_heatmap_shape_match": true,
+    "parameter_counts_match_prior_strict_weight_audit": true
+  },
+  "analytical_MACs": {
+    "a_dense": 112625717376,
+    "b_k100": 112896185472,
+    "c_k50": 83857970304
+  },
+  "dense_MAC_components": {
+    "patch_embedding": 603979776,
+    "backbone_linear_dense": 87397761024,
+    "backbone_attention_dense": 19516557312,
+    "ggsf": 163840,
+    "sasa": 393728,
+    "projection": 805306368,
+    "heatmap_head": 269484032,
+    "task_decoder_linear": 2418278400,
+    "task_decoder_attention": 1613760000,
+    "inout_head": 32896
+  },
+  "router_MACs": 270468096,
+  "suffix_MACs_saved_B_to_C": {
+    "linear": 21743271936,
+    "QK_and_AV": 7294943232,
+    "total": 29038215168
+  },
+  "c_MAC_reduction_vs_a": 0.2554278697818112,
+  "c_MAC_reduction_vs_b": 0.2572116590706417,
+  "log": {
+    "path": "/tmp/gazespot_router_complexity_20261217_v1.log",
+    "sha256": "07879bde8cf0b930bc997a9f6edfa2b6932569f5feaec4be6e849795ca4cc87b"
+  },
+  "scope_limits": [
+    "1 MAC = 2 FLOPs; matrix multiplication and convolution accounting, not all scalar operations.",
+    "Formula count excludes Top-K, gather/scatter, RoPE and scalar gates/normalization/activation overhead; those remain inside full-forward GPU timing.",
+    "This audit uses report reads, SHA checks and integer arithmetic; no new model forward, training or GPU task was launched.",
+    "Synthetic fixed-shape CPU counts are not accuracy or wall-clock performance evidence.",
+    "The independent formula verifies this single-person graph; no multi-person efficiency claim is made."
+  ]
+}
