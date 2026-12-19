@@ -52,27 +52,28 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 
 每轮使用rate6 test按L2选同一个checkpoint，完成后rate1完整test导出全部VAT指标及逐查询输出。权重留 `experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/`，小报告写同构 `cscwd_router/results/gazespot_router_v1/` 路径。交接前已确认VAT工件目录、报告目录和日志均不存在。完成审核通过：8轮Router逐位不变，任务模块与in/out模块每轮正常更新；按rate6 test L2选第2轮，该checkpoint的rate1完整test AUC/L2/AP=`0.939373860/0.100359675/0.871406018`，31978条查询。工件SHA、单checkpoint选模、身份/GT、L2坐标重算与AP重算均通过；5份小报告已通过SSH直连Git回本机，权重和预测gzip留服务器。完整核查见 [VAT REVIEW.md](vat/vitb/seed0/20261217_v1/REVIEW.md)。
 
-## 当前状态：A/B/C 精度复评已在 GPU3 运行
+## 当前状态：六组A/B/C精度复评完成并审核
 
-2026-12-18交接前已通过SSH核对：GF选第4轮、VAT选第2轮，选中权重SHA、历史完整dense参照权重SHA、预检SHA均匹配，源码无差异；两个数据集的evaluation报告/工件目录以及本次日志均不存在。服务器执行代码仍为 `247c7d9`。
+GF/VAT六单元完整test均已结束，10份小JSON经SSH直连Git回本机、SHA一致。A无Router且准确加载历史完整GazeSpot；B/C任务权重完全相同，三者骨干权重也一致，C逐查询复现训练结束时的输出。身份/GT、L2/AP重算及逐查询AUC聚合均通过，最大聚合差4.22e-15。
 
-A使用已核实的历史完整GazeSpot，无Router；B/C使用各数据集同一个新选中checkpoint，只改变K100/K50预算，B仍含Router。统一GPU3、FP32、batch16、rate1完整test，顺序执行GF的A/B/C，再执行VAT的A/B/C，共六个单元，不重新选择checkpoint。
+C相对A：GF Avg L2增加1.20%、Min L2增加2.84%；VAT L2增加1.35%、AP下降1.54个百分点。全部原样保留，不改checkpoint或拼接最佳列。B是保留Router的同权重K100控制，A/C的适配经历不同。详见 [ACCURACY_REVIEW_20261219.md](ACCURACY_REVIEW_20261219.md)。
 
-该命令已于2026-12-19由用户启动：队列脚本PID `2748752`，首个GF子进程 `2748754`。以下保留执行记录，勿重复启动。
+## 当前一步：CPU MACs/FLOPs及参数统计
 
 ```bash
-nohup env CUDA_VISIBLE_DEVICES=3 \
+nohup env CUDA_VISIBLE_DEVICES="" \
   GAZESPOT_PYTHON=/home/fb/anaconda3/envs/py310/bin/python \
   GAZESPOT_GF_DATA=/newhome/fb/dataset/gazefollow_extended \
   GAZESPOT_VAT_DATA=/newhome/fb/dataset/videoattentiontarget \
   OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 \
   bash /home/fb/src/paper/gazelleV1/cscwd_router/code/scripts/run_gazespot_router.sh \
-  accuracy 20261217_v1 \
-  > /tmp/gazespot_router_abc_accuracy_gpu3_20261217_v1.log 2>&1 < /dev/null &
+  complexity 20261217_v1 \
+  > /tmp/gazespot_router_complexity_20261217_v1.log 2>&1 < /dev/null &
 ```
 
-启动核查已完成：GF A（无Router的原完整dense）首批测试通过，日志 `TEST batch=0/299 persons=16 keep=1.0`，尚无完成单元JSON。详见 [accuracy_startup_review_20261219.json](accuracy_startup_review_20261219.json)。保持该任务运行，之后依次GF B/C和VAT A/B/C；VAT进程实际加载后再检查其来源，不把排队状态写成已验证完成。小报告写每数据集 `cscwd_router/results/gazespot_router_v1/{dataset}/vitb/seed0/20261217_v1/evaluation/`，逐查询gzip留同构的 `experiments/cscwd_router/gazespot_router_v1/` 工件目录，不保存大热图。本步只做精度，不测MACs或耗时，不启动训练。精度完成、回传并核对后，再逐项交接MACs/FLOPs和B1/B8正反序计时。
+只构建六个A/B/C实际图并在CPU统计，1图1人、512×512、FP32，保留完整任务模块，使用已补齐CPU fused SDPA的算子计数，记录MACs/FLOPs、参数、算子明细与实际token图；1 MAC=2 FLOPs，未声称覆盖所有逐元素操作。用户手动nohup启动，助手SSH核对两份输出及计算口径，不运行GPU计时。本次交接前已确认GF/VAT的evaluation/complexity.json以及日志均不存在。
 
+输出为每数据集 `cscwd_router/results/gazespot_router_v1/{dataset}/vitb/seed0/20261217_v1/evaluation/complexity.json`。完成并审核后再交接B1/B8正反序真实GPU计时；不能用token减半代替整网计算测量，也不把CPU统计耗时当作GPU速度。
 
 ## 后续交接约定
 

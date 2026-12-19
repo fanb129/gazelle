@@ -1,0 +1,51 @@
+{
+  "result_branch": "refs/heads/codex/gazespot-accuracy-results-20261219",
+  "result_commit": "a037b9a1899f9af267d93c47773328f0a1a0989b",
+  "execution_head_unchanged": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "files": {
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/a_dense.json": {
+      "bytes": 6980,
+      "sha256": "46a179c7adc46e2c59e1297e740199a31f80a2005bffcf0b123e6dbb5734dbfa"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/b_k100.json": {
+      "bytes": 6995,
+      "sha256": "b1307e3af617742f93a652fafb9d45125a069b43e20572d7f8f308374b6daa1e"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/c_k50.json": {
+      "bytes": 7023,
+      "sha256": "08c3fc28de1599f3b31ac0e0795e7de87d419cb2f4c378e78ce1857d3e2f9c19"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/accuracy.json": {
+      "bytes": 28722,
+      "sha256": "5dab294fd812de05fd490e37682c0237fc19ea5bbc470c741eb57ccc1a388090"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/server_accuracy_review.json": {
+      "bytes": 14407,
+      "sha256": "cd02ab136bd1b0d2c4d540f6d3665e3c40caab16bdbdb74a34d787c611b0c6e3"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/a_dense.json": {
+      "bytes": 6934,
+      "sha256": "8020b84119492ce25a293e8d9269aca100635a789df938f92a6669c94bf193a5"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/b_k100.json": {
+      "bytes": 6964,
+      "sha256": "c67fb27fb0e68578b35bcbd3d4f5f2a12d977677812eb27046dfd675d6f33a56"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/c_k50.json": {
+      "bytes": 6976,
+      "sha256": "58016833522d96dcc2d74329949b1b60b1ddb73ad52097fbb329732b38a6a9f2"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/accuracy.json": {
+      "bytes": 28560,
+      "sha256": "889c3101d54e3ecdb3d259bdd3538142175da03ec9cfe5d109c3d91cf51753b5"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/server_accuracy_review.json": {
+      "bytes": 13725,
+      "sha256": "53ccc5894add8b37e0477c6aa7539896c56f47a99cd489c65463290462304332"
+    }
+  },
+  "transfer_route": "direct Git fetch from user server to local workspace; no GitHub push",
+  "large_artifacts_included": false,
+  "local_import_commit": "9b2842a",
+  "date": "2026-12-19"
+}

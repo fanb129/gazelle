@@ -11,6 +11,8 @@
 
 ## 学位论文扩展实验：完整 GazeSpot + Router v1（2026-12-15）
 
+**A/B/C精度完成、回传与审核（2026-12-19）**：六组rate1/FP32/batch16复评全部完成，10份小JSON经SSH直连Git回本机（服务器a037b9a，本机9b2842a），权重与预测gzip留服务器。GF A/B/C AUC=`0.957619459/0.951163420/0.956257087`、AvgL2=`0.102226584/0.114315823/0.103449469`、MinL2=`0.043668964/0.053826220/0.044907124`；VAT A/B/C AUC=`0.940229789/0.932658490/0.939373860`、L2=`0.099020201/0.103984806/0.100359675`、AP=`0.886798682/0.837507860/0.871406018`。A无Router且任务权重逐值匹配历史完整模型，B/C任务权重及三者骨干权重完全相同，C逐查询复现训练结束输出（最大数值差0），六组身份/GT与指标聚合通过，最大聚合差4.22e-15。C相对A：GF AvgL2+1.20%、MinL2+2.84%，VAT L2+1.35%、AP-1.54个百分点，负结果保留。B是适配过的同权重K100控制，不能称原始dense，A/C差异不全归因剪枝。报告 `results/gazespot_router_v1/ACCURACY_REVIEW_20261219.md`。下一步只交接CPU MACs/FLOPs与参数统计，报告及日志不存在；没有自动启动统计或GPU计时。
+
 **A/B/C精度复评已启动（2026-12-19）**：用户手动启动GPU3 accuracy，队列脚本2748752、首个GF子进程2748754。SSH确认已进入GF原完整dense单元，日志 `TEST batch=0/299 persons=16 keep=1.0`，ggsf/sasa正常构建，首批完成未见异常；A的逐查询临时gzip已创建，当前无已完成单元JSON。按FP32、batch16、rate1依次执行GF A/B/C→VAT A/B/C。启动核查 `results/gazespot_router_v1/accuracy_startup_review_20261219.json`。下一步保持此单一任务运行，六单元完成后回传并核对相同权重/预算与逐查询聚合；当前不测计算量或耗时，不启动重复任务。
 
 **A/B/C统一精度交接（2026-12-18）**：用户要求进入下一步，SSH确认GF第4轮/VAT第2轮选中权重、历史完整dense参照和预检SHA均匹配，源码无差异，两个evaluation目录及日志均不存在。只交接GPU3、FP32、batch16、rate1完整test的六个单元（GF A/B/C→VAT A/B/C）；A无Router，B/C保持同checkpoint仅改K100/K50预算。命令见 `results/gazespot_router_v1/RUN_SERVER.md`，日志 `/tmp/gazespot_router_abc_accuracy_gpu3_20261217_v1.log`。本机bash语法核对通过，助手未启动评测；待用户nohup启动后SSH核对，算量和真实耗时不并入本步。
