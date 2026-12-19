@@ -1,0 +1,59 @@
+# 第二轮：完整 GazeSpot ViT-L + Router
+
+2026-12-19，用户在B精度/计算量完成、等待独占GPU计时期间提出先做ViT-L。本轮将范围扩至DINOv3 ViT-L/16、seed0、GF→VAT；B首轮记录和待计时任务继续保留，不把旧CSCWD的L结果当成本组合结果。
+
+## 已实现与核对
+
+独立代码分支`codex/gazespot-router-vitl`，commit `856076701ead8a744614418229f770dea80525fb`，基于原B执行版本`247c7d9`。本机代码工作树为`/private/tmp/gazelle-gazespot-vitl`，服务器为`/home/fb/src/paper/gazelleV1_gazespot_vitl`。原服务器`/home/fb/src/paper/gazelleV1`仍在`247c7d9`，保留B后续计时所需的准确源码指纹；不在原B工作树修改或增加gazespot脚本，避免使其manifest来源检查失配。
+
+10份代码/测试变更已通过10364字节的SSH直连Git bundle同步到服务器，SHA逐份匹配，不经GitHub；未改`gazelle/`。新工作树的`dinov3`、`checkpoints`、`experiments`链接到原服务器相应目录，复用已有来源，不复制或同步大型权重。大工件仍落在原仓库`experiments/cscwd_router/gazespot_router_v1/{dataset}/vitl/seed0/20261219_vitl_v1/`；小报告先写新代码工作树同构的`cscwd_router/results/gazespot_router_v1/`目录，完成后经Git回传本机。
+
+| 项目 | L第二轮固定设置 |
+|---|---|
+| 空间门/融合 | `ggsf/sasa`，完整GazeSpot，不新增HCSG同义模块 |
+| 骨干/输出 | 冻结24层ViT-L/16，维度1024，四层5/11/17/23 |
+| 路由位置 | 零基block11后，后12层实际稀疏执行 |
+| token预算 | support K25；GF任务K100→K75→K50→K50→K50；VAT固定K50，512空间patch＋5特殊token |
+| GF训练 | 完整GazeSpot-L GF权重初始化，support3只训Router，任务5固定Router/骨干 |
+| VAT训练 | 仅从本次新GF迁移共享权重，新增in/out；8轮固定Router/骨干，不做后期联合更新 |
+| batch/累积 | train4、eval4、任务累积8，沿用已记录旧L物理batch/累积设置；support不累积 |
+| LR与其他超参 | 沿用本次B固定规则：support Router1e-3；GF任务1e-4；VAT任务1e-5、in/out1e-3；不搜索 |
+| 选模 | GF完整test Min L2；VAT rate6 test L2；并列按AUC高、最早epoch；最终完整rate1同checkpoint全部列 |
+| 对照 | 独立核实L历史完整dense A；同一新L权重K100 B、K50 C；精度统一FP32/batch4 |
+
+本机25项集成检查全部通过，包含B回归和24层小型原生DINOv3的L接法、真实RoPE/回填、阶段梯度与冻结、GF→VAT、保存恢复及独立加载评测、B1/B8报告token图审核。小模型的GF/VAT K100相对同任务权重dense输出误差均0。以上是生成输入、维度32/64×64小模型的工程证据，不能写成完整L权重前向通过或真实精度/效率结果。
+
+## 完整历史L权重来源
+
+SSH只读文件/CPU tensor元数据核查已确认：
+
+- GF：`experiments/train_gazefollow_vitl_sasa_ggsf/2026-03-22_13-49-56/epoch_14.pt`，SHA256 `835ffc33fa352a4e9773573cc951cc22db01eb4b23a367bd284168d7003c85e4`。
+- VAT：`experiments/train_vat_vitl_sasa_ggsf/2026-03-25_14-35-38/epoch_7.pt`，SHA256 `274c9524ccd84232109c1ac043905247347deaab8e673ec147ff89e0105ab437`。
+- 外部骨干：`checkpoints/dinov3_vitl16_pretrain.pth`，SHA256 `8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035`，与旧seed0 L来源一致。
+
+GF/VAT分别有53/58个任务tensors，含GGSF9/SASA4，均无Router；投影shape `[256,4096,1,1]`、SASA首层 `[128,1024]`。本地`help.md`记录了完整L训练命令及GF→VAT的这条历史初始化路径；旧CSCWD raw-concat的初始化目录不同。本次新VAT将从新GF迁移，上面的历史VAT权重只供dense参照。
+
+这些旧文件是裸任务state_dict，没有内部model_config或骨干tensors，不能恢复历史骨干冻结状态等未编码元数据。尚待正式CPU预检严格加载完整L模型、确认实际标注和数据读取；随后再做全尺寸前向预检。未下载这些权重。
+
+## 当前只运行：CPU结构/来源预检
+
+服务器独立工作树和上述共享链接已准备。交接前确认输出、日志不存在；助手没有启动预检、训练、评测或GPU forward。请在服务器执行这一条：
+
+```bash
+nohup env CUDA_VISIBLE_DEVICES="" \
+  GAZESPOT_PYTHON=/home/fb/anaconda3/envs/py310/bin/python \
+  GAZESPOT_GF_DATA=/newhome/fb/dataset/gazefollow_extended \
+  GAZESPOT_VAT_DATA=/newhome/fb/dataset/videoattentiontarget \
+  OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 \
+  bash /home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/code/scripts/run_gazespot_router.sh \
+  cpu-preflight 20261219_vitl_v1 l \
+  > /tmp/gazespot_router_vitl_cpu_preflight_20261219_v1.log 2>&1 < /dev/null &
+```
+
+该步隐藏GPU，不执行模型forward。输出新工作树`cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight_cpu.json`。用户启动后由助手SSH核对，再逐步交接全尺寸前向预检及GF训练，当前不并入其他命令。L没有任何新精度或时间结果，B1/B8真实速度仍等待可独占GPU。
+
+## 核查文件
+
+- [历史完整权重只读清单](preflight/20261219_vitl_v1/weight_inventory.json)
+- [本机25项集成检查](preflight/20261219_vitl_v1/local_checks.json)
+- [独立服务器代码同步回执](preflight/20261219_vitl_v1/server_sync.json)

@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-19",
+  "scope": "read-only server file SHA256 and CPU tensor-metadata inspection; no model forward",
+  "weights": [
+    {
+      "name": "gf_full",
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_vitl_sasa_ggsf/2026-03-22_13-49-56/epoch_14.pt",
+      "bytes": 16306928,
+      "sha256": "835ffc33fa352a4e9773573cc951cc22db01eb4b23a367bd284168d7003c85e4",
+      "task_tensors": 53,
+      "ggsf_tensors": 9,
+      "sasa_tensors": 4,
+      "inout_tensors": 0,
+      "router_tensors": 0,
+      "embedded_backbone_tensors": 0,
+      "model_config": null,
+      "projection_weight_shape": [
+        256,
+        4096,
+        1,
+        1
+      ],
+      "sasa_first_weight_shape": [
+        128,
+        1024
+      ],
+      "format": "bare_task_state_dict"
+    },
+    {
+      "name": "vat_full",
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_vat_vitl_sasa_ggsf/2026-03-25_14-35-38/epoch_7.pt",
+      "bytes": 16441064,
+      "sha256": "274c9524ccd84232109c1ac043905247347deaab8e673ec147ff89e0105ab437",
+      "task_tensors": 58,
+      "ggsf_tensors": 9,
+      "sasa_tensors": 4,
+      "inout_tensors": 5,
+      "router_tensors": 0,
+      "embedded_backbone_tensors": 0,
+      "model_config": null,
+      "projection_weight_shape": [
+        256,
+        4096,
+        1,
+        1
+      ],
+      "sasa_first_weight_shape": [
+        128,
+        1024
+      ],
+      "format": "bare_task_state_dict"
+    }
+  ],
+  "backbone": {
+    "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth",
+    "bytes": 1213050671,
+    "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035",
+    "state_tensors": 368,
+    "blocks": 24,
+    "patch_embed_weight_shape": [
+      1024,
+      3,
+      16,
+      16
+    ]
+  },
+  "historical_command_evidence": [
+    "help.md:14",
+    "help.md:27",
+    "cscwd_v0/results/RESULT_PROVENANCE.md:21"
+  ],
+  "provenance_limits": [
+    "Legacy task-only state dictionaries do not encode historical backbone tensors, freezing state or complete model_config.",
+    "Current external backbone SHA matches the recorded seed0 ViT-L source; this does not reconstruct omitted historical metadata.",
+    "Old CSCWD raw-concat initializers and its results are not full GazeSpot-L + Router evidence."
+  ],
+  "large_files_downloaded": false
+}

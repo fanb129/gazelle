@@ -1,8 +1,10 @@
 # 完整 GazeSpot + Router v1：学位论文扩展实验
 
-本目录独立于 CSCWD 正式方法（`none/raw_concat + Router`）。MM 与 ICASSP 是同一项完整 GazeSpot 工作。本实验显式使用 `spatial_prior="ggsf"`、`fusion="sasa"`；现有 GGSF 即论文后称 HCSG 的空间门，没有新增同义模块。保留四层网格、SASA、投影、Transformer decoder。只做 DINOv3 ViT-B/16、seed0、GF→VAT，不写正文，不新增 dense 训练或模块消融。
+本目录独立于 CSCWD 正式方法（`none/raw_concat + Router`）。MM 与 ICASSP 是同一项完整 GazeSpot 工作。本实验显式使用 `spatial_prior="ggsf"`、`fusion="sasa"`；现有 GGSF 即论文后称 HCSG 的空间门，没有新增同义模块。保留四层网格、SASA、投影、Transformer decoder。首轮做 DINOv3 ViT-B/16、seed0、GF→VAT；2026-12-19按用户要求进入ViT-L/16第二轮，仍只做seed0、GF→VAT，不写正文，不新增dense训练或模块消融。
 
 当前状态（2026-12-19）：GF/VAT训练、A/B/C六组完整精度复评及CPU MACs/FLOPs统计均完成并审核，小报告已通过SSH直连Git回本机。K50相对原完整dense减少约25.54% MACs，增加463,105个Router参数；GF Avg L2+1.20%、Min L2+2.84%，VAT L2+1.35%、AP下降1.54个百分点。B/C同权重、C逐查询复现和六单元绝对算量的独立公式核对均通过，详见[A/B/C精度审核](ACCURACY_REVIEW_20261219.md)和[计算量审核](COMPLEXITY_REVIEW_20261219.md)。下一步为B1/B8真实GPU计时；检查时四卡均有其他计算进程，须待可独占3090后再由用户nohup启动。实际时间收益与第4章主模型判断仍待验证。
+
+ViT-L第二轮：完整L历史GF/VAT权重已找到并只读核对SHA/结构，独立代码分支`8560767`已同步至服务器`/home/fb/src/paper/gazelleV1_gazespot_vitl`。原B工作树/源码保留，避免改变待计时实验的来源指纹；25项本机B/L集成检查通过。当前只交接L的CPU结构/数据预检，尚无新L精度或时间结果；命令和固定配方见[ViT-L交接](VITL_HANDOFF_20261219.md)。
 
 ## 配方与历史来源
 

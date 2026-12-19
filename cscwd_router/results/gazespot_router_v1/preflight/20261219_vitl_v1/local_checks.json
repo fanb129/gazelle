@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-19",
+  "format": "gazespot_router_v1_vitl_local_checks",
+  "code_commit": "856076701ead8a744614418229f770dea80525fb",
+  "code_worktree": "/private/tmp/gazelle-gazespot-vitl",
+  "tests": 25,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 18.612,
+  "test_names": [
+    "test_strict_dense_task_load_and_k100_forward[b-gazefollow]",
+    "test_strict_dense_task_load_and_k100_forward[b-vat]",
+    "test_strict_dense_task_load_and_k100_forward[l-gazefollow]",
+    "test_strict_dense_task_load_and_k100_forward[l-vat]",
+    "test_reject_raw_concat_missing_unexpected_and_shape",
+    "test_k50_real_suffix_rope_and_grid_refill[b]",
+    "test_k50_real_suffix_rope_and_grid_refill[l]",
+    "test_stage_gradients_updates_and_buffers[b]",
+    "test_stage_gradients_updates_and_buffers[l]",
+    "test_transfer_keeps_complete_config_and_shared_weights[b]",
+    "test_transfer_keeps_complete_config_and_shared_weights[l]",
+    "test_query_export_and_aggregate[gazefollow]",
+    "test_query_export_and_aggregate[vat]",
+    "test_atomic_resume_stages_and_independent_load",
+    "test_vat_recipe_has_no_router_joint_phase",
+    "test_full_gf_vat_runner_chain_save_resume_and_independent_accuracy[b]",
+    "test_full_gf_vat_runner_chain_save_resume_and_independent_accuracy[l]",
+    "test_raw_timing_matrix_audit_rejects_mixed_sources",
+    "test_backbone_maps_cuda_tagged_checkpoint_to_cpu_and_keeps_strict_keys[b]",
+    "test_backbone_maps_cuda_tagged_checkpoint_to_cpu_and_keeps_strict_keys[l]",
+    "test_vitl_recipe_and_reject_cross_size_transfer_and_route",
+    "test_audit_checks_size_specific_complete_token_graph[1-b]",
+    "test_audit_checks_size_specific_complete_token_graph[1-l]",
+    "test_audit_checks_size_specific_complete_token_graph[8-b]",
+    "test_audit_checks_size_specific_complete_token_graph[8-l]"
+  ],
+  "consistency": {
+    "test_strict_dense_task_load_and_k100_forward[b-gazefollow]": {
+      "max_absolute_errors": {
+        "heatmap": 0.0,
+        "geo_mask": 0.0,
+        "layer_weights": 0.0
+      },
+      "atol": 2e-05,
+      "rtol": 0.0002,
+      "module_forward_calls": {
+        "ggsf": 1,
+        "sasa": 1
+      }
+    },
+    "test_strict_dense_task_load_and_k100_forward[b-vat]": {
+      "max_absolute_errors": {
+        "heatmap": 0.0,
+        "inout": 0.0,
+        "geo_mask": 0.0,
+        "layer_weights": 0.0
+      },
+      "atol": 2e-05,
+      "rtol": 0.0002,
+      "module_forward_calls": {
+        "ggsf": 1,
+        "sasa": 1
+      }
+    },
+    "test_strict_dense_task_load_and_k100_forward[l-gazefollow]": {
+      "max_absolute_errors": {
+        "heatmap": 0.0,
+        "geo_mask": 0.0,
+        "layer_weights": 0.0
+      },
+      "atol": 2e-05,
+      "rtol": 0.0002,
+      "module_forward_calls": {
+        "ggsf": 1,
+        "sasa": 1
+      }
+    },
+    "test_strict_dense_task_load_and_k100_forward[l-vat]": {
+      "max_absolute_errors": {
+        "heatmap": 0.0,
+        "inout": 0.0,
+        "geo_mask": 0.0,
+        "layer_weights": 0.0
+      },
+      "atol": 2e-05,
+      "rtol": 0.0002,
+      "module_forward_calls": {
+        "ggsf": 1,
+        "sasa": 1
+      }
+    }
+  },
+  "architecture_scope": {
+    "generated_input": true,
+    "real_native_DINOv3_blocks_and_RoPE": true,
+    "embed_dim": 32,
+    "depth_B": 12,
+    "depth_L": 24,
+    "input_hw": [
+      64,
+      64
+    ],
+    "patches": 16,
+    "K50_kept_patches": 8,
+    "special_tokens": 5,
+    "L_suffix_block_inputs": 13,
+    "L_prefix_block_inputs": 21
+  },
+  "checks_covered": [
+    "B/L GF/VAT same-task-weight K100 vs dense",
+    "actual sparse suffix, RoPE, full-grid refill",
+    "Router-only support updates",
+    "frozen Router/backbone with GGSF/SASA/decoder task updates",
+    "complete GF-to-VAT configuration and shared tensors; five new in/out tensors",
+    "stage checkpoint/save/resume/independent load and evaluation",
+    "CUDA-tagged storage mapped to CPU with strict key checking",
+    "size-specific recipe and rejection of cross-size config/transfer",
+    "B1/B8 report token-graph auditing at both depths"
+  ],
+  "verification_limits": [
+    "Generated small-model checks prove engineering integration only.",
+    "Full historical ViT-L task weights exist on the server and have been inspected, but strict actual-model loading/data and full-size forward preflight remain pending.",
+    "No new GF/VAT accuracy or runtime results for full GazeSpot-L + Router."
+  ],
+  "server_experiments_launched_by_assistant": false
+}

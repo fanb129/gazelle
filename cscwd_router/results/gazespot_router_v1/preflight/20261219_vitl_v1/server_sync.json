@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-19",
+  "main_checkout": "/home/fb/src/paper/gazelleV1",
+  "main_head_unchanged": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "vitl_checkout": "/home/fb/src/paper/gazelleV1_gazespot_vitl",
+  "vitl_branch": "codex/gazespot-router-vitl",
+  "vitl_commit": "856076701ead8a744614418229f770dea80525fb",
+  "transfer": "direct SSH Git bundle; no GitHub push",
+  "bundle_sha256": "8fcc17e5040bfedbdfbcd3ea751c3ed344495f33c2132d1070dc69b779724223",
+  "bundle_bytes": 10364,
+  "files": {
+    "cscwd_router/code/scripts/preflight_gazespot_router.py": "2065961959a506e2834da00df97efb3011fcb953d41454099e0ce6ba01d26810",
+    "cscwd_router/code/scripts/run_gazespot_router.sh": "8aefb7e33ceb2f6e3bff836ae0bd16612ef2855526c4a74cc0cc4bac7db383c9",
+    "cscwd_router/code/scripts/train_gazespot_router.py": "f14b7f86be3e76f4aeeb10a10e28dcccbc8645a28d40a02859f281a2362fcfa6",
+    "cscwd_router/code/stag/gazespot_audit.py": "17be73fd17911c3dd2b939501a8c78d62944812c3feab33186524a3169af33d8",
+    "cscwd_router/code/stag/gazespot_backbone.py": "b3072fa340c9d490b13d93ac5bfa502998c82b00a4221460858fd18425ece4d8",
+    "cscwd_router/code/stag/gazespot_evaluation.py": "be67bc7ba3a15da88d1ce71e9942432528de280dc77fafaa2654548910734550",
+    "cscwd_router/code/stag/gazespot_model.py": "6697aaf43f97415512c8669ca0a3495ab1961c3ee86fff65de628cbb23471fcd",
+    "cscwd_router/code/stag/gazespot_preflight.py": "f398e890f754ae046ea4f307b8b113e2c8b623ebcf26c04b9eda64ba52b1e8cb",
+    "cscwd_router/code/stag/gazespot_run.py": "34618693401f7a849c19b112e1e86a156157e12bfbe77516cda13323faa1ac7d",
+    "cscwd_router/code/stag/test_gazespot_router.py": "93157c180937e7120d6645a2a3f2e5fd1bf95208bb93e849e57b1b2eb9e57c1b"
+  },
+  "server_shared_symlinks": {
+    "checkpoints": "/home/fb/src/paper/gazelleV1/checkpoints",
+    "dinov3": "/home/fb/src/paper/gazelleV1/dinov3",
+    "experiments": "/home/fb/src/paper/gazelleV1/experiments"
+  },
+  "cpu_preflight_output": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight_cpu.json",
+  "cpu_preflight_log": "/tmp/gazespot_router_vitl_cpu_preflight_20261219_v1.log",
+  "preflight_outputs_absent": true,
+  "experiment_launched": false,
+  "local_verification": {
+    "code_commit": "856076701ead8a744614418229f770dea80525fb",
+    "modified_file_count": 10,
+    "all_modified_file_SHA_match": true,
+    "main_working_tree_code_unchanged": true
+  }
+}
