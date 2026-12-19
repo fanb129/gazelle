@@ -1,0 +1,37 @@
+{
+  "verified": true,
+  "date": "2026-12-19",
+  "result_branch": "refs/heads/codex/gazespot-vitl-gpu-results-20261219",
+  "result_commit": "c316b370ee6fef60c7c65ab77aa61780903d4397",
+  "execution_head_unchanged": "856076701ead8a744614418229f770dea80525fb",
+  "files": {
+    "cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json": {
+      "bytes": 33734,
+      "sha256": "1cdbc2b173025b7d3e1e65fd16d199e191bc4ec6a6fd8f25d1edc4287ed5fb15"
+    },
+    "cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/server_gpu_review.json": {
+      "bytes": 9032,
+      "sha256": "f5f7bae05f469d408522ae177128c96e1f563c6918552609d2ed3142b52e7bc3"
+    }
+  },
+  "transfer_route": "direct SSH Git fetch; no GitHub push",
+  "large_artifacts_included": false,
+  "gf_training_readiness": {
+    "checked_at_utc": "2026-12-19T10:22:29.157477+00:00",
+    "gf_report_dir": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1",
+    "gf_artifact_dir": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1",
+    "gf_log": "/tmp/gazespot_router_vitl_gf_gpu3_20261219_v1.log",
+    "gf_report_dir_exists": false,
+    "gf_artifact_dir_exists": false,
+    "gf_log_exists": false,
+    "gpu3": "3, GPU-87edac17-70b3-879d-62d4-826791c67e44, 1386 MiB, 24576 MiB, 49 %\n",
+    "gpu3_processes": "2882195, /home/sxy/anaconda3/envs/LightM-UNet/bin/python, 1376 MiB\n"
+  },
+  "local_import_commit": "031b32b92672383647f875d59a6adf2d87796c94",
+  "local_verification": {
+    "all_file_SHA_and_sizes_match": true,
+    "source_files_verified": 34,
+    "native_source_mirror_matches": true,
+    "CPU_report_correspondence_matches": true
+  }
+}
