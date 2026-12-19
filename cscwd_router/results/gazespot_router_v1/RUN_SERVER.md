@@ -83,7 +83,7 @@ nohup env CUDA_VISIBLE_DEVICES="" \
 
 ## 后续交接约定
 
-2026-12-19用户要求等待计时期间先推进ViT-L第二轮。独立代码/服务器工作树已准备，25项本机检查、完整L CPU与GPU前向预检均通过并回传审核。GPU报告SHA为`1cdbc2b173025b7d3e1e65fd16d199e191bc4ec6a6fd8f25d1edc4287ed5fb15`，GF/VAT K100/dense误差全0，K50后12层实际517 tokens。当前只交接3卡的L GF support3＋任务适配5，命令见[ViT-L交接](VITL_HANDOFF_20261219.md)。原B执行工作树保持`247c7d9`，B1/B8真实计时继续等待可独占3090，不用L的新源码运行已有B工件。
+2026-12-19用户要求等待计时期间先推进ViT-L第二轮。25项本机检查、完整L CPU与GPU前向预检均通过并回传审核；GF/VAT K100/dense误差全0，K50后12层实际517 tokens。用户已在3卡启动L GF support3＋任务适配5（主进程2896824），53个共享初始任务tensors逐值匹配完整L-GF权重，仅新增12个Router tensors；support第1轮正常推进，勿重复启动。冻结范围的实际训练后tensor核验待epoch checkpoint；GF完成审核前不启动VAT。状态与原始命令见[ViT-L交接](VITL_HANDOFF_20261219.md)。原B执行工作树保持`247c7d9`，B1/B8真实计时继续等待独占GPU。
 
 - 常规只读检查由助手通过 SSH 完成；实验启动仍由用户手动执行。
 - 每次实验命令均使用 nohup 后台执行，给出完整 Python 路径、适用的 GPU 号、日志和输出路径。

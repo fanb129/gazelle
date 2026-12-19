@@ -69,9 +69,9 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 
 输出新工作树`cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json`，SHA256 `1cdbc2b173025b7d3e1e65fd16d199e191bc4ec6a6fd8f25d1edc4287ed5fb15`。GF/VAT热图、空间门、SASA权重和VAT in/out最大误差均0，GGSF/SASA hook各1次；K50实际前12层1029、后12层517，输出64×64热图。两份小JSON已SSH直连Git回传并审核（服务器c316b37，本机031b32b），来源与CPU报告一致。核查见[GPU审核](preflight/20261219_vitl_v1/GPU_REVIEW.md)。
 
-## 当前只运行：3卡GF support3＋任务适配5
+## 当前运行中：3卡GF support3＋任务适配5
 
-GPU/CPU预检均通过，只交接GF。使用本轮已核实的完整L-GF初始化权重，seed0、batch4、任务累积8；骨干始终冻结，support仅训Router，任务适配固定Router。support预算K25，任务预算K100→K75→K50→K50→K50；按K50完整test Min L2选同一个checkpoint的全部正式指标。
+GPU/CPU预检均通过，以下GF命令已由用户启动，不要重复执行。使用本轮已核实的完整L-GF初始化权重，seed0、batch4、任务累积8；骨干始终冻结，support仅训Router，任务适配固定Router。support预算K25，任务预算K100→K75→K50→K50→K50；按K50完整test Min L2选同一个checkpoint的全部正式指标。
 
 ```bash
 nohup env CUDA_VISIBLE_DEVICES=3 \
@@ -83,7 +83,11 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
   > /tmp/gazespot_router_vitl_gf_gpu3_20261219_v1.log 2>&1 < /dev/null &
 ```
 
-新GF报告目录、大工件目录及该日志在交接前均不存在，不覆盖旧实验。工件落在共享原仓库`experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/`，报告落在新L工作树的同构results目录。用户启动后助手SSH核对初始化继承及训练状态；GF完成并审核后再交接VAT，当前尚无新L训练精度或耗时结果。共享3卡训练不用于正式速度测量。
+新GF报告目录、大工件目录及该日志在交接前均不存在，不覆盖旧实验。工件落在共享原仓库`experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/`，报告落在新L工作树的同构results目录。
+
+启动审核（2026-12-19 18:32，北京时间）：3卡主进程2896824＋8个数据worker，当前support第1/3轮、K25，日志batch1850/28365、loss1.783445、elapsed299.0s，未见异常。只读CPU加载initial.pt，与指定历史完整L-GF权重逐tensor比较，53个共享任务tensors全部一致，仅新增12个Router tensors（594177参数），完整GGSF/SASA保留。初始context/config/fingerprint、manifest、预检、34份源码/原生DINOv3、骨干与数据SHA均匹配。initial SHA `a5921c58a51414fb171024a9d94cf6803601a93ac16cd20db3b174fbab4ce7e7`，manifest SHA `ca462b1a2d3cb169900ea79f5df937c49744e71f1d785b60e2769dfb9dc6828f`。完整证据见[启动核查](gazefollow/vitl/seed0/20261219_vitl_v1/startup_review.json)。
+
+首轮checkpoint尚未生成；当前冻结范围依据已核对源码/manifest和既有工程检查，尚未进行训练后tensor差异比较或实时requires_grad检查。待checkpoint产生后核对support只改Router、任务阶段Router固定等实际更新证据。保持这一项GF任务运行，完成并审核后再交接VAT；当前尚无新L正式精度或耗时结果，共享3卡训练不用于速度比较。
 
 ## 核查文件
 

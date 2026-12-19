@@ -4,7 +4,7 @@
 
 当前状态（2026-12-19）：GF/VAT训练、A/B/C六组完整精度复评及CPU MACs/FLOPs统计均完成并审核，小报告已通过SSH直连Git回本机。K50相对原完整dense减少约25.54% MACs，增加463,105个Router参数；GF Avg L2+1.20%、Min L2+2.84%，VAT L2+1.35%、AP下降1.54个百分点。B/C同权重、C逐查询复现和六单元绝对算量的独立公式核对均通过，详见[A/B/C精度审核](ACCURACY_REVIEW_20261219.md)和[计算量审核](COMPLEXITY_REVIEW_20261219.md)。下一步为B1/B8真实GPU计时；检查时四卡均有其他计算进程，须待可独占3090后再由用户nohup启动。实际时间收益与第4章主模型判断仍待验证。
 
-ViT-L第二轮：独立代码`8560767`位于服务器`/home/fb/src/paper/gazelleV1_gazespot_vitl`，原B工作树/源码保留。25项本机检查、完整L CPU及GPU前向预检均通过并回传审核：53/58任务tensors严格加载、ggsf/sasa、当前骨干冻结与数据来源确认；GF/VAT K100与同任务权重dense的被检输出误差全为0，K50实际前12层1029/后12层517 tokens，热图64×64。当前只交接3卡的GF support3＋任务适配5，尚无新L训练精度或时间结果。命令和配方见[ViT-L交接](VITL_HANDOFF_20261219.md)。
+ViT-L第二轮：独立代码`8560767`位于服务器`/home/fb/src/paper/gazelleV1_gazespot_vitl`，原B工作树/源码保留。25项本机检查、完整L CPU及GPU前向预检均通过并回传审核：53/58任务tensors严格加载、ggsf/sasa、当前骨干冻结与数据来源确认；GF/VAT K100/dense被检输出误差全0，K50前12层1029/后12层517 tokens、热图64×64。用户已在3卡启动GF support3＋任务适配5，初始化53个任务tensors逐值继承、仅新增12个Router tensors核对通过；support第1轮正常推进。实际训练阶段更新范围待checkpoint核验，GF完成审核前不启动VAT，尚无新L正式精度或时间结果。配方与状态见[ViT-L交接](VITL_HANDOFF_20261219.md)。
 
 ## 配方与历史来源
 
