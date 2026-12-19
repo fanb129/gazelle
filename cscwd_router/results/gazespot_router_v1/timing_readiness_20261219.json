@@ -1,0 +1,11 @@
+{
+  "checked_at_utc": "2026-12-19T09:52:29.892131+00:00",
+  "existing_timing_reports": [],
+  "timing_log_exists": false,
+  "gpu_state": "0, GPU-9abd86a3-e5fb-bca1-4843-b29aefbfbd46, 1536 MiB, 44 %\n1, GPU-2a918114-c4d4-6fc2-23fb-e065099e45cb, 1242 MiB, 11 %\n2, GPU-685a94d3-6485-ef42-c5a5-63d112b04098, 1146 MiB, 5 %\n3, GPU-87edac17-70b3-879d-62d4-826791c67e44, 1572 MiB, 11 %\n",
+  "compute_processes": "GPU-9abd86a3-e5fb-bca1-4843-b29aefbfbd46, 2759147, /home/sxy/anaconda3/envs/LightM-UNet/bin/python, 1524 MiB\nGPU-2a918114-c4d4-6fc2-23fb-e065099e45cb, 2759148, /home/sxy/anaconda3/envs/LightM-UNet/bin/python, 1230 MiB\nGPU-685a94d3-6485-ef42-c5a5-63d112b04098, 2759149, /home/sxy/anaconda3/envs/LightM-UNet/bin/python, 1132 MiB\nGPU-87edac17-70b3-879d-62d4-826791c67e44, 2759150, /home/sxy/anaconda3/envs/LightM-UNet/bin/python, 1560 MiB\n",
+  "ready": false,
+  "reason": "All four RTX 3090 GPUs have other compute processes; full-forward timing requires an exclusive GPU.",
+  "next_stage": "B1/B8 forward/reverse FP16 full-forward timing, manually launched by user with nohup after GPU availability is confirmed.",
+  "experiments_launched_by_assistant": false
+}

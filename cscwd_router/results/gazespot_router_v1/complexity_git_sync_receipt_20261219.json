@@ -1,0 +1,34 @@
+{
+  "result_branch": "refs/heads/codex/gazespot-complexity-results-20261219",
+  "result_commit": "6eae518835e70be18f59841dc63bee3726cd5feb",
+  "execution_head_unchanged": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "files": {
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/complexity.json": {
+      "bytes": 12105,
+      "sha256": "a02be81124badbe37df90ea7e444d1f7b86c4eedab216aa7ec08c16e9b6e2e3a"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/server_complexity_review.json": {
+      "bytes": 4563,
+      "sha256": "e02e3f1b8d76d5118fc62ca1fc2ca3a3a6688405c82680f084f69d498722b6be"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/complexity.json": {
+      "bytes": 12067,
+      "sha256": "63f420c61f378b4a7a3283b6910699c3a952d8ce71bf3df706239039b534aa73"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/server_complexity_review.json": {
+      "bytes": 4517,
+      "sha256": "c55c8e90e6683e1a4691f7c80c56994d85bbc4c9ea24aee7dff9cd16df3aafb8"
+    }
+  },
+  "transfer_route": "direct Git fetch from user server to local workspace; no GitHub push",
+  "large_artifacts_included": false,
+  "local_import_commit": "3d9353e0327671e8a4a6251e7315c55c0cb164f6",
+  "date": "2026-12-19",
+  "local_verification": {
+    "all_four_file_SHA_match": true,
+    "accuracy_requests_match": true,
+    "source_files_verified": 34,
+    "native_source_mirror_matches": true,
+    "independent_integer_formula_matches": true
+  }
+}

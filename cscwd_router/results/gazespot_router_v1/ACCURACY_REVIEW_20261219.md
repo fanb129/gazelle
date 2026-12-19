@@ -60,9 +60,11 @@ VAT存在相同L2但坐标不同的预测，因此“相同误差”不等于“
 - 10份回传小报告逐份SHA一致；本机源码与训练/评测执行commit、checkpoint及数据来源对应。逐查询gzip路径和SHA保存在每个单元JSON的predictions字段。
 - AUC审核只重聚合已保存的逐查询AUC，没有回放全热图；准确率单元记录device=cuda，没有GPU UUID，GPU3依据启动命令及进程核查；真实计时阶段会单独核对相同GPU UUID。
 
-## 下一步：只做CPU计算量统计
+## CPU计算量交接与后续状态
 
 用户手动以nohup运行complexity阶段：实际构建同权重A/B/C，统计MACs/FLOPs和参数、核对token图；1 MAC=2 FLOPs，沿用补齐CPU fused SDPA的算子计数口径。已确认两个complexity.json及日志均不存在。CPU统计不测GPU耗时，不把K50解释为整网计算减半；完成核对后再交接B1/B8计时。
+
+后续更新（2026-12-19）：用户启动后该阶段已完成、回传并审核，六单元MACs与独立结构公式完全一致，K50相对原dense约减少25.54% MACs。详见[计算量审核](COMPLEXITY_REVIEW_20261219.md)。实际GPU计时仍待可独占3090；检查时四卡均有其他任务，没有自动启动计时。
 
 ## 原始报告入口
 

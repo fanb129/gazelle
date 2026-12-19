@@ -58,7 +58,7 @@ GF/VAT六单元完整test均已结束，10份小JSON经SSH直连Git回本机、S
 
 C相对A：GF Avg L2增加1.20%、Min L2增加2.84%；VAT L2增加1.35%、AP下降1.54个百分点。全部原样保留，不改checkpoint或拼接最佳列。B是保留Router的同权重K100控制，A/C的适配经历不同。详见 [ACCURACY_REVIEW_20261219.md](ACCURACY_REVIEW_20261219.md)。
 
-## 当前一步：CPU MACs/FLOPs及参数统计
+## 已完成：CPU MACs/FLOPs及参数统计
 
 ```bash
 nohup env CUDA_VISIBLE_DEVICES="" \
@@ -73,7 +73,13 @@ nohup env CUDA_VISIBLE_DEVICES="" \
 
 只构建六个A/B/C实际图并在CPU统计，1图1人、512×512、FP32，保留完整任务模块，使用已补齐CPU fused SDPA的算子计数，记录MACs/FLOPs、参数、算子明细与实际token图；1 MAC=2 FLOPs，未声称覆盖所有逐元素操作。用户手动nohup启动，助手SSH核对两份输出及计算口径，不运行GPU计时。本次交接前已确认GF/VAT的evaluation/complexity.json以及日志均不存在。
 
-输出为每数据集 `cscwd_router/results/gazespot_router_v1/{dataset}/vitb/seed0/20261217_v1/evaluation/complexity.json`。完成并审核后再交接B1/B8正反序真实GPU计时；不能用token减半代替整网计算测量，也不把CPU统计耗时当作GPU速度。
+输出为每数据集 `cscwd_router/results/gazespot_router_v1/{dataset}/vitb/seed0/20261217_v1/evaluation/complexity.json`。该命令已经执行完成，不要重复启动。六个单元的参数、token图、算子求和与绝对MACs独立公式审核均通过，四份小JSON已通过SSH直连Git回本机（服务器6eae518，本机3d9353e）。K50相对原dense的GF/VAT MACs分别减少25.5440%/25.5428%，完整结果见[计算量审核](COMPLEXITY_REVIEW_20261219.md)。不能用token减半代替整网计算测量，也不把CPU统计耗时当作GPU速度。
+
+## 当前一步：确认独占GPU，再交接B1/B8计时
+
+2026-12-19 17:52（北京时间）SSH检查时，0—3卡均有其他计算任务；3卡PID2759150正在使用GPU。GPU3计时日志和两个数据集的timing JSON均不存在。沿用独占要求，现有入口遇到其他计算进程会停止；没有终止其他任务或启动计时。快照见[timing_readiness_20261219.json](timing_readiness_20261219.json)。
+
+待可独占3090确认后再给当前一步的单条nohup命令；用户手动启动，助手SSH核对。计时协议保持FP16、512×512、每图1人、B1/B8、正反序各新进程、warmup50/latency200/throughput500/repeats5，完整forward计时而预处理/H2D在外，记录全部时间样本及同GPU UUID。实际耗时、吞吐、峰值显存和论文主模型价值仍待测量。
 
 ## 后续交接约定
 

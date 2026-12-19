@@ -2,7 +2,7 @@
 
 本目录独立于 CSCWD 正式方法（`none/raw_concat + Router`）。MM 与 ICASSP 是同一项完整 GazeSpot 工作。本实验显式使用 `spatial_prior="ggsf"`、`fusion="sasa"`；现有 GGSF 即论文后称 HCSG 的空间门，没有新增同义模块。保留四层网格、SASA、投影、Transformer decoder。只做 DINOv3 ViT-B/16、seed0、GF→VAT，不写正文，不新增 dense 训练或模块消融。
 
-当前状态（2026-12-19）：GF/VAT训练及A/B/C六组完整精度复评均完成并审核，原始小报告已通过SSH直连Git回本机。K50相对原完整dense：GF Avg L2+1.20%、Min L2+2.84%；VAT L2+1.35%、AP下降1.54个百分点。B/C同权重与C逐查询复现均验证通过，详见 [A/B/C精度审核](ACCURACY_REVIEW_20261219.md)。下一步为用户手动运行CPU MACs/FLOPs和参数统计，B1/B8实际GPU耗时仍待测量，尚不能给出第4章主模型最终判断。
+当前状态（2026-12-19）：GF/VAT训练、A/B/C六组完整精度复评及CPU MACs/FLOPs统计均完成并审核，小报告已通过SSH直连Git回本机。K50相对原完整dense减少约25.54% MACs，增加463,105个Router参数；GF Avg L2+1.20%、Min L2+2.84%，VAT L2+1.35%、AP下降1.54个百分点。B/C同权重、C逐查询复现和六单元绝对算量的独立公式核对均通过，详见[A/B/C精度审核](ACCURACY_REVIEW_20261219.md)和[计算量审核](COMPLEXITY_REVIEW_20261219.md)。下一步为B1/B8真实GPU计时；检查时四卡均有其他计算进程，须待可独占3090后再由用户nohup启动。实际时间收益与第4章主模型判断仍待验证。
 
 ## 配方与历史来源
 
