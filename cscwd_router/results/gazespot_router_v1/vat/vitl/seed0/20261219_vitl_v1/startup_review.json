@@ -1,0 +1,106 @@
+{
+  "format": "gazespot_router_v1_vitl_vat_startup_review",
+  "date": "2026-12-20",
+  "checked_at_utc": "2026-12-20T07:46:58.187978+00:00",
+  "verified": true,
+  "run_id": "20261219_vitl_v1",
+  "dataset": "vat",
+  "size": "l",
+  "process": {
+    "pid": 3575031,
+    "ppid": 3575029,
+    "seconds": 239
+  },
+  "workers": 8,
+  "manifest": {
+    "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/manifest.json",
+    "sha256": "aa81353aa89eb12d44faa0da25e2099141d2791dc76939c13935e28f1215d69b"
+  },
+  "initial_checkpoint": {
+    "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/initial.pt",
+    "sha256": "e37a4e3301b563070f67266c3631de1ac7e78c185b7672ea7005cfa58be941e7"
+  },
+  "GF_source_summary": {
+    "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json",
+    "sha256": "e3c8b383946cba02c6a30f1925bc05ec33b260cf51460d05c0c5f53a2d0f0649"
+  },
+  "GF_checkpoint": {
+    "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+    "sha256": "6bb34775facd467989e1fbbd3e1174c969c58aeadbba51a8fd26981e7f0aa171"
+  },
+  "GF_selected_epoch_one_based": 3,
+  "context_fingerprint": "633c7b6416981e9b25f6e2055354478303ce9d9dcbedfa5f0c19248d1f2b3461",
+  "model_config": {
+    "model": "gazelle_dinov3_vitl16_inout",
+    "router_stage": "backbone_sparse",
+    "route_after_block": 11,
+    "keep_ratio": 0.5,
+    "router_hidden_dim": 256,
+    "router_temperature": 1,
+    "escape_tokens": 8,
+    "spatial_prior": "ggsf",
+    "fusion": "sasa"
+  },
+  "recipe": {
+    "dataset": "vat",
+    "size": "l",
+    "preflight": "cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json",
+    "data_path": "/newhome/fb/dataset/videoattentiontarget",
+    "gf_summary": "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json",
+    "batch_size": 4,
+    "eval_batch_size": 4,
+    "grad_accumulation": 8,
+    "workers": 8,
+    "device": "cuda",
+    "support_epochs": 0,
+    "decoder_epochs": 8,
+    "keep_ratio": 0.5,
+    "seed": 0,
+    "router_lr": 0,
+    "decoder_lr": 0.00001,
+    "inout_lr": 0.001,
+    "weight_decay": 0,
+    "clip_norm": 1,
+    "budget_weight": 0.05,
+    "router_hidden_dim": 256,
+    "router_temperature": 1,
+    "escape_tokens": 8,
+    "train_frame_rate": 6,
+    "test_frame_rate": 6,
+    "log_every": 50
+  },
+  "stage_policy": {
+    "backbone_frozen": true,
+    "router_frozen_during_task_adaptation": true,
+    "vat_joint_router_updates": false,
+    "gf_task_curriculum": [
+      1,
+      0.75,
+      0.5
+    ],
+    "gf_support_budget": 0.25,
+    "vat_budget": 0.5,
+    "gradient_clipping": "per_optimizer_group",
+    "optimizer": "AdamW",
+    "scheduler": "CosineAnnealingLR_each_stage"
+  },
+  "shared_GF_tensors_identical": 65,
+  "new_inout_keys": [
+    "inout_head.0.bias",
+    "inout_head.0.weight",
+    "inout_head.3.bias",
+    "inout_head.3.weight",
+    "inout_token.weight"
+  ],
+  "source_files_verified": 34,
+  "native_source_tree_sha256": "4c147dfa46d31cc9956d30766f7f9fd52ab12cb31b08324ee9a1cd34eeb47039",
+  "current_epoch": "EPOCH stage=sparse_decoder epoch=1/8 train_keep=0.5",
+  "latest_train": "TRAIN stage=sparse_decoder batch=1000/5661 loss=0.445305 keep=0.500 elapsed_s=205.7",
+  "epoch_checkpoints": [],
+  "scope_limits": [
+    "Initial shared tensors/config and freeze policy verified; trained-epoch Router immutability remains pending committed checkpoints.",
+    "Compact checkpoints omit backbone tensors; no live requires_grad inspection.",
+    "No new model forward or GPU task was launched by this CPU read-only audit."
+  ],
+  "next_step": "Keep VAT8 on GPU3; user may separately launch matched ViT-B timing on exclusive GPU2."
+}

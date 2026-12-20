@@ -75,15 +75,17 @@ nohup env CUDA_VISIBLE_DEVICES="" \
 
 输出为每数据集 `cscwd_router/results/gazespot_router_v1/{dataset}/vitb/seed0/20261217_v1/evaluation/complexity.json`。该命令已经执行完成，不要重复启动。六个单元的参数、token图、算子求和与绝对MACs独立公式审核均通过，四份小JSON已通过SSH直连Git回本机（服务器6eae518，本机3d9353e）。K50相对原dense的GF/VAT MACs分别减少25.5440%/25.5428%，完整结果见[计算量审核](COMPLEXITY_REVIEW_20261219.md)。不能用token减半代替整网计算测量，也不把CPU统计耗时当作GPU速度。
 
-## 当前一步：确认独占GPU，再交接B1/B8计时
+## 当前一步：2卡B1/B8正反序计时
 
 2026-12-19 17:52（北京时间）SSH检查时，0—3卡均有其他计算任务；3卡PID2759150正在使用GPU。GPU3计时日志和两个数据集的timing JSON均不存在。沿用独占要求，现有入口遇到其他计算进程会停止；没有终止其他任务或启动计时。快照见[timing_readiness_20261219.json](timing_readiness_20261219.json)。
 
-待可独占3090确认后再给当前一步的单条nohup命令；用户手动启动，助手SSH核对。计时协议保持FP16、512×512、每图1人、B1/B8、正反序各新进程、warmup50/latency200/throughput500/repeats5，完整forward计时而预处理/H2D在外，记录全部时间样本及同GPU UUID。实际耗时、吞吐、峰值显存和论文主模型价值仍待测量。
+后续更新（2026-12-20）：用户报告2卡空闲，SSH确认GPU2（UUID `GPU-685a94d3-6485-ef42-c5a5-63d112b04098`）无计算进程。B源码/已选权重与已审accuracy/complexity request完全相同，B1/B8输入前缀和文件检查通过，8个计时JSON及新GPU2日志不存在。当前只交接一条B timing的nohup，详见[TIMING_HANDOFF_20261220.md](TIMING_HANDOFF_20261220.md)。L VAT正在3卡运行，GPU2独占但主机共享，该并行负载已登记。
+
+计时协议保持FP16、512×512、每图1人、B1/B8、正反序各新进程、warmup50/latency200/throughput500/repeats5，完整forward计时而预处理/H2D在外，记录全部时间样本及同GPU UUID。助手未启动测试，实际耗时、吞吐、峰值显存和论文主模型价值仍待测量。
 
 ## 后续交接约定
 
-2026-12-20：ViT-L GF3+5已完成并回传审核，选任务第3轮，完整test AUC/Avg L2/Min L2=`0.959638772/0.093682214/0.037961381`；support/任务冻结更新、逐查询聚合和完整GF→VAT继承通过。当前仅交接3卡L VAT8，固定骨干/Router、K50、batch4/任务累积8、任务LR1e-5/inout1e-3；实际初始化只用新GF选中模型，不用历史VAT权重。VAT目录和日志交接前不存在，命令见[ViT-L交接](VITL_HANDOFF_20261219.md)。原B工作树仍`247c7d9`，B1/B8正式计时仍待独占GPU。
+2026-12-20：ViT-L GF3+5已完成并回传审核，选任务第3轮，完整test AUC/Avg L2/Min L2=`0.959638772/0.093682214/0.037961381`。用户已在3卡启动L VAT8，初始化65共享tensors逐值继承、仅新增5个in/out核查通过；固定骨干/Router、K50，首轮正常推进，实际训练后冻结待checkpoint验证。L任务保持运行，状态见[ViT-L交接](VITL_HANDOFF_20261219.md)。原B工作树仍`247c7d9`，当前另交接2卡B timing命令，等待用户启动；不能在L工作树运行已有B工件。
 
 - 常规只读检查由助手通过 SSH 完成；实验启动仍由用户手动执行。
 - 每次实验命令均使用 nohup 后台执行，给出完整 Python 路径、适用的 GPU 号、日志和输出路径。
