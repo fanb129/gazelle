@@ -1,0 +1,357 @@
+{
+  "format": "gazespot_router_v1_gf_training_review",
+  "date": "2026-12-20",
+  "checked_at_utc": "2026-12-20T07:28:42.364566+00:00",
+  "verified": true,
+  "dataset": "gazefollow",
+  "size": "l",
+  "seed": 0,
+  "run_id": "20261219_vitl_v1",
+  "execution_commit": "856076701ead8a744614418229f770dea80525fb",
+  "source_summary": {
+    "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json",
+    "sha256": "e3c8b383946cba02c6a30f1925bc05ec33b260cf51460d05c0c5f53a2d0f0649"
+  },
+  "source_manifest": {
+    "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/manifest.json",
+    "sha256": "ca462b1a2d3cb169900ea79f5df937c49744e71f1d785b60e2769dfb9dc6828f"
+  },
+  "checks": {
+    "source_config_checkpoint_and_all_artifact_sha": true,
+    "complete_support3_task5": true,
+    "initial53_shared_task_tensors_identical_to_full_gazespot": true,
+    "support_only_router_tensors_changed_all3_epochs": true,
+    "task_router_tensors_unchanged_all5_epochs": true,
+    "ggsf_sasa_projection_transformer_heatmap_updated_all5_epochs": true,
+    "single_checkpoint_selection_reconstructed": true,
+    "selected_best_last_embedded_best_and_epoch_weights_identical": true,
+    "test_identity_GT_and_query_count_match_annotations": true,
+    "L2_recomputed_from_coordinates": true,
+    "query_AUC_coverage_and_token_counts_reaggregated": true,
+    "standalone_strict_checkpoint_load_and_optimizer_restore": true,
+    "GF_to_VAT_full_configuration_shared_weights_and_5_new_inout_tensors": true
+  },
+  "selection": {
+    "epoch": 2,
+    "metric": "min_l2",
+    "metrics": {
+      "auc": 0.9596387717696592,
+      "avg_l2": 0.0936822136225862,
+      "min_l2": 0.037961381289081275,
+      "persons": 4782,
+      "inframe_persons": 4782,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 44191,
+      "gt_point_hits": 41621.0,
+      "routing_gt_point_coverage": 0.9418433617704962,
+      "routing_hard_coverage": 0.8638974758732124,
+      "routing_soft_coverage": 0.4748931780538515
+    },
+    "policy": "test_selected",
+    "tie_breakers": [
+      "auc_max",
+      "earliest_epoch"
+    ]
+  },
+  "selected_epoch_one_based": 3,
+  "metrics": {
+    "auc": 0.9596387717696592,
+    "avg_l2": 0.0936822136225862,
+    "min_l2": 0.037961381289081275,
+    "persons": 4782,
+    "inframe_persons": 4782,
+    "precision": "fp32",
+    "query_unit": "person",
+    "keep_ratio": 0.5,
+    "actual_kept_patches_mean": 512.0,
+    "gt_point_count": 44191,
+    "gt_point_hits": 41621.0,
+    "routing_gt_point_coverage": 0.9418433617704962,
+    "routing_hard_coverage": 0.8638974758732124,
+    "routing_soft_coverage": 0.4748931780538515
+  },
+  "per_query_aggregation_differences": {
+    "auc": -7.771561172376096e-16,
+    "avg_l2": 4.163336342344337e-17,
+    "min_l2": -9.020562075079397e-17,
+    "persons": 0,
+    "inframe_persons": 0,
+    "gt_point_hits": 0.0,
+    "gt_point_count": 0,
+    "routing_gt_point_coverage": 0.0,
+    "actual_kept_patches_mean": 0.0
+  },
+  "per_query_identity_count": 4782,
+  "phase_parameter_checks": [
+    {
+      "stage": "support",
+      "epoch_one_based": 1,
+      "changed_router_tensors": 12,
+      "changed_task_tensors": 0,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 594177,
+        "decoder_and_inout": 0
+      },
+      "train_keep_ratio": 0.25
+    },
+    {
+      "stage": "support",
+      "epoch_one_based": 2,
+      "changed_router_tensors": 12,
+      "changed_task_tensors": 0,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 594177,
+        "decoder_and_inout": 0
+      },
+      "train_keep_ratio": 0.25
+    },
+    {
+      "stage": "support",
+      "epoch_one_based": 3,
+      "changed_router_tensors": 12,
+      "changed_task_tensors": 0,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 594177,
+        "decoder_and_inout": 0
+      },
+      "train_keep_ratio": 0.25
+    },
+    {
+      "stage": "sparse_decoder",
+      "epoch_one_based": 1,
+      "changed_router_tensors": 0,
+      "changed_task_tensors": 52,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3810306
+      },
+      "train_keep_ratio": 1.0
+    },
+    {
+      "stage": "sparse_decoder",
+      "epoch_one_based": 2,
+      "changed_router_tensors": 0,
+      "changed_task_tensors": 52,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3810306
+      },
+      "train_keep_ratio": 0.75
+    },
+    {
+      "stage": "sparse_decoder",
+      "epoch_one_based": 3,
+      "changed_router_tensors": 0,
+      "changed_task_tensors": 52,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3810306
+      },
+      "train_keep_ratio": 0.5
+    },
+    {
+      "stage": "sparse_decoder",
+      "epoch_one_based": 4,
+      "changed_router_tensors": 0,
+      "changed_task_tensors": 52,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3810306
+      },
+      "train_keep_ratio": 0.5
+    },
+    {
+      "stage": "sparse_decoder",
+      "epoch_one_based": 5,
+      "changed_router_tensors": 0,
+      "changed_task_tensors": 52,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3810306
+      },
+      "train_keep_ratio": 0.5
+    }
+  ],
+  "epoch_selection_table": [
+    {
+      "epoch_one_based": 1,
+      "train_keep_ratio": 1.0,
+      "auc": 0.9422797770464058,
+      "avg_l2": 0.11722576157016268,
+      "min_l2": 0.05667744015773576,
+      "selected": false
+    },
+    {
+      "epoch_one_based": 2,
+      "train_keep_ratio": 0.75,
+      "auc": 0.957656468638519,
+      "avg_l2": 0.09899584325405757,
+      "min_l2": 0.04110522651087945,
+      "selected": false
+    },
+    {
+      "epoch_one_based": 3,
+      "train_keep_ratio": 0.5,
+      "auc": 0.9596387717696592,
+      "avg_l2": 0.0936822136225862,
+      "min_l2": 0.037961381289081275,
+      "selected": true
+    },
+    {
+      "epoch_one_based": 4,
+      "train_keep_ratio": 0.5,
+      "auc": 0.9596769394796807,
+      "avg_l2": 0.09386238509690482,
+      "min_l2": 0.038445279320112026,
+      "selected": false
+    },
+    {
+      "epoch_one_based": 5,
+      "train_keep_ratio": 0.5,
+      "auc": 0.9595028067632806,
+      "avg_l2": 0.09343626551600942,
+      "min_l2": 0.03808504760001254,
+      "selected": false
+    }
+  ],
+  "VAT_structural_transfer_check": {
+    "shared_task_tensors": 65,
+    "shared_tensors_identical": true,
+    "shared_backbone_tensors_identical": true,
+    "new_inout_keys": [
+      "inout_head.0.bias",
+      "inout_head.0.weight",
+      "inout_head.3.bias",
+      "inout_head.3.weight",
+      "inout_token.weight"
+    ],
+    "configuration": {
+      "model": "gazelle_dinov3_vitl16_inout",
+      "router_stage": "backbone_sparse",
+      "route_after_block": 11,
+      "keep_ratio": 0.5,
+      "router_hidden_dim": 256,
+      "router_temperature": 1.0,
+      "escape_tokens": 8,
+      "spatial_prior": "ggsf",
+      "fusion": "sasa"
+    },
+    "optimizer_learning_rates": [
+      1e-05,
+      0.001
+    ],
+    "backbone_frozen": true,
+    "Router_frozen": true,
+    "forward_performed": false
+  },
+  "standalone_optimizer_state_tensors": 49,
+  "source_files_verified": 34,
+  "native_source_tree_sha256": "4c147dfa46d31cc9956d30766f7f9fd52ab12cb31b08324ee9a1cd34eeb47039",
+  "artifacts": {
+    "backbone": {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth",
+      "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
+    },
+    "initial_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/initial.pt",
+      "sha256": "a5921c58a51414fb171024a9d94cf6803601a93ac16cd20db3b174fbab4ce7e7"
+    },
+    "preflight": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json",
+      "sha256": "1cdbc2b173025b7d3e1e65fd16d199e191bc4ec6a6fd8f25d1edc4287ed5fb15"
+    },
+    "dense_initialization": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_vitl_sasa_ggsf/2026-03-22_13-49-56/epoch_14.pt",
+      "sha256": "835ffc33fa352a4e9773573cc951cc22db01eb4b23a367bd284168d7003c85e4"
+    },
+    "support_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support/final.pt",
+      "sha256": "762bcf2b1c21b02b5769bf96cc723f56179dbb9d6188a1a8588e951ebf98c654"
+    },
+    "support_resume_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support/last.pt",
+      "sha256": "4033475fb9c87591327ac20fcec5c94755f7d97a9541cf995a2001ed56793d97"
+    },
+    "best_test_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+      "sha256": "6bb34775facd467989e1fbbd3e1174c969c58aeadbba51a8fd26981e7f0aa171"
+    },
+    "decoder_resume_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/last.pt",
+      "sha256": "4c55886dd05128e1680dca3c33fea813e7a5833699d8393ab4b7212c2b33ffa9"
+    },
+    "per_query_predictions": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/predictions.jsonl.gz",
+      "sha256": "f3e7429e8a26cc5dbbba7acd13e96a4930f57dd4a8f07f4f53edc0b4ec5863ad"
+    },
+    "manifest": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/manifest.json",
+      "sha256": "ca462b1a2d3cb169900ea79f5df937c49744e71f1d785b60e2769dfb9dc6828f"
+    },
+    "support/epoch_2.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support/epoch_2.pt",
+      "sha256": "30ba6a37cb225741d96a95a245a427bd4273bec54c11721c45542c64b9798cbe"
+    },
+    "support/epoch_1.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support/epoch_1.pt",
+      "sha256": "b53269ed9ed133e7ba0498bae952b76dd574a4e04c91c9243d2f791a4be261e3"
+    },
+    "support/epoch_0.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support/epoch_0.pt",
+      "sha256": "a05534dddd69295ac2edf6d336bb60a22fbb78bad594a7649c4298eba0b7d6e7"
+    },
+    "sparse_decoder/epoch_2.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/epoch_2.pt",
+      "sha256": "e6793984df7d58a5fd19869cec270f9647b725acea4fe11ab403cba350f1ced1"
+    },
+    "sparse_decoder/epoch_1.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/epoch_1.pt",
+      "sha256": "d728b3f43f616cce93350263d60d9f533c36475ce54b961525ebb0e4c78770e2"
+    },
+    "sparse_decoder/epoch_0.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/epoch_0.pt",
+      "sha256": "56a3d37c03e73c366bdbfa763ae1eb3e8f562341c9970ed9e9f99fab0cbdf0a2"
+    },
+    "sparse_decoder/epoch_3.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/epoch_3.pt",
+      "sha256": "9dec9f33e2e3eebdc0d7f6bdac7321c3ed5045af29b530cb9080ae34f4aadb41"
+    },
+    "sparse_decoder/epoch_4.pt": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/epoch_4.pt",
+      "sha256": "6b04cdb14d988cd51b2fa9c54bdf98b12b03d57b01daf80ce5fdd5d5a87d416f"
+    },
+    "support_history.json": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support_history.json",
+      "sha256": "a26f6bd2830d7ca3a95a0a14927d4faa712c7501f34567051465651136f46de1"
+    },
+    "sparse_decoder_history.json": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder_history.json",
+      "sha256": "ed85bf826b265237e17de9ce2fa7a5d4f15810499136b7065cc9cf5629228b88"
+    }
+  },
+  "verified_artifact_count": 20,
+  "VAT_handoff": {
+    "report_dir": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1",
+    "artifact_dir": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1",
+    "log": "/tmp/gazespot_router_vitl_vat_gpu3_20261219_v1.log",
+    "all_outputs_absent": true
+  },
+  "scope_limits": [
+    "Compact checkpoints omit backbone tensors; backbone freeze is checked through exact source, preflight, all epoch trainable counts and constructor checks, not before/after backbone checkpoint tensors.",
+    "AUC is reaggregated from stored per-query scores; no full heatmap replay. GT coverage is reaggregated from stored per-query hit/count fields, not independently rerouted.",
+    "Standalone CPU reconstruction/restore/transfer performs no model forward, optimizer step or GPU experiment.",
+    "No matched full GazeSpot-L A/B/C accuracy, MACs or B1/B8 timings have been produced; do not substitute old CSCWD or rounded manuscript values."
+  ],
+  "next_step": "User manually nohup launches VAT8, fixed backbone and Router, K50, task LR1e-5/inout1e-3 from this new GF selected checkpoint only."
+}

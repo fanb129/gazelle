@@ -1,0 +1,24 @@
+
+## DINOv3 test-selected · gazefollow / l
+- report: `cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json`; SHA256: `e3c8b383946cba02c6a30f1925bc05ec33b260cf51460d05c0c5f53a2d0f0649`
+- protocol: official train/test, no validation; FP32 accuracy; frozen backbone
+- backbone: `/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth`; SHA256: `8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035`
+- initial_checkpoint: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/initial.pt`; SHA256: `a5921c58a51414fb171024a9d94cf6803601a93ac16cd20db3b174fbab4ce7e7`
+- preflight: `/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json`; SHA256: `1cdbc2b173025b7d3e1e65fd16d199e191bc4ec6a6fd8f25d1edc4287ed5fb15`
+- dense_initialization: `/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_vitl_sasa_ggsf/2026-03-22_13-49-56/epoch_14.pt`; SHA256: `835ffc33fa352a4e9773573cc951cc22db01eb4b23a367bd284168d7003c85e4`
+- support_checkpoint: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support/final.pt`; SHA256: `762bcf2b1c21b02b5769bf96cc723f56179dbb9d6188a1a8588e951ebf98c654`
+- support_resume_checkpoint: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support/last.pt`; SHA256: `4033475fb9c87591327ac20fcec5c94755f7d97a9541cf995a2001ed56793d97`
+- best_test_checkpoint: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt`; SHA256: `6bb34775facd467989e1fbbd3e1174c969c58aeadbba51a8fd26981e7f0aa171`
+- decoder_resume_checkpoint: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/last.pt`; SHA256: `4c55886dd05128e1680dca3c33fea813e7a5833699d8393ab4b7212c2b33ffa9`
+- per_query_predictions: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/predictions.jsonl.gz`; SHA256: `f3e7429e8a26cc5dbbba7acd13e96a4930f57dd4a8f07f4f53edc0b4ec5863ad`
+- manifest: `/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/manifest.json`; SHA256: `ca462b1a2d3cb169900ea79f5df937c49744e71f1d785b60e2769dfb9dc6828f`
+- support/epoch_2.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support/epoch_2.pt`; SHA256: `30ba6a37cb225741d96a95a245a427bd4273bec54c11721c45542c64b9798cbe`
+- support/epoch_1.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support/epoch_1.pt`; SHA256: `b53269ed9ed133e7ba0498bae952b76dd574a4e04c91c9243d2f791a4be261e3`
+- support/epoch_0.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support/epoch_0.pt`; SHA256: `a05534dddd69295ac2edf6d336bb60a22fbb78bad594a7649c4298eba0b7d6e7`
+- sparse_decoder/epoch_2.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/epoch_2.pt`; SHA256: `e6793984df7d58a5fd19869cec270f9647b725acea4fe11ab403cba350f1ced1`
+- sparse_decoder/epoch_1.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/epoch_1.pt`; SHA256: `d728b3f43f616cce93350263d60d9f533c36475ce54b961525ebb0e4c78770e2`
+- sparse_decoder/epoch_0.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/epoch_0.pt`; SHA256: `56a3d37c03e73c366bdbfa763ae1eb3e8f562341c9970ed9e9f99fab0cbdf0a2`
+- sparse_decoder/epoch_3.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/epoch_3.pt`; SHA256: `9dec9f33e2e3eebdc0d7f6bdac7321c3ed5045af29b530cb9080ae34f4aadb41`
+- sparse_decoder/epoch_4.pt: `/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/epoch_4.pt`; SHA256: `6b04cdb14d988cd51b2fa9c54bdf98b12b03d57b01daf80ce5fdd5d5a87d416f`
+- support_history.json: `/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support_history.json`; SHA256: `a26f6bd2830d7ca3a95a0a14927d4faa712c7501f34567051465651136f46de1`
+- sparse_decoder_history.json: `/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder_history.json`; SHA256: `ed85bf826b265237e17de9ce2fa7a5d4f15810499136b7065cc9cf5629228b88`

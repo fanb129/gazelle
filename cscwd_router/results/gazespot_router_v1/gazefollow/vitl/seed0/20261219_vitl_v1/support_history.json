@@ -1,0 +1,104 @@
+[
+  {
+    "epoch": 0,
+    "learning_rates": [
+      0.001
+    ],
+    "train": {
+      "loss": 2.098974478479296,
+      "persons": 113458,
+      "optimizer_steps": 28365,
+      "seconds": 4785.683470812975,
+      "train_keep_ratio": 0.25,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 594177,
+        "decoder_and_inout": 0
+      }
+    },
+    "test": {
+      "auc": 0.940781990171774,
+      "avg_l2": 0.11618134096268849,
+      "min_l2": 0.055867195292587865,
+      "persons": 4782,
+      "inframe_persons": 4782,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 44191,
+      "gt_point_hits": 41193.0,
+      "routing_gt_point_coverage": 0.9321581317462831,
+      "routing_hard_coverage": 0.8508088547831447,
+      "routing_soft_coverage": 0.36975496946917774
+    }
+  },
+  {
+    "epoch": 1,
+    "learning_rates": [
+      0.00075
+    ],
+    "train": {
+      "loss": 1.9147346677219965,
+      "persons": 113458,
+      "optimizer_steps": 28365,
+      "seconds": 4732.411998072988,
+      "train_keep_ratio": 0.25,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 594177,
+        "decoder_and_inout": 0
+      }
+    },
+    "test": {
+      "auc": 0.9411364948547606,
+      "avg_l2": 0.11651413523010026,
+      "min_l2": 0.056795038580765685,
+      "persons": 4782,
+      "inframe_persons": 4782,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 44191,
+      "gt_point_hits": 41257.0,
+      "routing_gt_point_coverage": 0.9336063904414926,
+      "routing_hard_coverage": 0.8507881297670314,
+      "routing_soft_coverage": 0.4032222257279692
+    }
+  },
+  {
+    "epoch": 2,
+    "learning_rates": [
+      0.0002500000000000001
+    ],
+    "train": {
+      "loss": 1.805311046842942,
+      "persons": 113458,
+      "optimizer_steps": 28365,
+      "seconds": 4673.312028116081,
+      "train_keep_ratio": 0.25,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 594177,
+        "decoder_and_inout": 0
+      }
+    },
+    "test": {
+      "auc": 0.942341831046311,
+      "avg_l2": 0.11614058522816419,
+      "min_l2": 0.05601681421696464,
+      "persons": 4782,
+      "inframe_persons": 4782,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 44191,
+      "gt_point_hits": 41621.0,
+      "routing_gt_point_coverage": 0.9418433617704962,
+      "routing_hard_coverage": 0.8638974758732124,
+      "routing_soft_coverage": 0.4748931780538515
+    }
+  }
+]

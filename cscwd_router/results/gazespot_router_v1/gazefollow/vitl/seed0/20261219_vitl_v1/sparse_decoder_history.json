@@ -1,0 +1,172 @@
+[
+  {
+    "epoch": 0,
+    "learning_rates": [
+      0.0001
+    ],
+    "train": {
+      "loss": 0.03908131969193821,
+      "persons": 113458,
+      "optimizer_steps": 3546,
+      "seconds": 9859.612763541983,
+      "train_keep_ratio": 1.0,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3810306
+      }
+    },
+    "test": {
+      "auc": 0.9422797770464058,
+      "avg_l2": 0.11722576157016268,
+      "min_l2": 0.05667744015773576,
+      "persons": 4782,
+      "inframe_persons": 4782,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 44191,
+      "gt_point_hits": 41621.0,
+      "routing_gt_point_coverage": 0.9418433617704962,
+      "routing_hard_coverage": 0.8638974758732124,
+      "routing_soft_coverage": 0.4748931780538515
+    }
+  },
+  {
+    "epoch": 1,
+    "learning_rates": [
+      9.045084971874738e-05
+    ],
+    "train": {
+      "loss": 0.03949376934134148,
+      "persons": 113458,
+      "optimizer_steps": 3546,
+      "seconds": 8796.344907754916,
+      "train_keep_ratio": 0.75,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3810306
+      }
+    },
+    "test": {
+      "auc": 0.957656468638519,
+      "avg_l2": 0.09899584325405757,
+      "min_l2": 0.04110522651087945,
+      "persons": 4782,
+      "inframe_persons": 4782,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 44191,
+      "gt_point_hits": 41621.0,
+      "routing_gt_point_coverage": 0.9418433617704962,
+      "routing_hard_coverage": 0.8638974758732124,
+      "routing_soft_coverage": 0.4748931780538515
+    }
+  },
+  {
+    "epoch": 2,
+    "learning_rates": [
+      6.545084971874737e-05
+    ],
+    "train": {
+      "loss": 0.03963533775601941,
+      "persons": 113458,
+      "optimizer_steps": 3546,
+      "seconds": 7624.552461208892,
+      "train_keep_ratio": 0.5,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3810306
+      }
+    },
+    "test": {
+      "auc": 0.9596387717696592,
+      "avg_l2": 0.0936822136225862,
+      "min_l2": 0.037961381289081275,
+      "persons": 4782,
+      "inframe_persons": 4782,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 44191,
+      "gt_point_hits": 41621.0,
+      "routing_gt_point_coverage": 0.9418433617704962,
+      "routing_hard_coverage": 0.8638974758732124,
+      "routing_soft_coverage": 0.4748931780538515
+    }
+  },
+  {
+    "epoch": 3,
+    "learning_rates": [
+      3.454915028125263e-05
+    ],
+    "train": {
+      "loss": 0.039345358465806654,
+      "persons": 113458,
+      "optimizer_steps": 3546,
+      "seconds": 7621.494949517073,
+      "train_keep_ratio": 0.5,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3810306
+      }
+    },
+    "test": {
+      "auc": 0.9596769394796807,
+      "avg_l2": 0.09386238509690482,
+      "min_l2": 0.038445279320112026,
+      "persons": 4782,
+      "inframe_persons": 4782,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 44191,
+      "gt_point_hits": 41621.0,
+      "routing_gt_point_coverage": 0.9418433617704962,
+      "routing_hard_coverage": 0.8638974758732124,
+      "routing_soft_coverage": 0.4748931780538515
+    }
+  },
+  {
+    "epoch": 4,
+    "learning_rates": [
+      9.549150281252631e-06
+    ],
+    "train": {
+      "loss": 0.039170754663888536,
+      "persons": 113458,
+      "optimizer_steps": 3546,
+      "seconds": 7808.098493254976,
+      "train_keep_ratio": 0.5,
+      "trainable_parameters": {
+        "backbone": 0,
+        "router": 0,
+        "decoder_and_inout": 3810306
+      }
+    },
+    "test": {
+      "auc": 0.9595028067632806,
+      "avg_l2": 0.09343626551600942,
+      "min_l2": 0.03808504760001254,
+      "persons": 4782,
+      "inframe_persons": 4782,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 44191,
+      "gt_point_hits": 41621.0,
+      "routing_gt_point_coverage": 0.9418433617704962,
+      "routing_hard_coverage": 0.8638974758732124,
+      "routing_soft_coverage": 0.4748931780538515
+    }
+  }
+]
