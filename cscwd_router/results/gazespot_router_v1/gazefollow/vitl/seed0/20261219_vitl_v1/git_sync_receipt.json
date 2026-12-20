@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-20",
+  "result_branch": "refs/heads/codex/gazespot-vitl-gf-results-20261220",
+  "result_commit": "84edd840f96c56d89a69a390f936d5e12214264b",
+  "execution_head_unchanged": "856076701ead8a744614418229f770dea80525fb",
+  "files": {
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/manifest.json": {
+      "bytes": 15004,
+      "sha256": "ca462b1a2d3cb169900ea79f5df937c49744e71f1d785b60e2769dfb9dc6828f"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json": {
+      "bytes": 7816,
+      "sha256": "e3c8b383946cba02c6a30f1925bc05ec33b260cf51460d05c0c5f53a2d0f0649"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/support_history.json": {
+      "bytes": 2696,
+      "sha256": "a26f6bd2830d7ca3a95a0a14927d4faa712c7501f34567051465651136f46de1"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder_history.json": {
+      "bytes": 4531,
+      "sha256": "ed85bf826b265237e17de9ce2fa7a5d4f15810499136b7065cc9cf5629228b88"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/RESULT_PROVENANCE.md": {
+      "bytes": 4938,
+      "sha256": "1e829529814d4ab5a6f8e09fd806c443c486de537179b8dc2a456700bb50cd1c"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/server_review.json": {
+      "bytes": 14219,
+      "sha256": "c5e443ad6a34809add9c37dcf62739fc8d4e746254da4e7bfe7ee1f428fc38a2"
+    }
+  },
+  "transfer_route": "direct SSH Git fetch; no GitHub push",
+  "large_artifacts_included": false,
+  "local_import_commit": "469fc33458995180110638266d689eedbdc96154",
+  "local_verification": {
+    "all_six_file_SHA_and_sizes_match": true,
+    "source_files_verified": 34,
+    "native_source_mirror_matches": true,
+    "startup_initial_and_manifest_matches": true,
+    "single_selected_checkpoint_metrics_match": true
+  }
+}
