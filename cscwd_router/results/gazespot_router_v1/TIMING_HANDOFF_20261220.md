@@ -24,7 +24,9 @@ A是历史完整dense GazeSpot，无Router；B是新完整模型＋Router、K100
 
 选中GPU2必须无其他计算进程，入口在开始、各repeat和结束核查；A/B/C使用同一GPU、输入和查询人数。当前L VAT8在GPU3运行，因此GPU2独占、整台主机共享；这一实际并行负载已记入交接快照。回传后核对原始样本、正反序差异、重复间分散程度和并行训练条件，再报告实测结果。不预设B1加速，不从约25.54% MACs减少直接推导时间收益。
 
-## 当前只执行这一条
+## 当前运行中：已启动的命令
+
+以下命令已由用户启动，不要重复执行。
 
 ```bash
 nohup env CUDA_VISIBLE_DEVICES=2 \
@@ -37,6 +39,10 @@ nohup env CUDA_VISIBLE_DEVICES=2 \
   > /tmp/gazespot_router_timing_gpu2_20261217_v1.log 2>&1 < /dev/null &
 ```
 
-交接前8个`timing_b{1,8}_{forward,reverse}.json`及上述日志均不存在。输出分别落在原B工作树`cscwd_router/results/gazespot_router_v1/{gazefollow,vat}/vitb/seed0/20261217_v1/evaluation/`。用户启动后助手SSH确认2卡、协议和首单元状态，完成后通过Git回传8份小JSON并审核；不同时启动其他计时任务。L VAT保持当前3卡任务，无需重复执行。
+交接前8个`timing_b{1,8}_{forward,reverse}.json`及上述日志均不存在。输出分别落在原B工作树`cscwd_router/results/gazespot_router_v1/{gazefollow,vat}/vitb/seed0/20261217_v1/evaluation/`。
+
+启动核查（2026-12-20 16:06，北京时间）：队列3578802正常运行，当前GF B1反序子进程3579517，实际cwd为原B工作树，CUDA_VISIBLE_DEVICES=2、OMP_NUM_THREADS=4及FP16/50/200/500/5参数均核对。2卡仅有该计时进程，UUID与交接相同，无报错。GF B1正序JSON已完成，A/B/C各5 repeats、1000个latency样本及throughput时长重聚合通过，完整forward边界、权重/输入request和B的12层token图均匹配。
+
+当前只完成1/8单元，本次不把首单元临时数字写成最终B1/B8加速结论。L VAT在3卡正常进行首轮采样test，已记录主机共享条件。启动检查只读取小JSON/进程/GPU状态，没有额外模型构建或前向。证据见[timing_startup_review_20261220.json](timing_startup_review_20261220.json)。保持现有两项任务运行；全部8份计时完成后经Git回传原始JSON，核查重复/正反序/UUID/来源再汇总。不同时启动其他计时任务。
 
 来源、输入SHA、选中checkpoint和即时GPU快照见[timing_readiness_20261220.json](timing_readiness_20261220.json)。已审[精度结果](ACCURACY_REVIEW_20261219.md)和[计算量结果](COMPLEXITY_REVIEW_20261219.md)保留原样。本步尚未产生真实耗时结论。

@@ -1,0 +1,79 @@
+{
+  "format": "gazespot_router_v1_B_timing_startup_review",
+  "date": "2026-12-20",
+  "checked_at_utc": "2026-12-20T08:06:04.925553+00:00",
+  "verified_startup": true,
+  "run_id": "20261217_v1",
+  "execution_head": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "active_cell": {
+    "pid": 3579517,
+    "ppid": 3578802,
+    "seconds": 279,
+    "command": "/home/fb/anaconda3/envs/py310/bin/python cscwd_router/code/scripts/eval_gazespot_router.py timing --preflight cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json --source-summary cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/summary.json --data-path /newhome/fb/dataset/gazefollow_extended --batch-size 1 --order reverse --precision fp16 --warmup 50 --latency-iters 200 --throughput-iters 500 --repeats 5 --output cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_b1_reverse.json"
+  },
+  "selected_GPU": 2,
+  "GPU_UUID": "GPU-685a94d3-6485-ef42-c5a5-63d112b04098",
+  "selected_GPU_has_only_timing_process": true,
+  "CPU_threads": 4,
+  "log_path": "/tmp/gazespot_router_timing_gpu2_20261217_v1.log",
+  "completed_cells": [
+    {
+      "dataset": "gazefollow",
+      "file": {
+        "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_b1_forward.json",
+        "sha256": "28e27e2450c1891432c82335e05747fd39ef5bbfaaffd3d888124e9e488e76d4",
+        "bytes": 117564
+      },
+      "batch_size": 1,
+      "order": "forward",
+      "common_request_sha256": "d25976c3ff195fea90302e12a0fa6721e26fc168c6922e4fb896e0823869dc6b",
+      "raw_input_sha256": "cc234a29e380d544b5a649892ffe45a9548c526a80be94e4a897ab1fd696caba",
+      "protocol_and_UUID_verified": true,
+      "timings": {
+        "a_dense": {
+          "latency_ms_median": 23.935251985676587,
+          "throughput_fps_median": 42.60258729978403,
+          "peak_allocated_mib": 421.515625,
+          "latency_sample_count": 1000,
+          "repeats": 5,
+          "aggregation_verified": true,
+          "token_graph_verified": true
+        },
+        "b_k100": {
+          "latency_ms_median": 24.098349502310157,
+          "throughput_fps_median": 42.73825648793358,
+          "peak_allocated_mib": 427.38671875,
+          "latency_sample_count": 1000,
+          "repeats": 5,
+          "aggregation_verified": true,
+          "token_graph_verified": true
+        },
+        "c_k50": {
+          "latency_ms_median": 23.924046894535422,
+          "throughput_fps_median": 42.538653971473906,
+          "peak_allocated_mib": 427.3828125,
+          "latency_sample_count": 1000,
+          "repeats": 5,
+          "aggregation_verified": true,
+          "token_graph_verified": true
+        }
+      }
+    }
+  ],
+  "expected_cell_count": 8,
+  "L_VAT_GPU3_status": {
+    "process_alive": true,
+    "current_epoch": "EPOCH stage=sparse_decoder epoch=1/8 train_keep=0.5",
+    "latest_progress": "TEST batch=1200/1366 persons=4804 keep=0.5",
+    "epoch_checkpoint_files": [],
+    "summary_exists": false
+  },
+  "scope_limits": [
+    "Only completed cells are checked; complete matrix and final speed comparisons are pending.",
+    "GPU2 is exclusive but host is shared with L VAT on GPU3.",
+    "No new inference, training or model construction by this audit; only process, small JSON and GPU-state reads.",
+    "First-cell times are provisional and do not establish B1/B8 speed gains."
+  ],
+  "next_step": "Keep the existing timing queue and L VAT job running; audit the complete eight timing cells before final speed conclusions.",
+  "additional_experiment_launched": false
+}

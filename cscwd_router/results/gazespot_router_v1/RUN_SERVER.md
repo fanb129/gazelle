@@ -79,13 +79,13 @@ nohup env CUDA_VISIBLE_DEVICES="" \
 
 2026-12-19 17:52（北京时间）SSH检查时，0—3卡均有其他计算任务；3卡PID2759150正在使用GPU。GPU3计时日志和两个数据集的timing JSON均不存在。沿用独占要求，现有入口遇到其他计算进程会停止；没有终止其他任务或启动计时。快照见[timing_readiness_20261219.json](timing_readiness_20261219.json)。
 
-后续更新（2026-12-20）：用户报告2卡空闲，SSH确认GPU2（UUID `GPU-685a94d3-6485-ef42-c5a5-63d112b04098`）无计算进程。B源码/已选权重与已审accuracy/complexity request完全相同，B1/B8输入前缀和文件检查通过，8个计时JSON及新GPU2日志不存在。当前只交接一条B timing的nohup，详见[TIMING_HANDOFF_20261220.md](TIMING_HANDOFF_20261220.md)。L VAT正在3卡运行，GPU2独占但主机共享，该并行负载已登记。
+后续更新（2026-12-20）：用户已启动2卡B timing，队列3578802、16:06核查时GF B1反序子进程3579517。源码247c7d9、实际CUDA2/OMP4、FP16/50/200/500/5和GPU UUID核对通过；2卡只有该计时进程。GF B1正序已完成，3模型各1000个latency样本、throughput时长、token图/权重/输入request复核通过。完整8单元尚未齐全，不下最终速度结论。L VAT在3卡正常首轮test，主机共享条件已登记。状态与原命令见[TIMING_HANDOFF_20261220.md](TIMING_HANDOFF_20261220.md)，不要重复启动。
 
-计时协议保持FP16、512×512、每图1人、B1/B8、正反序各新进程、warmup50/latency200/throughput500/repeats5，完整forward计时而预处理/H2D在外，记录全部时间样本及同GPU UUID。助手未启动测试，实际耗时、吞吐、峰值显存和论文主模型价值仍待测量。
+计时协议保持FP16、512×512、每图1人、B1/B8、正反序各新进程、warmup50/latency200/throughput500/repeats5，完整forward计时而预处理/H2D在外，记录全部时间样本及同GPU UUID。测试由用户手动启动；完整耗时、吞吐、峰值显存和论文主模型结论待8单元完成审核。
 
 ## 后续交接约定
 
-2026-12-20：ViT-L GF3+5已完成并回传审核，选任务第3轮，完整test AUC/Avg L2/Min L2=`0.959638772/0.093682214/0.037961381`。用户已在3卡启动L VAT8，初始化65共享tensors逐值继承、仅新增5个in/out核查通过；固定骨干/Router、K50，首轮正常推进，实际训练后冻结待checkpoint验证。L任务保持运行，状态见[ViT-L交接](VITL_HANDOFF_20261219.md)。原B工作树仍`247c7d9`，当前另交接2卡B timing命令，等待用户启动；不能在L工作树运行已有B工件。
+2026-12-20：ViT-L GF3+5已完成并回传审核，选任务第3轮，完整test AUC/Avg L2/Min L2=`0.959638772/0.093682214/0.037961381`。用户已在3卡启动L VAT8，初始化65共享tensors逐值继承、仅新增5个in/out核查通过；固定骨干/Router、K50，首轮正常推进，实际训练后冻结待checkpoint验证。L任务保持运行，状态见[ViT-L交接](VITL_HANDOFF_20261219.md)。B timing已在独立2卡启动，原B工作树仍`247c7d9`；不能在L工作树运行已有B工件。
 
 - 常规只读检查由助手通过 SSH 完成；实验启动仍由用户手动执行。
 - 每次实验命令均使用 nohup 后台执行，给出完整 Python 路径、适用的 GPU 号、日志和输出路径。
