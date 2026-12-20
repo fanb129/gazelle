@@ -111,9 +111,9 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 
 并行的B计时已完成并回传，B8有时间收益，但GF B1漂移较大需复核，见[B效率审核](TIMING_REVIEW_20261220.md)。GPU2当前被其他任务占用，3卡空闲，当前先交接L的A/B/C精度复评；不将其他GPU的新B1局部拼入B原表。
 
-## 当前只运行：3卡L GF/VAT A/B/C完整精度
+## 当前运行中：3卡L GF/VAT A/B/C完整精度
 
-使用原L执行工作树`8560767`，保持ggsf/sasa。GF选中任务第3轮，VAT选中第1轮；A使用已核实历史完整GazeSpot-L权重且不含Router；B/C使用各数据集同一个新checkpoint，只改K100/K50。统一FP32、batch4、rate1完整test，每个单元保存查询身份/预测坐标/GT/inout分数/L2/AUC/覆盖率和小型热图熵。
+以下命令已由用户启动，不要重复执行。使用原L执行工作树`8560767`，保持ggsf/sasa。GF选中任务第3轮，VAT选中第1轮；A使用已核实历史完整GazeSpot-L权重且不含Router；B/C使用各数据集同一个新checkpoint，只改K100/K50。统一FP32、batch4、rate1完整test，每个单元保存查询身份/预测坐标/GT/inout分数/L2/AUC/覆盖率和小型热图熵。
 
 ```bash
 nohup env CUDA_VISIBLE_DEVICES=3 \
@@ -126,7 +126,11 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
   > /tmp/gazespot_router_vitl_abc_accuracy_gpu3_20261219_v1.log 2>&1 < /dev/null &
 ```
 
-交接前3卡无计算进程；两数据集的evaluation报告目录、预测工件子目录及新日志均不存在，见[L_ACCURACY_HANDOFF_20261220.json](L_ACCURACY_HANDOFF_20261220.json)。只交接这一项，由用户手动启动，助手读取状态和已完成单元；全部完成并核对同权重/预算、逐查询聚合后，再逐项交接L算量和效率。当前没有新L A/B/C结果。
+交接前3卡无计算进程；两数据集的evaluation报告目录、预测工件子目录及新日志均不存在，见[L_ACCURACY_HANDOFF_20261220.json](L_ACCURACY_HANDOFF_20261220.json)。
+
+启动核查（2026-12-20 22:55，北京时间）：队列3660731、GF子进程3660733＋8worker，实际cwd/CUDA3/OMP4、FP32/batch4/rate1符合方案；3卡仅此评测进程。ggsf/sasa、RawDim1024构建正确，GF A dense已完成首批test（batch0/1196），临时预测gzip正在写入，未见异常。34份源码、原生DINOv3/预检和GF第3轮/VAT第1轮来源匹配，当前尚无完整单元JSON。启动记录见[L_accuracy_startup_review_20261220.json](L_accuracy_startup_review_20261220.json)。
+
+保持单一GF A/B/C→VAT A/B/C队列运行；不读取未完成gzip作为指标。六单元完成后Git回传并核查单checkpoint、同权重预算和逐查询聚合，再逐项交接L算量及效率。当前尚无已审核的新L A/B/C结果。
 
 ## 核查文件
 

@@ -11,6 +11,8 @@
 
 ## 学位论文扩展实验：完整 GazeSpot + Router v1（2026-12-15）
 
+**L A/B/C精度已启动并核查（2026-12-20）**：用户3卡nohup启动，队列3660731、GF子进程3660733＋8worker，实际cwd为L工作树8560767、CUDA3/OMP4、FP32/batch4/rate1正确；ggsf/sasa、RawDim1024，GF A dense首批test正常（batch0/1196），临时预测gzip写入、无异常。34份源码/native树/预检和GF第3轮/VAT第1轮权重来源匹配；当前0/6完整单元，临时gzip不作指标。核查 `results/gazespot_router_v1/L_accuracy_startup_review_20261220.json`。保持GF A/B/C→VAT A/B/C单队列，完成后Git回传并核同权重预算/逐查询聚合，再逐步交接L算量与效率；不重复启动。
+
 **B计时与L VAT完成、回传审核（2026-12-20）**：两任务均结束，B8份计时＋2份整合审核、L VAT5份报告经SSH直连Git回本机（B服务器8b50e0c/本机3759b68；L服务器94e1f22/本机4410852），15文件SHA一致，大工件留服务器。B完整来源/协议/24000 latency样本及吞吐聚合通过，C比A B8加速GF1.1255×/VAT1.1333×，延迟−11.15%/−11.76%，peak allocated反而约+26.4MiB；GF B1 dense正反序跨度33.62%，名义加速不作稳定结论，VAT B1近持平。L VAT8 Router逐位不变、57任务tensors/buffers每轮更新，按rate6 L2选第1轮；该checkpoint rate1 AUC/L2/AP=`0.947309629/0.088621146/0.892322609`，31978查询（20655内），GT点覆盖0.965190027。18工件SHA、65初始共享tensors、选中权重、身份/GT、坐标L2/全部分数AP及聚合核验通过（最大差4.33e-15/AP差0），独立CPU恢复通过。第6轮采样AP更高未拼列。原整合audit漏导入FORMAT，外部wrapper补齐报告常量后完成全检查；一行永久修复独立分支600b4dc未部署以保留旧指纹。报告 `TIMING_REVIEW_20261220.md`、`vat/vitl/seed0/20261219_vitl_v1/REVIEW.md`。GPU2当前被其他任务占用，B1同卡复核待空闲；空闲GPU3当前只交接L A/B/C完整精度（FP32/batch4、rate1、GF选第3轮/VAT第1轮、B/C同权重），eval目录/日志不存在，助手未启动。L算量与效率后续逐步测量，最终型号结论仍待L对照。
 
 **B计时已启动并核对首单元（2026-12-20）**：用户手动启动2卡B timing，队列3578802；16:06核查时GF B1正序已完成、反序子进程3579517运行。原B源码247c7d9、实际cwd/CUDA2/OMP4、FP16和50/200/500/5协议核对，GPU2仅计时进程、UUID正确，无报错。首JSON A/B/C各5 repeats/1000个latency样本及throughput时长重聚合通过，实际B12层token图、同accuracy/complexity权重及输入request匹配。当前1/8单元，不从首单元数字下最终加速结论；原始8份JSON待完成后Git回传。L VAT3卡正常首轮采样test（到batch1200/1366），保持现有两任务，主机共享条件保留。检查只读小JSON/进程/GPU状态，不新增模型前向；记录 `results/gazespot_router_v1/timing_startup_review_20261220.json`。下一步等待完整B计时与L VAT，按原计划审核，不重复启动。

@@ -1,0 +1,99 @@
+{
+  "format": "gazespot_router_v1_L_accuracy_startup_review",
+  "date": "2026-12-20",
+  "checked_at_utc": "2026-12-20T14:55:23.358761+00:00",
+  "review_method": "SSH read-only process/environment, log, source/preflight and output-file checks",
+  "verified_startup": true,
+  "run_id": "20261219_vitl_v1",
+  "execution_head": "856076701ead8a744614418229f770dea80525fb",
+  "process": {
+    "pid": 3660733,
+    "ppid": 3660731,
+    "elapsed_seconds": 104,
+    "workers": 8,
+    "cwd": "/home/fb/src/paper/gazelleV1_gazespot_vitl",
+    "CUDA_VISIBLE_DEVICES": "3",
+    "OMP_NUM_THREADS": "4"
+  },
+  "precision": "fp32",
+  "eval_batch_size": 4,
+  "test_frame_rate": 1,
+  "GPU_UUID": "GPU-87edac17-70b3-879d-62d4-826791c67e44",
+  "GPU3_only_evaluation_process": true,
+  "source_files_verified": 34,
+  "native_source_tree_sha256": "4c147dfa46d31cc9956d30766f7f9fd52ab12cb31b08324ee9a1cd34eeb47039",
+  "preflight": {
+    "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json",
+    "sha256": "1cdbc2b173025b7d3e1e65fd16d199e191bc4ec6a6fd8f25d1edc4287ed5fb15"
+  },
+  "expected_sources": {
+    "gazefollow": {
+      "source_summary": {
+        "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json",
+        "sha256": "e3c8b383946cba02c6a30f1925bc05ec33b260cf51460d05c0c5f53a2d0f0649"
+      },
+      "selected_epoch_one_based": 3,
+      "router_checkpoint": {
+        "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+        "sha256": "6bb34775facd467989e1fbbd3e1174c969c58aeadbba51a8fd26981e7f0aa171"
+      },
+      "dense_checkpoint": {
+        "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_vitl_sasa_ggsf/2026-03-22_13-49-56/epoch_14.pt",
+        "sha256": "835ffc33fa352a4e9773573cc951cc22db01eb4b23a367bd284168d7003c85e4"
+      },
+      "model_config": {
+        "model": "gazelle_dinov3_vitl16",
+        "router_stage": "backbone_sparse",
+        "route_after_block": 11,
+        "keep_ratio": 0.5,
+        "router_hidden_dim": 256,
+        "router_temperature": 1.0,
+        "escape_tokens": 8,
+        "spatial_prior": "ggsf",
+        "fusion": "sasa"
+      }
+    },
+    "vat": {
+      "source_summary": {
+        "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/summary.json",
+        "sha256": "7cbf5e029731db2a4dc4dad5b189cc46fba64383c806d9743490121bc9754958"
+      },
+      "selected_epoch_one_based": 1,
+      "router_checkpoint": {
+        "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+        "sha256": "6dd1befcf1b63cfd7fd3ffa6928ec8e11f32efa268cac8e941859310618bc739"
+      },
+      "dense_checkpoint": {
+        "path": "/home/fb/src/paper/gazelleV1/experiments/train_vat_vitl_sasa_ggsf/2026-03-25_14-35-38/epoch_7.pt",
+        "sha256": "274c9524ccd84232109c1ac043905247347deaab8e673ec147ff89e0105ab437"
+      },
+      "model_config": {
+        "model": "gazelle_dinov3_vitl16_inout",
+        "router_stage": "backbone_sparse",
+        "route_after_block": 11,
+        "keep_ratio": 0.5,
+        "router_hidden_dim": 256,
+        "router_temperature": 1.0,
+        "escape_tokens": 8,
+        "spatial_prior": "ggsf",
+        "fusion": "sasa"
+      }
+    }
+  },
+  "completed_variant_reports": [],
+  "expected_variant_reports": 6,
+  "latest_progress": "TEST batch=0/1196 persons=4 keep=1.0",
+  "temporary_prediction_files": [
+    {
+      "dataset": "gazefollow",
+      "name": "a_dense_predictions.jsonl.gz.tmp",
+      "bytes_observed": 57666
+    }
+  ],
+  "scope_limits": [
+    "Startup/source/config checks only; complete query aggregation and all six final variant reports remain pending.",
+    "Temporary gzip is observed by name/size only, never read as committed predictions.",
+    "No new forward, training or GPU experiment launched by this check."
+  ],
+  "next_step": "Keep this single GF A/B/C then VAT A/B/C queue running; sync final small reports via Git and audit all six completed cells."
+}
