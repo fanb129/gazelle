@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-20",
+  "checked_at_utc": "2026-12-20T14:42:33.150465+00:00",
+  "L_accuracy_ready": true,
+  "execution_head": "856076701ead8a744614418229f770dea80525fb",
+  "GPU3": "3, GPU-87edac17-70b3-879d-62d4-826791c67e44, 2 MiB, 0 %\n",
+  "GPU3_compute_processes": "",
+  "sources": [
+    {
+      "dataset": "gazefollow",
+      "selected_epoch_one_based": 3,
+      "selected_checkpoint": {
+        "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+        "sha256": "6bb34775facd467989e1fbbd3e1174c969c58aeadbba51a8fd26981e7f0aa171"
+      },
+      "summary": {
+        "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json",
+        "sha256": "e3c8b383946cba02c6a30f1925bc05ec33b260cf51460d05c0c5f53a2d0f0649"
+      },
+      "evaluation_directory_absent": true,
+      "prediction_evaluation_directory_absent": true
+    },
+    {
+      "dataset": "vat",
+      "selected_epoch_one_based": 1,
+      "selected_checkpoint": {
+        "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+        "sha256": "6dd1befcf1b63cfd7fd3ffa6928ec8e11f32efa268cac8e941859310618bc739"
+      },
+      "summary": {
+        "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/summary.json",
+        "sha256": "7cbf5e029731db2a4dc4dad5b189cc46fba64383c806d9743490121bc9754958"
+      },
+      "evaluation_directory_absent": true,
+      "prediction_evaluation_directory_absent": true
+    }
+  ],
+  "log": "/tmp/gazespot_router_vitl_abc_accuracy_gpu3_20261219_v1.log",
+  "log_absent": true,
+  "GPU2_current_processes": "3620188, /usr/bin/python3, 2090 MiB\n",
+  "next_experiment_launched_by_assistant": false
+}

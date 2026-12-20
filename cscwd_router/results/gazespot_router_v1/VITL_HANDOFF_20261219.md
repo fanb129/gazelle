@@ -89,7 +89,7 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 
 上述启动快照当时尚无epoch checkpoint；后续更新（2026-12-20）：GF3+5已完整结束并审核，support每轮仅改12个Router tensors、任务5轮Router不变/52个任务tensors/buffers更新。按Min L2选任务第3轮，完整test AUC/Avg L2/Min L2=`0.959638772/0.093682214/0.037961381`，4,782查询、512空间patch、GT点覆盖0.941843362。逐查询身份/GT、L2重算及聚合通过，最大差7.77e-16；独立加载/优化器恢复及65共享tensors→VAT、仅新增5个in/out tensors的CPU迁移通过。6份小报告已经SSH直连Git回本机，权重/预测gzip留服务器。详见[GF完成审核](gazefollow/vitl/seed0/20261219_vitl_v1/REVIEW.md)。
 
-## 当前运行中：3卡VAT固定Router适配8轮
+## 已完成并审核：3卡VAT固定Router适配8轮
 
 以下命令已由用户启动，不要重复运行。只从本次GF summary所指向的选中第3轮checkpoint迁移完整配置、Router、GGSF/SASA、投影和热图decoder，新增in/out模块。固定骨干和Router，固定K50，8轮，seed0、batch4、eval4、任务累积8、任务LR1e-5/inout LR1e-3；不做旧配方后期Router联合更新，不用历史VAT任务权重初始化。
 
@@ -107,7 +107,26 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 
 启动核查（2026-12-20）：3卡主进程3575031、8个worker，任务第1/8轮，K50，日志batch1000/5661、loss0.445305，未见异常。initial.pt的65个共享tensors与本次GF选中第3轮完全相同，只新增5个in/out tensors；完整配置ggsf/sasa、block11和K50继承，骨干/Router冻结、Router LR0、任务LR1e-5/inout LR1e-3及无联合更新策略与源码匹配。initial SHA `e37a4e3301b563070f67266c3631de1ac7e78c185b7672ea7005cfa58be941e7`，manifest SHA `aa81353aa89eb12d44faa0da25e2099141d2791dc76939c13935e28f1215d69b`。见[VAT启动审核](vat/vitl/seed0/20261219_vitl_v1/startup_review.json)。当前尚无epoch checkpoint，实际Router逐位不变等训练后证据待核查。
 
-保持当前L VAT8任务；用户同时指定空闲2卡推进B正式计时，B使用原247c7d9工作树，L继续在8560767工作树的3卡运行。并行主机条件记录在[B效率交接](TIMING_HANDOFF_20261220.md)。当前无L VAT正式精度或L A/B/C/耗时结果。
+上述启动快照后，L VAT8于2026-12-20完成并审核：按rate6 L2选第1轮，该checkpoint完整rate1 test AUC/L2/AP=`0.947309629/0.088621146/0.892322609`，31,978查询（画内20,655）。8轮Router逐位不变，任务/inout正常更新；65共享初始tensors、18项工件SHA、选中状态、身份/GT/L2/AP及聚合和独立恢复均通过。第6轮采样AP更高仍未拼入正式指标。5份小报告已经SSH直连Git回本机，PT/gzip留服务器。详见[VAT审核](vat/vitl/seed0/20261219_vitl_v1/REVIEW.md)。
+
+并行的B计时已完成并回传，B8有时间收益，但GF B1漂移较大需复核，见[B效率审核](TIMING_REVIEW_20261220.md)。GPU2当前被其他任务占用，3卡空闲，当前先交接L的A/B/C精度复评；不将其他GPU的新B1局部拼入B原表。
+
+## 当前只运行：3卡L GF/VAT A/B/C完整精度
+
+使用原L执行工作树`8560767`，保持ggsf/sasa。GF选中任务第3轮，VAT选中第1轮；A使用已核实历史完整GazeSpot-L权重且不含Router；B/C使用各数据集同一个新checkpoint，只改K100/K50。统一FP32、batch4、rate1完整test，每个单元保存查询身份/预测坐标/GT/inout分数/L2/AUC/覆盖率和小型热图熵。
+
+```bash
+nohup env CUDA_VISIBLE_DEVICES=3 \
+  GAZESPOT_PYTHON=/home/fb/anaconda3/envs/py310/bin/python \
+  GAZESPOT_GF_DATA=/newhome/fb/dataset/gazefollow_extended \
+  GAZESPOT_VAT_DATA=/newhome/fb/dataset/videoattentiontarget \
+  OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 \
+  bash /home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/code/scripts/run_gazespot_router.sh \
+  accuracy 20261219_vitl_v1 l \
+  > /tmp/gazespot_router_vitl_abc_accuracy_gpu3_20261219_v1.log 2>&1 < /dev/null &
+```
+
+交接前3卡无计算进程；两数据集的evaluation报告目录、预测工件子目录及新日志均不存在，见[L_ACCURACY_HANDOFF_20261220.json](L_ACCURACY_HANDOFF_20261220.json)。只交接这一项，由用户手动启动，助手读取状态和已完成单元；全部完成并核对同权重/预算、逐查询聚合后，再逐项交接L算量和效率。当前没有新L A/B/C结果。
 
 ## 核查文件
 

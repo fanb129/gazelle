@@ -1,0 +1,472 @@
+{
+  "date": "2026-12-20",
+  "format": "gazespot_router_v1_B_timing_analysis",
+  "aggregation": "Geometric mean of forward/reverse cell medians; max peak allocated MiB. This is the existing predeclared summarizer.",
+  "datasets": {
+    "gazefollow": {
+      "batches": {
+        "1": {
+          "variants": {
+            "a_dense": {
+              "latency_ms_per_batch": 27.66761086336856,
+              "throughput_images_per_second": 36.63485995796651,
+              "peak_allocated_mib": 422.1259765625,
+              "order_latency_ms": [
+                23.935251985676587,
+                31.981977517716587
+              ],
+              "order_relative_span": 0.3361872077576349,
+              "repeat_medians_ms": [
+                [
+                  24.46125657297671,
+                  23.837819462642074,
+                  23.860415094532073,
+                  23.856914485804737,
+                  23.80571700632572
+                ],
+                [
+                  31.64424409624189,
+                  31.953845522366464,
+                  32.400525524280965,
+                  32.44172444101423,
+                  31.7106501897797
+                ]
+              ]
+            },
+            "b_k100": {
+              "latency_ms_per_batch": 25.544341561476887,
+              "throughput_images_per_second": 40.94697870677098,
+              "peak_allocated_mib": 427.38671875,
+              "order_latency_ms": [
+                24.098349502310157,
+                27.077098609879613
+              ],
+              "order_relative_span": 0.12360801337385796,
+              "repeat_medians_ms": [
+                [
+                  24.457219522446394,
+                  24.559352546930313,
+                  24.06776591669768,
+                  23.833774495869875,
+                  23.902273969724774
+                ],
+                [
+                  26.168335578404367,
+                  24.333700072020292,
+                  30.378274619579315,
+                  26.33245917968452,
+                  31.748394947499037
+                ]
+              ]
+            },
+            "c_k50": {
+              "latency_ms_per_batch": 24.829752069507336,
+              "throughput_images_per_second": 40.268820509985005,
+              "peak_allocated_mib": 427.3828125,
+              "order_latency_ms": [
+                23.924046894535422,
+                25.769744999706745
+              ],
+              "order_relative_span": 0.07714823973166962,
+              "repeat_medians_ms": [
+                [
+                  23.826913442462683,
+                  24.03804601635784,
+                  23.885311442427337,
+                  23.873055004514754,
+                  24.03865149244666
+                ],
+                [
+                  25.08957078680396,
+                  25.086764595471323,
+                  26.370474020950496,
+                  26.29911561962217,
+                  26.40880853869021
+                ]
+              ]
+            }
+          },
+          "nominal_speedup_C_vs_A": 1.114292675412829,
+          "speedup_C_vs_B": 1.0287795661418269,
+          "throughput_ratio_C_vs_A": 1.0991940615083002,
+          "latency_reduction_C_vs_A": 0.10256970895952922,
+          "speedup_C_vs_A_by_order": {
+            "forward": 1.0004683610256475,
+            "reverse": 1.2410668991129146
+          },
+          "peak_allocated_increase_C_vs_A_mib": 5.2568359375,
+          "interpretation": "B1 unstable/near-parity; no confirmed speedup"
+        },
+        "8": {
+          "variants": {
+            "a_dense": {
+              "latency_ms_per_batch": 59.99640003408871,
+              "throughput_images_per_second": 133.37474137249492,
+              "peak_allocated_mib": 926.23828125,
+              "order_latency_ms": [
+                59.838945511728525,
+                60.154268867336214
+              ],
+              "order_relative_span": 0.005269533961722139,
+              "repeat_medians_ms": [
+                [
+                  59.04220405500382,
+                  59.771177475340664,
+                  59.94968302547932,
+                  60.08791737258434,
+                  60.166753944940865
+                ],
+                [
+                  60.27149362489581,
+                  60.106778400950134,
+                  59.857581509277225,
+                  59.96848549693823,
+                  60.341850854456425
+                ]
+              ]
+            },
+            "b_k100": {
+              "latency_ms_per_batch": 66.29523790361173,
+              "throughput_images_per_second": 120.7696078880449,
+              "peak_allocated_mib": 952.685546875,
+              "order_latency_ms": [
+                67.6800204673782,
+                64.93878900073469
+              ],
+              "order_relative_span": 0.04221254367112537,
+              "repeat_medians_ms": [
+                [
+                  67.54040147643536,
+                  67.65221315436065,
+                  67.76020303368568,
+                  67.82671995460987,
+                  67.57029995787889
+                ],
+                [
+                  64.87849005497992,
+                  65.14832307584584,
+                  65.07194496225566,
+                  64.7124929819256,
+                  64.93977142963558
+                ]
+              ]
+            },
+            "c_k50": {
+              "latency_ms_per_batch": 53.307511345355884,
+              "throughput_images_per_second": 150.12463966339342,
+              "peak_allocated_mib": 952.654296875,
+              "order_latency_ms": [
+                54.58775151055306,
+                52.05729650333524
+              ],
+              "order_relative_span": 0.04860903614262213,
+              "repeat_medians_ms": [
+                [
+                  54.90420153364539,
+                  54.989662021398544,
+                  55.00101391226053,
+                  54.946603486314416,
+                  52.03664256259799
+                ],
+                [
+                  51.83723254594952,
+                  52.007223945111036,
+                  52.30330245103687,
+                  52.164865541271865,
+                  52.04329953994602
+                ]
+              ]
+            }
+          },
+          "nominal_speedup_C_vs_A": 1.1254774143440773,
+          "speedup_C_vs_B": 1.2436378332147995,
+          "throughput_ratio_C_vs_A": 1.125585235394149,
+          "latency_reduction_C_vs_A": 0.11148816737224798,
+          "speedup_C_vs_A_by_order": {
+            "forward": 1.0961972943721685,
+            "reverse": 1.1555396247571599
+          },
+          "peak_allocated_increase_C_vs_A_mib": 26.416015625,
+          "interpretation": "C faster than A in both measured orders"
+        }
+      },
+      "C_accuracy": {
+        "auc": 0.9562570867306992,
+        "avg_l2": 0.10344946866886008,
+        "min_l2": 0.044907123694601384,
+        "persons": 4782,
+        "inframe_persons": 4782,
+        "precision": "fp32",
+        "query_unit": "person",
+        "keep_ratio": 0.5,
+        "actual_kept_patches_mean": 512.0,
+        "gt_point_count": 44191,
+        "gt_point_hits": 41696.0,
+        "routing_gt_point_coverage": 0.9435405399289448,
+        "routing_hard_coverage": 0.8696201853750142,
+        "routing_soft_coverage": 0.4706322314698344
+      },
+      "A_accuracy": {
+        "auc": 0.957619458974943,
+        "avg_l2": 0.10222658434424964,
+        "min_l2": 0.043668963688778206,
+        "persons": 4782,
+        "inframe_persons": 4782,
+        "precision": "fp32",
+        "query_unit": "person",
+        "keep_ratio": 1.0,
+        "actual_kept_patches_mean": 1024.0,
+        "gt_point_count": 44191,
+        "gt_point_hits": 44191,
+        "routing_gt_point_coverage": 1.0,
+        "routing_hard_coverage": 1.0,
+        "routing_soft_coverage": 1.0
+      },
+      "MAC_reduction_C_vs_A": 0.2554404335290186
+    },
+    "vat": {
+      "batches": {
+        "1": {
+          "variants": {
+            "a_dense": {
+              "latency_ms_per_batch": 24.72414341225621,
+              "throughput_images_per_second": 41.217693971968075,
+              "peak_allocated_mib": 427.224609375,
+              "order_latency_ms": [
+                24.83759552706033,
+                24.611209519207478
+              ],
+              "order_relative_span": 0.009198491755399996,
+              "repeat_medians_ms": [
+                [
+                  24.15315608959645,
+                  24.137615459039807,
+                  25.077174534089863,
+                  25.04953497555107,
+                  24.944732431322336
+                ],
+                [
+                  25.32390516716987,
+                  25.277333450503647,
+                  24.366679484955966,
+                  24.453239981085062,
+                  24.405329953879118
+                ]
+              ]
+            },
+            "b_k100": {
+              "latency_ms_per_batch": 24.359139707729927,
+              "throughput_images_per_second": 41.65863575116398,
+              "peak_allocated_mib": 431.501953125,
+              "order_latency_ms": [
+                23.541932925581932,
+                25.204714038409293
+              ],
+              "order_relative_span": 0.07063061126219128,
+              "repeat_medians_ms": [
+                [
+                  24.160298984497786,
+                  23.16321001853794,
+                  23.23948056437075,
+                  23.207864607684314,
+                  23.23888207320124
+                ],
+                [
+                  25.03201609943062,
+                  25.193240027874708,
+                  25.457075564190745,
+                  25.110043585300446,
+                  25.09450598154217
+                ]
+              ]
+            },
+            "c_k50": {
+              "latency_ms_per_batch": 24.43578290499398,
+              "throughput_images_per_second": 41.706923510930125,
+              "peak_allocated_mib": 431.498046875,
+              "order_latency_ms": [
+                23.81049597170204,
+                25.0774904852733
+              ],
+              "order_relative_span": 0.05321159689731125,
+              "repeat_medians_ms": [
+                [
+                  23.296891013160348,
+                  24.346878053620458,
+                  24.672331172041595,
+                  23.154917056672275,
+                  23.136883042752743
+                ],
+                [
+                  25.09375347290188,
+                  25.052558979950845,
+                  25.03360144328326,
+                  25.048541370779276,
+                  25.110718561336398
+                ]
+              ]
+            }
+          },
+          "nominal_speedup_C_vs_A": 1.0118007476324116,
+          "speedup_C_vs_B": 0.9968634850963424,
+          "throughput_ratio_C_vs_A": 1.0118694058744473,
+          "latency_reduction_C_vs_A": 0.011663114165536004,
+          "speedup_C_vs_A_by_order": {
+            "forward": 1.0431364200300137,
+            "reverse": 0.9814063944580241
+          },
+          "peak_allocated_increase_C_vs_A_mib": 4.2734375,
+          "interpretation": "B1 unstable/near-parity; no confirmed speedup"
+        },
+        "8": {
+          "variants": {
+            "a_dense": {
+              "latency_ms_per_batch": 60.33332386303997,
+              "throughput_images_per_second": 132.5684533280615,
+              "peak_allocated_mib": 926.42822265625,
+              "order_latency_ms": [
+                60.239301063120365,
+                60.427493415772915
+              ],
+              "order_relative_span": 0.003124079285969028,
+              "repeat_medians_ms": [
+                [
+                  59.49796154163778,
+                  60.22487790323794,
+                  60.377086978405714,
+                  60.448985546827316,
+                  60.42154261376709
+                ],
+                [
+                  60.39589107967913,
+                  60.448019532486796,
+                  60.44366140849888,
+                  60.46554644126445,
+                  60.38248946424574
+                ]
+              ]
+            },
+            "b_k100": {
+              "latency_ms_per_batch": 65.6388830433011,
+              "throughput_images_per_second": 122.14576713467721,
+              "peak_allocated_mib": 952.87548828125,
+              "order_latency_ms": [
+                65.59563509654254,
+                65.68215950392187
+              ],
+              "order_relative_span": 0.0013190573923400617,
+              "repeat_medians_ms": [
+                [
+                  65.56966295465827,
+                  65.46708836685866,
+                  65.63663249835372,
+                  65.59957552235574,
+                  65.69462746847421
+                ],
+                [
+                  65.58322149794549,
+                  65.74294553138316,
+                  65.74057752732188,
+                  65.67095953505486,
+                  65.66718604881316
+                ]
+              ]
+            },
+            "c_k50": {
+              "latency_ms_per_batch": 53.236816350122155,
+              "throughput_images_per_second": 151.44528887558795,
+              "peak_allocated_mib": 952.84423828125,
+              "order_latency_ms": [
+                53.29060344956815,
+                53.183083538897336
+              ],
+              "order_relative_span": 0.002021693807809699,
+              "repeat_medians_ms": [
+                [
+                  52.938493550755084,
+                  53.064553532749414,
+                  53.01768542267382,
+                  53.55451942887157,
+                  53.53458900935948
+                ],
+                [
+                  52.95602045953274,
+                  52.76580050121993,
+                  53.542588953860104,
+                  53.422914003022015,
+                  52.95980744995177
+                ]
+              ]
+            }
+          },
+          "nominal_speedup_C_vs_A": 1.1333007493582312,
+          "speedup_C_vs_B": 1.2329603372901636,
+          "throughput_ratio_C_vs_A": 1.1423931189784098,
+          "latency_reduction_C_vs_A": 0.11762168994745403,
+          "speedup_C_vs_A_by_order": {
+            "forward": 1.130392548850158,
+            "reverse": 1.1362164318956256
+          },
+          "peak_allocated_increase_C_vs_A_mib": 26.416015625,
+          "interpretation": "C faster than A in both measured orders"
+        }
+      },
+      "C_accuracy": {
+        "auc": 0.9393738598544296,
+        "l2": 0.10035967493972225,
+        "inout_ap": 0.871406018030715,
+        "persons": 31978,
+        "inframe_persons": 20655,
+        "precision": "fp32",
+        "query_unit": "person",
+        "keep_ratio": 0.5,
+        "actual_kept_patches_mean": 512.0,
+        "gt_point_count": 20655,
+        "gt_point_hits": 19815.0,
+        "routing_gt_point_coverage": 0.9593318809005084,
+        "routing_hard_coverage": 0.8609840976329093,
+        "routing_soft_coverage": 0.35520225555169144
+      },
+      "A_accuracy": {
+        "auc": 0.9402297891730693,
+        "l2": 0.09902020088430497,
+        "inout_ap": 0.8867986819537168,
+        "persons": 31978,
+        "inframe_persons": 20655,
+        "precision": "fp32",
+        "query_unit": "person",
+        "keep_ratio": 1.0,
+        "actual_kept_patches_mean": 1024.0,
+        "gt_point_count": 20655,
+        "gt_point_hits": 20655,
+        "routing_gt_point_coverage": 1.0,
+        "routing_hard_coverage": 1.0,
+        "routing_soft_coverage": 1.0
+      },
+      "MAC_reduction_C_vs_A": 0.2554278697818112
+    }
+  },
+  "conditions": {
+    "GPU_UUID": "GPU-685a94d3-6485-ef42-c5a5-63d112b04098",
+    "GPU_index": 2,
+    "precision": "fp16",
+    "full_forward": true,
+    "preprocessing": false,
+    "H2D": false,
+    "host_shared_with": "L VAT training on GPU3"
+  },
+  "quality_notes": [
+    "GF B1 dense latency differs 33.6% by order; nominal geometric-mean speedup must not be treated as stable B1 acceleration.",
+    "VAT B1 changes sign by order and is effectively near parity; no stable B1 speed benefit claimed.",
+    "B8 C is faster than A in both directions on both datasets, under recorded shared-host conditions.",
+    "Peak memory metric is PyTorch max_memory_allocated, not total device/context/reserved memory."
+  ],
+  "auditor_issue": {
+    "error": "Frozen audit module omitted FORMAT import; NameError at report construction.",
+    "completed_audit_workaround": "External CPU wrapper binds gazespot_model.FORMAT; all numerical/weight/source checks retained.",
+    "future_fix_branch": "codex/gazespot-audit-format-fix",
+    "future_fix_commit": "600b4dc",
+    "validation": "Static compile passed; full local module import unavailable because local sklearn.metrics dependency is incomplete. External wrapper completed real CPU audits on server.",
+    "deployed_to_frozen_experiment_worktrees": false
+  }
+}

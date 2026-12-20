@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-20",
+  "result_branch": "refs/heads/codex/gazespot-vitb-timing-results-20261220",
+  "result_commit": "8b50e0c51edf3ab79a064919fb3975a9bcdcf65a",
+  "execution_head_unchanged": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "files": {
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_b1_forward.json": {
+      "bytes": 117564,
+      "sha256": "28e27e2450c1891432c82335e05747fd39ef5bbfaaffd3d888124e9e488e76d4"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_b1_reverse.json": {
+      "bytes": 117374,
+      "sha256": "6d1d980aae33bace8f5d5a50b59efdc8b08b06c784171dea54e457259eaa5493"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_b8_forward.json": {
+      "bytes": 119805,
+      "sha256": "44b039fec6a210c4fd1c5e561dd65de7362aa79156a93017d7e22f10b38aa2c9"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_b8_reverse.json": {
+      "bytes": 119873,
+      "sha256": "cb4082d468437b378a49c3991bcf1e8400a297b78afbfa38f01fc23e4c194946"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/server_integrated_audit_20261220.json": {
+      "bytes": 28911,
+      "sha256": "0ca062b8e79d2483a8e93b991a38ecf2b8aac1f48a700bef2e6e2da63a926c22"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/timing_b1_forward.json": {
+      "bytes": 117547,
+      "sha256": "d7464270c5a9257d857416507751017bd71631f69fdb28c5ee6750636bb6d0b8"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/timing_b1_reverse.json": {
+      "bytes": 117571,
+      "sha256": "f5985eda9e944b57489d909e5ee04c30cf0d63bd8815eed8a699b5e3e1fe2bfa"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/timing_b8_forward.json": {
+      "bytes": 120075,
+      "sha256": "137b545b6b4e68bfe48e8a46a9777904f7c5efeae8f59f8f0c1fdc30489da51d"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/timing_b8_reverse.json": {
+      "bytes": 120133,
+      "sha256": "268052549bdc171156f716fc625eb0de380c945ca76d8e210ce03f08df94c623"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/server_integrated_audit_20261220.json": {
+      "bytes": 28806,
+      "sha256": "588748afa6764f70e94354ad8c118ce55a9730f34b6600b97e4ba782dcb9914b"
+    }
+  },
+  "transfer_route": "direct SSH Git fetch; no GitHub push",
+  "large_artifacts_included": false,
+  "local_import_commit": "3759b68",
+  "local_verification": {
+    "all_10_file_SHA_and_sizes_match": true,
+    "original_accuracy_complexity_requests_match": true,
+    "source_fingerprint_preserved": true
+  }
+}

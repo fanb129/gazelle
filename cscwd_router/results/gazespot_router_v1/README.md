@@ -2,9 +2,9 @@
 
 本目录独立于 CSCWD 正式方法（`none/raw_concat + Router`）。MM 与 ICASSP 是同一项完整 GazeSpot 工作。本实验显式使用 `spatial_prior="ggsf"`、`fusion="sasa"`；现有 GGSF 即论文后称 HCSG 的空间门，没有新增同义模块。保留四层网格、SASA、投影、Transformer decoder。首轮做 DINOv3 ViT-B/16、seed0、GF→VAT；2026-12-19按用户要求进入ViT-L/16第二轮，仍只做seed0、GF→VAT，不写正文，不新增dense训练或模块消融。
 
-ViT-B状态（2026-12-20）：GF/VAT训练、A/B/C精度及CPU算量均已完成审核，K50相对dense减少约25.54% MACs；GF Avg L2+1.20%/Min L2+2.84%，VAT L2+1.35%/AP下降1.54个百分点，见[精度审核](ACCURACY_REVIEW_20261219.md)与[计算量审核](COMPLEXITY_REVIEW_20261219.md)。用户已在独占2卡启动[B1/B8计时](TIMING_HANDOFF_20261220.md)，原247c7d9源码/权重/输入/协议及实际GPU已核对；GF B1正序已完成且样本/token图重核通过。完整8单元尚待完成，不下最终时间收益结论。L VAT并行在3卡训练，主机共享条件已记录。
+ViT-B状态（2026-12-20）：训练、A/B/C精度、CPU算量及8单元真实计时均完成并Git回传审核。C相对dense减少约25.54% MACs；GF Avg L2+1.20%/Min L2+2.84%，VAT L2+1.35%/AP−1.54个百分点。B8 C/A实测加速GF1.1255×、VAT1.1333×，但峰值allocated显存略增；B1 GF正反序漂移33.6%、VAT近持平，不确认稳定B1加速。2卡独占/主机与L训练共享的条件保留。详见[精度](ACCURACY_REVIEW_20261219.md)、[算量](COMPLEXITY_REVIEW_20261219.md)、[完整时间审核](TIMING_REVIEW_20261220.md)。B1复核待GPU2空闲，不覆盖原数值。
 
-ViT-L第二轮（2026-12-20）：代码`8560767`位于独立服务器工作树，原B源码保留。L GF3+5完成审核，按Min L2选第3轮，完整test AUC/Avg L2/Min L2=`0.959638772/0.093682214/0.037961381`，阶段更新和逐查询聚合通过。L VAT8已在3卡启动，初始65共享tensors逐值继承、仅新增5个in/out核对通过；ggsf/sasa、固定骨干/Router、K50、任务LR1e-5/inout1e-3、不联合更新Router。当前首轮正常推进，实际Router冻结待epoch核验。L VAT正式精度、A/B/C及算量/时间仍待后续。详见[GF审核](gazefollow/vitl/seed0/20261219_vitl_v1/REVIEW.md)与[ViT-L交接](VITL_HANDOFF_20261219.md)。
+ViT-L第二轮（2026-12-20）：冻结代码`8560767`，GF3+5/VAT8均完成审核；GF选第3轮完整test AUC/Avg/Min=`0.959638772/0.093682214/0.037961381`，VAT按rate6 L2选第1轮，完整rate1 AUC/L2/AP=`0.947309629/0.088621146/0.892322609`。全部阶段冻结、来源、选模、逐查询聚合及独立恢复通过。当前只交接空闲3卡的L GF/VAT A/B/C完整FP32精度复评；算量/时间继续逐步推进，不用旧稿或旧CSCWD补表。详见[VAT审核](vat/vitl/seed0/20261219_vitl_v1/REVIEW.md)与[ViT-L交接](VITL_HANDOFF_20261219.md)。
 
 ## 配方与历史来源
 
