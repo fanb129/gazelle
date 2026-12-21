@@ -1,0 +1,294 @@
+{
+  "format": "gazespot_router_v1_ABC_accuracy_review",
+  "date": "2026-12-21",
+  "verified_at_utc": "2026-12-21T07:03:12.889252+00:00",
+  "verified": true,
+  "dataset": "vat",
+  "size": "l",
+  "seed": 0,
+  "run_id": "20261219_vitl_v1",
+  "execution_commit": "856076701ead8a744614418229f770dea80525fb",
+  "request": {
+    "format": "gazespot_router_v1",
+    "dataset": "vat",
+    "size": "l",
+    "source_summary": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/summary.json",
+      "sha256": "7cbf5e029731db2a4dc4dad5b189cc46fba64383c806d9743490121bc9754958"
+    },
+    "preflight": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json",
+      "sha256": "1cdbc2b173025b7d3e1e65fd16d199e191bc4ec6a6fd8f25d1edc4287ed5fb15"
+    },
+    "router_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+      "sha256": "6dd1befcf1b63cfd7fd3ffa6928ec8e11f32efa268cac8e941859310618bc739"
+    },
+    "dense_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_vat_vitl_sasa_ggsf/2026-03-25_14-35-38/epoch_7.pt",
+      "sha256": "274c9524ccd84232109c1ac043905247347deaab8e673ec147ff89e0105ab437"
+    },
+    "backbone": {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth",
+      "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
+    },
+    "source_selection": {
+      "epoch": 0,
+      "metric": "l2",
+      "metrics": {
+        "auc": 0.947096464293467,
+        "l2": 0.09116555050475196,
+        "inout_ap": 0.8919379750313079,
+        "persons": 5461,
+        "inframe_persons": 3530,
+        "precision": "fp32",
+        "query_unit": "person",
+        "keep_ratio": 0.5,
+        "actual_kept_patches_mean": 512.0,
+        "gt_point_count": 3530,
+        "gt_point_hits": 3406.0,
+        "routing_gt_point_coverage": 0.964872521246459,
+        "routing_hard_coverage": 0.8537865803785433,
+        "routing_soft_coverage": 0.35434480255994705
+      },
+      "policy": "test_selected",
+      "tie_breakers": [
+        "auc_max",
+        "earliest_epoch"
+      ]
+    },
+    "sources": {
+      "gazelle/backbone.py": "d9b90538e7754e6619c42af3fec986a4e6c9be8975e224ab45aa2ff7fa25bd8a",
+      "gazelle/model.py": "3e74fa14933ec408efaa0ee7937c395652f7f0eb8acd8599c44d206522484d56",
+      "gazelle/dataloader.py": "cdcf007e6fa462b476b86053ea597148634a21a6d841cd72d0ca0ea514560870",
+      "gazelle/utils.py": "0d609b25241913603a7b4ae8f87d3340075748fd608bb76274b6f6441d77717c",
+      "gazelle/routing/backbone.py": "6fb704ce1e0c0b94581e1f2b8ee36496164b9a948e1de89ea5b811c5d58d3b28",
+      "gazelle/routing/model.py": "b34af29355e8086cad1f3b30d46247dbb2686e6f2033c017e21224be721097aa",
+      "gazelle/routing/router.py": "29597a02b64d0142faa9da97b989f5c819ab627fb8cb17aaab870ee415b000e9",
+      "gazelle/routing/losses.py": "cae6ec31165dca64cda039b149aecb00d6bbafe43f96ad6195ea3714caf8d993",
+      "scripts/train_coverage_router.py": "75e8e4be137076fda05ffa7da39e76bd5a04dd077dd1480292ab855d6eeed8d1",
+      "cscwd_router/code/data_prep/gazefollow.py": "aceb179f987f8484bab8efe19ad8733b7b1400f4e056f7eb2d39ac9f40669403",
+      "cscwd_router/code/stag/checkpoint.py": "c39890245d9b24e22f3310567dd388561a6b7588c665864eaccb79c8bb5779dd",
+      "cscwd_router/code/stag/engine.py": "3275c287207f4e02969acdcc2ea8679a0bb90e2834fd7c5720c1e80821025cd7",
+      "cscwd_router/code/data_prep/train_test.py": "6551f1ce40a742ca66f67aee084b920d1b113a15726a75fb38d95231f2ae9725",
+      "cscwd_router/code/stag/dinov3_engine.py": "a40ab0383db33e7af820a0ebbeafe6a2316b9dfabb62f375a26889d0cbd89db5",
+      "cscwd_router/code/stag/dinov3_run.py": "b20a71e643696b326fa5cdf943c39cecddf18fb204e0a07d5ad1526e03278a77",
+      "cscwd_router/code/stag/dinov3_initializers.py": "c88ed0232669d585189749768efcd7e8461989075dbf31f926d567e9d2e6a676",
+      "cscwd_router/code/scripts/run_router_dinov3_queue.py": "ac21398f0b0c60f61f362ceb8ab16b044af4f2fd83d26cae4980a691c30d5ccd",
+      "cscwd_router/code/scripts/train_router_dinov3.py": "90e897913cb329be466de66ae0570a3fa4f1ef886dd159cfac9890a86a4d7262",
+      "native_dinov3_source_tree": "4c147dfa46d31cc9956d30766f7f9fd52ab12cb31b08324ee9a1cd34eeb47039",
+      "cscwd_router/code/stag/gazespot_backbone.py": "b3072fa340c9d490b13d93ac5bfa502998c82b00a4221460858fd18425ece4d8",
+      "cscwd_router/code/stag/gazespot_engine.py": "205f6062eb904b9e5b7011b45bea45ef588c944d86224b29908733c31080a31f",
+      "cscwd_router/code/stag/gazespot_audit.py": "17be73fd17911c3dd2b939501a8c78d62944812c3feab33186524a3169af33d8",
+      "cscwd_router/code/stag/gazespot_evaluation.py": "be67bc7ba3a15da88d1ce71e9942432528de280dc77fafaa2654548910734550",
+      "cscwd_router/code/stag/gazespot_preflight.py": "f398e890f754ae046ea4f307b8b113e2c8b623ebcf26c04b9eda64ba52b1e8cb",
+      "cscwd_router/code/stag/gazespot_run.py": "34618693401f7a849c19b112e1e86a156157e12bfbe77516cda13323faa1ac7d",
+      "cscwd_router/code/stag/gazespot_model.py": "6697aaf43f97415512c8669ca0a3495ab1961c3ee86fff65de628cbb23471fcd",
+      "cscwd_router/code/scripts/run_gazespot_router.sh": "8aefb7e33ceb2f6e3bff836ae0bd16612ef2855526c4a74cc0cc4bac7db383c9",
+      "cscwd_router/code/scripts/audit_gazespot_router.py": "e01263342bb994eb7827de3c92e981abcd78849a7dd6b898e4dee16986cf662f",
+      "cscwd_router/code/scripts/eval_gazespot_router.py": "3388df9b6b374877f485b502d312e7c037abcd83f04b73d854aded22eaad825c",
+      "cscwd_router/code/scripts/train_gazespot_router.py": "f14b7f86be3e76f4aeeb10a10e28dcccbc8645a28d40a02859f281a2362fcfa6",
+      "cscwd_router/code/scripts/preflight_gazespot_router.py": "2065961959a506e2834da00df97efb3011fcb953d41454099e0ce6ba01d26810",
+      "gazelle/ablation_variants.py": "bed475342ae040115d8834474887209a2b3bbd95af8ca1035832805aa0cba528",
+      "cscwd_router/code/stag/complexity.py": "c1101681676761394e77687f812fe64346b9f632add9d95688fb713ca4d685a2",
+      "cscwd_router/code/stag/dinov3_efficiency.py": "6a6b3d5165d13d0e9089ca1884b42be21f18d3925e695878cc97f82e6fa78ed4",
+      "cscwd_router/code/scripts/benchmark_router_dinov2.py": "dad0bd1a8601203feeb9dc464a049e61a43f59db34bcba331bf98742b58a776e"
+    },
+    "data_path": "/newhome/fb/dataset/videoattentiontarget"
+  },
+  "checks": {
+    "all_three_complete_and_requests_match": true,
+    "A_has_no_Router_and_exact_historical_full_task_state": true,
+    "B_C_identical_task_weights_only_keep_ratio_differs": true,
+    "all_variants_share_identical_actual_backbone_state": true,
+    "complete_ggsf_sasa_and_L_architecture": true,
+    "all_prediction_SHA_verified": true,
+    "same_query_identity_GT_and_order": true,
+    "L2_recomputed_and_VAT_AP_recomputed": true,
+    "AUC_coverage_and_token_counts_reaggregated": true,
+    "C_rows_exactly_reproduce_training_selected_model": true,
+    "FP32_batch4_rate1_all_cells": true
+  },
+  "metrics": {
+    "a_dense": {
+      "auc": 0.9443503046342854,
+      "l2": 0.09140324658760929,
+      "inout_ap": 0.912724880870357,
+      "persons": 31978,
+      "inframe_persons": 20655,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 1.0,
+      "actual_kept_patches_mean": 1024.0,
+      "gt_point_count": 20655,
+      "gt_point_hits": 20655,
+      "routing_gt_point_coverage": 1.0,
+      "routing_hard_coverage": 1.0,
+      "routing_soft_coverage": 1.0
+    },
+    "b_k100": {
+      "auc": 0.9338496368900709,
+      "l2": 0.09342635015279553,
+      "inout_ap": 0.8390897427647418,
+      "persons": 31978,
+      "inframe_persons": 20655,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 1.0,
+      "actual_kept_patches_mean": 1024.0,
+      "gt_point_count": 20655,
+      "gt_point_hits": 20655.0,
+      "routing_gt_point_coverage": 1.0,
+      "routing_hard_coverage": 0.9999999986725666,
+      "routing_soft_coverage": 0.355348324035389
+    },
+    "c_k50": {
+      "auc": 0.9473096290204731,
+      "l2": 0.08862114598721597,
+      "inout_ap": 0.8923226088490369,
+      "persons": 31978,
+      "inframe_persons": 20655,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 20655,
+      "gt_point_hits": 19936.0,
+      "routing_gt_point_coverage": 0.9651900266279351,
+      "routing_hard_coverage": 0.8544297599029206,
+      "routing_soft_coverage": 0.355348324035389
+    }
+  },
+  "metric_differences": {
+    "c_minus_a": {
+      "auc": 0.002959324386187734,
+      "l2": -0.002782100600393314,
+      "inout_ap": -0.020402272021320056
+    },
+    "c_minus_b": {
+      "auc": 0.013459992130402165,
+      "l2": -0.004805204165579557,
+      "inout_ap": 0.053232866084295116
+    }
+  },
+  "relative_L2_changes": {
+    "c_vs_a": {
+      "l2": -0.030437656256845247
+    },
+    "c_vs_b": {
+      "l2": -0.05143307169466449
+    }
+  },
+  "paired_query_statistics": {
+    "c_vs_a": {
+      "l2": {
+        "C_better": 5749,
+        "C_worse": 4886,
+        "equal_error": 10020
+      },
+      "same_prediction_xy": 9968,
+      "inframe_queries": 20655,
+      "comparison_tolerance": 1e-12
+    },
+    "c_vs_b": {
+      "l2": {
+        "C_better": 5966,
+        "C_worse": 5073,
+        "equal_error": 9616
+      },
+      "same_prediction_xy": 9569,
+      "inframe_queries": 20655,
+      "comparison_tolerance": 1e-12
+    }
+  },
+  "aggregation_differences": {
+    "a_dense": {
+      "auc": 5.551115123125783e-15,
+      "l2": -1.3877787807814457e-15,
+      "inout_ap": 0.0,
+      "persons": 0,
+      "inframe_persons": 0,
+      "gt_point_hits": 0,
+      "gt_point_count": 0,
+      "routing_gt_point_coverage": 0.0,
+      "actual_kept_patches_mean": 0.0
+    },
+    "b_k100": {
+      "auc": 1.2212453270876722e-15,
+      "l2": -5.273559366969494e-16,
+      "inout_ap": 0.0,
+      "persons": 0,
+      "inframe_persons": 0,
+      "gt_point_hits": 0.0,
+      "gt_point_count": 0,
+      "routing_gt_point_coverage": 0.0,
+      "actual_kept_patches_mean": 0.0
+    },
+    "c_k50": {
+      "auc": -4.3298697960381105e-15,
+      "l2": 6.245004513516506e-16,
+      "inout_ap": 0.0,
+      "persons": 0,
+      "inframe_persons": 0,
+      "gt_point_hits": 0.0,
+      "gt_point_count": 0,
+      "routing_gt_point_coverage": 0.0,
+      "actual_kept_patches_mean": 0.0
+    }
+  },
+  "C_training_row_max_difference": 0.0,
+  "query_identity_count": 31978,
+  "query_identity_sha256": "d29e78c4290101be824349ed2ebe3b3d2fc650b9c17947ac4ab1a195ea62166d",
+  "parameter_and_weight_checks": {
+    "a_dense": {
+      "task_state_sha256": "89952de9142d1198de86a7e8ca343309466cbbad8010ad70dfbe8a83f0a15b3c",
+      "backbone_state_sha256": "d882f726d9417d1a0c8a28baffc544e8f3640d00938885e6d8ba6dcceaafa720",
+      "has_router": false,
+      "total_parameters": 306997763,
+      "task_parameters": 3843587,
+      "router_parameters": 0
+    },
+    "b_k100": {
+      "task_state_sha256": "7c1543735a39e368ebb9d9b14651576c1bd281fb322c55fb6e0db800991d5947",
+      "backbone_state_sha256": "d882f726d9417d1a0c8a28baffc544e8f3640d00938885e6d8ba6dcceaafa720",
+      "has_router": true,
+      "total_parameters": 307591940,
+      "task_parameters": 4437764,
+      "router_parameters": 594177
+    },
+    "c_k50": {
+      "task_state_sha256": "7c1543735a39e368ebb9d9b14651576c1bd281fb322c55fb6e0db800991d5947",
+      "backbone_state_sha256": "d882f726d9417d1a0c8a28baffc544e8f3640d00938885e6d8ba6dcceaafa720",
+      "has_router": true,
+      "total_parameters": 307591940,
+      "task_parameters": 4437764,
+      "router_parameters": 594177
+    }
+  },
+  "artifacts": {
+    "a_dense": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/evaluation/a_dense.json",
+      "sha256": "344c5eda122ca009bfcdca7bfb02aa67b0919730af8f95271bee4a0fa23d479d"
+    },
+    "b_k100": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/evaluation/b_k100.json",
+      "sha256": "c3e7d2a59194682a556cbcc4c8cf7a0e5d239b6f28f21ba9d2f6a48522423cf2"
+    },
+    "c_k50": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/evaluation/c_k50.json",
+      "sha256": "a22624fd04d322657ba2d73c7e772bf43a6c8ea7a37a03e2f4702d4723dfae60"
+    },
+    "accuracy_summary": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/evaluation/accuracy.json",
+      "sha256": "ee72027b212bc04d5af7a65513548828e6d846c6df734695fb78e3a2c0019bad"
+    }
+  },
+  "scope_limits": [
+    "AUC is reaggregated from saved per-query AUC; no heatmap replay. Coverage is reaggregated from stored hit/count fields, not rerouted.",
+    "Original accuracy report records device=cuda but no GPU UUID; GPU3 follows observed launch/environment, not an invented report field.",
+    "Strict CPU model builds perform no forward/backward/optimizer step or GPU experiment.",
+    "A/C task adaptation histories differ. B is the sparse-adapted new checkpoint at K100, not original dense or separately optimized dense.",
+    "Old legacy checkpoints omit historical backbone/config metadata; current file/schema validation does not recreate missing history."
+  ],
+  "next_step": "User manually runs ViT-L A/B/C CPU MAC/FLOP complexity counting, then separately hands off real GPU timings."
+}
