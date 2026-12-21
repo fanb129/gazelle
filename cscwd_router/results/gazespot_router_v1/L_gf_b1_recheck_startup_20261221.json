@@ -1,0 +1,87 @@
+{
+  "format": "gazespot_router_v1_L_GF_B1_recheck_startup_review",
+  "date": "2026-12-21",
+  "measurement_id": "20261221_gf_b1_recheck1",
+  "checked_at_utc": "2026-12-21T11:56:36.715405+00:00",
+  "execution_head": "856076701ead8a744614418229f770dea80525fb",
+  "processes": [
+    {
+      "pid": 4035601,
+      "ppid": 4035600,
+      "elapsed_seconds": 90,
+      "argv": [
+        "/home/fb/anaconda3/envs/py310/bin/python",
+        "cscwd_router/code/scripts/eval_gazespot_router.py",
+        "timing",
+        "--preflight",
+        "cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json",
+        "--source-summary",
+        "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json",
+        "--data-path",
+        "/newhome/fb/dataset/gazefollow_extended",
+        "--batch-size",
+        "1",
+        "--order",
+        "forward",
+        "--precision",
+        "fp16",
+        "--warmup",
+        "50",
+        "--latency-iters",
+        "200",
+        "--throughput-iters",
+        "500",
+        "--repeats",
+        "5",
+        "--output",
+        "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221/timing_b1_forward.json"
+      ],
+      "cwd": "/home/fb/src/paper/gazelleV1_gazespot_vitl",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "3",
+        "OMP_NUM_THREADS": "4"
+      }
+    }
+  ],
+  "planned_outputs": [
+    {
+      "order": "forward",
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221/timing_b1_forward.json",
+      "complete": false
+    },
+    {
+      "order": "reverse",
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221/timing_b1_reverse.json",
+      "complete": false
+    }
+  ],
+  "complete_count": 0,
+  "expected_count": 2,
+  "checks": {
+    "frozen_HEAD_and_tracked_tree_unchanged": true,
+    "source_files_34_match_execution_commit_and_original_timing": true,
+    "native_source_tree_matches": true,
+    "source_summary_and_preflight_SHA_match": true,
+    "original_B1_RGB_SHA_match": true,
+    "actual_process_protocol_and_environment_match": true,
+    "selected_GPU_has_only_this_task": true,
+    "log_has_no_detected_error": true
+  },
+  "gpu3_snapshot": "3, NVIDIA GeForce RTX 3090, GPU-87edac17-70b3-879d-62d4-826791c67e44, 1634, 58",
+  "gpu3_compute_processes": [
+    "4035601, /home/fb/anaconda3/envs/py310/bin/python, 1624"
+  ],
+  "log": {
+    "path": "/tmp/gazespot_router_vitl_gf_b1_recheck_gpu3_20261221.log",
+    "tail": [
+      "Init GazeLLE: Fusion=sasa, SpatialPrior=ggsf, AUX=False, RawDim=1024"
+    ]
+  },
+  "source_selection_epoch_1based": 3,
+  "original_timing_reference": {
+    "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_b1_forward.json",
+    "sha256": "21bcc996d13e16ba685b9e7877e4ef4d02d6dc17b4ba41ab9764d9fc45d6f500"
+  },
+  "scope": "Metadata/source and process checks only; no model build, forward/backward, optimizer step or GPU experiment launched. Large weights are not reread by this startup check. Actual raw timing/input/token report checks follow when both cells complete.",
+  "original_reports_preserved": true
+}

@@ -172,11 +172,11 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 
 后续完成更新：八单元18:02全部结束，10份JSON经SSH直连Git回本机（服务器5066052、本机a2c140f），24000 latency样本/吞吐聚合、token图及选中来源通过。B8 C/A加速GF1.2478×/VAT1.2565×，VAT B1 C/A1.1300×但C/B近持平；GF B1 dense两序55.235/43.745ms、跨度26.27%，正序repeat还存在56→44ms变化，名义1.2262×暂不作稳定幅度结论。B8 C peak allocated约+1.87%，没有显存节省。详见[L真实效率审核](L_TIMING_REVIEW_20261221.md)，原始八份报告全部保留。
 
-## 当前下一步：同3卡GF B1独立复核
+## 当前运行中：同3卡GF B1独立复核
 
 只复核原GF B1的明显漂移；同一3090 UUID、同权重/输入、同FP16/50/200/500/5，两个正反序新进程，各测A/B/C。不改checkpoint，不改warmup/预算，不新增训练或参数搜索。结果写新子目录，与原结果并列分析，不覆盖旧单元或只选择更好一次。B的GPU2仍占用，不能把L的3卡结果拼给B。
 
-交接前GPU3无计算进程，新目录与日志不存在；输入为原B1同一张GF真实train RGB/GT头框，SHA一致，冻结L源码未改。见[L_GF_B1_RECHECK_HANDOFF_20261221.json](L_GF_B1_RECHECK_HANDOFF_20261221.json)。助手未启动该复核，由用户执行以下一条：
+交接前GPU3无计算进程，新目录与日志不存在；输入为原B1同一张GF真实train RGB/GT头框，SHA一致，冻结L源码未改。见[L_GF_B1_RECHECK_HANDOFF_20261221.json](L_GF_B1_RECHECK_HANDOFF_20261221.json)。以下命令已由用户启动，不要重复执行：
 
 ```bash
 nohup env CUDA_VISIBLE_DEVICES=3 OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 bash -c '
@@ -195,6 +195,8 @@ nohup env CUDA_VISIBLE_DEVICES=3 OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 bash -c '
 ```
 
 只有两个新JSON都完成并审核后才判断漂移是否复现及可报告的单帧幅度；原B8结果和全部历史表不受此复核替换。
+
+启动核查（2026-12-21 19:56，北京时间）：队列4035600、正序子进程4035601，运行90秒，L工作树8560767、CUDA3/OMP4和FP16/50/200/500/5匹配，GPU3只有本次任务。完整ggsf/sasa/RawDim1024正常构建，日志无异常；34源码/native/执行commit、原选中第3轮summary/预检SHA及B1 RGB SHA一致。当前0/2完整单元，不能推算复核结果，保持当前任务运行。助手只读核查，没有重复加载大权重或执行新forward；实际raw样本/输入/token图待完整报告核对。见[L_gf_b1_recheck_startup_20261221.json](L_gf_b1_recheck_startup_20261221.json)。
 
 ## 核查文件
 

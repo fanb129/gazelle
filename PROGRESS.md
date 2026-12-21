@@ -11,6 +11,8 @@
 
 ## 学位论文扩展实验：完整 GazeSpot + Router v1（2026-12-15）
 
+**ViT-L GF B1独立复核已启动（2026-12-21）**：用户nohup启动同GPU3复核，队列4035600、正序子进程4035601，19:56北京时间核查运行90秒，L工作树8560767、CUDA3/OMP4、FP16/50/200/500/5正确。GPU3仅本次任务、ggsf/sasa/RawDim1024正常构建、日志无异常；34源码/执行commit/native树、原GF第3轮summary/预检及同B1输入SHA匹配。当前0/2完整单元，使用独立timing_gf_b1_recheck_20261221目录，原八单元与结论全保留，不重复启动。核查 `cscwd_router/results/gazespot_router_v1/L_gf_b1_recheck_startup_20261221.json`。助手仅核元数据/源码与进程，不重复读大权重或新增forward；两单元完成后再核实际raw样本、输入/token及新旧漂移，不能先宣称单帧幅度已经稳定。
+
 **ViT-L效率完成、回传与审核（2026-12-21）**：8单元/24组A/B/C于18:02北京时间全部结束，10份小JSON经SSH直连Git回本机（服务器5066052、本机a2c140f），24000原始latency样本、吞吐持续时间/中位数、token图、输入/权重/源码/选模与GF→VAT/冻结来源均审核通过。GPU3 UUID87edac17、FP16/50/200/500/5、每图1人/512²/完整forward，预处理/H2D在外；GPU独占、主机共享条件保留。B8 C/A加速GF1.2478×/VAT1.2565×，延迟−19.86%/−20.41%，吞吐+24.82%/+25.61%；C/B为1.2862×/1.2915×，两序方向一致且跨度小。VAT B1 C/A1.1300×（C/B近持平）；GF B1 dense正反序跨度26.27%、正序repeat中位56→44ms，名义C/A1.2262×暂不作稳定幅度结论。B8 C peak allocated比A高35.787MiB（约1.87%），没有显存收益。结合约26.13% MACs减少、GF Avg/Min L2+0.36%/−0.72%、VAT L2−3.04%但AP−2.04pp，支持完整L+Router作为第4章研究主模型，保留单帧稳定性/AP/显存限制，非全面无损。审核 `cscwd_router/results/gazespot_router_v1/L_TIMING_REVIEW_20261221.md`。下一步仅交接同GPU3 GF B1正反序独立复核，不改权重/协议、不覆盖旧结果，目录/日志尚不存在；助手未启动，B原GPU2仍占用不跨卡拼表。
 
 **ViT-L真实计时已启动并核查（2026-12-21）**：用户nohup启动3卡L timing，队列3935715/首个GF B1正序进程3935717，15:40北京时间快照运行215秒，实际L工作树8560767、CUDA3/OMP4、FP16/50/200/500/5正确；GPU3只有本次任务，完整ggsf/sasa/RawDim1024已构建、日志无异常。GF第3轮/VAT第1轮与已审accuracy/complexity同源request，五类引用文件SHA、34源码/原生DINOv3、标注及每数据集8张输入SHA核对通过。当前快照0/8完整单元，尚不能审核原始计时样本或判断加速；保持单队列运行，不重复启动。核查 `cscwd_router/results/gazespot_router_v1/L_timing_startup_review_20261221.json`。其他GPU仍有任务，主机共享条件保留；全部完成后Git回传原始小报告，核对B1/B8正反序、24000 latency样本、吞吐及显存，再作L效率/主模型结论。助手只读检查，没有新增forward或启动GPU任务。
