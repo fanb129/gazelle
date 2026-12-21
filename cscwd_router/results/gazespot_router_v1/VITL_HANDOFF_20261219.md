@@ -132,9 +132,9 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 
 上述启动快照后，2026-12-21六单元全部完成，10份小JSON经SSH直连Git回本机（服务器89e4052、本机9b098de）。A无Router且任务状态匹配历史完整权重，B/C同任务状态、六者实际骨干状态一致；C逐查询复现训练选中模型，最大差0。身份/GT、L2/AP重算及聚合通过。C比A GF Avg L2+0.36%/Min L2−0.72%，VAT L2−3.04%但AP−2.04个百分点；详见[L精度审核](L_ACCURACY_REVIEW_20261221.md)。原始权重/逐查询gzip留服务器，冻结源码未改。
 
-## 当前下一步：L A/B/C CPU计算量统计
+## 已完成：L A/B/C CPU计算量统计
 
-只运行下列一条，随后由助手SSH检查并审核。此步隐藏GPU，使用同一精度复评所登记的六个模型/选中权重，CPU前向统计实际MACs/FLOPs与token图；不是GPU速度评测。协议FP32、B1、1人/图、512²，1 MAC=2 FLOPs，包含已登记矩阵乘/卷积和CPU fused SDPA，不声称覆盖全部逐元素操作。
+以下命令已由用户运行完成，不要重复执行。此步隐藏GPU，使用同一精度复评所登记的六个模型/选中权重，CPU前向统计实际MACs/FLOPs与token图；不是GPU速度评测。协议FP32、B1、1人/图、512²，1 MAC=2 FLOPs，包含已登记矩阵乘/卷积和CPU fused SDPA，不声称覆盖全部逐元素操作。
 
 ```bash
 nohup env CUDA_VISIBLE_DEVICES="" \
@@ -148,6 +148,25 @@ nohup env CUDA_VISIBLE_DEVICES="" \
 ```
 
 输出为L工作树 `cscwd_router/results/gazespot_router_v1/{gazefollow,vat}/vitl/seed0/20261219_vitl_v1/evaluation/complexity.json`。交接前两份输出与日志均不存在，L HEAD8560767/已跟踪源码不变，shell语法通过；见[L_COMPLEXITY_HANDOFF_20261221.json](L_COMPLEXITY_HANDOFF_20261221.json)。助手未启动该实验。完成审核后才单独交接同卡B1/B8正反序完整forward耗时；不能把token减半当成整网减半，也不能沿用B或旧CSCWD加速比。
+
+后续完成更新：GF/VAT六单元完成并回传审核，C比A MACs减少26.1337%/26.1333%，Router增加594177参数、0.337642496 GMACs。六个绝对MACs与独立整数公式、算子求和/CPU fused SDPA、参数/token图及已审accuracy来源均通过。四份JSON服务器提交2f4025b、本机e7b3275，权重不传回；详见[L计算量审核](L_COMPLEXITY_REVIEW_20261221.md)。
+
+## 当前下一步：3卡L GF/VAT B1/B8真实计时
+
+只运行以下一条，然后由助手SSH核对启动/来源。交接前GPU3为空闲RTX3090，UUID `GPU-87edac17-70b3-879d-62d4-826791c67e44`，没有计算进程；其他GPU有任务，主机共享条件保留。A/B/C各单元同卡、同输入、同查询人数，完整forward包含Router/Top-K/gather/scatter/回填/GGSF/SASA/decoder；RGB预处理和H2D在计时外。FP16、512²、每图1人，GF/VAT×B1/B8×正反序共8个新进程，每进程三个模型；warmup50、每repeat latency200/throughput500、repeats5，TF32与autocast cache关闭，保存原始样本/持续时间/allocated峰值及GPU UUID。
+
+```bash
+nohup env CUDA_VISIBLE_DEVICES=3 \
+  GAZESPOT_PYTHON=/home/fb/anaconda3/envs/py310/bin/python \
+  GAZESPOT_GF_DATA=/newhome/fb/dataset/gazefollow_extended \
+  GAZESPOT_VAT_DATA=/newhome/fb/dataset/videoattentiontarget \
+  OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 \
+  bash /home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/code/scripts/run_gazespot_router.sh \
+  timing 20261219_vitl_v1 l \
+  > /tmp/gazespot_router_vitl_timing_gpu3_20261219_v1.log 2>&1 < /dev/null &
+```
+
+输出到L工作树两数据集 `evaluation/timing_b{1,8}_{forward,reverse}.json`。交接前八份输出和新日志不存在，GF/VAT各8张真实train RGB/GT头框SHA及PIL verify通过，B1是B8首项，来源与已审精度/算量一致；见[L_timing_readiness_20261221.json](L_timing_readiness_20261221.json)。入口在开始/各repeat/结束核对选中GPU独占条件，若后来有其他任务占用则停止，不终止他人任务。助手未启动本实验。不预设B1加速，不从26.13% MACs减少推算时间收益，L正式结果不能拼接B或旧CSCWD计时。
 
 ## 核查文件
 

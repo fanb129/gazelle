@@ -67,3 +67,5 @@ B 是稀疏适配权重在 K100 下的预算控制，不是原始 dense，也没
 - [VAT A/B/C 汇总](vat/vitl/seed0/20261219_vitl_v1/evaluation/accuracy.json)、[VAT 服务器审核](vat/vitl/seed0/20261219_vitl_v1/evaluation/server_accuracy_review.json)。
 
 下一步只交接用户 nohup 手动执行的 ViT-L GF/VAT A/B/C CPU MACs/FLOPs 统计：FP32、B1、1 人/图、512²，1 MAC=2 FLOPs，统计已登记矩阵乘/卷积并补齐 CPU fused SDPA，不声称覆盖全部逐元素操作。交接前两个 `complexity.json` 和新日志均不存在、冻结代码不变；见 [L_COMPLEXITY_HANDOFF_20261221.json](L_COMPLEXITY_HANDOFF_20261221.json) 与 [单步命令](VITL_HANDOFF_20261219.md)。助手没有启动该统计或任何新 GPU 实验。完成审核后再单独交接同 GPU 的 B1/B8 正反序真实耗时，不沿用 B 或旧 CSCWD 的加速比。
+
+后续更新（同日）：用户启动的六单元 CPU 算量已完成并回传审核，C 比 A MACs 减少约 26.13%，独立公式精确匹配，详见 [L 计算量审核](L_COMPLEXITY_REVIEW_20261221.md)。当前下一步为 GPU3 的 L B1/B8 正反序真实计时，尚未由助手启动。

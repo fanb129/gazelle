@@ -4,7 +4,7 @@
 
 ViT-B状态（2026-12-20）：训练、A/B/C精度、CPU算量及8单元真实计时均完成并Git回传审核。C相对dense减少约25.54% MACs；GF Avg L2+1.20%/Min L2+2.84%，VAT L2+1.35%/AP−1.54个百分点。B8 C/A实测加速GF1.1255×、VAT1.1333×，但峰值allocated显存略增；B1 GF正反序漂移33.6%、VAT近持平，不确认稳定B1加速。2卡独占/主机与L训练共享的条件保留。详见[精度](ACCURACY_REVIEW_20261219.md)、[算量](COMPLEXITY_REVIEW_20261219.md)、[完整时间审核](TIMING_REVIEW_20261220.md)。B1复核待GPU2空闲，不覆盖原数值。
 
-ViT-L第二轮（2026-12-21）：冻结代码`8560767`，GF3+5/VAT8及六组A/B/C完整FP32/batch4/rate1复评均完成、Git回传审核。C仍用GF第3轮/VAT第1轮；相对A，GF Avg L2+0.36%/Min L2−0.72%，VAT L2−3.04%但AP−2.04个百分点；B/C同权重，逐查询复现训练选中模型误差0。下一步只交接L CPU算量，之后单独测同卡B1/B8时间；L计算减少和加速尚无实测结果，不用B/旧CSCWD补表。见[L精度审核](L_ACCURACY_REVIEW_20261221.md)、[VAT训练审核](vat/vitl/seed0/20261219_vitl_v1/REVIEW.md)与[ViT-L单步交接](VITL_HANDOFF_20261219.md)。
+ViT-L第二轮（2026-12-21）：冻结代码`8560767`，GF3+5/VAT8、六组A/B/C完整FP32/batch4/rate1复评及CPU算量均完成、Git回传审核。C仍用GF第3轮/VAT第1轮；相对A，GF Avg L2+0.36%/Min L2−0.72%，VAT L2−3.04%但AP−2.04个百分点，MACs减少约26.13%；B/C同权重，逐查询复现训练选中模型误差0，六单元MACs与独立公式精确匹配。下一步只交接空闲GPU3的L B1/B8正反序真实时间，尚无L加速/显存结论，不用B/旧CSCWD补表。见[L精度审核](L_ACCURACY_REVIEW_20261221.md)、[L算量审核](L_COMPLEXITY_REVIEW_20261221.md)、[VAT训练审核](vat/vitl/seed0/20261219_vitl_v1/REVIEW.md)与[ViT-L单步交接](VITL_HANDOFF_20261219.md)。
 
 ## 配方与历史来源
 

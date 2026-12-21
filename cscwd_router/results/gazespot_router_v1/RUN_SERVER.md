@@ -85,7 +85,7 @@ nohup env CUDA_VISIBLE_DEVICES="" \
 
 ## 后续交接约定
 
-2026-12-21：L GF/VAT训练及六组A/B/C完整精度复评均完成、Git回传审核；A来源、B/C同权重、六模型同骨干、逐查询身份/GT/L2/AP聚合通过，C与训练选中模型逐查询最大差0。C比A GF Avg L2+0.36%/Min L2−0.72%，VAT L2−3.04%但AP−2.04个百分点。见[L精度审核](L_ACCURACY_REVIEW_20261221.md)。当前仅交接用户nohup手动执行L CPU算量，两份输出/日志不存在，助手未启动；单条命令见[ViT-L交接](VITL_HANDOFF_20261219.md)。L真实B1/B8时间另行交接，不使用B工作树运行L工件，也不沿用B/旧CSCWD速度。
+2026-12-21：L GF/VAT训练、六组A/B/C完整精度及CPU算量均完成并Git回传审核。C与训练选中模型逐查询最大差0；C比A GF Avg L2+0.36%/Min L2−0.72%，VAT L2−3.04%但AP−2.04个百分点，MACs减少约26.13%。六个绝对MACs与独立公式、算子求和、token图/参数及同源request均通过。见[L精度审核](L_ACCURACY_REVIEW_20261221.md)、[L算量审核](L_COMPLEXITY_REVIEW_20261221.md)。当前只交接用户nohup执行空闲GPU3的L B1/B8正反序真实时间，八份输出/新日志不存在，助手未启动；单条命令见[ViT-L交接](VITL_HANDOFF_20261219.md)。其他GPU有任务，主机共享条件记录；不使用B工作树运行L工件，也不沿用B/旧CSCWD速度。
 
 - 常规只读检查由助手通过 SSH 完成；实验启动仍由用户手动执行。
 - 每次实验命令均使用 nohup 后台执行，给出完整 Python 路径、适用的 GPU 号、日志和输出路径。

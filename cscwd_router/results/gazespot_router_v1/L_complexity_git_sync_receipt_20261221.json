@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-21",
+  "result_branch": "refs/heads/codex/gazespot-vitl-complexity-results-20261221",
+  "result_commit": "2f4025b251f3451878f015871b310e47527cd54b",
+  "execution_head_unchanged": "856076701ead8a744614418229f770dea80525fb",
+  "files": {
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/complexity.json": {
+      "bytes": 15793,
+      "sha256": "97f834b00a00d523fb26601efa6b7c3806e6882e8d6da5df290f152db837eabc"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/server_complexity_review.json": {
+      "bytes": 4681,
+      "sha256": "ccb67a9549423877e2affa39afe978c92b7e63c24553503d352bd8808860a2e1"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/evaluation/complexity.json": {
+      "bytes": 15757,
+      "sha256": "4595556f1ac07fbb218c8e2a7977c9e98b08bf15a66a8bfe384c679348848a81"
+    },
+    "cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/evaluation/server_complexity_review.json": {
+      "bytes": 4637,
+      "sha256": "ee7d0a07f3da49870cc27e60beafe4c8ea0909fbc6b710ce28f09a9956480d43"
+    }
+  },
+  "transfer_route": "direct SSH Git fetch; no GitHub push",
+  "large_artifacts_included": false,
+  "local_import_commit": "e7b327597a38089dfd7d307ee3af3642783a9804",
+  "local_verification": {
+    "four_files_bytes_and_SHA_match": true,
+    "same_accuracy_request": true,
+    "all_six_absolute_MACs_equal_independent_integer_formula": true,
+    "all_six_operator_sums_and_MAC_FLOP_conversion_match": true,
+    "token_graph_and_parameters_match": true
+  },
+  "external_CPU_auditor": {
+    "local_path": "/private/tmp/gazespot_vitl_complexity_audit_20261221.py",
+    "sha256": "e53990c8de3480c7e74034e6a9ffbf312484f5471a366eb72a35360783c65f4e",
+    "scope": "JSON and source/weight file SHA checks plus exact integer arithmetic; no forward/backward/optimizer step or GPU experiment."
+  },
+  "no_GitHub_push": true
+}
