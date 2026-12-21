@@ -172,7 +172,7 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 
 后续完成更新：八单元18:02全部结束，10份JSON经SSH直连Git回本机（服务器5066052、本机a2c140f），24000 latency样本/吞吐聚合、token图及选中来源通过。B8 C/A加速GF1.2478×/VAT1.2565×，VAT B1 C/A1.1300×但C/B近持平；GF B1 dense两序55.235/43.745ms、跨度26.27%，正序repeat还存在56→44ms变化，名义1.2262×暂不作稳定幅度结论。B8 C peak allocated约+1.87%，没有显存节省。详见[L真实效率审核](L_TIMING_REVIEW_20261221.md)，原始八份报告全部保留。
 
-## 当前运行中：同3卡GF B1独立复核
+## 已完成：同3卡GF B1独立复核
 
 只复核原GF B1的明显漂移；同一3090 UUID、同权重/输入、同FP16/50/200/500/5，两个正反序新进程，各测A/B/C。不改checkpoint，不改warmup/预算，不新增训练或参数搜索。结果写新子目录，与原结果并列分析，不覆盖旧单元或只选择更好一次。B的GPU2仍占用，不能把L的3卡结果拼给B。
 
@@ -205,3 +205,9 @@ nohup env CUDA_VISIBLE_DEVICES=3 OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 bash -c '
 - [独立服务器代码同步回执](preflight/20261219_vitl_v1/server_sync.json)
 - [CPU预检与回传审核](preflight/20261219_vitl_v1/CPU_REVIEW.md)
 - [完整GPU前向与回传审核](preflight/20261219_vitl_v1/GPU_REVIEW.md)
+
+复核完成更新（2026-12-21）：两个单元20:11完成，三份JSON回本机（服务器51ed939、本机827d062），新旧共12000个latency样本及吞吐聚合、来源/同物理GPU/输入/协议通过。dense两序44.403/44.162ms，跨度0.54%，原26.27%漂移未复现；C/A1.1088×、C/B0.9948×，同权重预算变化单帧近持平。原结果全部保留，不替换原名义1.2262×。详见[GF B1复核审核](L_GF_B1_RECHECK_REVIEW_20261221.md)。
+
+## 当前状态：必需矩阵完成并汇总
+
+下一步证据汇总已落实为[最终B/L实验报告](FINAL_REVIEW_20261221.md)及[机器结果](FINAL_RESULTS_20261221.json)，当前没有需启动的新GPU命令。L作为第4章研究主模型的建议保持，以约26.13% MACs削减、定位保留和B8约1.25×时间收益为依据，保留AP/显存/单帧剪枝收益限制。B原GPU2 B1复核可待原卡空闲后补做；当前B1不确定结论保留，不扩展种子、搜索或其他模块。

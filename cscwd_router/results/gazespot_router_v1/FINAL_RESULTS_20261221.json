@@ -1,0 +1,1555 @@
+{
+  "format": "gazespot_router_v1_final_evidence",
+  "date": "2026-12-21",
+  "scope": "Full GazeSpot ggsf/sasa plus Router, frozen DINOv3 B/L, seed0, GF to VAT. Experimental report, not thesis prose.",
+  "models": {
+    "b": {
+      "run_id": "20261217_v1",
+      "execution_commit": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+      "datasets": {
+        "gazefollow": {
+          "size": "b",
+          "dataset": "gazefollow",
+          "selection_epoch_1based": 4,
+          "selection_metric": "min_l2",
+          "selection_policy": "test_selected",
+          "selection_test_frame_rate": 1,
+          "final_test_frame_rate": 1,
+          "model_config": {
+            "model": "gazelle_dinov3_vitb16",
+            "router_stage": "backbone_sparse",
+            "route_after_block": 5,
+            "keep_ratio": 0.5,
+            "router_hidden_dim": 256,
+            "router_temperature": 1.0,
+            "escape_tokens": 8,
+            "spatial_prior": "ggsf",
+            "fusion": "sasa"
+          },
+          "selected_checkpoint": {
+            "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder/best_test.pt",
+            "sha256": "91e32469e55d1effd569ceb7b9c7203d24f185374a7e412dc718461c4f047d0a"
+          },
+          "dense_checkpoint": {
+            "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_sasa_ggsf/2026-02-26_15-51-06/epoch_14.pt",
+            "sha256": "eaa68dc62e7deaabeaeb13bfc2715926f99269fb4674273acb06959b47906305"
+          },
+          "backbone": {
+            "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth",
+            "sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+          },
+          "accuracy_fp32": {
+            "a_dense": {
+              "auc": 0.957619458974943,
+              "avg_l2": 0.10222658434424964,
+              "min_l2": 0.043668963688778206,
+              "persons": 4782,
+              "inframe_persons": 4782,
+              "precision": "fp32",
+              "query_unit": "person",
+              "keep_ratio": 1.0,
+              "actual_kept_patches_mean": 1024.0,
+              "gt_point_count": 44191,
+              "gt_point_hits": 44191,
+              "routing_gt_point_coverage": 1.0,
+              "routing_hard_coverage": 1.0,
+              "routing_soft_coverage": 1.0
+            },
+            "b_k100": {
+              "auc": 0.9511634201401065,
+              "avg_l2": 0.11431582327620088,
+              "min_l2": 0.05382622044780117,
+              "persons": 4782,
+              "inframe_persons": 4782,
+              "precision": "fp32",
+              "query_unit": "person",
+              "keep_ratio": 1.0,
+              "actual_kept_patches_mean": 1024.0,
+              "gt_point_count": 44191,
+              "gt_point_hits": 44191.0,
+              "routing_gt_point_coverage": 1.0,
+              "routing_hard_coverage": 1.0,
+              "routing_soft_coverage": 0.4706322314698344
+            },
+            "c_k50": {
+              "auc": 0.9562570867306992,
+              "avg_l2": 0.10344946866886008,
+              "min_l2": 0.044907123694601384,
+              "persons": 4782,
+              "inframe_persons": 4782,
+              "precision": "fp32",
+              "query_unit": "person",
+              "keep_ratio": 0.5,
+              "actual_kept_patches_mean": 512.0,
+              "gt_point_count": 44191,
+              "gt_point_hits": 41696.0,
+              "routing_gt_point_coverage": 0.9435405399289448,
+              "routing_hard_coverage": 0.8696201853750142,
+              "routing_soft_coverage": 0.4706322314698344
+            }
+          },
+          "C_minus_A": {
+            "auc": -0.001362372244243848,
+            "avg_l2": 0.0012228843246104432,
+            "min_l2": 0.0012381600058231773
+          },
+          "C_relative_L2_change_vs_A": {
+            "avg_l2": 0.011962488353248313,
+            "min_l2": 0.028353317808211598
+          },
+          "compute": {
+            "a_dense": {
+              "MACs": 112620177920.0,
+              "FLOPs": 225240355840,
+              "parameters": {
+                "total": 89185026,
+                "task": 3515394,
+                "router": 0
+              }
+            },
+            "b_k100": {
+              "MACs": 112890646016.0,
+              "FLOPs": 225781292032,
+              "parameters": {
+                "total": 89648131,
+                "task": 3978499,
+                "router": 463105
+              }
+            },
+            "c_k50": {
+              "MACs": 83852430848.0,
+              "FLOPs": 167704861696,
+              "parameters": {
+                "total": 89648131,
+                "task": 3978499,
+                "router": 463105
+              }
+            }
+          },
+          "C_MAC_reduction_vs_A": 0.2554404335290186,
+          "timing_original": {
+            "1": {
+              "variants": {
+                "a_dense": {
+                  "latency_ms": 27.66761086336856,
+                  "throughput_fps": 36.63485995796651,
+                  "peak_allocated_mib": 422.1259765625,
+                  "order_latency_ms": [
+                    23.935251985676587,
+                    31.981977517716587
+                  ],
+                  "order_relative_span": 0.3361872077576349,
+                  "repeat_medians_ms": [
+                    [
+                      24.46125657297671,
+                      23.837819462642074,
+                      23.860415094532073,
+                      23.856914485804737,
+                      23.80571700632572
+                    ],
+                    [
+                      31.64424409624189,
+                      31.953845522366464,
+                      32.400525524280965,
+                      32.44172444101423,
+                      31.7106501897797
+                    ]
+                  ]
+                },
+                "b_k100": {
+                  "latency_ms": 25.544341561476894,
+                  "throughput_fps": 40.94697870677098,
+                  "peak_allocated_mib": 427.38671875,
+                  "order_latency_ms": [
+                    24.098349502310157,
+                    27.077098609879613
+                  ],
+                  "order_relative_span": 0.12360801337385796,
+                  "repeat_medians_ms": [
+                    [
+                      24.457219522446394,
+                      24.559352546930313,
+                      24.06776591669768,
+                      23.833774495869875,
+                      23.902273969724774
+                    ],
+                    [
+                      26.168335578404367,
+                      24.333700072020292,
+                      30.378274619579315,
+                      26.33245917968452,
+                      31.748394947499037
+                    ]
+                  ]
+                },
+                "c_k50": {
+                  "latency_ms": 24.829752069507336,
+                  "throughput_fps": 40.26882050998501,
+                  "peak_allocated_mib": 427.3828125,
+                  "order_latency_ms": [
+                    23.924046894535422,
+                    25.769744999706745
+                  ],
+                  "order_relative_span": 0.07714823973166962,
+                  "repeat_medians_ms": [
+                    [
+                      23.826913442462683,
+                      24.03804601635784,
+                      23.885311442427337,
+                      23.873055004514754,
+                      24.03865149244666
+                    ],
+                    [
+                      25.08957078680396,
+                      25.086764595471323,
+                      26.370474020950496,
+                      26.29911561962217,
+                      26.40880853869021
+                    ]
+                  ]
+                }
+              },
+              "c_speedup_vs_a": 1.114292675412829,
+              "c_speedup_vs_b": 1.0287795661418273
+            },
+            "8": {
+              "variants": {
+                "a_dense": {
+                  "latency_ms": 59.996400034088666,
+                  "throughput_fps": 133.37474137249484,
+                  "peak_allocated_mib": 926.23828125,
+                  "order_latency_ms": [
+                    59.838945511728525,
+                    60.154268867336214
+                  ],
+                  "order_relative_span": 0.005269533961722139,
+                  "repeat_medians_ms": [
+                    [
+                      59.04220405500382,
+                      59.771177475340664,
+                      59.94968302547932,
+                      60.08791737258434,
+                      60.166753944940865
+                    ],
+                    [
+                      60.27149362489581,
+                      60.106778400950134,
+                      59.857581509277225,
+                      59.96848549693823,
+                      60.341850854456425
+                    ]
+                  ]
+                },
+                "b_k100": {
+                  "latency_ms": 66.29523790361176,
+                  "throughput_fps": 120.76960788804496,
+                  "peak_allocated_mib": 952.685546875,
+                  "order_latency_ms": [
+                    67.6800204673782,
+                    64.93878900073469
+                  ],
+                  "order_relative_span": 0.04221254367112537,
+                  "repeat_medians_ms": [
+                    [
+                      67.54040147643536,
+                      67.65221315436065,
+                      67.76020303368568,
+                      67.82671995460987,
+                      67.57029995787889
+                    ],
+                    [
+                      64.87849005497992,
+                      65.14832307584584,
+                      65.07194496225566,
+                      64.7124929819256,
+                      64.93977142963558
+                    ]
+                  ]
+                },
+                "c_k50": {
+                  "latency_ms": 53.307511345355906,
+                  "throughput_fps": 150.1246396633935,
+                  "peak_allocated_mib": 952.654296875,
+                  "order_latency_ms": [
+                    54.58775151055306,
+                    52.05729650333524
+                  ],
+                  "order_relative_span": 0.04860903614262213,
+                  "repeat_medians_ms": [
+                    [
+                      54.90420153364539,
+                      54.989662021398544,
+                      55.00101391226053,
+                      54.946603486314416,
+                      52.03664256259799
+                    ],
+                    [
+                      51.83723254594952,
+                      52.007223945111036,
+                      52.30330245103687,
+                      52.164865541271865,
+                      52.04329953994602
+                    ]
+                  ]
+                }
+              },
+              "c_speedup_vs_a": 1.125477414344076,
+              "c_speedup_vs_b": 1.2436378332147995
+            }
+          },
+          "GPU_uuid": "GPU-685a94d3-6485-ef42-c5a5-63d112b04098",
+          "sources": {
+            "summary": {
+              "path": "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/summary.json",
+              "sha256": "daaf3c95fad21933ed07d88f01400148f76c9aebe980695faad9e67ed783d669"
+            },
+            "manifest": {
+              "path": "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/manifest.json",
+              "sha256": "9e897e51de0455f41d9fc929805f999d410e8d976c9578b173b3c49f3c066460"
+            },
+            "accuracy": {
+              "path": "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/accuracy.json",
+              "sha256": "5dab294fd812de05fd490e37682c0237fc19ea5bbc470c741eb57ccc1a388090"
+            },
+            "complexity": {
+              "path": "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/complexity.json",
+              "sha256": "a02be81124badbe37df90ea7e444d1f7b86c4eedab216aa7ec08c16e9b6e2e3a"
+            },
+            "integrated_audit": {
+              "path": "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/server_integrated_audit_20261220.json",
+              "sha256": "0ca062b8e79d2483a8e93b991a38ecf2b8aac1f48a700bef2e6e2da63a926c22"
+            }
+          }
+        },
+        "vat": {
+          "size": "b",
+          "dataset": "vat",
+          "selection_epoch_1based": 2,
+          "selection_metric": "l2",
+          "selection_policy": "test_selected",
+          "selection_test_frame_rate": 6,
+          "final_test_frame_rate": 1,
+          "model_config": {
+            "model": "gazelle_dinov3_vitb16_inout",
+            "router_stage": "backbone_sparse",
+            "route_after_block": 5,
+            "keep_ratio": 0.5,
+            "router_hidden_dim": 256,
+            "router_temperature": 1.0,
+            "escape_tokens": 8,
+            "spatial_prior": "ggsf",
+            "fusion": "sasa"
+          },
+          "selected_checkpoint": {
+            "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitb/seed0/20261217_v1/sparse_decoder/best_test.pt",
+            "sha256": "dfa35e061388c096d227478126f1884f46eef5e87a597461b0930686b23a5a09"
+          },
+          "dense_checkpoint": {
+            "path": "/home/fb/src/paper/gazelleV1/experiments/train_vat_sasa_ggsf/2026-03-12_19-24-13/epoch_7.pt",
+            "sha256": "058793f58a1ad3f6e08a721d776a2a0412a2f0ebc5917b11dd0f78b29672f9ea"
+          },
+          "backbone": {
+            "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth",
+            "sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+          },
+          "accuracy_fp32": {
+            "a_dense": {
+              "auc": 0.9402297891730693,
+              "l2": 0.09902020088430497,
+              "inout_ap": 0.8867986819537168,
+              "persons": 31978,
+              "inframe_persons": 20655,
+              "precision": "fp32",
+              "query_unit": "person",
+              "keep_ratio": 1.0,
+              "actual_kept_patches_mean": 1024.0,
+              "gt_point_count": 20655,
+              "gt_point_hits": 20655,
+              "routing_gt_point_coverage": 1.0,
+              "routing_hard_coverage": 1.0,
+              "routing_soft_coverage": 1.0
+            },
+            "b_k100": {
+              "auc": 0.9326584899505903,
+              "l2": 0.10398480565493379,
+              "inout_ap": 0.8375078599586275,
+              "persons": 31978,
+              "inframe_persons": 20655,
+              "precision": "fp32",
+              "query_unit": "person",
+              "keep_ratio": 1.0,
+              "actual_kept_patches_mean": 1024.0,
+              "gt_point_count": 20655,
+              "gt_point_hits": 20655.0,
+              "routing_gt_point_coverage": 1.0,
+              "routing_hard_coverage": 0.999999998626395,
+              "routing_soft_coverage": 0.35520225555169144
+            },
+            "c_k50": {
+              "auc": 0.9393738598544296,
+              "l2": 0.10035967493972225,
+              "inout_ap": 0.871406018030715,
+              "persons": 31978,
+              "inframe_persons": 20655,
+              "precision": "fp32",
+              "query_unit": "person",
+              "keep_ratio": 0.5,
+              "actual_kept_patches_mean": 512.0,
+              "gt_point_count": 20655,
+              "gt_point_hits": 19815.0,
+              "routing_gt_point_coverage": 0.9593318809005084,
+              "routing_hard_coverage": 0.8609840976329093,
+              "routing_soft_coverage": 0.35520225555169144
+            }
+          },
+          "C_minus_A": {
+            "auc": -0.0008559293186397587,
+            "l2": 0.001339474055417289,
+            "inout_ap": -0.01539266392300176
+          },
+          "C_relative_L2_change_vs_A": {
+            "l2": 0.01352728073115439
+          },
+          "compute": {
+            "a_dense": {
+              "MACs": 112625717376.0,
+              "FLOPs": 225251434752,
+              "parameters": {
+                "total": 89218307,
+                "task": 3548675,
+                "router": 0
+              }
+            },
+            "b_k100": {
+              "MACs": 112896185472.0,
+              "FLOPs": 225792370944,
+              "parameters": {
+                "total": 89681412,
+                "task": 4011780,
+                "router": 463105
+              }
+            },
+            "c_k50": {
+              "MACs": 83857970304.0,
+              "FLOPs": 167715940608,
+              "parameters": {
+                "total": 89681412,
+                "task": 4011780,
+                "router": 463105
+              }
+            }
+          },
+          "C_MAC_reduction_vs_A": 0.2554278697818112,
+          "timing_original": {
+            "1": {
+              "variants": {
+                "a_dense": {
+                  "latency_ms": 24.724143412256215,
+                  "throughput_fps": 41.217693971968075,
+                  "peak_allocated_mib": 427.224609375,
+                  "order_latency_ms": [
+                    24.83759552706033,
+                    24.611209519207478
+                  ],
+                  "order_relative_span": 0.009198491755399996,
+                  "repeat_medians_ms": [
+                    [
+                      24.15315608959645,
+                      24.137615459039807,
+                      25.077174534089863,
+                      25.04953497555107,
+                      24.944732431322336
+                    ],
+                    [
+                      25.32390516716987,
+                      25.277333450503647,
+                      24.366679484955966,
+                      24.453239981085062,
+                      24.405329953879118
+                    ]
+                  ]
+                },
+                "b_k100": {
+                  "latency_ms": 24.359139707729923,
+                  "throughput_fps": 41.65863575116398,
+                  "peak_allocated_mib": 431.501953125,
+                  "order_latency_ms": [
+                    23.541932925581932,
+                    25.204714038409293
+                  ],
+                  "order_relative_span": 0.07063061126219128,
+                  "repeat_medians_ms": [
+                    [
+                      24.160298984497786,
+                      23.16321001853794,
+                      23.23948056437075,
+                      23.207864607684314,
+                      23.23888207320124
+                    ],
+                    [
+                      25.03201609943062,
+                      25.193240027874708,
+                      25.457075564190745,
+                      25.110043585300446,
+                      25.09450598154217
+                    ]
+                  ]
+                },
+                "c_k50": {
+                  "latency_ms": 24.435782904993978,
+                  "throughput_fps": 41.706923510930125,
+                  "peak_allocated_mib": 431.498046875,
+                  "order_latency_ms": [
+                    23.81049597170204,
+                    25.0774904852733
+                  ],
+                  "order_relative_span": 0.05321159689731125,
+                  "repeat_medians_ms": [
+                    [
+                      23.296891013160348,
+                      24.346878053620458,
+                      24.672331172041595,
+                      23.154917056672275,
+                      23.136883042752743
+                    ],
+                    [
+                      25.09375347290188,
+                      25.052558979950845,
+                      25.03360144328326,
+                      25.048541370779276,
+                      25.110718561336398
+                    ]
+                  ]
+                }
+              },
+              "c_speedup_vs_a": 1.0118007476324118,
+              "c_speedup_vs_b": 0.9968634850963424
+            },
+            "8": {
+              "variants": {
+                "a_dense": {
+                  "latency_ms": 60.33332386304001,
+                  "throughput_fps": 132.5684533280616,
+                  "peak_allocated_mib": 926.42822265625,
+                  "order_latency_ms": [
+                    60.239301063120365,
+                    60.427493415772915
+                  ],
+                  "order_relative_span": 0.003124079285969028,
+                  "repeat_medians_ms": [
+                    [
+                      59.49796154163778,
+                      60.22487790323794,
+                      60.377086978405714,
+                      60.448985546827316,
+                      60.42154261376709
+                    ],
+                    [
+                      60.39589107967913,
+                      60.448019532486796,
+                      60.44366140849888,
+                      60.46554644126445,
+                      60.38248946424574
+                    ]
+                  ]
+                },
+                "b_k100": {
+                  "latency_ms": 65.63888304330108,
+                  "throughput_fps": 122.14576713467714,
+                  "peak_allocated_mib": 952.87548828125,
+                  "order_latency_ms": [
+                    65.59563509654254,
+                    65.68215950392187
+                  ],
+                  "order_relative_span": 0.0013190573923400617,
+                  "repeat_medians_ms": [
+                    [
+                      65.56966295465827,
+                      65.46708836685866,
+                      65.63663249835372,
+                      65.59957552235574,
+                      65.69462746847421
+                    ],
+                    [
+                      65.58322149794549,
+                      65.74294553138316,
+                      65.74057752732188,
+                      65.67095953505486,
+                      65.66718604881316
+                    ]
+                  ]
+                },
+                "c_k50": {
+                  "latency_ms": 53.23681635012217,
+                  "throughput_fps": 151.44528887558795,
+                  "peak_allocated_mib": 952.84423828125,
+                  "order_latency_ms": [
+                    53.29060344956815,
+                    53.183083538897336
+                  ],
+                  "order_relative_span": 0.002021693807809699,
+                  "repeat_medians_ms": [
+                    [
+                      52.938493550755084,
+                      53.064553532749414,
+                      53.01768542267382,
+                      53.55451942887157,
+                      53.53458900935948
+                    ],
+                    [
+                      52.95602045953274,
+                      52.76580050121993,
+                      53.542588953860104,
+                      53.422914003022015,
+                      52.95980744995177
+                    ]
+                  ]
+                }
+              },
+              "c_speedup_vs_a": 1.1333007493582317,
+              "c_speedup_vs_b": 1.2329603372901627
+            }
+          },
+          "GPU_uuid": "GPU-685a94d3-6485-ef42-c5a5-63d112b04098",
+          "sources": {
+            "summary": {
+              "path": "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/summary.json",
+              "sha256": "4cd95f77edc06bca361d2b15dd398a868540f39d98bdd9479526494d82e37a1d"
+            },
+            "manifest": {
+              "path": "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/manifest.json",
+              "sha256": "d371d6941c2f0becd1bc941eb0401b2d251bf62c7ad8557d83bbbe0a399330db"
+            },
+            "accuracy": {
+              "path": "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/accuracy.json",
+              "sha256": "889c3101d54e3ecdb3d259bdd3538142175da03ec9cfe5d109c3d91cf51753b5"
+            },
+            "complexity": {
+              "path": "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/complexity.json",
+              "sha256": "63f420c61f378b4a7a3283b6910699c3a952d8ce71bf3df706239039b534aa73"
+            },
+            "integrated_audit": {
+              "path": "cscwd_router/results/gazespot_router_v1/vat/vitb/seed0/20261217_v1/evaluation/server_integrated_audit_20261220.json",
+              "sha256": "588748afa6764f70e94354ad8c118ce55a9730f34b6600b97e4ba782dcb9914b"
+            }
+          }
+        }
+      }
+    },
+    "l": {
+      "run_id": "20261219_vitl_v1",
+      "execution_commit": "856076701ead8a744614418229f770dea80525fb",
+      "datasets": {
+        "gazefollow": {
+          "size": "l",
+          "dataset": "gazefollow",
+          "selection_epoch_1based": 3,
+          "selection_metric": "min_l2",
+          "selection_policy": "test_selected",
+          "selection_test_frame_rate": 1,
+          "final_test_frame_rate": 1,
+          "model_config": {
+            "model": "gazelle_dinov3_vitl16",
+            "router_stage": "backbone_sparse",
+            "route_after_block": 11,
+            "keep_ratio": 0.5,
+            "router_hidden_dim": 256,
+            "router_temperature": 1.0,
+            "escape_tokens": 8,
+            "spatial_prior": "ggsf",
+            "fusion": "sasa"
+          },
+          "selected_checkpoint": {
+            "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+            "sha256": "6bb34775facd467989e1fbbd3e1174c969c58aeadbba51a8fd26981e7f0aa171"
+          },
+          "dense_checkpoint": {
+            "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_vitl_sasa_ggsf/2026-03-22_13-49-56/epoch_14.pt",
+            "sha256": "835ffc33fa352a4e9773573cc951cc22db01eb4b23a367bd284168d7003c85e4"
+          },
+          "backbone": {
+            "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth",
+            "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
+          },
+          "accuracy_fp32": {
+            "a_dense": {
+              "auc": 0.9609050531310861,
+              "avg_l2": 0.09334962489756056,
+              "min_l2": 0.03823478638700691,
+              "persons": 4782,
+              "inframe_persons": 4782,
+              "precision": "fp32",
+              "query_unit": "person",
+              "keep_ratio": 1.0,
+              "actual_kept_patches_mean": 1024.0,
+              "gt_point_count": 44191,
+              "gt_point_hits": 44191,
+              "routing_gt_point_coverage": 1.0,
+              "routing_hard_coverage": 1.0,
+              "routing_soft_coverage": 1.0
+            },
+            "b_k100": {
+              "auc": 0.957812073176901,
+              "avg_l2": 0.09999561020725985,
+              "min_l2": 0.04313747099226405,
+              "persons": 4782,
+              "inframe_persons": 4782,
+              "precision": "fp32",
+              "query_unit": "person",
+              "keep_ratio": 1.0,
+              "actual_kept_patches_mean": 1024.0,
+              "gt_point_count": 44191,
+              "gt_point_hits": 44191.0,
+              "routing_gt_point_coverage": 1.0,
+              "routing_hard_coverage": 0.9999999983048449,
+              "routing_soft_coverage": 0.4748931780538515
+            },
+            "c_k50": {
+              "auc": 0.9596387717696592,
+              "avg_l2": 0.0936822136225862,
+              "min_l2": 0.037961381289081275,
+              "persons": 4782,
+              "inframe_persons": 4782,
+              "precision": "fp32",
+              "query_unit": "person",
+              "keep_ratio": 0.5,
+              "actual_kept_patches_mean": 512.0,
+              "gt_point_count": 44191,
+              "gt_point_hits": 41621.0,
+              "routing_gt_point_coverage": 0.9418433617704962,
+              "routing_hard_coverage": 0.8638974758732124,
+              "routing_soft_coverage": 0.4748931780538515
+            }
+          },
+          "C_minus_A": {
+            "auc": -0.0012662813614269242,
+            "avg_l2": 0.0003325887250256454,
+            "min_l2": -0.0002734050979256372
+          },
+          "C_relative_L2_change_vs_A": {
+            "avg_l2": 0.0035628287247069235,
+            "min_l2": -0.007150689823614331
+          },
+          "compute": {
+            "a_dense": {
+              "MACs": 368967500288.0,
+              "FLOPs": 737935000576,
+              "parameters": {
+                "total": 306964482,
+                "task": 3810306,
+                "router": 0
+              }
+            },
+            "b_k100": {
+              "MACs": 369305142784.0,
+              "FLOPs": 738610285568,
+              "parameters": {
+                "total": 307558659,
+                "task": 4404483,
+                "router": 594177
+              }
+            },
+            "c_k50": {
+              "MACs": 272542549504.0,
+              "FLOPs": 545085099008,
+              "parameters": {
+                "total": 307558659,
+                "task": 4404483,
+                "router": 594177
+              }
+            }
+          },
+          "C_MAC_reduction_vs_A": 0.261337247071178,
+          "timing_original": {
+            "1": {
+              "variants": {
+                "a_dense": {
+                  "latency_ms": 49.15523863467781,
+                  "throughput_fps": 20.374832096697556,
+                  "peak_allocated_mib": 1279.93896484375,
+                  "order_latency_ms": [
+                    55.23519450798631,
+                    43.74452750198543
+                  ],
+                  "order_relative_span": 0.26267667436753883,
+                  "repeat_medians_ms": [
+                    [
+                      56.057704030536115,
+                      56.01815751288086,
+                      55.896949488669634,
+                      43.92097645904869,
+                      43.98804344236851
+                    ],
+                    [
+                      44.246772420592606,
+                      44.26176648121327,
+                      43.85044355876744,
+                      42.814040440134704,
+                      42.86164091899991
+                    ]
+                  ]
+                },
+                "b_k100": {
+                  "latency_ms": 40.94720686671843,
+                  "throughput_fps": 24.575363242219943,
+                  "peak_allocated_mib": 1286.52587890625,
+                  "order_latency_ms": [
+                    42.01808385550976,
+                    39.903622353449464
+                  ],
+                  "order_relative_span": 0.05298921193999084,
+                  "repeat_medians_ms": [
+                    [
+                      41.045736987143755,
+                      40.920600993558764,
+                      52.826749975793064,
+                      51.48835643194616,
+                      40.75321345590055
+                    ],
+                    [
+                      39.77536247111857,
+                      39.70109554938972,
+                      41.035731323063374,
+                      39.91979360580444,
+                      39.62896903976798
+                    ]
+                  ]
+                },
+                "c_k50": {
+                  "latency_ms": 40.087407075423656,
+                  "throughput_fps": 24.873099178967866,
+                  "peak_allocated_mib": 1286.52197265625,
+                  "order_latency_ms": [
+                    40.49148049671203,
+                    39.68736599199474
+                  ],
+                  "order_relative_span": 0.020261221288394138,
+                  "repeat_medians_ms": [
+                    [
+                      40.42773449327797,
+                      41.61372093949467,
+                      40.31245945952833,
+                      40.24399654008448,
+                      40.27274309191853
+                    ],
+                    [
+                      38.74868748243898,
+                      40.35058803856373,
+                      39.73248496185988,
+                      40.025509893894196,
+                      39.60284497588873
+                    ]
+                  ]
+                }
+              },
+              "c_speedup_vs_a": 1.2262014986949195,
+              "c_speedup_vs_b": 1.0214481268313782
+            },
+            "8": {
+              "variants": {
+                "a_dense": {
+                  "latency_ms": 162.2128816792111,
+                  "throughput_fps": 49.29365572841122,
+                  "peak_allocated_mib": 1917.5908203125,
+                  "order_latency_ms": [
+                    162.04853251110762,
+                    162.37739752978086
+                  ],
+                  "order_relative_span": 0.0020294229980188927,
+                  "repeat_medians_ms": [
+                    [
+                      161.27396642696112,
+                      161.93751501850784,
+                      162.07959305029362,
+                      162.16425492893904,
+                      162.26647491566837
+                    ],
+                    [
+                      161.8163314415142,
+                      161.89816605765373,
+                      163.05727744475007,
+                      162.74951584637165,
+                      162.39196551032364
+                    ]
+                  ]
+                },
+                "b_k100": {
+                  "latency_ms": 167.2014813900931,
+                  "throughput_fps": 47.85666337817668,
+                  "peak_allocated_mib": 1952.4130859375,
+                  "order_latency_ms": [
+                    167.47425543144345,
+                    166.92915163002908
+                  ],
+                  "order_relative_span": 0.0032654799721412164,
+                  "repeat_medians_ms": [
+                    [
+                      166.7908220551908,
+                      167.4733489053324,
+                      167.8393635665998,
+                      167.54489357117563,
+                      167.44183737318963
+                    ],
+                    [
+                      166.50306794326752,
+                      166.7247855802998,
+                      167.24505950696766,
+                      166.93082393612713,
+                      166.958256973885
+                    ]
+                  ]
+                },
+                "c_k50": {
+                  "latency_ms": 129.99566397775308,
+                  "throughput_fps": 61.526266911035854,
+                  "peak_allocated_mib": 1953.3779296875,
+                  "order_latency_ms": [
+                    130.0280699506402,
+                    129.9632660811767
+                  ],
+                  "order_relative_span": 0.0004986322013715849,
+                  "repeat_medians_ms": [
+                    [
+                      130.02733944449574,
+                      129.89448301959783,
+                      129.91303799208254,
+                      130.23861835245043,
+                      130.18909294623882
+                    ],
+                    [
+                      129.22512902878225,
+                      129.9920155433938,
+                      130.0892235012725,
+                      132.69170792773366,
+                      129.65610693208873
+                    ]
+                  ]
+                }
+              },
+              "c_speedup_vs_a": 1.2478330177764356,
+              "c_speedup_vs_b": 1.2862081416708429
+            }
+          },
+          "GPU_uuid": "GPU-87edac17-70b3-879d-62d4-826791c67e44",
+          "sources": {
+            "summary": {
+              "path": "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json",
+              "sha256": "e3c8b383946cba02c6a30f1925bc05ec33b260cf51460d05c0c5f53a2d0f0649"
+            },
+            "manifest": {
+              "path": "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/manifest.json",
+              "sha256": "ca462b1a2d3cb169900ea79f5df937c49744e71f1d785b60e2769dfb9dc6828f"
+            },
+            "accuracy": {
+              "path": "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/accuracy.json",
+              "sha256": "b50dadb4028b3096f89a1e0f0a83a96c9b87269afb4edcd1777e23eaa31cbc93"
+            },
+            "complexity": {
+              "path": "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/complexity.json",
+              "sha256": "97f834b00a00d523fb26601efa6b7c3806e6882e8d6da5df290f152db837eabc"
+            },
+            "integrated_audit": {
+              "path": "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/server_integrated_audit_20261221.json",
+              "sha256": "98da9f62cb493b7ef321726b1a9230fceb4d81f720f06f96be53566c8065bdfb"
+            }
+          }
+        },
+        "vat": {
+          "size": "l",
+          "dataset": "vat",
+          "selection_epoch_1based": 1,
+          "selection_metric": "l2",
+          "selection_policy": "test_selected",
+          "selection_test_frame_rate": 6,
+          "final_test_frame_rate": 1,
+          "model_config": {
+            "model": "gazelle_dinov3_vitl16_inout",
+            "router_stage": "backbone_sparse",
+            "route_after_block": 11,
+            "keep_ratio": 0.5,
+            "router_hidden_dim": 256,
+            "router_temperature": 1.0,
+            "escape_tokens": 8,
+            "spatial_prior": "ggsf",
+            "fusion": "sasa"
+          },
+          "selected_checkpoint": {
+            "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+            "sha256": "6dd1befcf1b63cfd7fd3ffa6928ec8e11f32efa268cac8e941859310618bc739"
+          },
+          "dense_checkpoint": {
+            "path": "/home/fb/src/paper/gazelleV1/experiments/train_vat_vitl_sasa_ggsf/2026-03-25_14-35-38/epoch_7.pt",
+            "sha256": "274c9524ccd84232109c1ac043905247347deaab8e673ec147ff89e0105ab437"
+          },
+          "backbone": {
+            "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth",
+            "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
+          },
+          "accuracy_fp32": {
+            "a_dense": {
+              "auc": 0.9443503046342854,
+              "l2": 0.09140324658760929,
+              "inout_ap": 0.912724880870357,
+              "persons": 31978,
+              "inframe_persons": 20655,
+              "precision": "fp32",
+              "query_unit": "person",
+              "keep_ratio": 1.0,
+              "actual_kept_patches_mean": 1024.0,
+              "gt_point_count": 20655,
+              "gt_point_hits": 20655,
+              "routing_gt_point_coverage": 1.0,
+              "routing_hard_coverage": 1.0,
+              "routing_soft_coverage": 1.0
+            },
+            "b_k100": {
+              "auc": 0.9338496368900709,
+              "l2": 0.09342635015279553,
+              "inout_ap": 0.8390897427647418,
+              "persons": 31978,
+              "inframe_persons": 20655,
+              "precision": "fp32",
+              "query_unit": "person",
+              "keep_ratio": 1.0,
+              "actual_kept_patches_mean": 1024.0,
+              "gt_point_count": 20655,
+              "gt_point_hits": 20655.0,
+              "routing_gt_point_coverage": 1.0,
+              "routing_hard_coverage": 0.9999999986725666,
+              "routing_soft_coverage": 0.355348324035389
+            },
+            "c_k50": {
+              "auc": 0.9473096290204731,
+              "l2": 0.08862114598721597,
+              "inout_ap": 0.8923226088490369,
+              "persons": 31978,
+              "inframe_persons": 20655,
+              "precision": "fp32",
+              "query_unit": "person",
+              "keep_ratio": 0.5,
+              "actual_kept_patches_mean": 512.0,
+              "gt_point_count": 20655,
+              "gt_point_hits": 19936.0,
+              "routing_gt_point_coverage": 0.9651900266279351,
+              "routing_hard_coverage": 0.8544297599029206,
+              "routing_soft_coverage": 0.355348324035389
+            }
+          },
+          "C_minus_A": {
+            "auc": 0.002959324386187734,
+            "l2": -0.002782100600393314,
+            "inout_ap": -0.020402272021320056
+          },
+          "C_relative_L2_change_vs_A": {
+            "l2": -0.030437656256845247
+          },
+          "compute": {
+            "a_dense": {
+              "MACs": 368973039744.0,
+              "FLOPs": 737946079488,
+              "parameters": {
+                "total": 306997763,
+                "task": 3843587,
+                "router": 0
+              }
+            },
+            "b_k100": {
+              "MACs": 369310682240.0,
+              "FLOPs": 738621364480,
+              "parameters": {
+                "total": 307591940,
+                "task": 4437764,
+                "router": 594177
+              }
+            },
+            "c_k50": {
+              "MACs": 272548088960.0,
+              "FLOPs": 545096177920,
+              "parameters": {
+                "total": 307591940,
+                "task": 4437764,
+                "router": 594177
+              }
+            }
+          },
+          "C_MAC_reduction_vs_A": 0.26133332356993166,
+          "timing_original": {
+            "1": {
+              "variants": {
+                "a_dense": {
+                  "latency_ms": 44.768959258127396,
+                  "throughput_fps": 22.366052407852347,
+                  "peak_allocated_mib": 1280.06640625,
+                  "order_latency_ms": [
+                    44.11145008634776,
+                    45.436269021593034
+                  ],
+                  "order_relative_span": 0.030033447838417437,
+                  "repeat_medians_ms": [
+                    [
+                      43.91484847292304,
+                      44.04508101288229,
+                      44.01499859523028,
+                      44.153765542432666,
+                      45.160243986174464
+                    ],
+                    [
+                      43.742779875174165,
+                      45.24544451851398,
+                      46.20156704913825,
+                      45.406418619677424,
+                      56.92230851855129
+                    ]
+                  ]
+                },
+                "b_k100": {
+                  "latency_ms": 39.729760409102106,
+                  "throughput_fps": 25.221824904663222,
+                  "peak_allocated_mib": 1286.6533203125,
+                  "order_latency_ms": [
+                    40.036022081039846,
+                    39.42584153264761
+                  ],
+                  "order_relative_span": 0.015476665168629555,
+                  "repeat_medians_ms": [
+                    [
+                      39.99599697999656,
+                      39.954124367795885,
+                      40.10926035698503,
+                      40.03714653663337,
+                      40.17136595211923
+                    ],
+                    [
+                      39.47221243288368,
+                      39.5618574693799,
+                      39.39968650229275,
+                      39.387573138810694,
+                      39.36533350497484
+                    ]
+                  ]
+                },
+                "c_k50": {
+                  "latency_ms": 39.6170184127908,
+                  "throughput_fps": 25.2778383884216,
+                  "peak_allocated_mib": 1286.6494140625,
+                  "order_latency_ms": [
+                    39.67957652639598,
+                    39.554558927193284
+                  ],
+                  "order_relative_span": 0.003160636917549864,
+                  "repeat_medians_ms": [
+                    [
+                      39.667424629442394,
+                      39.58055900875479,
+                      39.850811124779284,
+                      39.84850307460874,
+                      39.650590042583644
+                    ],
+                    [
+                      39.68916856683791,
+                      39.537305012345314,
+                      39.52471609227359,
+                      39.573702961206436,
+                      39.454293553717434
+                    ]
+                  ]
+                }
+              },
+              "c_speedup_vs_a": 1.1300436290196245,
+              "c_speedup_vs_b": 1.0028457971050873
+            },
+            "8": {
+              "variants": {
+                "a_dense": {
+                  "latency_ms": 161.67598012794937,
+                  "throughput_fps": 49.4473261888875,
+                  "peak_allocated_mib": 1917.78076171875,
+                  "order_latency_ms": [
+                    161.6354713914916,
+                    161.71649901662022
+                  ],
+                  "order_relative_span": 0.0005012985357177868,
+                  "repeat_medians_ms": [
+                    [
+                      160.69683607202023,
+                      161.77887411322445,
+                      161.69106657616794,
+                      161.87279555015266,
+                      161.61743958946317
+                    ],
+                    [
+                      161.3466579001397,
+                      161.72166191972792,
+                      161.8504859507084,
+                      162.09815512411296,
+                      161.65256150998175
+                    ]
+                  ]
+                },
+                "b_k100": {
+                  "latency_ms": 166.17506347382187,
+                  "throughput_fps": 48.11014126523383,
+                  "peak_allocated_mib": 1952.60302734375,
+                  "order_latency_ms": [
+                    166.17094492539763,
+                    166.17918212432414
+                  ],
+                  "order_relative_span": 4.957063300214948e-05,
+                  "repeat_medians_ms": [
+                    [
+                      165.45277542900294,
+                      166.04231193196028,
+                      166.08501342125237,
+                      166.675569023937,
+                      166.40230303164572
+                    ],
+                    [
+                      165.20508751273155,
+                      166.28241550642997,
+                      166.81222629267722,
+                      166.16644500754774,
+                      166.2615081295371
+                    ]
+                  ]
+                },
+                "c_k50": {
+                  "latency_ms": 128.6716128646829,
+                  "throughput_fps": 62.11063880869077,
+                  "peak_allocated_mib": 1953.56787109375,
+                  "order_latency_ms": [
+                    128.69794806465507,
+                    128.6452830536291
+                  ],
+                  "order_relative_span": 0.00040938159391368245,
+                  "repeat_medians_ms": [
+                    [
+                      128.4571810392663,
+                      128.52572253905237,
+                      128.98102996405214,
+                      128.7600949872285,
+                      128.73129604849964
+                    ],
+                    [
+                      127.71039153449237,
+                      128.46860487479717,
+                      128.79285495728254,
+                      128.7326660240069,
+                      128.80147597752512
+                    ]
+                  ]
+                }
+              },
+              "c_speedup_vs_a": 1.256500766007926,
+              "c_speedup_vs_b": 1.2914663908703727
+            }
+          },
+          "GPU_uuid": "GPU-87edac17-70b3-879d-62d4-826791c67e44",
+          "sources": {
+            "summary": {
+              "path": "cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/summary.json",
+              "sha256": "7cbf5e029731db2a4dc4dad5b189cc46fba64383c806d9743490121bc9754958"
+            },
+            "manifest": {
+              "path": "cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/manifest.json",
+              "sha256": "aa81353aa89eb12d44faa0da25e2099141d2791dc76939c13935e28f1215d69b"
+            },
+            "accuracy": {
+              "path": "cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/evaluation/accuracy.json",
+              "sha256": "ee72027b212bc04d5af7a65513548828e6d846c6df734695fb78e3a2c0019bad"
+            },
+            "complexity": {
+              "path": "cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/evaluation/complexity.json",
+              "sha256": "4595556f1ac07fbb218c8e2a7977c9e98b08bf15a66a8bfe384c679348848a81"
+            },
+            "integrated_audit": {
+              "path": "cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/evaluation/server_integrated_audit_20261221.json",
+              "sha256": "caeca6a64ec2095102dad860a45c15b1e8894902ad74d0772d0c2bf5f2b96a24"
+            }
+          }
+        }
+      }
+    }
+  },
+  "L_GF_B1_recheck": {
+    "measurement_id": "20261221_gf_b1_recheck1",
+    "comparison": {
+      "original": {
+        "variants": {
+          "a_dense": {
+            "latency_ms_per_batch": 49.15523863467781,
+            "throughput_images_per_second": 20.374832096697556,
+            "peak_allocated_mib": 1279.93896484375,
+            "order_latency_ms": [
+              55.23519450798631,
+              43.74452750198543
+            ],
+            "order_relative_span": 0.26267667436753883,
+            "repeat_medians_ms": [
+              [
+                56.057704030536115,
+                56.01815751288086,
+                55.896949488669634,
+                43.92097645904869,
+                43.98804344236851
+              ],
+              [
+                44.246772420592606,
+                44.26176648121327,
+                43.85044355876744,
+                42.814040440134704,
+                42.86164091899991
+              ]
+            ],
+            "repeat_relative_spans": [
+              0.276331005136089,
+              0.03381428209521298
+            ]
+          },
+          "b_k100": {
+            "latency_ms_per_batch": 40.94720686671843,
+            "throughput_images_per_second": 24.575363242219943,
+            "peak_allocated_mib": 1286.52587890625,
+            "order_latency_ms": [
+              42.01808385550976,
+              39.903622353449464
+            ],
+            "order_relative_span": 0.05298921193999084,
+            "repeat_medians_ms": [
+              [
+                41.045736987143755,
+                40.920600993558764,
+                52.826749975793064,
+                51.48835643194616,
+                40.75321345590055
+              ],
+              [
+                39.77536247111857,
+                39.70109554938972,
+                41.035731323063374,
+                39.91979360580444,
+                39.62896903976798
+              ]
+            ],
+            "repeat_relative_spans": [
+              0.2962597423871225,
+              0.035498331583738496
+            ]
+          },
+          "c_k50": {
+            "latency_ms_per_batch": 40.087407075423656,
+            "throughput_images_per_second": 24.873099178967866,
+            "peak_allocated_mib": 1286.52197265625,
+            "order_latency_ms": [
+              40.49148049671203,
+              39.68736599199474
+            ],
+            "order_relative_span": 0.020261221288394138,
+            "repeat_medians_ms": [
+              [
+                40.42773449327797,
+                41.61372093949467,
+                40.31245945952833,
+                40.24399654008448,
+                40.27274309191853
+              ],
+              [
+                38.74868748243898,
+                40.35058803856373,
+                39.73248496185988,
+                40.025509893894196,
+                39.60284497588873
+              ]
+            ],
+            "repeat_relative_spans": [
+              0.034035496401205956,
+              0.041340769460920024
+            ]
+          }
+        },
+        "C_speedup_vs_A": 1.2262014986949195,
+        "C_speedup_vs_B": 1.0214481268313782,
+        "order_C_speedup_vs_A": [
+          1.3641189166316479,
+          1.1022280367714263
+        ],
+        "order_C_speedup_vs_B": [
+          1.037701840981628,
+          1.0054489975852352
+        ],
+        "C_latency_reduction_vs_A": 0.1844733503715924,
+        "C_throughput_increase_vs_A": 0.22077566386421466,
+        "C_peak_allocated_increase_MiB_vs_A": 6.5830078125
+      },
+      "recheck": {
+        "variants": {
+          "a_dense": {
+            "latency_ms_per_batch": 44.28225833130473,
+            "throughput_images_per_second": 22.64074272250054,
+            "peak_allocated_mib": 1279.93896484375,
+            "order_latency_ms": [
+              44.402751489542425,
+              44.16209214832634
+            ],
+            "order_relative_span": 0.005449455166385508,
+            "repeat_medians_ms": [
+              [
+                44.42099155858159,
+                44.41665799822658,
+                44.41838699858636,
+                44.39890605863184,
+                44.348906027153134
+              ],
+              [
+                43.90457645058632,
+                44.08050200436264,
+                44.0366140101105,
+                46.130496892146766,
+                44.34333695098758
+              ]
+            ],
+            "repeat_relative_spans": [
+              0.0016254184800932325,
+              0.05069905284397125
+            ]
+          },
+          "b_k100": {
+            "latency_ms_per_batch": 39.72638861807338,
+            "throughput_images_per_second": 25.156271817514043,
+            "peak_allocated_mib": 1286.52587890625,
+            "order_latency_ms": [
+              39.66811334248632,
+              39.78474950417876
+            ],
+            "order_relative_span": 0.00294030020246816,
+            "repeat_medians_ms": [
+              [
+                38.626681081950665,
+                39.75788608659059,
+                39.7747284732759,
+                39.757679449394345,
+                39.71566550899297
+              ],
+              [
+                39.731081924401224,
+                39.69711298123002,
+                41.234556469134986,
+                39.74320413544774,
+                39.758899016305804
+              ]
+            ],
+            "repeat_relative_spans": [
+              0.02972161622919467,
+              0.0387293526517134
+            ]
+          },
+          "c_k50": {
+            "latency_ms_per_batch": 39.93546367150961,
+            "throughput_images_per_second": 25.04208067161792,
+            "peak_allocated_mib": 1286.52197265625,
+            "order_latency_ms": [
+              39.96128507424146,
+              39.90965895354748
+            ],
+            "order_relative_span": 0.0012935745894013806,
+            "repeat_medians_ms": [
+              [
+                38.57442201115191,
+                40.1949614752084,
+                40.79057602211833,
+                39.981351350434124,
+                39.98361551202834
+              ],
+              [
+                39.545501582324505,
+                41.029251529835165,
+                39.87375507131219,
+                39.918805472552776,
+                40.01225461252034
+              ]
+            ],
+            "repeat_relative_spans": [
+              0.057451386059024445,
+              0.03752006898741289
+            ]
+          }
+        },
+        "C_speedup_vs_A": 1.1088454786840543,
+        "C_speedup_vs_B": 0.994764676950893,
+        "order_C_speedup_vs_A": [
+          1.111144233901624,
+          1.1065514791727096
+        ],
+        "order_C_speedup_vs_B": [
+          0.9926636060074026,
+          0.9968701950193535
+        ],
+        "C_latency_reduction_vs_A": 0.09816108806542545,
+        "C_throughput_increase_vs_A": 0.10606268436286381,
+        "C_peak_allocated_increase_MiB_vs_A": 6.5830078125
+      }
+    },
+    "verified_review": {
+      "path": "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221/server_recheck_review.json",
+      "sha256": "43b7e28659486afd5b6970afdc1cd6b4e8b8f43dfcbd4564a8f788ab1dce3a90"
+    },
+    "raw_latency_sample_counts": {
+      "original": 6000,
+      "recheck": 6000
+    },
+    "old_and_new_results_kept_separate": true
+  },
+  "shared_annotation_SHA256": {
+    "gazefollow": {
+      "train_annotation": "44f1b1e76da9e7acc2b44bd5e1d97b957bea756bd9e1c1c116457b7daa99e0e9",
+      "test_annotation": "f83dcbceef9d4443e34b6544d161e02b5d437cece59231b6ba915567c1d562ab"
+    },
+    "vat": {
+      "train_annotation": "9831fe491277083dfc82cb843729a37e622c88c510e9c2c9e345158c03389e43",
+      "test_annotation": "75c1097ac5ba417326b158f5f177720ae1c834b00d82f2588b3c28abc3b2c4aa"
+    }
+  },
+  "timing_protocol": {
+    "precision": "fp16_autocast",
+    "input_hw": [
+      512,
+      512
+    ],
+    "people_per_image": 1,
+    "warmup": 50,
+    "latency_iters": 200,
+    "throughput_iters": 500,
+    "repeats": 5,
+    "orders": [
+      "forward",
+      "reverse"
+    ],
+    "full_forward": true,
+    "preprocessing_timed": false,
+    "H2D_timed": false,
+    "aggregation": "Geometric mean of order cell medians; maximum peak allocated memory.",
+    "host_shared_with_other_GPU_jobs": true
+  },
+  "MAC_FLOP_convention": "1 MAC = 2 FLOPs for registered matmul/convolution including CPU fused SDPA; not every scalar operation.",
+  "status": {
+    "implemented": "Complete Router/GGSF/SASA/decoder integration, stage training, transfer, strict loading and matched A/B/C evaluation.",
+    "verified": "B and L GF/VAT training, complete accuracy, compute, timing and separate L GF B1 recheck.",
+    "optional_pending": "B GF B1 same-GPU2 timing recheck; original GPU2 remains occupied. Current original B1 evidence is reported as uncertain/no stable gain.",
+    "not_started": "No extra seed, parameter search, new dense training or chapter-5 system experiments."
+  },
+  "decision": {
+    "chapter4_research_main_model": "Full GazeSpot-L plus Router K50, with ViT-B as smaller-backbone comparison.",
+    "reason": "Localization retained with roughly 26.13% MAC reduction and about 1.25x B8 system speedup; same-weight B/C B8 shows token-pruning time benefit.",
+    "limits": "VAT AP drops about 2.04 pp; allocated memory increases; no meaningful same-weight B1 token-pruning speedup; seed0 and one GPU per backbone. Original/recheck GF B1 remain separate; no best-run replacement or significance claim.",
+    "next": "Finalize evidence report now; no additional GPU experiment needed for current conclusion. Optional original B GF B1 recheck waits for GPU2 availability."
+  },
+  "final_server_status": {
+    "checked_at_utc": "2026-12-21T12:22:19.214473+00:00",
+    "execution_head": "856076701ead8a744614418229f770dea80525fb",
+    "tracked_tree_clean": true,
+    "GPU2_snapshot": "2, GPU-685a94d3-6485-ef42-c5a5-63d112b04098, 2102, 27",
+    "GPU2_compute_processes": [
+      "3620188, /usr/bin/python3, 2092"
+    ],
+    "GPU3_snapshot": "3, GPU-87edac17-70b3-879d-62d4-826791c67e44, 2, 0"
+  }
+}

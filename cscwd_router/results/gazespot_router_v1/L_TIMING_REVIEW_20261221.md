@@ -53,3 +53,7 @@ CPU整合审核重新核对真实test身份/GT、坐标L2与全部VAT分数AP、
 下一步只在同GPU3、同权重/输入/50/200/500/5协议下，补做**GF B1正反序**。原因是原GF dense明显漂移，输出到独立`evaluation/timing_gf_b1_recheck_20261221/`，原报告全保留；新旧结果并列分析，不择优换表。GPU3当前空闲、两份新输出/目录和日志不存在，助手未启动实验。B的同GPU2 B1复核仍待2卡空闲，不拿3卡结果拼入B旧表。单条nohup命令见[ViT-L交接](VITL_HANDOFF_20261219.md)。
 
 证据：[GF整合审核](gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/server_integrated_audit_20261221.json)、[VAT整合审核](vat/vitl/seed0/20261219_vitl_v1/evaluation/server_integrated_audit_20261221.json)、[Git回执](L_timing_git_sync_receipt_20261221.json)、[GF B1复核交接](L_GF_B1_RECHECK_HANDOFF_20261221.json)。原始八份计时文件路径及SHA均在整合审核中登记。
+
+## GF B1复核完成更新（同日）
+
+同GPU3、同输入/权重/协议的独立复核已完成，dense正反序跨度0.54%，C/A1.1088×，两序分别1.1111×/1.1066×；原26.27%漂移在此次未复现。C/B0.9948×近持平，没有明显单帧token剪枝收益。上表及原名义1.2262×保持原样并标注漂移，新结果不替换旧单元；详见[GF B1复核审核](L_GF_B1_RECHECK_REVIEW_20261221.md)和[最终B/L实验汇总](FINAL_REVIEW_20261221.md)。

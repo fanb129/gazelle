@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-21",
+  "result_branch": "refs/heads/codex/gazespot-vitl-gf-b1-recheck-results-20261221",
+  "result_commit": "51ed939e77c2bae5e3e23e6af8dd44ad8beeb66e",
+  "execution_head_unchanged": "856076701ead8a744614418229f770dea80525fb",
+  "files": {
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221/timing_b1_forward.json": {
+      "bytes": 120083,
+      "sha256": "29dd636ee045916ac077c9d9e6f73b7fa89172cd9743901d225a933798cf147b"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221/timing_b1_reverse.json": {
+      "bytes": 120036,
+      "sha256": "909cd8dbd0773a312d74a094e6fbc12e403a73e30037ede25213d17a3eea8565"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221/server_recheck_review.json": {
+      "bytes": 16376,
+      "sha256": "43b7e28659486afd5b6970afdc1cd6b4e8b8f43dfcbd4564a8f788ab1dce3a90"
+    }
+  },
+  "transfer_route": "direct SSH Git fetch; no GitHub push",
+  "large_artifacts_included": false,
+  "local_import_commit": "827d062102476db7691b6300b680670f5fb0c5ac",
+  "local_verification": {
+    "three_files_bytes_and_SHA_match": true,
+    "new_raw_latency_samples": 6000,
+    "original_raw_latency_samples_reaggregated": 6000,
+    "all_repeat_and_cell_medians_and_throughputs_match": true,
+    "new_and_original_requests_identical_per_order": true,
+    "original_raw_files_match_prior_integrated_audit_SHA": true,
+    "original_and_recheck_aggregates_kept_separate": true
+  },
+  "external_CPU_auditor": {
+    "local_path": "/private/tmp/gazespot_vitl_gf_b1_recheck_audit_20261221.py",
+    "sha256": "19ac0809dd219fa40bdc54acb0cbaced771fbff1a1d6ea239d5e257cecdef318",
+    "scope": "File/SHA/source/input/protocol/token checks and raw timing reaggregation only; no model build, forward/backward, optimizer step or GPU launch."
+  },
+  "no_GitHub_push": true
+}
