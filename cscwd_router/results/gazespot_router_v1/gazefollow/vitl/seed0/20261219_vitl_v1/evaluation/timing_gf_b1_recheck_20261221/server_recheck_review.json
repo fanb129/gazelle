@@ -1,0 +1,364 @@
+{
+  "format": "gazespot_router_v1_L_GF_B1_recheck_review",
+  "date": "2026-12-21",
+  "verified_at_utc": "2026-12-21T12:14:21.700761+00:00",
+  "verified": true,
+  "measurement_id": "20261221_gf_b1_recheck1",
+  "execution_head": "856076701ead8a744614418229f770dea80525fb",
+  "request": {
+    "format": "gazespot_router_v1",
+    "dataset": "gazefollow",
+    "size": "l",
+    "source_summary": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json",
+      "sha256": "e3c8b383946cba02c6a30f1925bc05ec33b260cf51460d05c0c5f53a2d0f0649"
+    },
+    "preflight": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json",
+      "sha256": "1cdbc2b173025b7d3e1e65fd16d199e191bc4ec6a6fd8f25d1edc4287ed5fb15"
+    },
+    "router_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+      "sha256": "6bb34775facd467989e1fbbd3e1174c969c58aeadbba51a8fd26981e7f0aa171"
+    },
+    "dense_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_vitl_sasa_ggsf/2026-03-22_13-49-56/epoch_14.pt",
+      "sha256": "835ffc33fa352a4e9773573cc951cc22db01eb4b23a367bd284168d7003c85e4"
+    },
+    "backbone": {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth",
+      "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
+    },
+    "source_selection": {
+      "epoch": 2,
+      "metric": "min_l2",
+      "metrics": {
+        "auc": 0.9596387717696592,
+        "avg_l2": 0.0936822136225862,
+        "min_l2": 0.037961381289081275,
+        "persons": 4782,
+        "inframe_persons": 4782,
+        "precision": "fp32",
+        "query_unit": "person",
+        "keep_ratio": 0.5,
+        "actual_kept_patches_mean": 512.0,
+        "gt_point_count": 44191,
+        "gt_point_hits": 41621.0,
+        "routing_gt_point_coverage": 0.9418433617704962,
+        "routing_hard_coverage": 0.8638974758732124,
+        "routing_soft_coverage": 0.4748931780538515
+      },
+      "policy": "test_selected",
+      "tie_breakers": [
+        "auc_max",
+        "earliest_epoch"
+      ]
+    },
+    "sources": {
+      "gazelle/backbone.py": "d9b90538e7754e6619c42af3fec986a4e6c9be8975e224ab45aa2ff7fa25bd8a",
+      "gazelle/model.py": "3e74fa14933ec408efaa0ee7937c395652f7f0eb8acd8599c44d206522484d56",
+      "gazelle/dataloader.py": "cdcf007e6fa462b476b86053ea597148634a21a6d841cd72d0ca0ea514560870",
+      "gazelle/utils.py": "0d609b25241913603a7b4ae8f87d3340075748fd608bb76274b6f6441d77717c",
+      "gazelle/routing/backbone.py": "6fb704ce1e0c0b94581e1f2b8ee36496164b9a948e1de89ea5b811c5d58d3b28",
+      "gazelle/routing/model.py": "b34af29355e8086cad1f3b30d46247dbb2686e6f2033c017e21224be721097aa",
+      "gazelle/routing/router.py": "29597a02b64d0142faa9da97b989f5c819ab627fb8cb17aaab870ee415b000e9",
+      "gazelle/routing/losses.py": "cae6ec31165dca64cda039b149aecb00d6bbafe43f96ad6195ea3714caf8d993",
+      "scripts/train_coverage_router.py": "75e8e4be137076fda05ffa7da39e76bd5a04dd077dd1480292ab855d6eeed8d1",
+      "cscwd_router/code/data_prep/gazefollow.py": "aceb179f987f8484bab8efe19ad8733b7b1400f4e056f7eb2d39ac9f40669403",
+      "cscwd_router/code/stag/checkpoint.py": "c39890245d9b24e22f3310567dd388561a6b7588c665864eaccb79c8bb5779dd",
+      "cscwd_router/code/stag/engine.py": "3275c287207f4e02969acdcc2ea8679a0bb90e2834fd7c5720c1e80821025cd7",
+      "cscwd_router/code/data_prep/train_test.py": "6551f1ce40a742ca66f67aee084b920d1b113a15726a75fb38d95231f2ae9725",
+      "cscwd_router/code/stag/dinov3_engine.py": "a40ab0383db33e7af820a0ebbeafe6a2316b9dfabb62f375a26889d0cbd89db5",
+      "cscwd_router/code/stag/dinov3_run.py": "b20a71e643696b326fa5cdf943c39cecddf18fb204e0a07d5ad1526e03278a77",
+      "cscwd_router/code/stag/dinov3_initializers.py": "c88ed0232669d585189749768efcd7e8461989075dbf31f926d567e9d2e6a676",
+      "cscwd_router/code/scripts/run_router_dinov3_queue.py": "ac21398f0b0c60f61f362ceb8ab16b044af4f2fd83d26cae4980a691c30d5ccd",
+      "cscwd_router/code/scripts/train_router_dinov3.py": "90e897913cb329be466de66ae0570a3fa4f1ef886dd159cfac9890a86a4d7262",
+      "native_dinov3_source_tree": "4c147dfa46d31cc9956d30766f7f9fd52ab12cb31b08324ee9a1cd34eeb47039",
+      "cscwd_router/code/stag/gazespot_backbone.py": "b3072fa340c9d490b13d93ac5bfa502998c82b00a4221460858fd18425ece4d8",
+      "cscwd_router/code/stag/gazespot_engine.py": "205f6062eb904b9e5b7011b45bea45ef588c944d86224b29908733c31080a31f",
+      "cscwd_router/code/stag/gazespot_audit.py": "17be73fd17911c3dd2b939501a8c78d62944812c3feab33186524a3169af33d8",
+      "cscwd_router/code/stag/gazespot_evaluation.py": "be67bc7ba3a15da88d1ce71e9942432528de280dc77fafaa2654548910734550",
+      "cscwd_router/code/stag/gazespot_preflight.py": "f398e890f754ae046ea4f307b8b113e2c8b623ebcf26c04b9eda64ba52b1e8cb",
+      "cscwd_router/code/stag/gazespot_run.py": "34618693401f7a849c19b112e1e86a156157e12bfbe77516cda13323faa1ac7d",
+      "cscwd_router/code/stag/gazespot_model.py": "6697aaf43f97415512c8669ca0a3495ab1961c3ee86fff65de628cbb23471fcd",
+      "cscwd_router/code/scripts/run_gazespot_router.sh": "8aefb7e33ceb2f6e3bff836ae0bd16612ef2855526c4a74cc0cc4bac7db383c9",
+      "cscwd_router/code/scripts/audit_gazespot_router.py": "e01263342bb994eb7827de3c92e981abcd78849a7dd6b898e4dee16986cf662f",
+      "cscwd_router/code/scripts/eval_gazespot_router.py": "3388df9b6b374877f485b502d312e7c037abcd83f04b73d854aded22eaad825c",
+      "cscwd_router/code/scripts/train_gazespot_router.py": "f14b7f86be3e76f4aeeb10a10e28dcccbc8645a28d40a02859f281a2362fcfa6",
+      "cscwd_router/code/scripts/preflight_gazespot_router.py": "2065961959a506e2834da00df97efb3011fcb953d41454099e0ce6ba01d26810",
+      "gazelle/ablation_variants.py": "bed475342ae040115d8834474887209a2b3bbd95af8ca1035832805aa0cba528",
+      "cscwd_router/code/stag/complexity.py": "c1101681676761394e77687f812fe64346b9f632add9d95688fb713ca4d685a2",
+      "cscwd_router/code/stag/dinov3_efficiency.py": "6a6b3d5165d13d0e9089ca1884b42be21f18d3925e695878cc97f82e6fa78ed4",
+      "cscwd_router/code/scripts/benchmark_router_dinov2.py": "dad0bd1a8601203feeb9dc464a049e61a43f59db34bcba331bf98742b58a776e"
+    },
+    "data_path": "/newhome/fb/dataset/gazefollow_extended"
+  },
+  "checks": {
+    "same_request_checkpoint_config_source_input_and_protocol_as_original": true,
+    "same_physical_GPU3_python_torch_and_CUDA": true,
+    "all_6000_new_and_6000_original_raw_samples_reaggregated": true,
+    "token_graph_and_full_task_output_shapes_match": true,
+    "source_and_weight_and_annotation_and_input_SHAs_match": true,
+    "original_raw_reports_unchanged": true,
+    "no_detected_log_error": true
+  },
+  "raw_latency_sample_counts": {
+    "original": 6000,
+    "recheck": 6000
+  },
+  "aggregation": "Geometric mean of forward/reverse cell medians; maximum peak allocated MiB, same as original protocol. Original and recheck remain separate.",
+  "comparison": {
+    "original": {
+      "variants": {
+        "a_dense": {
+          "latency_ms_per_batch": 49.15523863467781,
+          "throughput_images_per_second": 20.374832096697556,
+          "peak_allocated_mib": 1279.93896484375,
+          "order_latency_ms": [
+            55.23519450798631,
+            43.74452750198543
+          ],
+          "order_relative_span": 0.26267667436753883,
+          "repeat_medians_ms": [
+            [
+              56.057704030536115,
+              56.01815751288086,
+              55.896949488669634,
+              43.92097645904869,
+              43.98804344236851
+            ],
+            [
+              44.246772420592606,
+              44.26176648121327,
+              43.85044355876744,
+              42.814040440134704,
+              42.86164091899991
+            ]
+          ],
+          "repeat_relative_spans": [
+            0.276331005136089,
+            0.03381428209521298
+          ]
+        },
+        "b_k100": {
+          "latency_ms_per_batch": 40.94720686671843,
+          "throughput_images_per_second": 24.575363242219943,
+          "peak_allocated_mib": 1286.52587890625,
+          "order_latency_ms": [
+            42.01808385550976,
+            39.903622353449464
+          ],
+          "order_relative_span": 0.05298921193999084,
+          "repeat_medians_ms": [
+            [
+              41.045736987143755,
+              40.920600993558764,
+              52.826749975793064,
+              51.48835643194616,
+              40.75321345590055
+            ],
+            [
+              39.77536247111857,
+              39.70109554938972,
+              41.035731323063374,
+              39.91979360580444,
+              39.62896903976798
+            ]
+          ],
+          "repeat_relative_spans": [
+            0.2962597423871225,
+            0.035498331583738496
+          ]
+        },
+        "c_k50": {
+          "latency_ms_per_batch": 40.087407075423656,
+          "throughput_images_per_second": 24.873099178967866,
+          "peak_allocated_mib": 1286.52197265625,
+          "order_latency_ms": [
+            40.49148049671203,
+            39.68736599199474
+          ],
+          "order_relative_span": 0.020261221288394138,
+          "repeat_medians_ms": [
+            [
+              40.42773449327797,
+              41.61372093949467,
+              40.31245945952833,
+              40.24399654008448,
+              40.27274309191853
+            ],
+            [
+              38.74868748243898,
+              40.35058803856373,
+              39.73248496185988,
+              40.025509893894196,
+              39.60284497588873
+            ]
+          ],
+          "repeat_relative_spans": [
+            0.034035496401205956,
+            0.041340769460920024
+          ]
+        }
+      },
+      "C_speedup_vs_A": 1.2262014986949195,
+      "C_speedup_vs_B": 1.0214481268313782,
+      "order_C_speedup_vs_A": [
+        1.3641189166316479,
+        1.1022280367714263
+      ],
+      "order_C_speedup_vs_B": [
+        1.037701840981628,
+        1.0054489975852352
+      ],
+      "C_latency_reduction_vs_A": 0.1844733503715924,
+      "C_throughput_increase_vs_A": 0.22077566386421466,
+      "C_peak_allocated_increase_MiB_vs_A": 6.5830078125
+    },
+    "recheck": {
+      "variants": {
+        "a_dense": {
+          "latency_ms_per_batch": 44.28225833130473,
+          "throughput_images_per_second": 22.64074272250054,
+          "peak_allocated_mib": 1279.93896484375,
+          "order_latency_ms": [
+            44.402751489542425,
+            44.16209214832634
+          ],
+          "order_relative_span": 0.005449455166385508,
+          "repeat_medians_ms": [
+            [
+              44.42099155858159,
+              44.41665799822658,
+              44.41838699858636,
+              44.39890605863184,
+              44.348906027153134
+            ],
+            [
+              43.90457645058632,
+              44.08050200436264,
+              44.0366140101105,
+              46.130496892146766,
+              44.34333695098758
+            ]
+          ],
+          "repeat_relative_spans": [
+            0.0016254184800932325,
+            0.05069905284397125
+          ]
+        },
+        "b_k100": {
+          "latency_ms_per_batch": 39.72638861807338,
+          "throughput_images_per_second": 25.156271817514043,
+          "peak_allocated_mib": 1286.52587890625,
+          "order_latency_ms": [
+            39.66811334248632,
+            39.78474950417876
+          ],
+          "order_relative_span": 0.00294030020246816,
+          "repeat_medians_ms": [
+            [
+              38.626681081950665,
+              39.75788608659059,
+              39.7747284732759,
+              39.757679449394345,
+              39.71566550899297
+            ],
+            [
+              39.731081924401224,
+              39.69711298123002,
+              41.234556469134986,
+              39.74320413544774,
+              39.758899016305804
+            ]
+          ],
+          "repeat_relative_spans": [
+            0.02972161622919467,
+            0.0387293526517134
+          ]
+        },
+        "c_k50": {
+          "latency_ms_per_batch": 39.93546367150961,
+          "throughput_images_per_second": 25.04208067161792,
+          "peak_allocated_mib": 1286.52197265625,
+          "order_latency_ms": [
+            39.96128507424146,
+            39.90965895354748
+          ],
+          "order_relative_span": 0.0012935745894013806,
+          "repeat_medians_ms": [
+            [
+              38.57442201115191,
+              40.1949614752084,
+              40.79057602211833,
+              39.981351350434124,
+              39.98361551202834
+            ],
+            [
+              39.545501582324505,
+              41.029251529835165,
+              39.87375507131219,
+              39.918805472552776,
+              40.01225461252034
+            ]
+          ],
+          "repeat_relative_spans": [
+            0.057451386059024445,
+            0.03752006898741289
+          ]
+        }
+      },
+      "C_speedup_vs_A": 1.1088454786840543,
+      "C_speedup_vs_B": 0.994764676950893,
+      "order_C_speedup_vs_A": [
+        1.111144233901624,
+        1.1065514791727096
+      ],
+      "order_C_speedup_vs_B": [
+        0.9926636060074026,
+        0.9968701950193535
+      ],
+      "C_latency_reduction_vs_A": 0.09816108806542545,
+      "C_throughput_increase_vs_A": 0.10606268436286381,
+      "C_peak_allocated_increase_MiB_vs_A": 6.5830078125
+    }
+  },
+  "artifacts": {
+    "original_forward": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_b1_forward.json",
+      "sha256": "21bcc996d13e16ba685b9e7877e4ef4d02d6dc17b4ba41ab9764d9fc45d6f500",
+      "mtime_utc": "2026-12-21T07:46:05.850186+00:00"
+    },
+    "original_reverse": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_b1_reverse.json",
+      "sha256": "2f3593e6f7ab54f92cdb7b96c8a0b01a2abb178f22b9bca1e8b051383cbd8beb",
+      "mtime_utc": "2026-12-21T07:54:16.617978+00:00"
+    },
+    "recheck_forward": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221/timing_b1_forward.json",
+      "sha256": "29dd636ee045916ac077c9d9e6f73b7fa89172cd9743901d225a933798cf147b",
+      "mtime_utc": "2026-12-21T12:03:10.107623+00:00"
+    },
+    "recheck_reverse": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221/timing_b1_reverse.json",
+      "sha256": "909cd8dbd0773a312d74a094e6fbc12e403a73e30037ede25213d17a3eea8565",
+      "mtime_utc": "2026-12-21T12:11:22.883613+00:00"
+    },
+    "original_integrated_audit": {
+      "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/server_integrated_audit_20261221.json",
+      "sha256": "98da9f62cb493b7ef321726b1a9230fceb4d81f720f06f96be53566c8065bdfb"
+    },
+    "log": {
+      "path": "/tmp/gazespot_router_vitl_gf_b1_recheck_gpu3_20261221.log",
+      "sha256": "f90bf63f45a49e4702bb8d83c5dcc4778c0ff1c7c2900ca9bae247dd69fc4af4"
+    }
+  },
+  "interpretation": {
+    "drift": "Original 26.27% dense order span did not recur in this recheck. This does not identify its cause.",
+    "magnitude": "Use separate recheck estimate near 1.11x for this GF B1 observation. Original nominal 1.2262x is not a stable magnitude and remains in original table.",
+    "pruning": "C/B is near parity, slightly slower in recheck; no meaningful B1 token-pruning speedup established.",
+    "limits": "One same-GPU repeat pair at seed0; no universal single-frame stability or statistical significance claim. No replacement, best-run selection, pooled run estimate, or protocol search.",
+    "unchanged": "Original B8, VAT and precision/complexity results remain intact."
+  },
+  "audit_scope": "CPU-only file reads/SHA/integer and floating aggregation; no model build, forward/backward, optimizer step or GPU launch."
+}
