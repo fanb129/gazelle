@@ -85,7 +85,7 @@ nohup env CUDA_VISIBLE_DEVICES="" \
 
 ## 后续交接约定
 
-2026-12-21：L GF/VAT训练、六组A/B/C完整精度及CPU算量均完成并Git回传审核。C与训练选中模型逐查询最大差0；C比A GF Avg L2+0.36%/Min L2−0.72%，VAT L2−3.04%但AP−2.04个百分点，MACs减少约26.13%。六个绝对MACs与独立公式、算子求和、token图/参数及同源request均通过。见[L精度审核](L_ACCURACY_REVIEW_20261221.md)、[L算量审核](L_COMPLEXITY_REVIEW_20261221.md)。用户已在GPU3 nohup启动L B1/B8正反序计时，队列3935715，15:40快照GF B1正序3935717运行、0/8完整单元；源码/来源/实际环境/协议核对，GPU3仅本次任务、日志无异常。见[L计时启动核查](L_timing_startup_review_20261221.json)和[ViT-L交接](VITL_HANDOFF_20261219.md)，不要重复启动。其他GPU有任务，主机共享条件记录；完成八单元审核后再作时间结论，不沿用B/旧CSCWD速度。
+2026-12-21：L训练、六组A/B/C精度、CPU算量及八单元真实效率均完成、Git回传审核；24000 latency样本与吞吐、选模/权重/来源/token图通过。C比A GF Avg/Min L2+0.36%/−0.72%、VAT L2−3.04%但AP−2.04pp、MACs减少约26.13%。GPU3 B8 C/A加速GF1.2478×/VAT1.2565×，peak allocated约+1.87%；VAT B1 C/A1.1300×但C/B近持平，GF B1 dense正反序漂移26.27%，不作稳定幅度结论。见[L效率审核](L_TIMING_REVIEW_20261221.md)。下一步只交接同GPU3、同权重/输入/协议的GF B1正反序独立复核，输出到新子目录，原数据不覆盖；目录/日志不存在、助手未启动。当前单条nohup命令见[ViT-L交接](VITL_HANDOFF_20261219.md)。B原GPU2仍占用，不以其他卡复测拼入B旧表；其他GPU任务与主机共享条件保留。
 
 - 常规只读检查由助手通过 SSH 完成；实验启动仍由用户手动执行。
 - 每次实验命令均使用 nohup 后台执行，给出完整 Python 路径、适用的 GPU 号、日志和输出路径。

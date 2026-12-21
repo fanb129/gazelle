@@ -1,0 +1,89 @@
+{
+  "format": "gazespot_router_v1_L_GF_B1_timing_recheck_handoff",
+  "date": "2026-12-21",
+  "checked_at_utc": "2026-12-21T11:26:10.757118+00:00",
+  "execution_head": "856076701ead8a744614418229f770dea80525fb",
+  "measurement_id": "20261221_gf_b1_recheck1",
+  "reason": "Original GF B1 dense order span 26.2677%; nominal C/A speedup magnitude needs verification. Both original order ratios and all original samples are retained.",
+  "original_forward": {
+    "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_b1_forward.json",
+    "sha256": "21bcc996d13e16ba685b9e7877e4ef4d02d6dc17b4ba41ab9764d9fc45d6f500"
+  },
+  "original_reverse": {
+    "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_b1_reverse.json",
+    "sha256": "2f3593e6f7ab54f92cdb7b96c8a0b01a2abb178f22b9bca1e8b051383cbd8beb"
+  },
+  "original_integrated_audit": {
+    "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/server_integrated_audit_20261221.json",
+    "sha256": "98da9f62cb493b7ef321726b1a9230fceb4d81f720f06f96be53566c8065bdfb"
+  },
+  "source_summary": {
+    "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json",
+    "sha256": "e3c8b383946cba02c6a30f1925bc05ec33b260cf51460d05c0c5f53a2d0f0649"
+  },
+  "checkpoint": {
+    "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+    "sha256": "6bb34775facd467989e1fbbd3e1174c969c58aeadbba51a8fd26981e7f0aa171"
+  },
+  "dense_checkpoint": {
+    "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_vitl_sasa_ggsf/2026-03-22_13-49-56/epoch_14.pt",
+    "sha256": "835ffc33fa352a4e9773573cc951cc22db01eb4b23a367bd284168d7003c85e4"
+  },
+  "preflight": {
+    "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json",
+    "sha256": "1cdbc2b173025b7d3e1e65fd16d199e191bc4ec6a6fd8f25d1edc4287ed5fb15"
+  },
+  "raw_input": {
+    "annotation_sha256": "44f1b1e76da9e7acc2b44bd5e1d97b957bea756bd9e1c1c116457b7daa99e0e9",
+    "samples": [
+      {
+        "path": "train/00000004/00004903.jpg",
+        "head_index": 0,
+        "head_bbox": [
+          0.5125,
+          0.44028103044496486,
+          0.60625,
+          0.5807962529274004
+        ],
+        "image_sha256": "fcaa8863d5a434b4f87f56cdd7e2897600c1f45e05af1323529d1eb8a438475f"
+      }
+    ],
+    "query_selection": "one_in_frame_GT_head_per_train_image",
+    "people_per_image": 1
+  },
+  "GPU3_snapshot": "3, NVIDIA GeForce RTX 3090, GPU-87edac17-70b3-879d-62d4-826791c67e44, 2, 0",
+  "GPU3_has_no_compute_processes": true,
+  "new_output_directory": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221",
+  "new_directory_absent": true,
+  "planned_outputs": [
+    "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221/timing_b1_forward.json",
+    "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221/timing_b1_reverse.json"
+  ],
+  "log": "/tmp/gazespot_router_vitl_gf_b1_recheck_gpu3_20261221.log",
+  "log_absent": true,
+  "protocol": {
+    "batch_size": 1,
+    "dataset": "gazefollow",
+    "orders": [
+      "forward",
+      "reverse"
+    ],
+    "precision": "fp16",
+    "input_hw": [
+      512,
+      512
+    ],
+    "people_per_image": 1,
+    "warmup": 50,
+    "latency_iters": 200,
+    "throughput_iters": 500,
+    "repeats": 5,
+    "same_gpu_same_checkpoint_and_inputs": true,
+    "full_forward": true,
+    "preprocessing_and_H2D_timed": false
+  },
+  "analysis_policy": "Report this independent measurement beside original, compare both orders/repeats; preserve all outputs; do not replace old cells or select best run. No protocol or checkpoint search.",
+  "B_model_B1_recheck_status": "Original B GPU2 still occupied at prior status; do not splice other-GPU B1 into original B table.",
+  "experiment_launched_by_assistant": false,
+  "final_read_only_recheck": {"checked_at_utc":"2026-12-21T11:29:35.459022+00:00","frozen_HEAD_and_tracked_tree_unchanged":true,"GPU3_has_no_compute_processes":true,"new_directory_and_log_absent":true,"GPU2_compute_processes":["3620188"]}
+}

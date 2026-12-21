@@ -151,7 +151,7 @@ nohup env CUDA_VISIBLE_DEVICES="" \
 
 后续完成更新：GF/VAT六单元完成并回传审核，C比A MACs减少26.1337%/26.1333%，Router增加594177参数、0.337642496 GMACs。六个绝对MACs与独立整数公式、算子求和/CPU fused SDPA、参数/token图及已审accuracy来源均通过。四份JSON服务器提交2f4025b、本机e7b3275，权重不传回；详见[L计算量审核](L_COMPLEXITY_REVIEW_20261221.md)。
 
-## 当前运行中：3卡L GF/VAT B1/B8真实计时
+## 已完成：3卡L GF/VAT B1/B8真实计时
 
 以下命令已由用户启动，不要重复执行。交接前GPU3为空闲RTX3090，UUID `GPU-87edac17-70b3-879d-62d4-826791c67e44`，没有计算进程；其他GPU有任务，主机共享条件保留。A/B/C各单元同卡、同输入、同查询人数，完整forward包含Router/Top-K/gather/scatter/回填/GGSF/SASA/decoder；RGB预处理和H2D在计时外。FP16、512²、每图1人，GF/VAT×B1/B8×正反序共8个新进程，每进程三个模型；warmup50、每repeat latency200/throughput500、repeats5，TF32与autocast cache关闭，保存原始样本/持续时间/allocated峰值及GPU UUID。
 
@@ -169,6 +169,32 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 输出到L工作树两数据集 `evaluation/timing_b{1,8}_{forward,reverse}.json`。交接前八份输出和新日志不存在，GF/VAT各8张真实train RGB/GT头框SHA及PIL verify通过，B1是B8首项，来源与已审精度/算量一致；见[L_timing_readiness_20261221.json](L_timing_readiness_20261221.json)。入口在开始/各repeat/结束核对选中GPU独占条件，若后来有其他任务占用则停止，不终止他人任务。助手未启动本实验。不预设B1加速，不从26.13% MACs减少推算时间收益，L正式结果不能拼接B或旧CSCWD计时。
 
 启动核查（2026-12-21 15:40，北京时间）：队列3935715、GF B1正序进程3935717，实际cwd为L工作树、CUDA3/OMP4，FP16及50/200/500/5正确，GPU3只有本次任务。完整ggsf/sasa、RawDim1024正常构建，日志无异常；GF第3轮/VAT第1轮与accuracy/complexity同源request、五类引用SHA、34源码/native、标注及每数据集8张输入SHA通过。当前0/8完整单元，不从未完成单元推算正式速度。记录见[L_timing_startup_review_20261221.json](L_timing_startup_review_20261221.json)。保持单队列，全部完成后回传与核查原始计时样本、吞吐、正反序漂移和显存；当前不交接其他实验。
+
+后续完成更新：八单元18:02全部结束，10份JSON经SSH直连Git回本机（服务器5066052、本机a2c140f），24000 latency样本/吞吐聚合、token图及选中来源通过。B8 C/A加速GF1.2478×/VAT1.2565×，VAT B1 C/A1.1300×但C/B近持平；GF B1 dense两序55.235/43.745ms、跨度26.27%，正序repeat还存在56→44ms变化，名义1.2262×暂不作稳定幅度结论。B8 C peak allocated约+1.87%，没有显存节省。详见[L真实效率审核](L_TIMING_REVIEW_20261221.md)，原始八份报告全部保留。
+
+## 当前下一步：同3卡GF B1独立复核
+
+只复核原GF B1的明显漂移；同一3090 UUID、同权重/输入、同FP16/50/200/500/5，两个正反序新进程，各测A/B/C。不改checkpoint，不改warmup/预算，不新增训练或参数搜索。结果写新子目录，与原结果并列分析，不覆盖旧单元或只选择更好一次。B的GPU2仍占用，不能把L的3卡结果拼给B。
+
+交接前GPU3无计算进程，新目录与日志不存在；输入为原B1同一张GF真实train RGB/GT头框，SHA一致，冻结L源码未改。见[L_GF_B1_RECHECK_HANDOFF_20261221.json](L_GF_B1_RECHECK_HANDOFF_20261221.json)。助手未启动该复核，由用户执行以下一条：
+
+```bash
+nohup env CUDA_VISIBLE_DEVICES=3 OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 bash -c '
+  set -euo pipefail
+  cd /home/fb/src/paper/gazelleV1_gazespot_vitl
+  for order in forward reverse; do
+    /home/fb/anaconda3/envs/py310/bin/python cscwd_router/code/scripts/eval_gazespot_router.py timing \
+      --preflight cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json \
+      --source-summary cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json \
+      --data-path /newhome/fb/dataset/gazefollow_extended \
+      --batch-size 1 --order "$order" --precision fp16 \
+      --warmup 50 --latency-iters 200 --throughput-iters 500 --repeats 5 \
+      --output "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_gf_b1_recheck_20261221/timing_b1_${order}.json"
+  done
+' > /tmp/gazespot_router_vitl_gf_b1_recheck_gpu3_20261221.log 2>&1 < /dev/null &
+```
+
+只有两个新JSON都完成并审核后才判断漂移是否复现及可报告的单帧幅度；原B8结果和全部历史表不受此复核替换。
 
 ## 核查文件
 
