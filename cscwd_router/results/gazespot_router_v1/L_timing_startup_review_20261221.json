@@ -1,0 +1,104 @@
+{
+  "format": "gazespot_router_v1_L_timing_startup_review",
+  "date": "2026-12-21",
+  "checked_at_utc": "2026-12-21T07:40:50.310354+00:00",
+  "execution_head": "856076701ead8a744614418229f770dea80525fb",
+  "processes": [
+    {
+      "pid": 3935715,
+      "ppid": 3913473,
+      "elapsed_seconds": 215,
+      "argv": [
+        "bash",
+        "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/code/scripts/run_gazespot_router.sh",
+        "timing",
+        "20261219_vitl_v1",
+        "l"
+      ],
+      "cwd": "/home/fb/src/paper/gazelleV1_gazespot_vitl",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "3",
+        "OMP_NUM_THREADS": "4"
+      }
+    },
+    {
+      "pid": 3935717,
+      "ppid": 3935715,
+      "elapsed_seconds": 215,
+      "argv": [
+        "/home/fb/anaconda3/envs/py310/bin/python",
+        "cscwd_router/code/scripts/eval_gazespot_router.py",
+        "timing",
+        "--preflight",
+        "cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json",
+        "--source-summary",
+        "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/summary.json",
+        "--data-path",
+        "/newhome/fb/dataset/gazefollow_extended",
+        "--batch-size",
+        "1",
+        "--order",
+        "forward",
+        "--precision",
+        "fp16",
+        "--warmup",
+        "50",
+        "--latency-iters",
+        "200",
+        "--throughput-iters",
+        "500",
+        "--repeats",
+        "5",
+        "--output",
+        "cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/timing_b1_forward.json"
+      ],
+      "cwd": "/home/fb/src/paper/gazelleV1_gazespot_vitl",
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "3",
+        "OMP_NUM_THREADS": "4"
+      }
+    }
+  ],
+  "provenance": {
+    "gazefollow": {
+      "same_as_audited_accuracy_and_complexity": true,
+      "source_files_verified": 34,
+      "native_source_tree_SHA_match": true,
+      "all_five_reference_SHAs_match": true,
+      "annotation_and_8_input_image_SHAs_match": true,
+      "selected_epoch_1based": 3
+    },
+    "vat": {
+      "same_as_audited_accuracy_and_complexity": true,
+      "source_files_verified": 34,
+      "native_source_tree_SHA_match": true,
+      "all_five_reference_SHAs_match": true,
+      "annotation_and_8_input_image_SHAs_match": true,
+      "selected_epoch_1based": 1
+    }
+  },
+  "completed_cells": [],
+  "completed_cell_count": 0,
+  "expected_cell_count": 8,
+  "GPU3_snapshot": "3, NVIDIA GeForce RTX 3090, GPU-87edac17-70b3-879d-62d4-826791c67e44, 348, 0",
+  "GPU3_compute_processes": [
+    "3935717, /home/fb/anaconda3/envs/py310/bin/python, 338"
+  ],
+  "selected_GPU_has_only_this_task": true,
+  "all_GPU_snapshot": [
+    "0, NVIDIA GeForce RTX 3090, GPU-9abd86a3-e5fb-bca1-4843-b29aefbfbd46, 2, 0",
+    "1, NVIDIA GeForce RTX 3090, GPU-2a918114-c4d4-6fc2-23fb-e065099e45cb, 4481, 95",
+    "2, NVIDIA GeForce RTX 3090, GPU-685a94d3-6485-ef42-c5a5-63d112b04098, 2102, 24",
+    "3, NVIDIA GeForce RTX 3090, GPU-87edac17-70b3-879d-62d4-826791c67e44, 348, 0"
+  ],
+  "host_shared_with_other_GPU_jobs": true,
+  "log": {
+    "path": "/tmp/gazespot_router_vitl_timing_gpu3_20261219_v1.log",
+    "tail": [
+      "Init GazeLLE: Fusion=sasa, SpatialPrior=ggsf, AUX=False, RawDim=1024"
+    ],
+    "no_error_detected": true
+  },
+  "checks_use_no_model_build_forward_backward_or_GPU_launch": true,
+  "conclusion": "Startup/source/protocol checks passed. Wait for all eight timing cells before speedup conclusions."
+}

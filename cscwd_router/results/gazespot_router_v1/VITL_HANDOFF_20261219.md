@@ -151,9 +151,9 @@ nohup env CUDA_VISIBLE_DEVICES="" \
 
 后续完成更新：GF/VAT六单元完成并回传审核，C比A MACs减少26.1337%/26.1333%，Router增加594177参数、0.337642496 GMACs。六个绝对MACs与独立整数公式、算子求和/CPU fused SDPA、参数/token图及已审accuracy来源均通过。四份JSON服务器提交2f4025b、本机e7b3275，权重不传回；详见[L计算量审核](L_COMPLEXITY_REVIEW_20261221.md)。
 
-## 当前下一步：3卡L GF/VAT B1/B8真实计时
+## 当前运行中：3卡L GF/VAT B1/B8真实计时
 
-只运行以下一条，然后由助手SSH核对启动/来源。交接前GPU3为空闲RTX3090，UUID `GPU-87edac17-70b3-879d-62d4-826791c67e44`，没有计算进程；其他GPU有任务，主机共享条件保留。A/B/C各单元同卡、同输入、同查询人数，完整forward包含Router/Top-K/gather/scatter/回填/GGSF/SASA/decoder；RGB预处理和H2D在计时外。FP16、512²、每图1人，GF/VAT×B1/B8×正反序共8个新进程，每进程三个模型；warmup50、每repeat latency200/throughput500、repeats5，TF32与autocast cache关闭，保存原始样本/持续时间/allocated峰值及GPU UUID。
+以下命令已由用户启动，不要重复执行。交接前GPU3为空闲RTX3090，UUID `GPU-87edac17-70b3-879d-62d4-826791c67e44`，没有计算进程；其他GPU有任务，主机共享条件保留。A/B/C各单元同卡、同输入、同查询人数，完整forward包含Router/Top-K/gather/scatter/回填/GGSF/SASA/decoder；RGB预处理和H2D在计时外。FP16、512²、每图1人，GF/VAT×B1/B8×正反序共8个新进程，每进程三个模型；warmup50、每repeat latency200/throughput500、repeats5，TF32与autocast cache关闭，保存原始样本/持续时间/allocated峰值及GPU UUID。
 
 ```bash
 nohup env CUDA_VISIBLE_DEVICES=3 \
@@ -167,6 +167,8 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 ```
 
 输出到L工作树两数据集 `evaluation/timing_b{1,8}_{forward,reverse}.json`。交接前八份输出和新日志不存在，GF/VAT各8张真实train RGB/GT头框SHA及PIL verify通过，B1是B8首项，来源与已审精度/算量一致；见[L_timing_readiness_20261221.json](L_timing_readiness_20261221.json)。入口在开始/各repeat/结束核对选中GPU独占条件，若后来有其他任务占用则停止，不终止他人任务。助手未启动本实验。不预设B1加速，不从26.13% MACs减少推算时间收益，L正式结果不能拼接B或旧CSCWD计时。
+
+启动核查（2026-12-21 15:40，北京时间）：队列3935715、GF B1正序进程3935717，实际cwd为L工作树、CUDA3/OMP4，FP16及50/200/500/5正确，GPU3只有本次任务。完整ggsf/sasa、RawDim1024正常构建，日志无异常；GF第3轮/VAT第1轮与accuracy/complexity同源request、五类引用SHA、34源码/native、标注及每数据集8张输入SHA通过。当前0/8完整单元，不从未完成单元推算正式速度。记录见[L_timing_startup_review_20261221.json](L_timing_startup_review_20261221.json)。保持单队列，全部完成后回传与核查原始计时样本、吞吐、正反序漂移和显存；当前不交接其他实验。
 
 ## 核查文件
 
