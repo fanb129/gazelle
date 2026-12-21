@@ -1,0 +1,61 @@
+{
+  "format": "gazespot_router_v1_L_complexity_handoff",
+  "date": "2026-12-21",
+  "checked_at_utc": "2026-12-21T07:05:19.046013+00:00",
+  "execution_head": "856076701ead8a744614418229f770dea80525fb",
+  "sources": [
+    {
+      "dataset": "gazefollow",
+      "accuracy": {
+        "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/accuracy.json",
+        "sha256": "b50dadb4028b3096f89a1e0f0a83a96c9b87269afb4edcd1777e23eaa31cbc93"
+      },
+      "selected_checkpoint": {
+        "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+        "sha256": "6bb34775facd467989e1fbbd3e1174c969c58aeadbba51a8fd26981e7f0aa171"
+      },
+      "planned_output": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/evaluation/complexity.json",
+      "output_absent": true
+    },
+    {
+      "dataset": "vat",
+      "accuracy": {
+        "path": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/evaluation/accuracy.json",
+        "sha256": "ee72027b212bc04d5af7a65513548828e6d846c6df734695fb78e3a2c0019bad"
+      },
+      "selected_checkpoint": {
+        "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+        "sha256": "6dd1befcf1b63cfd7fd3ffa6928ec8e11f32efa268cac8e941859310618bc739"
+      },
+      "planned_output": "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/evaluation/complexity.json",
+      "output_absent": true
+    }
+  ],
+  "log": "/tmp/gazespot_router_vitl_complexity_20261219_v1.log",
+  "log_absent": true,
+  "protocol": {
+    "device": "cpu",
+    "precision": "fp32",
+    "batch_size": 1,
+    "people_per_image": 1,
+    "input_hw": [
+      512,
+      512
+    ],
+    "MAC_FLOP_convention": "1 MAC = 2 FLOPs; registered matrix multiplication/convolution counts with CPU fused-SDPA correction, not all scalar operations",
+    "variants": [
+      "a_dense",
+      "b_k100",
+      "c_k50"
+    ]
+  },
+  "experiment_launched_by_assistant": false,
+  "final_read_only_recheck": {
+    "checked_at_utc": "2026-12-21T07:16:33.642435+00:00",
+    "head_and_tracked_tree_unchanged": true,
+    "complexity_outputs_absent": true,
+    "new_log_absent": true,
+    "shell_syntax_pass": true,
+    "experiment_launched_by_assistant": false
+  }
+}

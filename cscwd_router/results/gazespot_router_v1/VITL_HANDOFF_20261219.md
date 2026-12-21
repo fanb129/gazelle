@@ -111,7 +111,7 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 
 并行的B计时已完成并回传，B8有时间收益，但GF B1漂移较大需复核，见[B效率审核](TIMING_REVIEW_20261220.md)。GPU2当前被其他任务占用，3卡空闲，当前先交接L的A/B/C精度复评；不将其他GPU的新B1局部拼入B原表。
 
-## 当前运行中：3卡L GF/VAT A/B/C完整精度
+## 已完成：3卡L GF/VAT A/B/C完整精度
 
 以下命令已由用户启动，不要重复执行。使用原L执行工作树`8560767`，保持ggsf/sasa。GF选中任务第3轮，VAT选中第1轮；A使用已核实历史完整GazeSpot-L权重且不含Router；B/C使用各数据集同一个新checkpoint，只改K100/K50。统一FP32、batch4、rate1完整test，每个单元保存查询身份/预测坐标/GT/inout分数/L2/AUC/覆盖率和小型热图熵。
 
@@ -130,7 +130,24 @@ nohup env CUDA_VISIBLE_DEVICES=3 \
 
 启动核查（2026-12-20 22:55，北京时间）：队列3660731、GF子进程3660733＋8worker，实际cwd/CUDA3/OMP4、FP32/batch4/rate1符合方案；3卡仅此评测进程。ggsf/sasa、RawDim1024构建正确，GF A dense已完成首批test（batch0/1196），临时预测gzip正在写入，未见异常。34份源码、原生DINOv3/预检和GF第3轮/VAT第1轮来源匹配，当前尚无完整单元JSON。启动记录见[L_accuracy_startup_review_20261220.json](L_accuracy_startup_review_20261220.json)。
 
-保持单一GF A/B/C→VAT A/B/C队列运行；不读取未完成gzip作为指标。六单元完成后Git回传并核查单checkpoint、同权重预算和逐查询聚合，再逐项交接L算量及效率。当前尚无已审核的新L A/B/C结果。
+上述启动快照后，2026-12-21六单元全部完成，10份小JSON经SSH直连Git回本机（服务器89e4052、本机9b098de）。A无Router且任务状态匹配历史完整权重，B/C同任务状态、六者实际骨干状态一致；C逐查询复现训练选中模型，最大差0。身份/GT、L2/AP重算及聚合通过。C比A GF Avg L2+0.36%/Min L2−0.72%，VAT L2−3.04%但AP−2.04个百分点；详见[L精度审核](L_ACCURACY_REVIEW_20261221.md)。原始权重/逐查询gzip留服务器，冻结源码未改。
+
+## 当前下一步：L A/B/C CPU计算量统计
+
+只运行下列一条，随后由助手SSH检查并审核。此步隐藏GPU，使用同一精度复评所登记的六个模型/选中权重，CPU前向统计实际MACs/FLOPs与token图；不是GPU速度评测。协议FP32、B1、1人/图、512²，1 MAC=2 FLOPs，包含已登记矩阵乘/卷积和CPU fused SDPA，不声称覆盖全部逐元素操作。
+
+```bash
+nohup env CUDA_VISIBLE_DEVICES="" \
+  GAZESPOT_PYTHON=/home/fb/anaconda3/envs/py310/bin/python \
+  GAZESPOT_GF_DATA=/newhome/fb/dataset/gazefollow_extended \
+  GAZESPOT_VAT_DATA=/newhome/fb/dataset/videoattentiontarget \
+  OMP_NUM_THREADS=4 PYTHONUNBUFFERED=1 \
+  bash /home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/code/scripts/run_gazespot_router.sh \
+  complexity 20261219_vitl_v1 l \
+  > /tmp/gazespot_router_vitl_complexity_20261219_v1.log 2>&1 < /dev/null &
+```
+
+输出为L工作树 `cscwd_router/results/gazespot_router_v1/{gazefollow,vat}/vitl/seed0/20261219_vitl_v1/evaluation/complexity.json`。交接前两份输出与日志均不存在，L HEAD8560767/已跟踪源码不变，shell语法通过；见[L_COMPLEXITY_HANDOFF_20261221.json](L_COMPLEXITY_HANDOFF_20261221.json)。助手未启动该实验。完成审核后才单独交接同卡B1/B8正反序完整forward耗时；不能把token减半当成整网减半，也不能沿用B或旧CSCWD加速比。
 
 ## 核查文件
 

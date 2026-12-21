@@ -4,7 +4,7 @@
 
 ViT-B状态（2026-12-20）：训练、A/B/C精度、CPU算量及8单元真实计时均完成并Git回传审核。C相对dense减少约25.54% MACs；GF Avg L2+1.20%/Min L2+2.84%，VAT L2+1.35%/AP−1.54个百分点。B8 C/A实测加速GF1.1255×、VAT1.1333×，但峰值allocated显存略增；B1 GF正反序漂移33.6%、VAT近持平，不确认稳定B1加速。2卡独占/主机与L训练共享的条件保留。详见[精度](ACCURACY_REVIEW_20261219.md)、[算量](COMPLEXITY_REVIEW_20261219.md)、[完整时间审核](TIMING_REVIEW_20261220.md)。B1复核待GPU2空闲，不覆盖原数值。
 
-ViT-L第二轮（2026-12-20）：冻结代码`8560767`，GF3+5/VAT8均完成审核；GF选第3轮完整test AUC/Avg/Min=`0.959638772/0.093682214/0.037961381`，VAT选第1轮完整rate1 AUC/L2/AP=`0.947309629/0.088621146/0.892322609`。用户已在3卡启动L GF/VAT A/B/C完整FP32/batch4复评，主进程3660733、首批GF dense test正常，来源/协议核对通过，六单元尚未齐全。完整审核后再交接L算量/时间，不用旧稿或旧CSCWD补表。见[VAT审核](vat/vitl/seed0/20261219_vitl_v1/REVIEW.md)与[ViT-L交接](VITL_HANDOFF_20261219.md)。
+ViT-L第二轮（2026-12-21）：冻结代码`8560767`，GF3+5/VAT8及六组A/B/C完整FP32/batch4/rate1复评均完成、Git回传审核。C仍用GF第3轮/VAT第1轮；相对A，GF Avg L2+0.36%/Min L2−0.72%，VAT L2−3.04%但AP−2.04个百分点；B/C同权重，逐查询复现训练选中模型误差0。下一步只交接L CPU算量，之后单独测同卡B1/B8时间；L计算减少和加速尚无实测结果，不用B/旧CSCWD补表。见[L精度审核](L_ACCURACY_REVIEW_20261221.md)、[VAT训练审核](vat/vitl/seed0/20261219_vitl_v1/REVIEW.md)与[ViT-L单步交接](VITL_HANDOFF_20261219.md)。
 
 ## 配方与历史来源
 
@@ -37,7 +37,7 @@ ViT-L第二轮（2026-12-20）：冻结代码`8560767`，GF3+5/VAT8均完成审�
 
 B/C 只改变预算；A/C 的任务适配经历不同。旧 CSCWD 仅作历史参照，本轮不加入直接效率比较。精度 FP32；效率默认 FP16、相同输入 512²、每图 1 个真实 GT 头框，同卡 B1/B8 分别测量；50 warmup、每次 200 latency iterations、500 throughput iterations、5 repeats，正反序各一个新进程。完整 forward 包含 Router、Top-K、gather/scatter、回填、GGSF、SASA 和 decoder，预处理/H2D 在计时外。保存全部原始 latency samples 和 throughput 持续时间。GPU 必须独占，报告 UUID 和测前/测后状态。B1 不预设加速。
 
-计算量使用实际前向的算子计数并补齐 CPU fused SDPA：1 MAC=2 FLOPs。统计矩阵乘、卷积等已登记算子，不声称覆盖所有逐元素操作。K50 仅后六个 blocks 的空间 patch 减半，保留 5 个特殊 token，前六层与完整任务模块仍运行，不能解释成整网减半。
+计算量使用实际前向的算子计数并补齐 CPU fused SDPA：1 MAC=2 FLOPs。统计矩阵乘、卷积等已登记算子，不声称覆盖所有逐元素操作。K50 仅后半段 blocks 的空间 patch 减半（B后六层、L后十二层），保留 5 个特殊 token，前半段与完整任务模块仍运行，不能解释成整网减半。
 
 预测 gzip/PT 保留服务器；小 JSON/MD 由 Git 回传。逐查询保存 path/head_index、预测坐标（argmax/grid size）、GT、in/out、AUC/L2、实际 patch 数、GT 点命中/总数与归一化热图熵，不存全量热图。CPU audit 对照实际完整 test 身份/GT、从坐标重算 L2、从分数重算 AP、重聚合逐查询 AUC、覆盖率和 token 数，并核对单 checkpoint 选模、B/C 工件、源码、计算量和四组计时。没有热图时不能独立重算逐查询 AUC，报告明确这一限制。
 
