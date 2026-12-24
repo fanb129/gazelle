@@ -11,6 +11,8 @@
 
 ## 学位论文扩展实验：完整 GazeSpot + Router v1（2026-12-15）
 
+**GPU2监控已由用户sudo启动，当前等待（2026-12-24）**：root管理PID2781271，安装源码SHA与发布ef0ef56匹配、root:root/0755；plan_verified通过，phase=waiting。GPU2仍Default，原计算PID1877741约3570MiB继续运行，监控尚未修改模式或启动实验，Xorg约4MiB作为基线记录。核查 `cscwd_router/results/gazespot_router_v1/gpu_watch_v1/20261224_v1/startup_review.json`。队列为一次性B GF B1正反序，空闲确认计算独占后以fb执行，结束恢复实验前模式并退出，不永久限制GPU或继续监测重跑；默认最多等待24小时。真实独占支持和新计时结果仍待该卡空闲后核验。
+
 **GPU2自动等待与计算独占监控器已实现、部署预检（2026-12-24）**：用户指定监测原GPU2，sudo密码只由本人本地输入，Xorg基线可忽略。新增独立stdlib脚本gazespot_gpu_watch.py，按固定UUID等待连续3次无CUDA任务、显存≤64MiB/利用率≤5%，root监控器验证EXCLUSIVE_PROCESS后以fb身份执行B GF B1正反序，仍是原选中第4轮/FP16/50/200/500/5，独立timing_gf_b1_recheck_20261224输出。运行冲突仅停止自身进程组，错误/正常/TERM/INT尝试恢复旧模式，不支持独占则不开跑；进程切换空隙可能被抢先占用，等待而非混跑，不冒充全队列调度预留。计算独占不限制Xorg图形访问，已记录约4MiB基线。16项本机/服务器Python3.8 CPU检查通过，44引用与native树SHA核对；小Git包部署到冻结仓库外/home/fb/src/paper/gazelle_gpu_watch/20261224_v1，发布ef0ef56，B/L仍247c7d9/8560767不变，没有push/大文件同步。GPU2当前仍有他人计算任务，root安装、实际独占支持与监控启动待用户终端sudo动作；助手未改模式或启动GPU。当前一步复合命令、部署及检查见 `cscwd_router/results/gazespot_router_v1/gpu_watch_v1/20261224_v1/README.md`。
 
 **ViT-L GF B1复核完成与B/L最终汇总（2026-12-21）**：正反序20:11完成，3份小JSON经SSH直连Git回本机（服务器51ed939、本机827d062），新增6000与原6000延迟样本、吞吐聚合、同物理GPU3/权重/输入/源码/协议和旧报告SHA均审核通过。dense两序44.403/44.162ms，跨度从原26.27%降至0.54%；C/A1.1088×、两序1.1111×/1.1066×，原大漂移未复现；原名义1.2262×保留标注，新旧不替换不混合。C/B0.9948×近持平且略慢，没有明显B1 token剪枝时间收益。复核审核 `cscwd_router/results/gazespot_router_v1/L_GF_B1_RECHECK_REVIEW_20261221.md`。下一步B/L证据汇总已实际完成 `FINAL_REVIEW_20261221.md` / `FINAL_RESULTS_20261221.json`：支持完整L+Router为第4章研究主模型，B为较小骨干对照；以定位保留、约26.13% MACs减少、B8约1.25×系统加速为依据，保留VAT AP−2.04pp、显存略增和B1剪枝收益不足。首轮必需矩阵已齐，当前不新增GPU任务；B原GPU2仍被其他作业占用，B1同卡复核为待空闲可补项，不跨卡拼表或继续搜索。

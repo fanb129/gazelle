@@ -1,0 +1,44 @@
+{
+  "checked_at_utc": "2026-12-24T13:18:15.768380+00:00",
+  "state": {
+    "format": "gazespot_gpu_watch_state_v1",
+    "started_at_utc": "2026-12-24T13:16:16.686980+00:00",
+    "plan_sha256": "1155b563a886262841b85b0223178cf0b250df8f23eca4ef08c5835cb836833b",
+    "guardian_pid": 2781271,
+    "gpu_uuid": "GPU-685a94d3-6485-ef42-c5a5-63d112b04098",
+    "run_as": "fb",
+    "measurement_id": "20261224_vitb_gf_b1_gpu2_recheck1",
+    "completed": false,
+    "guardian_sha256": "db23d9bcedd19645506346c3beaaf9df6f7312787bee00c5425a087118ec5b5a",
+    "completed_jobs": [],
+    "last_event": {
+      "timestamp_utc": "2026-12-24T13:17:31.207993+00:00",
+      "phase": "waiting",
+      "snapshot": {
+        "index": 2,
+        "uuid": "GPU-685a94d3-6485-ef42-c5a5-63d112b04098",
+        "mode": 0,
+        "memory_mib": 3593,
+        "utilization": 99,
+        "pids": [
+          1877741
+        ]
+      },
+      "idle_samples": 0
+    },
+    "graphics_baseline": [
+      {
+        "pid": 2731,
+        "type": "G",
+        "name": "/usr/lib/xorg/Xorg",
+        "used_memory": "4 MiB"
+      }
+    ]
+  },
+  "installed_script_sha256": "db23d9bcedd19645506346c3beaaf9df6f7312787bee00c5425a087118ec5b5a",
+  "installed_script_uid": 0,
+  "installed_script_mode": "0o755",
+  "guardian_process": "2781271 2781270 root           01:59 /usr/bin/python3 -I /usr/local/bin/gazespot_gpu_watch_v1.py --watch --run-as fb --plan /home/fb/src/paper/gazelle_gpu_watch/20261224_v1/plan.json",
+  "GPU2_snapshot": "2, GPU-685a94d3-6485-ef42-c5a5-63d112b04098, Default, 3593, 96",
+  "source_or_GPU_mode_changed_by_this_check": false
+}

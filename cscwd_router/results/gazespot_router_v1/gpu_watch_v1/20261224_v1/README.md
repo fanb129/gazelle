@@ -46,3 +46,9 @@ sudo install -o root -g root -m 0755 \
 本机及服务器系统Python3.8.10的16项CPU检查全部通过，[local_checks.json](local_checks.json)与[server_checks.json](server_checks.json)登记结果；44份引用SHA、原生DINOv3树、两个新输出均经只读核对。部署使用18,212字节初始Git包及4,328字节补丁包，执行代码发布commit为`ef0ef56f18e5c88f6b40c0d848fb667767b9a795`，见[deployment.json](deployment.json)。原B/L工作树仍为247c7d9/8560767、已跟踪文件干净；不把新监控器放入原源码指纹扫描范围。
 
 预检时GPU2仍是Default模式，其他计算PID1877741占用约3570MiB，Xorg PID2731约4MiB。硬件实际独占支持和自动计时仍待用户sudo启动，助手没有安装root监控器、修改模式或启动后台监控/GPU实验。外部发布目录的README是打包时快照，后续状态以本目录回执为准；源码、测试、计划与检查文件SHA匹配发布物。
+
+## 用户已启动后的状态
+
+2026-12-24用户已完成本地sudo安装并启动监控，管理PID2781271以root运行，安装文件root:root/0755、SHA与发布源码匹配。当前phase=waiting，GPU2仍是Default，原CUDA PID1877741仍在运行，尚未设置独占或启动实验；见[startup_review.json](startup_review.json)。
+
+之后仅执行本计划的GF B1正反序两单元：空闲→确认计算独占→以fb跑实验→恢复实验开始前模式→退出并释放监控器锁。当前原模式为Default，正常情况下最终恢复Default，不会永久限制其他CUDA任务。两单元结束后不继续轮询或重跑，日志/状态文件保留不等于继续锁卡。默认等待上限24小时；普通报错/TERM/INT也执行恢复流程，硬件失联或kill -9等不可捕获退出仍需按日志核查。
