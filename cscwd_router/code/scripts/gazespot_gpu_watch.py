@@ -302,6 +302,8 @@ class Runner:
                 if code:
                     raise RuntimeError("Experiment exited with status " + str(code))
                 remaining = self.backend.snapshot()
+                if remaining["mode"] != 3:
+                    raise RuntimeError("GPU compute mode changed at experiment completion; output needs review")
                 if any(same_group(p, self.child.pid) for p in remaining["pids"]):
                     raise RuntimeError("Experiment left a CUDA child running after its main process exited")
                 self.child = None

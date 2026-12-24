@@ -23,12 +23,15 @@ class Backend:
         self.mode, self.busy, self.failure = mode, busy, failure
         self.set_calls, self.probes = [], 0
         self.running, self.foreign, self.changed = False, False, False
+        self.process, self.changed_after_exit = None, False
 
     def snapshot(self):
         self.probes += 1
         busy = self.busy > 0
         self.busy = max(0, self.busy - 1)
         mode = 0 if self.running and self.changed else self.mode
+        if self.changed_after_exit and self.process is not None and self.process.poll() is not None:
+            mode = 0
         pids = [os.getpid()] if busy or self.running and self.foreign else []
         return {"index": 2, "uuid": GPU, "mode": mode, "pids": pids,
                 "memory_mib": 4096 if busy else 2, "utilization": 99 if busy else 0}
@@ -65,6 +68,7 @@ class GuardianTests(unittest.TestCase):
             child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(%r)" % duration],
                                      start_new_session=True)
             self.children.append(child)
+            backend.process = child
             backend.running = True
             return child
 
@@ -132,6 +136,14 @@ class GuardianTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "bad output"):
             value.run()
         self.assertEqual(backend.mode, 0)
+
+    def test_mode_change_at_child_exit_is_not_accepted_as_success(self):
+        backend = Backend(); backend.changed_after_exit = True
+        value, _, _, checks = self.runner(backend)
+        with self.assertRaisesRegex(RuntimeError, "at experiment completion"):
+            value.run()
+        self.assertEqual(checks, [("before", 0)])
+        self.assertEqual(backend.set_calls, [3])
 
     def test_stop_before_launch_does_not_change_mode(self):
         value, backend, _, _ = self.runner()

@@ -1,14 +1,14 @@
 {
   "date": "2026-12-24",
   "checks": "CPU fake GPU backend and real CPU child processes; no sudo, CUDA, mode change or real experiment",
-  "tests_run": 15,
+  "tests_run": 16,
   "failures": 0,
   "errors": 0,
   "passed": true,
   "Python_3_8_grammar_pass": true,
   "python": "3.13.0 (main, Oct  7 2024, 05:02:14) [Clang 15.0.0 (clang-1500.3.9.4)]",
   "sources": {
-    "cscwd_router/code/scripts/gazespot_gpu_watch.py": "355ca4d8ac03a482a59afdcb49639c7fffeafc2f7532c943ad497c4dc65db27c",
-    "cscwd_router/code/stag/test_gazespot_gpu_watch.py": "ad0282fa13dc7b8df3278fcc85aa7a8ca750f5b0256ee48bc9e18ddc182e0060"
+    "cscwd_router/code/scripts/gazespot_gpu_watch.py": "db23d9bcedd19645506346c3beaaf9df6f7312787bee00c5425a087118ec5b5a",
+    "cscwd_router/code/stag/test_gazespot_gpu_watch.py": "763324e2f2d14c26d7384c23fc28207051c3e75c7c90f563d8c29a47332b9764"
   }
 }
