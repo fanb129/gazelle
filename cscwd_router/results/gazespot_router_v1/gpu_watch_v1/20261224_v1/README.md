@@ -43,4 +43,6 @@ sudo install -o root -g root -m 0755 \
 
 运行日志：`/tmp/gazespot_gpu2_watch_20261224_v1.log`。root状态：`/run/gazespot-gpu-watch/20261224_vitb_gf_b1_gpu2_recheck1/state.json`，fb组可读。记录计划/监控源码SHA、管理PID、原模式、独占确认、图形基线、完成单元及产物SHA。`completed=true`只表示两个进程成功和输出基本结构/来源检查通过；原始样本和新旧科学结论仍须回传后审核。
 
-当前验证范围见[local_checks.json](local_checks.json)；服务器只读预检与部署回执将在实施后登记。硬件实际独占和自动计时仍待用户sudo启动，助手没有启动后台监控或GPU实验。
+本机及服务器系统Python3.8.10的16项CPU检查全部通过，[local_checks.json](local_checks.json)与[server_checks.json](server_checks.json)登记结果；44份引用SHA、原生DINOv3树、两个新输出均经只读核对。部署使用18,212字节初始Git包及4,328字节补丁包，执行代码发布commit为`ef0ef56f18e5c88f6b40c0d848fb667767b9a795`，见[deployment.json](deployment.json)。原B/L工作树仍为247c7d9/8560767、已跟踪文件干净；不把新监控器放入原源码指纹扫描范围。
+
+预检时GPU2仍是Default模式，其他计算PID1877741占用约3570MiB，Xorg PID2731约4MiB。硬件实际独占支持和自动计时仍待用户sudo启动，助手没有安装root监控器、修改模式或启动后台监控/GPU实验。外部发布目录的README是打包时快照，后续状态以本目录回执为准；源码、测试、计划与检查文件SHA匹配发布物。

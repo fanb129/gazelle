@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-24",
+  "local_implementation_commit": "e34f32711f450a98df16957a8b4d1e7af182720b",
+  "code_commit": "ef0ef56f18e5c88f6b40c0d848fb667767b9a795",
+  "previous_code_commit": "32974b30a4cbf712b56a4eb007d891eeaa0e13cb",
+  "code_ref": "refs/heads/codex/gazespot-gpu-watch-20261224-v1",
+  "initial_release_commit": "32974b30a4cbf712b56a4eb007d891eeaa0e13cb",
+  "base_commit": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "delivery": "SSH Git bundles fetched without checking out code ref; only whitelisted files extracted outside frozen experiment checkouts",
+  "external_directory": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1",
+  "files": {
+    "cscwd_router/code/scripts/gazespot_gpu_watch.py": {
+      "destination": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1/code/scripts/gazespot_gpu_watch.py",
+      "bytes": 21201,
+      "sha256": "db23d9bcedd19645506346c3beaaf9df6f7312787bee00c5425a087118ec5b5a"
+    },
+    "cscwd_router/code/stag/test_gazespot_gpu_watch.py": {
+      "destination": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1/code/stag/test_gazespot_gpu_watch.py",
+      "bytes": 9956,
+      "sha256": "763324e2f2d14c26d7384c23fc28207051c3e75c7c90f563d8c29a47332b9764"
+    },
+    "cscwd_router/results/gazespot_router_v1/gpu_watch_v1/20261224_v1/plan.json": {
+      "destination": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1/plan.json",
+      "bytes": 26285,
+      "sha256": "1155b563a886262841b85b0223178cf0b250df8f23eca4ef08c5835cb836833b"
+    },
+    "cscwd_router/results/gazespot_router_v1/gpu_watch_v1/20261224_v1/README.md": {
+      "destination": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1/README.md",
+      "bytes": 5086,
+      "sha256": "1e60973698bb0e993e3ec8bbe0c25aecdf5f183257acde80aea638c1a847f384"
+    },
+    "cscwd_router/results/gazespot_router_v1/gpu_watch_v1/20261224_v1/local_checks.json": {
+      "destination": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1/local_checks.json",
+      "bytes": 596,
+      "sha256": "10bc7ea400ccb697baf698bb1bc548558361887f4a67ae517ca22fa3963abb3f"
+    }
+  },
+  "B_L_execution_HEAD_and_tracked_tree_unchanged": true,
+  "no_GitHub_push": true,
+  "no_large_weights_or_data_transferred": true,
+  "privileged_install_performed": false,
+  "GPU_mode_changed": false,
+  "watcher_or_GPU_experiment_started": false
+}

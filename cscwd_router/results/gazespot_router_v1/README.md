@@ -1,5 +1,7 @@
 # 完整 GazeSpot + Router v1：学位论文扩展实验
 
+执行更新（2026-12-24）：按用户要求准备原GPU2的B GF B1自动等待复核，独立计算监控器已部署并通过本机/服务器各16项CPU检查；用户允许忽略Xorg基线。当前GPU2仍有其他计算任务，独占模式支持与后台队列尚待用户本地sudo启动，助手未启动实验。新旧结果分目录保留，冻结B/L源码不变，见[监控器与当前一步命令](gpu_watch_v1/20261224_v1/README.md)。
+
 本目录独立于 CSCWD 正式方法（`none/raw_concat + Router`）。MM 与 ICASSP 是同一项完整 GazeSpot 工作。本实验显式使用 `spatial_prior="ggsf"`、`fusion="sasa"`；现有 GGSF 即论文后称 HCSG 的空间门，没有新增同义模块。保留四层网格、SASA、投影、Transformer decoder。首轮做 DINOv3 ViT-B/16、seed0、GF→VAT；2026-12-19按用户要求进入ViT-L/16第二轮，仍只做seed0、GF→VAT，不写正文，不新增dense训练或模块消融。
 
 ViT-B状态（2026-12-20）：训练、A/B/C精度、CPU算量及8单元真实计时均完成并Git回传审核。C相对dense减少约25.54% MACs；GF Avg L2+1.20%/Min L2+2.84%，VAT L2+1.35%/AP−1.54个百分点。B8 C/A实测加速GF1.1255×、VAT1.1333×，但峰值allocated显存略增；B1 GF正反序漂移33.6%、VAT近持平，不确认稳定B1加速。2卡独占/主机与L训练共享的条件保留。详见[精度](ACCURACY_REVIEW_20261219.md)、[算量](COMPLEXITY_REVIEW_20261219.md)、[完整时间审核](TIMING_REVIEW_20261220.md)。B1复核待GPU2空闲，不覆盖原数值。

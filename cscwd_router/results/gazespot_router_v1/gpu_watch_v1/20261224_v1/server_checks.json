@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-24",
+  "checked_at_utc": "2026-12-24T13:08:26.222661+00:00",
+  "code_commit": "ef0ef56f18e5c88f6b40c0d848fb667767b9a795",
+  "external_directory": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1",
+  "system_python": "Python 3.8.10",
+  "tests_passed": true,
+  "test_output": "test_admin_mode_change_is_not_overwritten (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_busy_gpu_waits_then_runs_separate_jobs_and_restores (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_existing_exclusive_mode_is_preserved (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_existing_output_is_not_overwritten (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_foreign_process_aborts_only_owned_child_and_restores (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_gpu_query_rejects_unknown_process_result (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_gpu_query_rejects_wrong_uuid_and_unknown_metrics (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_graphics_baseline_is_recorded_separately_from_compute (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_missing_graphics_process_query_is_not_silently_ignored (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_mode_change_at_child_exit_is_not_accepted_as_success (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_output_validation_failure_restores_mode (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_plan_symlink_and_changed_bytes_rejected (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_root_child_demotion_order (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_silent_mode_failure_never_launches (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_stop_before_launch_does_not_change_mode (test_gazespot_gpu_watch.GuardianTests) ... ok\ntest_unsupported_exclusive_never_launches (test_gazespot_gpu_watch.GuardianTests) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.350s\n\nOK\n",
+  "readonly_preflight": {
+    "valid": true,
+    "plan_sha256": "1155b563a886262841b85b0223178cf0b250df8f23eca4ef08c5835cb836833b",
+    "gpu": {
+      "index": 2,
+      "uuid": "GPU-685a94d3-6485-ef42-c5a5-63d112b04098",
+      "mode": 0,
+      "memory_mib": 3593,
+      "utilization": 99,
+      "pids": [
+        1877741
+      ]
+    },
+    "graphics_baseline": [
+      {
+        "pid": 2731,
+        "type": "G",
+        "name": "/usr/lib/xorg/Xorg",
+        "used_memory": "4 MiB"
+      }
+    ],
+    "exclusive_support_verified": false,
+    "note": "No mode change or experiment launch in --check"
+  },
+  "files": {
+    "cscwd_router/code/scripts/gazespot_gpu_watch.py": {
+      "destination": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1/code/scripts/gazespot_gpu_watch.py",
+      "bytes": 21201,
+      "sha256": "db23d9bcedd19645506346c3beaaf9df6f7312787bee00c5425a087118ec5b5a"
+    },
+    "cscwd_router/code/stag/test_gazespot_gpu_watch.py": {
+      "destination": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1/code/stag/test_gazespot_gpu_watch.py",
+      "bytes": 9956,
+      "sha256": "763324e2f2d14c26d7384c23fc28207051c3e75c7c90f563d8c29a47332b9764"
+    },
+    "cscwd_router/results/gazespot_router_v1/gpu_watch_v1/20261224_v1/plan.json": {
+      "destination": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1/plan.json",
+      "bytes": 26285,
+      "sha256": "1155b563a886262841b85b0223178cf0b250df8f23eca4ef08c5835cb836833b"
+    },
+    "cscwd_router/results/gazespot_router_v1/gpu_watch_v1/20261224_v1/README.md": {
+      "destination": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1/README.md",
+      "bytes": 5086,
+      "sha256": "1e60973698bb0e993e3ec8bbe0c25aecdf5f183257acde80aea638c1a847f384"
+    },
+    "cscwd_router/results/gazespot_router_v1/gpu_watch_v1/20261224_v1/local_checks.json": {
+      "destination": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1/local_checks.json",
+      "bytes": 596,
+      "sha256": "10bc7ea400ccb697baf698bb1bc548558361887f4a67ae517ca22fa3963abb3f"
+    }
+  },
+  "B_L_execution_HEAD_and_tracked_tree_unchanged": true,
+  "new_output_directory_absent": true,
+  "privileged_install_performed": false,
+  "GPU_mode_changed": false,
+  "watcher_or_GPU_experiment_started": false,
+  "target_environment_import": {"target_conda_environment_import_pass":true,"target_torch_version":"2.6.0+cu124","CUDA_hidden_for_check":true,"CUDA_not_initialized":true,"model_built_or_forward_run":false}
+}
