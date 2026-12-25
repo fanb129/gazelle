@@ -3,6 +3,8 @@
 data/
 checkpoints/
 experiments/
+!research/experiments/
+!research/experiments/*.md
 wandb/
 dinov3/
 dinov2/

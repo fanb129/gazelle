@@ -1,4 +1,6 @@
-# 小论文 · 当前进度
+# 小论文与学位论文扩展 · 历史记录
+
+> 当前研究进度见 [research/STATUS.md](research/STATUS.md)。下文保留原始时间线。旧任务、命令和当时的判断按各自版本理解。
 
 分支：`codex/coverage-aware-router`。更新：2026-11-26。
 
