@@ -1,0 +1,598 @@
+{
+  "format": "gazespot_router_v1_B_GF_B1_cross_GPU_review",
+  "date": "2026-12-25",
+  "verified_at_utc": "2026-12-25T07:37:40.127877+00:00",
+  "verified": true,
+  "measurement_id": "20261225_vitb_gf_b1_gpu3_manual1",
+  "execution_head": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "request": {
+    "format": "gazespot_router_v1",
+    "dataset": "gazefollow",
+    "size": "b",
+    "source_summary": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/summary.json",
+      "sha256": "daaf3c95fad21933ed07d88f01400148f76c9aebe980695faad9e67ed783d669"
+    },
+    "preflight": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json",
+      "sha256": "12405477ea77015a44db66667080039e4c1b65cf7c1c1eab243b4e35b2bd27ce"
+    },
+    "router_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/sparse_decoder/best_test.pt",
+      "sha256": "91e32469e55d1effd569ceb7b9c7203d24f185374a7e412dc718461c4f047d0a"
+    },
+    "dense_checkpoint": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_sasa_ggsf/2026-02-26_15-51-06/epoch_14.pt",
+      "sha256": "eaa68dc62e7deaabeaeb13bfc2715926f99269fb4674273acb06959b47906305"
+    },
+    "backbone": {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitb16_pretrain.pth",
+      "sha256": "73cec8be7427c8655ceced13ce62f6e20a1fa90d1b4d4a550df17a1144081a7c"
+    },
+    "source_selection": {
+      "epoch": 3,
+      "metric": "min_l2",
+      "metrics": {
+        "auc": 0.9562570867306992,
+        "avg_l2": 0.10344946866886008,
+        "min_l2": 0.044907123694601384,
+        "persons": 4782,
+        "inframe_persons": 4782,
+        "precision": "fp32",
+        "query_unit": "person",
+        "keep_ratio": 0.5,
+        "actual_kept_patches_mean": 512.0,
+        "gt_point_count": 44191,
+        "gt_point_hits": 41696.0,
+        "routing_gt_point_coverage": 0.9435405399289448,
+        "routing_hard_coverage": 0.8696201853750142,
+        "routing_soft_coverage": 0.4706322314698344
+      },
+      "policy": "test_selected",
+      "tie_breakers": [
+        "auc_max",
+        "earliest_epoch"
+      ]
+    },
+    "sources": {
+      "gazelle/backbone.py": "d9b90538e7754e6619c42af3fec986a4e6c9be8975e224ab45aa2ff7fa25bd8a",
+      "gazelle/model.py": "3e74fa14933ec408efaa0ee7937c395652f7f0eb8acd8599c44d206522484d56",
+      "gazelle/dataloader.py": "cdcf007e6fa462b476b86053ea597148634a21a6d841cd72d0ca0ea514560870",
+      "gazelle/utils.py": "0d609b25241913603a7b4ae8f87d3340075748fd608bb76274b6f6441d77717c",
+      "gazelle/routing/backbone.py": "6fb704ce1e0c0b94581e1f2b8ee36496164b9a948e1de89ea5b811c5d58d3b28",
+      "gazelle/routing/model.py": "b34af29355e8086cad1f3b30d46247dbb2686e6f2033c017e21224be721097aa",
+      "gazelle/routing/router.py": "29597a02b64d0142faa9da97b989f5c819ab627fb8cb17aaab870ee415b000e9",
+      "gazelle/routing/losses.py": "cae6ec31165dca64cda039b149aecb00d6bbafe43f96ad6195ea3714caf8d993",
+      "scripts/train_coverage_router.py": "75e8e4be137076fda05ffa7da39e76bd5a04dd077dd1480292ab855d6eeed8d1",
+      "cscwd_router/code/data_prep/gazefollow.py": "aceb179f987f8484bab8efe19ad8733b7b1400f4e056f7eb2d39ac9f40669403",
+      "cscwd_router/code/stag/checkpoint.py": "c39890245d9b24e22f3310567dd388561a6b7588c665864eaccb79c8bb5779dd",
+      "cscwd_router/code/stag/engine.py": "3275c287207f4e02969acdcc2ea8679a0bb90e2834fd7c5720c1e80821025cd7",
+      "cscwd_router/code/data_prep/train_test.py": "6551f1ce40a742ca66f67aee084b920d1b113a15726a75fb38d95231f2ae9725",
+      "cscwd_router/code/stag/dinov3_engine.py": "a40ab0383db33e7af820a0ebbeafe6a2316b9dfabb62f375a26889d0cbd89db5",
+      "cscwd_router/code/stag/dinov3_run.py": "b20a71e643696b326fa5cdf943c39cecddf18fb204e0a07d5ad1526e03278a77",
+      "cscwd_router/code/stag/dinov3_initializers.py": "c88ed0232669d585189749768efcd7e8461989075dbf31f926d567e9d2e6a676",
+      "cscwd_router/code/scripts/run_router_dinov3_queue.py": "ac21398f0b0c60f61f362ceb8ab16b044af4f2fd83d26cae4980a691c30d5ccd",
+      "cscwd_router/code/scripts/train_router_dinov3.py": "90e897913cb329be466de66ae0570a3fa4f1ef886dd159cfac9890a86a4d7262",
+      "native_dinov3_source_tree": "4c147dfa46d31cc9956d30766f7f9fd52ab12cb31b08324ee9a1cd34eeb47039",
+      "cscwd_router/code/stag/gazespot_backbone.py": "c5ac618f160790d42afe4b65da3303304b3aee1c704f0fe90e375cb50dbe9cee",
+      "cscwd_router/code/stag/gazespot_engine.py": "205f6062eb904b9e5b7011b45bea45ef588c944d86224b29908733c31080a31f",
+      "cscwd_router/code/stag/gazespot_audit.py": "d562ee7caae63d3836564f837b90fe86c90b85260a07eb2d2d49ae37d4b4f842",
+      "cscwd_router/code/stag/gazespot_evaluation.py": "a8fcce8a7c100513c67a7cb366b80ab6193d272a461021e49e6a2961da37b33b",
+      "cscwd_router/code/stag/gazespot_preflight.py": "15bcf9ed4d7bf744c1388c593ab646efcb12360233967a7e61cc0ad1ab35372e",
+      "cscwd_router/code/stag/gazespot_run.py": "5bf01bb180816befb446fe8876035bd96a2935c7a480030d4ec83ad3d755d2df",
+      "cscwd_router/code/stag/gazespot_model.py": "c75106965aee5367561001c0e0b5df73ab86c9b654f02a06295a60c7a381d626",
+      "cscwd_router/code/scripts/run_gazespot_router.sh": "74fb70a2a7aacf3612824b1c108796a2f9bc1c25e96e7782893e1d23f6e3537a",
+      "cscwd_router/code/scripts/audit_gazespot_router.py": "e01263342bb994eb7827de3c92e981abcd78849a7dd6b898e4dee16986cf662f",
+      "cscwd_router/code/scripts/eval_gazespot_router.py": "3388df9b6b374877f485b502d312e7c037abcd83f04b73d854aded22eaad825c",
+      "cscwd_router/code/scripts/train_gazespot_router.py": "697f475f6b2fdc0fdec7743fedcb06e9576c62c9ecd07a90e19e5e82a4681188",
+      "cscwd_router/code/scripts/preflight_gazespot_router.py": "7e9555190a81daea6e28cac2607939c918a7ac50e79c374838058bee5be2cb96",
+      "gazelle/ablation_variants.py": "bed475342ae040115d8834474887209a2b3bbd95af8ca1035832805aa0cba528",
+      "cscwd_router/code/stag/complexity.py": "c1101681676761394e77687f812fe64346b9f632add9d95688fb713ca4d685a2",
+      "cscwd_router/code/stag/dinov3_efficiency.py": "6a6b3d5165d13d0e9089ca1884b42be21f18d3925e695878cc97f82e6fa78ed4",
+      "cscwd_router/code/scripts/benchmark_router_dinov2.py": "dad0bd1a8601203feeb9dc464a049e61a43f59db34bcba331bf98742b58a776e"
+    },
+    "data_path": "/newhome/fb/dataset/gazefollow_extended"
+  },
+  "raw_latency_sample_counts": {
+    "original_GPU2": 6000,
+    "recheck_GPU3": 6000
+  },
+  "checks": {
+    "same_task_weights_config_source_input_precision_and_timing_protocol": true,
+    "two_new_cells_same_physical_GPU3": true,
+    "old_cells_same_physical_GPU2": true,
+    "GPU_change_is_explicit_not_a_same_card_reproduction": true,
+    "source_weight_annotation_and_input_SHA_verified": true,
+    "all_12000_raw_latencies_and_throughput_aggregates_recomputed": true,
+    "actual_token_graph_and_output_shapes_verified": true,
+    "original_raw_reports_unchanged": true,
+    "launcher_completed_without_detected_error": true
+  },
+  "aggregation": "Geometric mean of order cell medians, max allocated peak; original GPU2 and new GPU3 kept separate.",
+  "comparison": {
+    "original_GPU2": {
+      "variants": {
+        "a_dense": {
+          "latency_ms_per_batch": 27.66761086336856,
+          "throughput_images_per_second": 36.63485995796651,
+          "peak_allocated_mib": 422.1259765625,
+          "order_latency_ms": [
+            23.935251985676587,
+            31.981977517716587
+          ],
+          "order_throughput_fps": [
+            42.60258729978403,
+            31.50308582658833
+          ],
+          "order_relative_span": 0.3361872077576349,
+          "repeat_medians_ms": [
+            [
+              24.46125657297671,
+              23.837819462642074,
+              23.860415094532073,
+              23.856914485804737,
+              23.80571700632572
+            ],
+            [
+              31.64424409624189,
+              31.953845522366464,
+              32.400525524280965,
+              32.44172444101423,
+              31.7106501897797
+            ]
+          ],
+          "repeat_relative_spans": [
+            0.02753706458313343,
+            0.025201434496172626
+          ],
+          "repeat_throughput_fps": [
+            [
+              42.60258729978403,
+              42.54759754877675,
+              42.42502772297782,
+              42.7442707041807,
+              42.882806572459735
+            ],
+            [
+              31.932261357022814,
+              30.70957683412309,
+              30.611944016571552,
+              31.50308582658833,
+              32.05242493190995
+            ]
+          ],
+          "repeat_throughput_amortized_ms": [
+            [
+              23.47275279229507,
+              23.50308965984732,
+              23.570992257911712,
+              23.394948224071413,
+              23.31936922809109
+            ],
+            [
+              31.31629134621471,
+              32.563131866045296,
+              32.666987743694335,
+              31.742922122124583,
+              31.198887513950467
+            ]
+          ]
+        },
+        "b_k100": {
+          "latency_ms_per_batch": 25.544341561476894,
+          "throughput_images_per_second": 40.94697870677098,
+          "peak_allocated_mib": 427.38671875,
+          "order_latency_ms": [
+            24.098349502310157,
+            27.077098609879613
+          ],
+          "order_throughput_fps": [
+            42.73825648793358,
+            39.23077830014266
+          ],
+          "order_relative_span": 0.12360801337385796,
+          "repeat_medians_ms": [
+            [
+              24.457219522446394,
+              24.559352546930313,
+              24.06776591669768,
+              23.833774495869875,
+              23.902273969724774
+            ],
+            [
+              26.168335578404367,
+              24.333700072020292,
+              30.378274619579315,
+              26.33245917968452,
+              31.748394947499037
+            ]
+          ],
+          "repeat_relative_spans": [
+            0.030443270795659005,
+            0.30470889562760783
+          ],
+          "repeat_throughput_fps": [
+            [
+              41.499395302952784,
+              41.455581863854,
+              42.75135718620991,
+              42.828147940320825,
+              42.73825648793358
+            ],
+            [
+              39.83738660852338,
+              41.679281047265064,
+              32.54482399459888,
+              39.23077830014266,
+              31.888624964210077
+            ]
+          ],
+          "repeat_throughput_amortized_ms": [
+            [
+              24.096736656036228,
+              24.122203935869038,
+              23.39107026811689,
+              23.349130142014474,
+              23.39824040979147
+            ],
+            [
+              25.102048229891807,
+              23.992736315820366,
+              30.726852299645543,
+              25.49019018560648,
+              31.35914455773309
+            ]
+          ]
+        },
+        "c_k50": {
+          "latency_ms_per_batch": 24.829752069507336,
+          "throughput_images_per_second": 40.26882050998501,
+          "peak_allocated_mib": 427.3828125,
+          "order_latency_ms": [
+            23.924046894535422,
+            25.769744999706745
+          ],
+          "order_throughput_fps": [
+            42.538653971473906,
+            38.12010380847515
+          ],
+          "order_relative_span": 0.07714823973166962,
+          "repeat_medians_ms": [
+            [
+              23.826913442462683,
+              24.03804601635784,
+              23.885311442427337,
+              23.873055004514754,
+              24.03865149244666
+            ],
+            [
+              25.08957078680396,
+              25.086764595471323,
+              26.370474020950496,
+              26.29911561962217,
+              26.40880853869021
+            ]
+          ],
+          "repeat_relative_spans": [
+            0.008886507708826263,
+            0.052698861911333994
+          ],
+          "repeat_throughput_fps": [
+            [
+              42.717280765419005,
+              42.515335425975394,
+              42.742825151098415,
+              42.538653971473906,
+              42.27133317915085
+            ],
+            [
+              40.50850452503825,
+              38.757562438829254,
+              38.03998151103733,
+              38.12010380847515,
+              37.93949464906171
+            ]
+          ],
+          "repeat_throughput_amortized_ms": [
+            [
+              23.409729788079858,
+              23.52092462591827,
+              23.395739436149597,
+              23.50803108792752,
+              23.6566941421479
+            ],
+            [
+              24.68617421761155,
+              25.801416215952486,
+              26.288130547851324,
+              26.232877145987004,
+              26.357757509686053
+            ]
+          ]
+        }
+      },
+      "C_speedup_vs_A": 1.114292675412829,
+      "C_speedup_vs_B": 1.0287795661418273,
+      "order_C_speedup_vs_A": [
+        1.0004683610256475,
+        1.2410668991129146
+      ],
+      "order_C_speedup_vs_B": [
+        1.0072856656962392,
+        1.0507321128007958
+      ],
+      "C_latency_reduction_vs_A": 0.10256970895952922,
+      "C_throughput_increase_vs_A": 0.09919406150830046,
+      "order_C_throughput_increase_vs_A": [
+        -0.0015006912106121373,
+        0.21004348647973137
+      ],
+      "C_peak_allocated_increase_MiB_vs_A": 5.2568359375
+    },
+    "recheck_GPU3": {
+      "variants": {
+        "a_dense": {
+          "latency_ms_per_batch": 24.49741493629406,
+          "throughput_images_per_second": 36.839845440705204,
+          "peak_allocated_mib": 422.1259765625,
+          "order_latency_ms": [
+            25.28202999383211,
+            23.737150011584163
+          ],
+          "order_throughput_fps": [
+            32.27257487790159,
+            42.05348402566919
+          ],
+          "order_relative_span": 0.06508279138371798,
+          "repeat_medians_ms": [
+            [
+              24.18153954204172,
+              24.951547529781237,
+              24.52218998223543,
+              31.018371984828264,
+              31.19427349884063
+            ],
+            [
+              23.70914348284714,
+              23.743232479318976,
+              23.802342999260873,
+              23.780285991961136,
+              23.66163849364966
+            ]
+          ],
+          "repeat_relative_spans": [
+            0.2900036180329486,
+            0.005946524187197433
+          ],
+          "repeat_throughput_fps": [
+            [
+              40.4525464591112,
+              39.79888529571603,
+              32.0322051359106,
+              32.041118084941886,
+              32.27257487790159
+            ],
+            [
+              41.96088211599849,
+              42.140050946424616,
+              42.05348402566919,
+              42.168215808624744,
+              41.99426627203091
+            ]
+          ],
+          "repeat_throughput_amortized_ms": [
+            [
+              24.720322638051584,
+              25.126331870094873,
+              31.21858129207976,
+              31.209897149936296,
+              30.98606181202922
+            ],
+            [
+              23.83172015391756,
+              23.73039371194318,
+              23.779242628021166,
+              23.714543781941757,
+              23.81277466600295
+            ]
+          ]
+        },
+        "b_k100": {
+          "latency_ms_per_batch": 24.162594840275236,
+          "throughput_images_per_second": 41.622851132691416,
+          "peak_allocated_mib": 427.38671875,
+          "order_latency_ms": [
+            24.54114900319837,
+            23.789879982359707
+          ],
+          "order_throughput_fps": [
+            41.23364586154784,
+            42.01573012076979
+          ],
+          "order_relative_span": 0.03157935312812565,
+          "repeat_medians_ms": [
+            [
+              31.24223748454824,
+              30.959541531046852,
+              24.18076348840259,
+              24.112576997140422,
+              24.033690540818498
+            ],
+            [
+              23.88550798059441,
+              23.802209994755685,
+              23.812458995962515,
+              23.958503967151046,
+              23.472702509025112
+            ]
+          ],
+          "repeat_relative_spans": [
+            0.29993508202524466,
+            0.020696443366039707
+          ],
+          "repeat_throughput_fps": [
+            [
+              31.817750033378253,
+              31.12794747559661,
+              41.23364586154784,
+              41.24209263395709,
+              41.568868867201864
+            ],
+            [
+              42.03031830456765,
+              41.947670746544716,
+              42.01573012076979,
+              41.718194098008624,
+              42.591839142904746
+            ]
+          ],
+          "repeat_throughput_amortized_ms": [
+            [
+              31.42899793200195,
+              32.12547183793504,
+              24.25203930202406,
+              24.247072253958322,
+              24.05646406195592
+            ],
+            [
+              23.792348959948868,
+              23.839225926087238,
+              23.800609846017323,
+              23.97035685798619,
+              23.47867620002944
+            ]
+          ]
+        },
+        "c_k50": {
+          "latency_ms_per_batch": 24.152501607638193,
+          "throughput_images_per_second": 41.43321178881378,
+          "peak_allocated_mib": 427.3828125,
+          "order_latency_ms": [
+            24.61758002755232,
+            23.696209507761523
+          ],
+          "order_throughput_fps": [
+            40.48785161797191,
+            42.40064539197917
+          ],
+          "order_relative_span": 0.038882611984377036,
+          "repeat_medians_ms": [
+            [
+              24.559756013331935,
+              24.6678264811635,
+              24.605246988357976,
+              24.644845980219543,
+              24.600480974186212
+            ],
+            [
+              23.86636147275567,
+              23.799377493560314,
+              23.634935525478795,
+              23.574569495394826,
+              23.606387490872294
+            ]
+          ],
+          "repeat_relative_spans": [
+            0.004400307062207842,
+            0.01237740427954992
+          ],
+          "repeat_throughput_fps": [
+            [
+              40.167062805747314,
+              37.57169408313791,
+              40.66484273153276,
+              40.48785161797191,
+              40.69591165342856
+            ],
+            [
+              42.0350442871304,
+              41.81781352927051,
+              42.40064539197917,
+              42.408135321501966,
+              42.51720772898423
+            ]
+          ],
+          "repeat_throughput_amortized_ms": [
+            [
+              24.896020026062615,
+              26.615781491971575,
+              24.591266873991117,
+              24.698766667977907,
+              24.57249289599713
+            ],
+            [
+              23.78967399604153,
+              23.913254080107436,
+              23.584546667989343,
+              23.580381273990497,
+              23.51988885004539
+            ]
+          ]
+        }
+      },
+      "C_speedup_vs_A": 1.0142806461317775,
+      "C_speedup_vs_B": 1.0004178959513599,
+      "order_C_speedup_vs_A": [
+        1.0269908726014552,
+        1.0017277237445605
+      ],
+      "order_C_speedup_vs_B": [
+        0.9968952665425111,
+        1.0039529729245305
+      ],
+      "C_latency_reduction_vs_A": 0.014079580623213461,
+      "C_throughput_increase_vs_A": 0.12468473450850204,
+      "order_C_throughput_increase_vs_A": [
+        0.254559072870745,
+        0.008255234360560193
+      ],
+      "C_peak_allocated_increase_MiB_vs_A": 5.2568359375
+    }
+  },
+  "artifacts": {
+    "original_GPU2_forward": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_b1_forward.json",
+      "sha256": "28e27e2450c1891432c82335e05747fd39ef5bbfaaffd3d888124e9e488e76d4",
+      "mtime_utc": "2026-12-20T08:01:24.393766+00:00"
+    },
+    "original_GPU2_reverse": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_b1_reverse.json",
+      "sha256": "6d1d980aae33bace8f5d5a50b59efdc8b08b06c784171dea54e457259eaa5493",
+      "mtime_utc": "2026-12-20T08:06:54.550356+00:00"
+    },
+    "recheck_GPU3_forward": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_gf_b1_gpu3_recheck_20261225/timing_b1_forward.json",
+      "sha256": "5e5e3b22cff2b78d7bf10fa74f5054b3b8174733a7bd04206787a050bed5566a",
+      "mtime_utc": "2026-12-25T07:26:32.337321+00:00"
+    },
+    "recheck_GPU3_reverse": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_gf_b1_gpu3_recheck_20261225/timing_b1_reverse.json",
+      "sha256": "a070115eaa354fbac31c47dbc264fc9564fdc50dc8ca5bb8a04838cf3a6de977",
+      "mtime_utc": "2026-12-25T07:31:56.789365+00:00"
+    },
+    "original_integrated_audit": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/server_integrated_audit_20261220.json",
+      "sha256": "0ca062b8e79d2483a8e93b991a38ecf2b8aac1f48a700bef2e6e2da63a926c22"
+    },
+    "manual_plan": {
+      "path": "/home/fb/src/paper/gazelle_gpu_watch/manual_gpu3_20261225_v1/plan.json",
+      "sha256": "82654c99ebe9c7a9582acd3d88fc5fe6dbf2d977c76b63033d52248b94a31c4e"
+    },
+    "manual_launcher": {
+      "path": "/home/fb/src/paper/gazelle_gpu_watch/manual_gpu3_20261225_v1/run_b1_gpu3.py",
+      "sha256": "41b259f1753c0e198b6b191579a0d2e303408a4aa35683e1fa295e51bb8d51ed"
+    },
+    "log": {
+      "path": "/tmp/gazespot_vitb_gf_b1_gpu3_20261225_v1.log",
+      "sha256": "07880306d866f2c1f606a9dabb7af53ceb96d5946525848074a1eda200f3b613"
+    }
+  },
+  "interpretation": {
+    "B1": "New latency C/A near parity and C/B approximately 1; no stable meaningful single-frame pruning acceleration established.",
+    "drift": "Order-level dense span decreases but slow repeats still occur inside forward A/B; changing card did not eliminate timing variability.",
+    "throughput": "Report throughput and latency together. Forward dense throughput is affected by slow periods; do not pick the larger FPS gain as a stable B1 speedup.",
+    "limits": "GPU2 and GPU3 are different physical cards/dates/host loads. This cannot determine whether original GPU2 drift reproduces on the same card or its cause. No sample exclusion, best-order selection, pooled run statistic, or replacement of original table.",
+    "unchanged": "Precision, MACs and original B8/VAT results unchanged."
+  },
+  "audit_scope": "CPU file reads/SHA and arithmetic only; no model build/forward/backward or GPU launch."
+}
