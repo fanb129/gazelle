@@ -2,7 +2,7 @@
 
 Date: 2026-05-29
 
-This document is the shared coordination plan for the rebuttal phase. It records the overall rebuttal strategy, the experiment priorities, and the exact `/opsx:propose` prompts for the three follow-up agents.
+This historical MM rebuttal plan records the strategy, experiment priorities and three task briefs. Git commit `6b36d4d` preserves the original P1 plan. The proposed controls below are research ideas, not evidence of completed runs. See the [current workflow](../research/WORKFLOW.md) and [experiment index](../research/experiments/INDEX.md) for ongoing work.
 
 ## Current Situation
 
@@ -133,16 +133,14 @@ P2 makes the rebuttal polished and reduces meta-review risk.
    - Rename "Params" column.
    - Add limitation wording that is honest but not self-defeating.
 
-## Coordination Rules for Follow-Up Agents
+## Historical coordination rules
 
 - Work on branch `v1`.
 - The local environment is for code/script/text changes only.
 - Real training/evaluation will be run manually on the server by the user after pulling code.
 - Agents must not claim experimental success until the user provides server output.
-- Proposal phase and apply phase should use the same OpenSpec change id.
-- After the user approves a proposal, the corresponding agent should continue into apply using the accepted proposal/design/tasks as the source of truth.
 - Each agent should produce:
-  - an OpenSpec proposal,
+  - an experiment or writing plan,
   - a design if needed,
   - tasks with clear acceptance criteria,
   - server commands to run,
@@ -153,14 +151,10 @@ P2 makes the rebuttal polished and reduces meta-review risk.
   - P1 agent: ablation/analysis scripts.
   - P2 agent: documentation, rebuttal draft, reproducibility notes.
 
-## Prompt for Agent 1: P0 Proposal
-
-Copy this into a new agent:
+## P0 experiment brief
 
 ```text
-/opsx:propose p0-rebuttal-critical-experiments
-
-You are responsible for the P0 rebuttal work for the GazeSpot ACM MM submission. Read README.md, rebuttal/rebuttal_strategy.md, and the PDFs in rebuttal/. Create an OpenSpec proposal for the must-have rebuttal experiments.
+Plan the core experiments for the GazeSpot ACM MM rebuttal.
 
 Scope:
 1. Add GOO-real evaluation support. The user has already downloaded GOO-real on the server at /newhome/fb/dataset/gooreal_data on fb@3090.lab. Local code changes should prepare preprocessing/evaluation scripts and server commands; do not assume local dataset access.
@@ -169,21 +163,16 @@ Scope:
 4. Correct the parameter-reporting issue by making code/output/table templates distinguish Trainable Params from Total Params.
 
 Proposal requirements:
-- Do not implement yet. Produce OpenSpec artifacts only.
 - Include exact tasks, acceptance criteria, expected changed files, and server run commands.
 - Include result table templates for the rebuttal.
 - Explicitly state that experimental numbers must not be invented and will be filled only after the user runs commands on the server.
 - Keep scope limited to P0. Do not take over P1 ablations or P2 writing except where interfaces are needed.
 ```
 
-## Prompt for Agent 2: P1 Proposal
-
-Copy this into a new agent:
+## P1 controls and analysis brief
 
 ```text
-/opsx:propose p1-rebuttal-controls-and-analysis
-
-You are responsible for the P1 rebuttal work for the GazeSpot ACM MM submission. Read README.md, rebuttal/rebuttal_strategy.md, and the PDFs in rebuttal/. Create an OpenSpec proposal for stronger controls and claim-hardening analyses.
+Plan controls and analyses for the GazeSpot ACM MM rebuttal.
 
 Scope:
 1. Add simple spatial-prior ablations against GGSF: no spatial gate, fixed Gaussian head-centered mask, CoordConv-style coordinate channels, and a fixed cone/sector mask if feasible.
@@ -192,7 +181,6 @@ Scope:
 4. Add statistical reliability support where feasible, such as 3-seed mean/std for the key Crowd dense subset comparison.
 
 Proposal requirements:
-- Do not implement yet. Produce OpenSpec artifacts only.
 - Include exact tasks, acceptance criteria, expected changed files, and server run commands.
 - Include result table/plot templates for the rebuttal.
 - Explicitly state which analyses are required and which are optional if runtime is too high.
@@ -200,14 +188,10 @@ Proposal requirements:
 - Do not write the final rebuttal text; P2 owns that.
 ```
 
-## Prompt for Agent 3: P2 Proposal
-
-Copy this into a new agent:
+## P2 writing and reproducibility brief
 
 ```text
-/opsx:propose p2-rebuttal-writing-and-reproducibility
-
-You are responsible for the P2 rebuttal coordination, writing, and reproducibility work for the GazeSpot ACM MM submission. Read README.md, rebuttal/rebuttal_strategy.md, and the PDFs in rebuttal/. Create an OpenSpec proposal for the rebuttal document package and reproducibility improvements.
+Plan the rebuttal document and reproducibility notes for the GazeSpot ACM MM submission.
 
 Scope:
 1. Create a Crowd subset reproducibility note: exact construction criteria, sample counts, split source, script path, planned release artifacts, and any feasible confound checks such as density distribution and in-frame/out-of-frame ratio.
@@ -216,7 +200,6 @@ Scope:
 4. Handle ChildPlay honestly: README says ChildPlay-gaze is not downloaded because YouTube is inaccessible. Do not fabricate results. Position GOO-real as the added OOD benchmark and leave ChildPlay as data-access-dependent future evaluation unless the user later obtains it.
 
 Proposal requirements:
-- Do not implement yet. Produce OpenSpec artifacts only.
 - Include exact tasks, acceptance criteria, expected changed files, and how P0/P1 results should be inserted once available.
 - Include a rebuttal skeleton with placeholders, but no fabricated experimental numbers.
 - Keep scope focused on writing/reproducibility. Do not implement P0/P1 experiment scripts.
