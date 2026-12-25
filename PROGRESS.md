@@ -11,6 +11,8 @@
 
 ## 学位论文扩展实验：完整 GazeSpot + Router v1（2026-12-15）
 
+**GPU3 ViT-B GF B1补测完成、回传审核（2026-12-25）**：两单元15:31完成并正常退出，三份小JSON经SSH直连Git回本机（服务器8b7ff31、本机33b159f）。新增6000与原6000延迟样本、全部吞吐聚合、同源checkpoint/配置/原生树/输入/token图和原报告SHA通过。新GPU3 A/B/C几何延迟24.497/24.163/24.153ms，C/A1.0143×、C/B1.0004×；dense两序跨度从原GPU2的33.62%降至6.51%，但新正序dense/K100 repeat仍29%/30%，漂移并未消除。吞吐观察值+12.47%但两序+25.46%/+0.83%，不能选较好的FPS列宣称稳定B1收益。按近持平/不稳记录，不替换GPU2旧表、不把跨卡补充当成同卡复现或归因硬件。审核 `cscwd_router/results/gazespot_router_v1/B_GPU3_GF_B1_REVIEW_20261225.md`，最终B/L汇总与机器JSON已追加独立字段；精度/MACs/B8及主模型建议不变。旧root监控/本次单次入口已退出，无新任务或监控排队，不追加测量寻找正结果。
+
 **旧监控清理完成，GPU3 B GF B1正常启动（2026-12-25）**：用户手动命令已执行，旧root监控2781271正常TERM退出，/usr/local/bin/gazespot_gpu_watch_v1.py已删除、旧plan封存，空取消栅栏已移除；旧队列未运行实验，旧状态failed/stop signal为主动取消记录。GPU2保持Default，不影响他人任务。新父进程2222868/计时2223618均为fb，原B ROOT/HEAD247c7d9、CUDA3/OMP4和FP16/50/200/500/5核对，ggsf/sasa/RawDim768正常构建；GPU3只有本次CUDA进程，日志无异常，快照GF B1正序0/2完整单元。启动核查 `cscwd_router/results/gazespot_router_v1/gpu_watch_v1/manual_gpu3_20261225_v1/startup_review.json`。保持当前一次性队列，完成后独立Git回传审查，不重建监控、不用GPU3替换原GPU2测量。
 
 **用户取消GPU2监控，改为GPU3手动单次复核（2026-12-25）**：实查root监控2781271始终waiting、从未启用独占或启动计时，原2卡新输出均无文件；GPU2仍忙、GPU3空闲。普通SSH TERM被拒绝且sudo需本人认证，不能虚报root进程已清除。已即时封存fb所有的旧plan为plan.cancelled_20261225.json，并在未运行输出路径建立空目录取消栅栏，冻结入口在GPU模型构造/前向前遇已存在输出即退出，因此旧队列不能再GPU计时；无伪造计时JSON、原代码/权重/结果未动。新一次性入口gazespot_manual_gpu3_b1.py已通过小Git包部署至冻结仓库外manual_gpu3_20261225_v1，只读预检44引用/native树/新路径/GPU3空闲通过。用户本地sudo -v后nohup手动运行：先核身份并TERM旧root监控、确认退出、移除匹配SHA的安装程序及空栅栏，再以fb运行原B GF B1正反序，独立timing_gf_b1_gpu3_recheck_20261225输出，不拼回GPU2表。当前实际root终止与新GPU3任务均待用户这一步，入口不等待GPU、不注册监控。说明/取消及部署回执见 `cscwd_router/results/gazespot_router_v1/gpu_watch_v1/manual_gpu3_20261225_v1/README.md`。

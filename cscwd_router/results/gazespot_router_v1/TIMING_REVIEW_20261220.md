@@ -47,3 +47,7 @@ A无Router；B/C使用同一个已选新checkpoint，只改预算。A/C任务适
 原冻结审计模块漏导入FORMAT，仅在最后报告构建处产生NameError。独立CPU wrapper从gazespot_model导入并绑定该常量后完成原有全部数值/来源核验；没有绕过权重检查或改变原始结果。两份整合审核JSON已记录此执行说明。永久一行修复保存在本机独立分支`codex/gazespot-audit-format-fix`/`600b4dc`，静态编译通过；本机完整导入检查受本地sklearn.metrics依赖不完整限制。原B/L执行工作树未部署该补丁，保持历史manifest指纹有效。
 
 核查入口：[GF整合审核](gazefollow/vitb/seed0/20261217_v1/evaluation/server_integrated_audit_20261220.json)、[VAT整合审核](vat/vitb/seed0/20261217_v1/evaluation/server_integrated_audit_20261220.json)、[Git回执](timing_git_sync_receipt_20261220.json)。每个整合审核均包含原始时间文件路径/SHA及已重聚合的A/B/C逐查询结果；AUC只重聚合已保存逐查询AUC，没有全热图回放。
+
+## GPU3独立补测更新（2026-12-25）
+
+用户取消原GPU2等待队列，改为GPU3手动GF B1，两单元已完成并审核。新A/B/C几何延迟24.497/24.163/24.153ms，C/A1.0143×、C/B1.0004×；正序dense/K100 repeat仍有约29%/30%跨度，未证明稳定明显单帧收益。吞吐名义+12.47%也有强正反序差异，不选有利列制造成功。原上表和样本保持不变，跨卡新数据独立保留，不代表原GPU2同卡复现；自动监控已撤销，当前无新任务。详见[GPU3补测审核](B_GPU3_GF_B1_REVIEW_20261225.md)。

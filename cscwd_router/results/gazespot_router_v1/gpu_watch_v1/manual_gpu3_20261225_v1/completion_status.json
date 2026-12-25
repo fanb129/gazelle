@@ -1,0 +1,9 @@
+{
+  "checked_at_utc": "2026-12-25T07:49:19.279264+00:00",
+  "two_timing_cells_complete": true,
+  "active_project_processes": [],
+  "old_guardian_installed": false,
+  "GPU3_snapshot": "3, GPU-87edac17-70b3-879d-62d4-826791c67e44, Default, 15, 0",
+  "GPU3_compute_processes": [],
+  "no_new_experiment_or_GPU_mode_change": true
+}

@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-25",
+  "result_branch": "refs/heads/codex/gazespot-vitb-gpu3-b1-results-20261225",
+  "result_commit": "8b7ff3127942aecf55e59a365df2707b5cc1ab8c",
+  "execution_HEAD_unchanged": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "files": {
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_gf_b1_gpu3_recheck_20261225/timing_b1_forward.json": {
+      "bytes": 117539,
+      "sha256": "5e5e3b22cff2b78d7bf10fa74f5054b3b8174733a7bd04206787a050bed5566a"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_gf_b1_gpu3_recheck_20261225/timing_b1_reverse.json": {
+      "bytes": 117552,
+      "sha256": "a070115eaa354fbac31c47dbc264fc9564fdc50dc8ca5bb8a04838cf3a6de977"
+    },
+    "cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_gf_b1_gpu3_recheck_20261225/server_recheck_review.json": {
+      "bytes": 23057,
+      "sha256": "d68995ae5be0243b167a1c7ccda77f20b19535f05082ea31f5c4d6abf1f3ad37"
+    }
+  },
+  "transfer_route": "direct SSH Git fetch; no GitHub push",
+  "large_artifacts_included": false,
+  "local_import_commit": "33b159fff312bbb1be83d2f3cd4a38535524aafa",
+  "local_verification": {
+    "three_files_bytes_and_SHA_match": true,
+    "new_raw_latency_samples": 6000,
+    "original_raw_latency_samples_reaggregated": 6000,
+    "all_repeat_and_cell_medians_and_throughputs_recomputed": true,
+    "all_geometric_summaries_match_server_review": true,
+    "source_commit_and_runtime_and_driver_versions_match": true,
+    "original_files_unchanged": true,
+    "new_and_original_physical_GPUs_differ": true,
+    "original_and_supplementary_tables_kept_separate": true
+  },
+  "external_CPU_auditor": {
+    "local_path": "/private/tmp/gazespot_vitb_gpu3_b1_audit_20261225.py",
+    "sha256": "c001db6460557f611777a828e4d33747c91b0fe783cd56b4abc707a52a4ceebb",
+    "scope": "File/source/weight/input SHA checks and raw timing arithmetic only; no model construction, forward/backward or GPU experiment."
+  },
+  "scientific_quality": {
+    "stability_issue_retained": true,
+    "stable_meaningful_B1_speedup_supported": false
+  },
+  "no_GitHub_push": true
+}

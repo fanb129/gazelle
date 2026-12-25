@@ -87,3 +87,9 @@ L GF B1独立复核与原表分开保留：A/B/C延迟分别44.282/39.726/39.935
 - [B精度](ACCURACY_REVIEW_20261219.md)、[B算量](COMPLEXITY_REVIEW_20261219.md)、[B时间](TIMING_REVIEW_20261220.md)。
 - [L精度](L_ACCURACY_REVIEW_20261221.md)、[L算量](L_COMPLEXITY_REVIEW_20261221.md)、[L原时间](L_TIMING_REVIEW_20261221.md)、[L GF B1复核](L_GF_B1_RECHECK_REVIEW_20261221.md)。
 - [完整配置、工件路径/SHA及未四舍五入值](FINAL_RESULTS_20261221.json)。
+
+## 2026-12-25：ViT-B GF B1的独立GPU3补充
+
+原GPU2自动队列按用户要求撤销，改在GPU3手动正反序，已回传并核对新增6000/原6000样本。新延迟C/A1.0143×、C/B1.0004×；dense两序跨度6.51%，但正序dense/K100 repeat仍约29%/30%，漂移未消除。吞吐汇总C/A+12.47%，两序+25.46%/+0.83%，不能挑更有利的FPS列作为稳定B1收益。新旧不同物理GPU、不同日期/负载，独立记录，不替换原表或宣称完成原GPU2同卡复现。
+
+该补充进一步支持把ViT-B B1记录为近持平/存在波动，保留原B8和L的既有证据；原模型选择与精度/MACs结果不变。旧监控已清理，当前单次队列结束，不再为该项追加测量；详见[GPU3补测审核](B_GPU3_GF_B1_REVIEW_20261225.md)和机器JSON中的B_GF_B1_GPU3_supplement_20261225字段。

@@ -1,12 +1,12 @@
 # 完整 GazeSpot + Router v1：学位论文扩展实验
 
-最新执行更新（2026-12-25）：GPU2监控从未启动实验，用户要求取消。队列已封存并阻断自动GPU起跑，root进程的终止/已安装程序移除仍需用户终端sudo。已准备[GPU3手动单次入口](gpu_watch_v1/manual_gpu3_20261225_v1/README.md)：先完成清理，再独立运行B GF B1正反序；只读预检通过，尚未运行。新结果与原GPU2测量分开保存，不重建等待监控。
+最新执行更新（2026-12-25）：旧GPU2监控已清理，用户手动的GPU3 ViT-B GF B1正反序均完成并Git回传审核。新C/A延迟名义1.0143×、C/B1.0004×，正序dense/K100 repeat跨度仍29%/30%，不能确认稳定明显B1加速；吞吐正反序也不一致。原GPU2结果保留，GPU3作为独立补充，当前无新任务/监控排队。见[GPU3补测审核](B_GPU3_GF_B1_REVIEW_20261225.md)。
 
 执行更新（2026-12-24）：按用户要求准备原GPU2的B GF B1自动等待复核，独立计算监控器已部署并通过本机/服务器各16项CPU检查；用户允许忽略Xorg基线。当前GPU2仍有其他计算任务，独占模式支持与后台队列尚待用户本地sudo启动，助手未启动实验。新旧结果分目录保留，冻结B/L源码不变，见[监控器与当前一步命令](gpu_watch_v1/20261224_v1/README.md)。
 
 本目录独立于 CSCWD 正式方法（`none/raw_concat + Router`）。MM 与 ICASSP 是同一项完整 GazeSpot 工作。本实验显式使用 `spatial_prior="ggsf"`、`fusion="sasa"`；现有 GGSF 即论文后称 HCSG 的空间门，没有新增同义模块。保留四层网格、SASA、投影、Transformer decoder。首轮做 DINOv3 ViT-B/16、seed0、GF→VAT；2026-12-19按用户要求进入ViT-L/16第二轮，仍只做seed0、GF→VAT，不写正文，不新增dense训练或模块消融。
 
-ViT-B状态（2026-12-20）：训练、A/B/C精度、CPU算量及8单元真实计时均完成并Git回传审核。C相对dense减少约25.54% MACs；GF Avg L2+1.20%/Min L2+2.84%，VAT L2+1.35%/AP−1.54个百分点。B8 C/A实测加速GF1.1255×、VAT1.1333×，但峰值allocated显存略增；B1 GF正反序漂移33.6%、VAT近持平，不确认稳定B1加速。2卡独占/主机与L训练共享的条件保留。详见[精度](ACCURACY_REVIEW_20261219.md)、[算量](COMPLEXITY_REVIEW_20261219.md)、[完整时间审核](TIMING_REVIEW_20261220.md)。B1复核待GPU2空闲，不覆盖原数值。
+ViT-B状态（2026-12-25）：训练、A/B/C精度、CPU算量、原GPU2八单元计时及独立GPU3 GF B1补测均完成审核。C相对dense约25.54% MACs减少，GF Avg/Min L2+1.20%/+2.84%、VAT L2+1.35%/AP−1.54pp；原B8 C/A加速GF1.1255×/VAT1.1333×，allocated峰值略增。B1原GF漂移、VAT近持平，GPU3 GF补测也有慢段且C/A1.0143×、C/B1.0004×，没有稳定明显单帧收益证据。不同卡不拼表，原GPU2同卡复现未做、自动队列已按用户要求取消；当前不追加实验。见[原时间审核](TIMING_REVIEW_20261220.md)、[GPU3补测](B_GPU3_GF_B1_REVIEW_20261225.md)、[精度](ACCURACY_REVIEW_20261219.md)和[算量](COMPLEXITY_REVIEW_20261219.md)。
 
 ViT-L第二轮（2026-12-21）：冻结代码`8560767`，训练、完整A/B/C精度、CPU算量、八单元计时及同卡GF B1独立复核均已完成、Git回传审核。相对A，C的GF Avg/Min L2+0.36%/−0.72%，VAT L2−3.04%但AP−2.04pp，MACs减少约26.13%；B8加速GF1.2478×/VAT1.2565×、allocated峰值约+1.87%。GF B1复核C/A1.1088×，dense正反序跨度0.54%，原26.27%漂移未复现；C/B0.9948×近持平。原名义1.2262×保留并标注漂移，新旧分开分析。当前支持L为第4章研究主模型、B为较小骨干参照，保留AP/显存/单帧剪枝收益限制。见[最终B/L实验汇总](FINAL_REVIEW_20261221.md)、[机器汇总](FINAL_RESULTS_20261221.json)、[L GF B1复核](L_GF_B1_RECHECK_REVIEW_20261221.md)与[L原效率](L_TIMING_REVIEW_20261221.md)。
 
