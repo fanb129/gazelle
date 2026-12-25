@@ -1,5 +1,7 @@
 # 完整 GazeSpot + Router v1：学位论文扩展实验
 
+最新执行更新（2026-12-25）：GPU2监控从未启动实验，用户要求取消。队列已封存并阻断自动GPU起跑，root进程的终止/已安装程序移除仍需用户终端sudo。已准备[GPU3手动单次入口](gpu_watch_v1/manual_gpu3_20261225_v1/README.md)：先完成清理，再独立运行B GF B1正反序；只读预检通过，尚未运行。新结果与原GPU2测量分开保存，不重建等待监控。
+
 执行更新（2026-12-24）：按用户要求准备原GPU2的B GF B1自动等待复核，独立计算监控器已部署并通过本机/服务器各16项CPU检查；用户允许忽略Xorg基线。当前GPU2仍有其他计算任务，独占模式支持与后台队列尚待用户本地sudo启动，助手未启动实验。新旧结果分目录保留，冻结B/L源码不变，见[监控器与当前一步命令](gpu_watch_v1/20261224_v1/README.md)。
 
 本目录独立于 CSCWD 正式方法（`none/raw_concat + Router`）。MM 与 ICASSP 是同一项完整 GazeSpot 工作。本实验显式使用 `spatial_prior="ggsf"`、`fusion="sasa"`；现有 GGSF 即论文后称 HCSG 的空间门，没有新增同义模块。保留四层网格、SASA、投影、Transformer decoder。首轮做 DINOv3 ViT-B/16、seed0、GF→VAT；2026-12-19按用户要求进入ViT-L/16第二轮，仍只做seed0、GF→VAT，不写正文，不新增dense训练或模块消融。

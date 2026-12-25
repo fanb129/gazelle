@@ -1,0 +1,16 @@
+{
+  "checked_at_utc": "2026-12-25T06:34:04.291935+00:00",
+  "experiment_launched": false,
+  "root_guardian_pid": 2781271,
+  "normal_SIGTERM_permission": "denied; sudo in user terminal required",
+  "queue_plan_archived": "/home/fb/src/paper/gazelle_gpu_watch/20261224_v1/plan.cancelled_20261225.json",
+  "cancellation_barrier_directories": [
+    "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_gf_b1_recheck_20261224/timing_b1_forward.json",
+    "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_gf_b1_recheck_20261224/timing_b1_reverse.json"
+  ],
+  "barriers_are_measurement_files": false,
+  "note": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_gf_b1_recheck_20261224/CANCELLED_BEFORE_START.md",
+  "root_guardian_stopped": false,
+  "GPU_mode_modified_by_this_action": false,
+  "original_checkpoint_code_and_results_unchanged": true
+}

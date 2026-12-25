@@ -1,0 +1,39 @@
+{
+  "checked_at_utc": "2026-12-25T06:41:01.879138+00:00",
+  "code_commit": "bf1b27bda6854ac41c2d54d29d218a44ab1f07b3",
+  "files": {
+    "cscwd_router/code/scripts/gazespot_manual_gpu3_b1.py": {
+      "path": "/home/fb/src/paper/gazelle_gpu_watch/manual_gpu3_20261225_v1/run_b1_gpu3.py",
+      "sha256": "41b259f1753c0e198b6b191579a0d2e303408a4aa35683e1fa295e51bb8d51ed"
+    },
+    "cscwd_router/results/gazespot_router_v1/gpu_watch_v1/manual_gpu3_20261225_v1/plan.json": {
+      "path": "/home/fb/src/paper/gazelle_gpu_watch/manual_gpu3_20261225_v1/plan.json",
+      "sha256": "82654c99ebe9c7a9582acd3d88fc5fe6dbf2d977c76b63033d52248b94a31c4e"
+    },
+    "cscwd_router/results/gazespot_router_v1/gpu_watch_v1/manual_gpu3_20261225_v1/README.md": {
+      "path": "/home/fb/src/paper/gazelle_gpu_watch/manual_gpu3_20261225_v1/README.md",
+      "sha256": "b64cc5822e6f724c1f643bda10d8e65486fde7cf25c1b62d74e1d3aa27267428"
+    }
+  },
+  "readonly_GPU3_preflight": {
+    "event": "manual_plan_verified",
+    "gpu": {
+      "index": 3,
+      "uuid": "GPU-87edac17-70b3-879d-62d4-826791c67e44",
+      "mode": 0,
+      "memory_mib": 15,
+      "utilization": 0,
+      "pids": []
+    },
+    "check_only": true
+  },
+  "B_execution_HEAD_and_tracked_tree_unchanged": true,
+  "root_guardian_stop_requires_user_sudo": true,
+  "manual_GPU_experiment_launched": false,
+  "new_output_directory_absent": true,
+  "delivery": "SSH Git bundle; selected files extracted outside frozen experiment checkout",
+  "bundle_sha256": "02ece9542c085d0ba98cf0518824a719b25a12f436239abb0120f65230702f28",
+  "bundle_bytes": 9271,
+  "no_GitHub_push": true,
+  "no_large_weights_transferred": true
+}

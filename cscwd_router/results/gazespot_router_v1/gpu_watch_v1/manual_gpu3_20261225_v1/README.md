@@ -20,4 +20,6 @@ sudo -v && {
 
 sudo -v只在用户自己的前台终端认证，密码不发给助手；后续清理与实验通过nohup后台运行。日志包含`old_guardian_cleared`后才可能有`launching`，两个单元结束后一次性入口退出。若sudo认证在后台不可用，命令停止并报错，不会绕过清理启动实验。
 
-源文件：[gazespot_manual_gpu3_b1.py](../../../../../code/scripts/gazespot_manual_gpu3_b1.py)，固定参数见[plan.json](plan.json)。服务器只读检查不会终止进程或启动GPU；实际清理和实验均待用户上述手动命令。
+源文件：[gazespot_manual_gpu3_b1.py](../../../../code/scripts/gazespot_manual_gpu3_b1.py)，固定参数见[plan.json](plan.json)。服务器只读检查不会终止进程或启动GPU；实际清理和实验均待用户上述手动命令。
+
+发布commit=`bf1b27bda6854ac41c2d54d29d218a44ab1f07b3`，9,271字节Git包部署到冻结仓库外；GPU3只读预检为空闲、Default模式，44份来源引用与native树及新输出检查通过，原B HEAD/已跟踪文件不变。见[取消记录](cancellation.json)与[部署预检](deployment.json)。封存/栅栏已执行不代表root进程已经退出，必须由上述用户认证步骤完成实际清理。
