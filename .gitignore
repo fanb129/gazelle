@@ -186,3 +186,12 @@ tmp/
 *.parquet
 *.csv
 AutoGPTQ/
+
+# ICASSP working files. Keep the submitted PDF and its bibliography.
+/icassp2027/main.aux
+/icassp2027/main.blg
+/icassp2027/main.fdb_latexmk
+/icassp2027/main.fls
+/icassp2027/main.out
+/icassp2027/main.xdv
+/icassp2027/main.synctex.gz

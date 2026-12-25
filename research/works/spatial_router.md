@@ -18,3 +18,12 @@ CSCWD 的主问题是如何让同一场景中多个人物共用有限的深层�
 ## 适用边界
 
 Gaze-LLE 已能共享场景编码。此处研究共享的稀疏后段和人物相关位置选择。`cscwd_v0`、`cscwd_v1` 的时序模型、早期 `experiments/coverage_router` 以及完整 GR 扩展都不能填入 CSCWD 投稿主表。原研究的多人消融可以解释机制，迁移到 GR 后仍需对应证据。
+
+## 早期路由探索（2026 年 8 月）
+
+当时使用 DINOv3 ViT-B/16、`none/raw_concat`，在第 6 个 block 后选点。K25 联合训练未达到目标，随后改为冻结骨干与已学路由、适配解码器。留出集上的未训练路由、等训练预算稠密模型与多种子对照用于分析机制。早期 VAT 迁移的定位损失说明高覆盖率无法保证解码质量。
+
+GazeFollow 全量训练使用提交 `efa15f7`、seed 3106，固定轮次后每个检查点只测一次。K50 与 matched dense 的 AUC 分别为 0.956462、0.957264，Avg L2 为 0.104375、0.102592。这套协议与后来的 SR、GR 选模方式不同。旧版的三种子分析也不能作为新版稳定性证据。
+
+- 仓库内的 [历史证据汇总](../../cscwd_router/results/WRITING_EVIDENCE_20261122.json) 保存数值、源文件位置和校验信息。本地原始结果在 `experiments/coverage_router/gf_fulltrain_official_test_seed3106/`，用 `comparison.json` 和 `pipeline_complete.json` 核对。
+- 旧进度快照和离线写作材料中提到的两份根目录文档已退役。需要原始方案或命令时，按历史文件名从 Git 读取 `4457bf9:COVERAGE_AWARE_ROUTING_IDEA_PROGRESS.md` 和 `4457bf9:COVERAGE_AWARE_ROUTING_IMPLEMENTATION.md`。当前任务只看 [第 4 章交接](../handoffs/ch04_router.md)。

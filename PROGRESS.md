@@ -216,7 +216,7 @@
 2. 有余量优先独立复测GF-L/VAT-L的B8速度；绘图和排版在本机继续。近期强方法推理对照、阶段profile和等价优化后移，完整预算扫描取消。
 3. 旧DINOv2 T4、matched dense与VAT holdout保留各自协议；本轮不扩展dense训练、L消融或其他长训练。
 
-历史详细进度见 `cscwd_v0/PROGRESS_SNAPSHOT.md`、`cscwd_v1/implementation_plan.md`。Router 旧探索线（DINOv3 版）状态仍见 `COVERAGE_AWARE_ROUTING_IDEA_PROGRESS.md`。
+历史详细进度见 `cscwd_v0/PROGRESS_SNAPSHOT.md`、`cscwd_v1/implementation_plan.md`。早期 DINOv3 路由探索的证据与原始命令见 [路由研究档案](research/works/spatial_router.md)。
 
 ### 2026-11-26 · W14：中文正式稿引言 v1
 
