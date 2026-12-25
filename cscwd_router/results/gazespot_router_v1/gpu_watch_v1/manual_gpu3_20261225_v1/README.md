@@ -23,3 +23,7 @@ sudo -v只在用户自己的前台终端认证，密码不发给助手；后续�
 源文件：[gazespot_manual_gpu3_b1.py](../../../../code/scripts/gazespot_manual_gpu3_b1.py)，固定参数见[plan.json](plan.json)。服务器只读检查不会终止进程或启动GPU；实际清理和实验均待用户上述手动命令。
 
 发布commit=`bf1b27bda6854ac41c2d54d29d218a44ab1f07b3`，9,271字节Git包部署到冻结仓库外；GPU3只读预检为空闲、Default模式，44份来源引用与native树及新输出检查通过，原B HEAD/已跟踪文件不变。见[取消记录](cancellation.json)与[部署预检](deployment.json)。封存/栅栏已执行不代表root进程已经退出，必须由上述用户认证步骤完成实际清理。
+
+用户启动后核查（2026-12-25）：旧root PID2781271已退出，安装程序已删除、原plan仍封存，两个空取消栅栏已移除，旧队列没有运行任何实验。旧root状态中的`failed/Guardian received a stop signal`是用户主动取消记录，不是模型实验失败。GPU2保持Default，原他人CUDA任务不受影响。
+
+新单次父进程2222868与计时子进程2223618均为fb，子进程cwd为原B冻结工作树、CUDA3/OMP4、FP16/50/200/500/5匹配，ggsf/sasa/RawDim768正常构建。核查快照仍GF B1正序、0/2完整单元，GPU3只有本次CUDA进程、日志无异常，HEAD247c7d9/已跟踪代码未改。详见[startup_review.json](startup_review.json)。两个单元结束后退出，不重新监测；GPU3新结果将独立审核，不替换原GPU2表。

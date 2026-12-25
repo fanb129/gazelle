@@ -11,6 +11,8 @@
 
 ## 学位论文扩展实验：完整 GazeSpot + Router v1（2026-12-15）
 
+**旧监控清理完成，GPU3 B GF B1正常启动（2026-12-25）**：用户手动命令已执行，旧root监控2781271正常TERM退出，/usr/local/bin/gazespot_gpu_watch_v1.py已删除、旧plan封存，空取消栅栏已移除；旧队列未运行实验，旧状态failed/stop signal为主动取消记录。GPU2保持Default，不影响他人任务。新父进程2222868/计时2223618均为fb，原B ROOT/HEAD247c7d9、CUDA3/OMP4和FP16/50/200/500/5核对，ggsf/sasa/RawDim768正常构建；GPU3只有本次CUDA进程，日志无异常，快照GF B1正序0/2完整单元。启动核查 `cscwd_router/results/gazespot_router_v1/gpu_watch_v1/manual_gpu3_20261225_v1/startup_review.json`。保持当前一次性队列，完成后独立Git回传审查，不重建监控、不用GPU3替换原GPU2测量。
+
 **用户取消GPU2监控，改为GPU3手动单次复核（2026-12-25）**：实查root监控2781271始终waiting、从未启用独占或启动计时，原2卡新输出均无文件；GPU2仍忙、GPU3空闲。普通SSH TERM被拒绝且sudo需本人认证，不能虚报root进程已清除。已即时封存fb所有的旧plan为plan.cancelled_20261225.json，并在未运行输出路径建立空目录取消栅栏，冻结入口在GPU模型构造/前向前遇已存在输出即退出，因此旧队列不能再GPU计时；无伪造计时JSON、原代码/权重/结果未动。新一次性入口gazespot_manual_gpu3_b1.py已通过小Git包部署至冻结仓库外manual_gpu3_20261225_v1，只读预检44引用/native树/新路径/GPU3空闲通过。用户本地sudo -v后nohup手动运行：先核身份并TERM旧root监控、确认退出、移除匹配SHA的安装程序及空栅栏，再以fb运行原B GF B1正反序，独立timing_gf_b1_gpu3_recheck_20261225输出，不拼回GPU2表。当前实际root终止与新GPU3任务均待用户这一步，入口不等待GPU、不注册监控。说明/取消及部署回执见 `cscwd_router/results/gazespot_router_v1/gpu_watch_v1/manual_gpu3_20261225_v1/README.md`。
 
 **GPU2监控已由用户sudo启动，当前等待（2026-12-24）**：root管理PID2781271，安装源码SHA与发布ef0ef56匹配、root:root/0755；plan_verified通过，phase=waiting。GPU2仍Default，原计算PID1877741约3570MiB继续运行，监控尚未修改模式或启动实验，Xorg约4MiB作为基线记录。核查 `cscwd_router/results/gazespot_router_v1/gpu_watch_v1/20261224_v1/startup_review.json`。队列为一次性B GF B1正反序，空闲确认计算独占后以fb执行，结束恢复实验前模式并退出，不永久限制GPU或继续监测重跑；默认最多等待24小时。真实独占支持和新计时结果仍待该卡空闲后核验。

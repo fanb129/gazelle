@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-25",
+  "checked_at_utc": "2026-12-25T07:22:56.015814+00:00",
+  "measurement_id": "20261225_vitb_gf_b1_gpu3_manual1",
+  "old_guardian_exited": true,
+  "old_installed_program_removed": true,
+  "old_plan_archived": true,
+  "old_guardian_completed_no_experiment": true,
+  "old_stop_event": {
+    "timestamp_utc": "2026-12-25T07:20:23.737461+00:00",
+    "phase": "failed",
+    "error": "Guardian received a stop signal"
+  },
+  "launch_log_events": [
+    {
+      "event": "stopping_old_guardian",
+      "pid": 2781271
+    },
+    {
+      "event": "old_guardian_cleared",
+      "pid": 2781271,
+      "installed_program_removed": true,
+      "original_measurements_preserved": true
+    },
+    {
+      "event": "manual_plan_verified",
+      "gpu": {
+        "index": 3,
+        "uuid": "GPU-87edac17-70b3-879d-62d4-826791c67e44",
+        "mode": 0,
+        "memory_mib": 15,
+        "utilization": 0,
+        "pids": []
+      },
+      "check_only": false
+    },
+    {
+      "event": "launching",
+      "job": "gf_b1_forward",
+      "argv": [
+        "/home/fb/anaconda3/envs/py310/bin/python",
+        "cscwd_router/code/scripts/eval_gazespot_router.py",
+        "timing",
+        "--preflight",
+        "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json",
+        "--source-summary",
+        "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/summary.json",
+        "--data-path",
+        "/newhome/fb/dataset/gazefollow_extended",
+        "--batch-size",
+        "1",
+        "--order",
+        "forward",
+        "--precision",
+        "fp16",
+        "--warmup",
+        "50",
+        "--latency-iters",
+        "200",
+        "--throughput-iters",
+        "500",
+        "--repeats",
+        "5",
+        "--output",
+        "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_gf_b1_gpu3_recheck_20261225/timing_b1_forward.json"
+      ]
+    }
+  ],
+  "new_timing_processes": [
+    {
+      "pid": 2223618,
+      "ppid": 2222868,
+      "user": "fb",
+      "elapsed_seconds": 149,
+      "argv": [
+        "/home/fb/anaconda3/envs/py310/bin/python",
+        "cscwd_router/code/scripts/eval_gazespot_router.py",
+        "timing",
+        "--preflight",
+        "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/preflight/20261217_v1/preflight.json",
+        "--source-summary",
+        "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/summary.json",
+        "--data-path",
+        "/newhome/fb/dataset/gazefollow_extended",
+        "--batch-size",
+        "1",
+        "--order",
+        "forward",
+        "--precision",
+        "fp16",
+        "--warmup",
+        "50",
+        "--latency-iters",
+        "200",
+        "--throughput-iters",
+        "500",
+        "--repeats",
+        "5",
+        "--output",
+        "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_gf_b1_gpu3_recheck_20261225/timing_b1_forward.json"
+      ],
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": "3",
+        "OMP_NUM_THREADS": "4"
+      },
+      "cwd": "/home/fb/src/paper/gazelleV1"
+    }
+  ],
+  "completed_cells": [
+    {
+      "job": "gf_b1_forward",
+      "output": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_gf_b1_gpu3_recheck_20261225/timing_b1_forward.json",
+      "complete": false
+    },
+    {
+      "job": "gf_b1_reverse",
+      "output": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/gazefollow/vitb/seed0/20261217_v1/evaluation/timing_gf_b1_gpu3_recheck_20261225/timing_b1_reverse.json",
+      "complete": false
+    }
+  ],
+  "completed_count": 0,
+  "expected_count": 2,
+  "GPU3_only_this_timing_process": true,
+  "GPU3_snapshot": "3, GPU-87edac17-70b3-879d-62d4-826791c67e44, Default, 825, 35",
+  "execution_head": "247c7d9b98789b1cba4feb7a72ce25433dd41f3a",
+  "tracked_tree_clean": true,
+  "no_detected_log_error": true,
+  "manual_launcher_SHA256": "41b259f1753c0e198b6b191579a0d2e303408a4aa35683e1fa295e51bb8d51ed",
+  "audit_scope": "Read process/log/state/metadata only; no GPU launch, model build or forward performed by audit."
+}
