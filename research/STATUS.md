@@ -21,6 +21,7 @@
 
 ## 最近已关闭的事项
 
+- **ChildPlay 已下载，尚未评测**。2026-12-25 核实视频包及对应标注已在服务器就位。四套数据的路径与下载状态见 [数据集索引](experiments/DATASETS.md)。
 - **ViT-B GF B1 GPU3 已完成**。独立补测、同步、审核和旧监控清理均有记录。相对原完整模型 1.0143×，同权重切预算 1.0004×，有漂移。按近持平表述，不拼回 GPU2 表，不再排队。[补测审核](../cscwd_router/results/gazespot_router_v1/B_GPU3_GF_B1_REVIEW_20261225.md)
 - **ViT-L GF B1 已同卡复核**。原始 A/C 加速 1.2262× 有漂移，独立复核约 1.109×。B/C 没有明显收益。[复核](../cscwd_router/results/gazespot_router_v1/L_GF_B1_RECHECK_REVIEW_20261221.md)
 - MM 已拒，ICASSP 按用户最近口径在审，已见审稿及答复材料。CSCWD 研究以用户指定终稿为准。成果清单涉及接收、正式收录或补交回执时另查 [来源](SOURCES.md)。

@@ -4,7 +4,7 @@
 
 研究对象是给定 RGB 场景和指定人物头框，预测注视目标热图，适用时判断画内外。主线从复杂场景定位，推进到单帧深层计算分配，再研究连续视频中的预算使用。前两项独立研究支撑第 3、4 章，第 5 章仍需选择并验证方法。
 
-先读 [当前状态](STATUS.md)。数字从 [实验索引](experiments/INDEX.md) 进入原始记录。投稿、学校文件和历史对话从 [来源](SOURCES.md) 查找。全文结构见 [三级目录](../thesis/OUTLINE.md)。
+先读 [当前状态](STATUS.md)。数字从 [实验索引](experiments/INDEX.md) 进入原始记录。服务器数据位置、划分与 ChildPlay 下载核查见 [数据集索引](experiments/DATASETS.md)。投稿、学校文件和历史对话从 [来源](SOURCES.md) 查找。全文结构见 [三级目录](../thesis/OUTLINE.md)。
 
 ## 研究与章节对应
 
