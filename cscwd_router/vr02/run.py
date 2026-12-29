@@ -165,6 +165,14 @@ def state_interval(inside, action, ids, weights):
                 risk_ci95=ratio_ci(weights, agg(wrong), agg(given)))
 
 
+def write_risk_coverage(path, results):
+    # Keep both intervals even when the first rule never emits a state.
+    fields = ('denominator', 'outputs', 'correct', 'wrong', 'defer', 'coverage', 'risk',
+              'risk_ci95', 'coverage_ci95')
+    csv_out(path, [dict(method=name, **{key: stats[key] for key in fields})
+                   for name, stats in results.items()])
+
+
 def stage_a(rows, score, settings, output):
     inside, hit = labels(rows)
     point = score >= THRESHOLD
@@ -198,8 +206,7 @@ def stage_a(rows, score, settings, output):
                   methods=results, acceptance=checks, passes=all(checks.values()), bootstrap_clips=len(clips))
     save(output / 'A_results.json', result)
     csv_out(output / 'A_per_video.csv', per_clip)
-    csv_out(output / 'A_risk_coverage.csv', [dict(method=k, **{f:v for f,v in s.items() if not isinstance(v, (dict,list))})
-                                         for k,s in results.items()])
+    write_risk_coverage(output / 'A_risk_coverage.csv', results)
     return result
 
 

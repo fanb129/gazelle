@@ -2,6 +2,8 @@
 
 冻结 GR-02 C 与 VR-01 B3。任务与预设门槛见 [PLAN](PLAN.md)，正式结果见 [20261229_vr02_cpu_v1/REPORT](results/20261229_vr02_cpu_v1/REPORT.md)。A、B 都已实现并通过完整性核查，预设效果门槛均未通过。
 
+原始交付提交为 `b8ab86c`。[执行记录](results/20261229_vr02_cpu_v1/execution.json) 中的 `git_head` 指执行起点，`run.py` 的 SHA 对应原始交付。验收修订补齐区间导出，区分 A、B 的视频簇数，并补充未恢复事件的事后分组。核验细节见 [VERIFICATION](results/20261229_vr02_cpu_v1/VERIFICATION.md)。
+
 ## 输入与复现
 
 从仓库根运行。使用既有 `/opt/anaconda3/bin/python`；不需要 GPU、模型权重或视频图像，不重新拟合。VR-01 缓存路径与 SHA 来源见 [VR-01 REPRODUCE](../vr01/results/20261229_review/REPRODUCE.md)。需要：
@@ -44,7 +46,7 @@ MPLCONFIGDIR=/private/tmp/vr02_mpl /opt/anaconda3/bin/python cscwd_router/vr02/r
 | `B_identity_audit.json`、`B_identity_map.csv` | T1 输入核验与原生人物映射 |
 | `B_results.json`、`B_events.csv`、`B_per_video.csv` | 误报、时延、未恢复、覆盖、正确点损失及配对区间 |
 | `B_query_decisions.csv` | 每查询 B3、确认、EMA 分数与动作 |
-| `independent_audit.json` | 独立复算与逐事件一致性 |
+| `independent_audit.json` | 独立复算、逐事件一致性和 B3 未恢复事件分组 |
 | `REPORT.md`、PNG/PDF | 可读结论与独立图表 |
 | `ARCHIVE_MANIFEST.json` | 本轮脚本、输入与结果的最终 SHA 清单 |
 

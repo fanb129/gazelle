@@ -1,6 +1,6 @@
 # 分章实验表来源
 
-[第 3 章](03_gazespot.md) · [第 4 章](04_router.md) · [第 5 章历史探索](05_temporal_history.md) · [实验登记](../../research/experiments/INDEX.md) · [协议](../../research/experiments/PROTOCOLS.md)
+[第 3 章](03_gazespot.md) · [第 4 章](04_router.md) · [第 5 章可靠性](05_reliability.md) · [第 5 章历史探索](05_temporal_history.md) · [实验登记](../../research/experiments/INDEX.md) · [协议](../../research/experiments/PROTOCOLS.md)
 
 稿件值保留原精度。实测表按同一数据集、同一权重取整组指标，差值与比值用未舍入值计算。轮次从 1 起算，文件名和历史基线的第 0 轮沿用原记录。— 表示未报告或不适用。覆盖率、AP 和 AUC 用 0–1 表示，百分数另标。GF 为 GazeFollow，VAT 为 VideoAttentionTarget。
 
@@ -35,6 +35,13 @@
 ## 第 5 章单帧可靠性
 
 [VR-01 数据](05_reliability.md) 对应 `c16f528` 的[审查](../../cscwd_router/vr01/results/20261229_review/REVIEW.md)。同目录 `fit/analysis.json` 提供基准、诊断、AUROC 和主比较区间，`fit/workpoints.csv` 为等报点数，`fit/train_thresholds.csv` 为训练侧阈值应用于 test。阈值列为显示精度。分组区间按固定选择掩码配对重采样，另查 `simple_baseline_supplement.json`。难例保留数查 `independent_checks.json`。B2_entropy 使用负熵排序。联合错误为画外报点或画内 L2 > 0.1。
+
+## 第 5 章分级输出与画内重入
+
+[VR-02 数据](05_reliability.md) 对应 `b8ab86c` 的原始交付及[验收补充](../../cscwd_router/vr02/results/20261229_vr02_cpu_v1/VERIFICATION.md)。固定 VR-01 的 B3 训练侧阈值 `0.5717840185784613`，test 报点覆盖 43.27%。与 VR-01 离线排序 50% 分列。
+
+- A 来自 [A_results.json](../../cscwd_router/vr02/results/20261229_vr02_cpu_v1/A_results.json)。状态覆盖以 18,142 个未报点查询为分母，错误率以实际输出状态数为分母。区间按 128 个有未报点查询的片段重采样。主点为 `dual_0.10`。表内阈值仅作显示，精确值见 [train_selection.json](../../cscwd_router/vr02/results/20261229_vr02_cpu_v1/train_selection.json)。
+- B 来自 [B_results.json](../../cscwd_router/vr02/results/20261229_vr02_cpu_v1/B_results.json)。正常画内剔除每次重入后的前 5 帧。成功平均等待按各方法的成功事件计算，配对差仅比较与 B3 共同成功的事件，按 131 个片段配对重采样。事后分组取 [independent_audit.json](../../cscwd_router/vr02/results/20261229_vr02_cpu_v1/independent_audit.json) 中的 `b3_unrecovered_posthoc`。
 
 ## 第 5 章历史探索
 

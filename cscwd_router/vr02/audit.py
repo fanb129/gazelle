@@ -117,12 +117,18 @@ def main():
         assert sum(mask) == b[method]['points']
         assert sum(p and not y for p,y in zip(mask,hit)) == b[method]['joint_errors']
         assert sum(p and not y for p,y in zip(mask,truth)) == b[method]['outside_points']
+    # Post-hoc diagnosis only. The original coordinates are scored against GT.
+    missed = [w for _, _, w in events if not any(points[i] and hit[i] for i in w)]
+    suppressed = sum(any(hit[i] for i in w) for w in missed)
+    assert len(missed) == b['B3_single']['unrecovered']
     summary=dict(status='passed', independent='scalar coefficient reconstruction, per-track loop, direct event scan',
                  original_prediction_sha_verified=True, queries=len(rows), state_methods_checked=a_count_checks,
                  temporal_decisions_checked=len(rows)*3, events_per_method=len(events),
                  max_b3_score_absolute_difference=max_score_error,
                  event_videos=len({str(Path(rows[w[0]]['path']).parent) for _,_,w in events}),
-                 events_shorter_than_3_frames=sum(len(w)<3 for _,_,w in events))
+                 events_shorter_than_3_frames=sum(len(w)<3 for _,_,w in events),
+                 b3_unrecovered_posthoc=dict(total=len(missed), raw_hit_suppressed=suppressed,
+                                             no_raw_hit=len(missed)-suppressed))
     (output/'independent_audit.json').write_text(json.dumps(summary,indent=2)+'\n')
     print(json.dumps(summary))
 

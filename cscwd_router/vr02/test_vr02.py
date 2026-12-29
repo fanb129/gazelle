@@ -1,12 +1,32 @@
 """Tests for consequential identity, causality and evaluation boundaries."""
+import csv
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 import numpy as np
 
 from run import (THRESHOLD, actions, labels, match_boxes, reentry_events,
-                 select_thresholds, smooth_boxes, state_stats, temporal_scores, delays)
+                 select_thresholds, smooth_boxes, state_stats, temporal_scores, delays,
+                 write_risk_coverage)
 
 
 class VR02Tests(unittest.TestCase):
+    def test_intervals_after_defer_all(self):
+        truth = np.array([True, False])
+        deferred = state_stats(truth, np.array([-1, -1]))
+        given = state_stats(truth, np.array([1, 0]))
+        deferred.update(coverage_ci95=[0., 0.], risk_ci95=None)
+        given.update(coverage_ci95=[1., 1.], risk_ci95=[0., 0.])
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / 'coverage.csv'
+            write_risk_coverage(path, {'defer_all': deferred, 'binary': given})
+            with path.open() as stream:
+                first, second = csv.DictReader(stream)
+        self.assertEqual(first['risk_ci95'], '')
+        self.assertEqual(json.loads(second['risk_ci95']), given['risk_ci95'])
+        self.assertEqual(json.loads(second['coverage_ci95']), given['coverage_ci95'])
+
     def test_same_frame_reordering_and_ambiguity(self):
         boxes = np.array([[0, 0, 10, 10], [20, 0, 30, 10]])
         chosen, _ = match_boxes(boxes[::-1], boxes)

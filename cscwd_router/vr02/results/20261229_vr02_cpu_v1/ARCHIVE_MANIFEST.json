@@ -1,8 +1,9 @@
 {
+  "original_archive_commit": "b8ab86cc221504e82f71e7b388b78d0e44d481cb",
   "run_id": "20261229_vr02_cpu_v1",
   "created_at_utc": "2026-12-29T07:23:03.043861+00:00",
   "git_head": "ec00da03486f029955e58d0d30139f1df4fa43a4",
-  "source_status": "VR-02 implementation uncommitted; content pinned by SHA256; no commit/push",
+  "source_status": "Original execution recorded in execution.json. Original source, outputs and manifest pinned at original_archive_commit. Current files include reviewed exports, audit and handoff revisions.",
   "environment": {
     "python": "3.12.4",
     "numpy": "1.26.4",
@@ -20,16 +21,16 @@
       "sha256": "4978472d53afb5f21b24c1b96b515667fd387c1510d137b0d61ad804fb8ee6ce"
     },
     "cscwd_router/vr02/README.md": {
-      "bytes": 3741,
-      "sha256": "16f10c0b384f5d57c74ad1243619096fddf22d9c896cb5d26f60874e43eab2a1"
+      "bytes": 4124,
+      "sha256": "7ed6fd69e9fc75a80fe9ac10dc7df8d920f91e7b4fff625d1e83c8b16b3d061d"
     },
     "cscwd_router/vr02/audit.py": {
-      "bytes": 6550,
-      "sha256": "1c47b4dfacf6119a59e1b42705a01bde25b71d775432bb8cfcd575cf2bd447cd"
+      "bytes": 7005,
+      "sha256": "c8952a230e462b53dae8ef3f700052185b1df66e3248ff3788254003ca85938a"
     },
     "cscwd_router/vr02/report.py": {
-      "bytes": 16716,
-      "sha256": "aa6e7e5878974e7778ffd5ce7613f4a132d96c8f1c2c005b50f8b1a2c2ab18fa"
+      "bytes": 17099,
+      "sha256": "59f06638c1daa99a91eb199b0eec1b2094f1debd5975d55ee08cb5205757d3e3"
     },
     "cscwd_router/vr02/results/20261229_vr02_cpu_v1/A_per_video.csv": {
       "bytes": 109545,
@@ -40,8 +41,8 @@
       "sha256": "16e4d84963c215a306059b759ed9a1b7c8d96afbb95b2000b515fccbee7ee75c"
     },
     "cscwd_router/vr02/results/20261229_vr02_cpu_v1/A_risk_coverage.csv": {
-      "bytes": 831,
-      "sha256": "125ba606bf004aa8fa35f734aa8aa5742b77f8c77472889cf3b236a08a9ab84f"
+      "bytes": 1628,
+      "sha256": "8ea934c3ab8769dd6c67a2c22e14af0dccc65dda1d7435cf9d15f1b4a556bc5f"
     },
     "cscwd_router/vr02/results/20261229_vr02_cpu_v1/A_risk_coverage.pdf": {
       "bytes": 20691,
@@ -84,20 +85,20 @@
       "sha256": "d3f079a4ab60d017314517c0e391fa92a24d7fa60ffbf58d4d168606c9d700e3"
     },
     "cscwd_router/vr02/results/20261229_vr02_cpu_v1/REPORT.md": {
-      "bytes": 11436,
-      "sha256": "1e6dd388256b899da6c1620db3cab199834975460242e34685fe5cb351c95eb7"
+      "bytes": 11617,
+      "sha256": "d01289af8328a36cb4aa1c3304f7f3d2fb2226c3d5391a21f04f4ab866f2968b"
     },
     "cscwd_router/vr02/results/20261229_vr02_cpu_v1/VERIFICATION.md": {
-      "bytes": 1099,
-      "sha256": "753d215fb93889d50adf5c684508c6a36f8a3573e275b6f197ff5539f8e65676"
+      "bytes": 2396,
+      "sha256": "895b569df5ad9012c42711c7690a3705f395c237f6d408fae92d00640f687454"
     },
     "cscwd_router/vr02/results/20261229_vr02_cpu_v1/execution.json": {
       "bytes": 2350,
       "sha256": "85c1e832d29e7df69a8988a4efe9305cd869fa98927c27473eee4d4516da0e63"
     },
     "cscwd_router/vr02/results/20261229_vr02_cpu_v1/independent_audit.json": {
-      "bytes": 396,
-      "sha256": "6535b985faee9b40b72d0d7d75ab9a33db525f019b227304c05a9f891021a60c"
+      "bytes": 499,
+      "sha256": "5ee9386989cbe01ac06ba027c9115a083240276054ca78032ff20f4eb6f20f1b"
     },
     "cscwd_router/vr02/results/20261229_vr02_cpu_v1/run_output.txt": {
       "bytes": 5769,
@@ -108,20 +109,20 @@
       "sha256": "bb2e5983a205c58407aee118c2c30ca0d4a5ec5616781b19a548c659d7a853eb"
     },
     "cscwd_router/vr02/run.py": {
-      "bytes": 26750,
-      "sha256": "33759cf3becf74c92263fd70ebfd8fbd6afe4c1848b06ef603090228f7ce22d9"
+      "bytes": 27000,
+      "sha256": "420732bd291febe2872a5b05f6cd2b86201acedfeb88d5b1528f05755fe11f20"
     },
     "cscwd_router/vr02/test_vr02.py": {
-      "bytes": 3534,
-      "sha256": "216ed5946c76be9e68e86ea5baf334aed6841c0cbab8d66b3ecd77aa900ab901"
+      "bytes": 4475,
+      "sha256": "6b05a667ce139c28890b2caca19a9b8d39d3366be309b48b0f1eeb585fbf3361"
     },
     "research/experiments/INDEX.md": {
-      "bytes": 4805,
-      "sha256": "3131c7ec5aab290caaef6ef3e576541088e8cc52855182d91e735419450ae04d"
+      "bytes": 4772,
+      "sha256": "8fdf279f8a8b2b77813b26cb9c8466379b6162c1e3a692e2a8be6da768a7a001"
     },
     "research/handoffs/ch05_vr02.md": {
-      "bytes": 6974,
-      "sha256": "0dd0aabd22d30fd85f081495cdc5c21f665d582779471820a8cd5efbec8e0964"
+      "bytes": 7296,
+      "sha256": "7ef0b6b2869aa0c0f72931d639b4d8d03584334193a56f799dafc00843ed6be3"
     }
   },
   "read_only_inputs": {
