@@ -38,8 +38,10 @@ def main(args):
         raise ValueError('requires GR-02 C selected VAT checkpoint')
     output=Path(args.output_dir).resolve();output.mkdir(parents=True,exist_ok=False)
     seed_everything(0)
-    torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
+    # Original accuracy() inherits PyTorch backend defaults. Do not copy the
+    # stricter TF32 flags from the separate efficiency benchmark into accuracy.
     model,transform=variant_model('vat',payload,request['dense_checkpoint']['path'],'c_k50')
+    gpu_before=gpu_snapshot() if args.device=='cuda' else None
     model.to(args.device)
 
     def extra(output):
@@ -54,21 +56,31 @@ def main(args):
                 for i,(h,s) in enumerate(zip(maps,support))]
 
     class Capture(torch.nn.Module):
-        def __init__(self,base):
+        def __init__(self,base,split,total):
             super().__init__();self.base=base;self.rows=[]
+            self.split=split;self.total=total;self.started=time.monotonic()
         @property
         def router(self):return self.base.router
         def forward(self,inputs):
             result=self.base(inputs)
             self.rows.extend(extra(result))
+            if len(self.rows)%200==0:
+                print(f'FEATURES split={self.split} queries={len(self.rows)}/{self.total} '
+                      f'elapsed_s={time.monotonic()-self.started:.1f}',flush=True)
             return result
 
     report=dict(request=request,base_git_head=head,exporter_sha256=digest(__file__),
                 feature_code_sha256=digest(Path(__file__).with_name('features.py')),
                 precision='fp32',augment=False,train_rate=args.train_rate,test_rate=1,
                 batch_size=args.batch_size,workers=args.workers,
+                backend=dict(cuda_matmul_allow_tf32=torch.backends.cuda.matmul.allow_tf32,
+                    cudnn_allow_tf32=torch.backends.cudnn.allow_tf32,
+                    cudnn_benchmark=torch.backends.cudnn.benchmark,
+                    cudnn_deterministic=torch.backends.cudnn.deterministic,
+                    float32_matmul_precision=torch.get_float32_matmul_precision()),
                 partial=args.max_queries>0,environment=dict(torch=str(torch.__version__),
-                cuda=torch.version.cuda,device=args.device,cuda_visible_devices=os.environ.get('CUDA_VISIBLE_DEVICES')),
+                cuda=torch.version.cuda,device=args.device,cuda_visible_devices=os.environ.get('CUDA_VISIBLE_DEVICES'),
+                gpu_before=gpu_before),
                 splits={})
     first_inputs=None;first_input_keys=None
     splits=[] if args.timing_only else [('train',args.train_rate),('test',1)]
@@ -80,7 +92,7 @@ def main(args):
         if first_inputs is None:
             first_inputs=unpack_batch(next(iter(loader)),args.device,training=False)[0]
             first_input_keys=[dict(split=split,**query_identifier(dataset,i)) for i in range(min(args.batch_size,len(dataset)))]
-        captured=Capture(model).eval()
+        captured=Capture(model,split,len(dataset)).eval()
         base_path=output/f'{split}_base.jsonl.gz'
         started=time.perf_counter()
         metrics=evaluate(captured,loader,args.device,dataset='vat',keep_ratio=.5,rows_path=base_path)

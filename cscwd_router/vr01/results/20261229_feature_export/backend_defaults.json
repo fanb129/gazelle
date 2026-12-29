@@ -1,0 +1,9 @@
+{
+  "torch": "2.6.0+cu124",
+  "cuda_matmul_allow_tf32": false,
+  "cudnn_allow_tf32": true,
+  "cudnn_benchmark": false,
+  "cudnn_deterministic": false,
+  "float32_matmul_precision": "highest",
+  "scope": "Fresh original server environment; no model or forward pass"
+}

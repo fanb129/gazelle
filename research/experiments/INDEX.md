@@ -15,7 +15,7 @@
 | GR-03 | 完整模型 MACs、参数、B1/B8、显存 | [报告](../../cscwd_router/results/gazespot_router_v1/FINAL_REVIEW_20261221.md) · [JSON](../../cscwd_router/results/gazespot_router_v1/FINAL_RESULTS_20261221.json) · [L 同卡复核](../../cscwd_router/results/gazespot_router_v1/L_GF_B1_RECHECK_REVIEW_20261221.md) · [B 跨卡补测](../../cscwd_router/results/gazespot_router_v1/B_GPU3_GF_B1_REVIEW_20261225.md) | 均已收口 |
 | TM-01 | 早期时序候选，第 5 章背景 | [当前帧](../../cscwd_v0/results/r4_current_frame_comparison.md) · [历史效用](../../cscwd_v0/results/r4_history_utility.md) | 已归档 |
 | TM-02 | ConvLSTM，第 5 章背景 | [停止记录](../../cscwd_v1/results/convlstm_v1_stopped_summary.json) | 6 轮，已停止 |
-| VR-01 | GR-02 C，VAT 错误分布、跨层信息与等报点覆盖率对照 | [首轮报告](../../cscwd_router/vr01/results/20261229_cpu_final/REPORT.md) · [代码/补测](../../cscwd_router/vr01/README.md) · [交接](../handoffs/ch05_feasibility.md) | B0/B1/B2-entropy 已核验；主要点未稳定通过，B3–B5 与 Router 增量待特征补测 |
+| VR-01 | GR-02 C，VAT 错误分布、跨层信息与等报点覆盖率对照 | [首轮报告](../../cscwd_router/vr01/results/20261229_cpu_final/REPORT.md) · [补测状态](../../cscwd_router/vr01/results/20261229_feature_export/PROGRESS.md) · [代码](../../cscwd_router/vr01/README.md) | B0/B1/B2-entropy 已核验；修正版 smoke 已通过，完整特征待导出，B3–B5 待验证 |
 | VD-01 | GR-02 逐人物互补性和增量耗时 | [旧方案](../handoffs/ch05_vd01.md) | 暂缓，暂无四格结果 |
 
 ## 查错示例

@@ -6,7 +6,7 @@
 
 - 已验证 B0、B1、B2-entropy，以及原始预测/检查点/标注身份和逐人物查询对齐。
 - 已实现 B2-full、B3、B4、B5、B4_shuffled 的 train-only 拟合与 test 对照；没有真实 train 特征，尚未取得这些方法的实测结果。
-- 已实现独立冻结前向导出和同设备计时入口；已通过原服务器 `prepare` 身份核查，导出器尚未真实前向运行。执行前按本会话权限说明并确认服务器写入与额外推理。
+- 已实现独立冻结前向导出和同设备计时入口；已通过原服务器 `prepare` 身份核查。用户已授权 GPU 补测；首个 smoke 发现 TF32 设置导致预测不一致，修正版 smoke 已逐查询通过，见 [补测状态](results/20261229_feature_export/PROGRESS.md)。
 
 ## 本地复现（已执行）
 
@@ -28,7 +28,7 @@ MPLCONFIGDIR=/private/tmp/vr01_mpl /opt/anaconda3/bin/python cscwd_router/vr01/p
 
 输入副本不纳入版本管理。输出目录必须是新路径，防止覆盖旧结果。`20261229_cpu_v1/v2/v3` 是本次实现过程中的中间输出，本地保留、不纳入版本管理；最终采用 `20261229_cpu_final`。评估半径、覆盖率与后加诊断见 [PLAN.md](PLAN.md)。
 
-## 缺失字段和最短补测（未执行）
+## 完整视图缺失字段和最短补测（进行中）
 
 | 数据视图 | 人物数 | 当前可用 | 尚缺 |
 |---|---:|---|---|
@@ -42,7 +42,9 @@ MPLCONFIGDIR=/private/tmp/vr01_mpl /opt/anaconda3/bin/python cscwd_router/vr01/p
 
 资源规划：建议预留 **1 张 RTX 3090、30–90 分钟**，这是未实测的排程区间。先用每 split 256 个查询 smoke 估计吞吐和完整时间，再启动全量。历史 [decoder 首轮记录](../results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/sparse_decoder_history.json) 的 22,641 次训练查询约 1,124 s，只提供量级参考，不能充当前向测速。输出只存标量和身份信息，预计数至数十 MB，实际大小待测。
 
-确认后把本目录 `export_features.py` 与 `features.py` 放到服务器独立目录，例如 `/home/fb/src/paper/vr01_tools_20261229/`；不复制本地旧版模型代码，也不更改原执行目录的代码。以下是服务器待执行命令，**本轮没有执行**：
+2026-12-29 首个 smoke 已将排程更新为约 1–2 小时（小批次启动开销较大，待完整任务修正）。准确率导出须沿用原脚本的后端设置：服务器 PyTorch 2.6.0+cu124 默认 `cuda.matmul.allow_tf32=False`、`cudnn.allow_tf32=True`；不能从独立效率计时复制关闭两者的设置。导出 manifest 现会记录实际选项，依据见 [backend_defaults.json](results/20261229_feature_export/backend_defaults.json) 与 [官方文档](https://github.com/pytorch/pytorch/blob/main/docs/source/notes/cuda.md)。
+
+把本目录 `export_features.py` 与 `features.py` 放到服务器独立目录，例如 `/home/fb/src/paper/vr01_tools_20261229/`；不复制本地旧版模型代码，也不更改原执行目录的代码。以下为命令模板，本轮实际工具版本、run_id 和执行情况见[补测状态](results/20261229_feature_export/PROGRESS.md)：
 
 ```bash
 vr01_root=/home/fb/src/paper/gazelleV1_gazespot_vitl
