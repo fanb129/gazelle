@@ -1,0 +1,92 @@
+{
+  "format": "childplay_server_readonly_verification_v1",
+  "verified_at": "2026-12-30 00:47:17 +0800",
+  "server": "fb@3090.lab",
+  "repository": "/home/fb/src/paper/gazelleV1",
+  "repository_head": "a17ad67231c63071540f0f728738a28203ce0726",
+  "summary": {
+    "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/summary.json",
+    "sha256": "8bfe6efc5acc23a06282006807893b392ae0e4f1c66b4a92e63251c3703b6677"
+  },
+  "manifest": {
+    "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/manifest.json",
+    "sha256": "c4a5fb88cddacb5b61cba3bdc10e5013442c609dc34b979828497e5bf3a8ee38"
+  },
+  "completed": true,
+  "all_fixed_weight_and_core_source_hashes_match": true,
+  "selection_epoch_1based": 3,
+  "weights": {
+    "official": {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/gazelle_dinov2_vitl14.pt",
+      "sha256": "abb2950b3f953d145465eb81811ef61abeb61874e009c5a712dc89036f3c4bde"
+    },
+    "gs_dense": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_vitl_sasa_ggsf/2026-03-22_13-49-56/epoch_14.pt",
+      "sha256": "835ffc33fa352a4e9773573cc951cc22db01eb4b23a367bd284168d7003c85e4"
+    },
+    "gr": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+      "sha256": "6bb34775facd467989e1fbbd3e1174c969c58aeadbba51a8fd26981e7f0aa171"
+    },
+    "dinov3": {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth",
+      "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
+    },
+    "dinov2": {
+      "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov2_vitl14_pretrain.pth",
+      "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428"
+    }
+  },
+  "core_sources": {
+    "gazelle/backbone.py": "d9b90538e7754e6619c42af3fec986a4e6c9be8975e224ab45aa2ff7fa25bd8a",
+    "gazelle/model.py": "3e74fa14933ec408efaa0ee7937c395652f7f0eb8acd8599c44d206522484d56",
+    "gazelle/ablation_variants.py": "bed475342ae040115d8834474887209a2b3bbd95af8ca1035832805aa0cba528",
+    "gazelle/routing/backbone.py": "6fb704ce1e0c0b94581e1f2b8ee36496164b9a948e1de89ea5b811c5d58d3b28",
+    "gazelle/routing/model.py": "b34af29355e8086cad1f3b30d46247dbb2686e6f2033c017e21224be721097aa",
+    "gazelle/routing/router.py": "29597a02b64d0142faa9da97b989f5c819ab627fb8cb17aaab870ee415b000e9"
+  },
+  "native_sources": {
+    "dinov2": "fed535ae3e3b91e8157aae276586f25c7d9f916c5871657384069aaf127b2530",
+    "dinov3": "4c147dfa46d31cc9956d30766f7f9fd52ab12cb31b08324ee9a1cd34eeb47039"
+  },
+  "prepared_sha256": "0d151d6b39c42caafc3953de1a0ad6bd30c5666bb2d9a96640ee5e82fc6ed901",
+  "original_and_ssd_prepared_match": true,
+  "annotation_files_checked": 45,
+  "original_test_csv_hashes_and_raw_records_match": true,
+  "annotation_counts": {
+    "raw_person_queries": 25030,
+    "valid_outside_queries": 1259,
+    "valid_inside_queries": 21390,
+    "excluded_state": 2381
+  },
+  "query_count": 21390,
+  "process_checks": [
+    {
+      "pid": 2779080,
+      "pid_present": false,
+      "matches_original_childplay_task": false
+    },
+    {
+      "pid": 2475656,
+      "pid_present": false,
+      "matches_original_childplay_task": false
+    },
+    {
+      "pid": 1970213,
+      "pid_present": false,
+      "matches_original_childplay_task": false
+    },
+    {
+      "pid": 1970214,
+      "pid_present": false,
+      "matches_original_childplay_task": false
+    },
+    {
+      "pid": 3618745,
+      "pid_present": false,
+      "matches_original_childplay_task": false
+    }
+  ],
+  "executed_script": "provenance/check_server_sources.py",
+  "executed_script_sha256": "a671c3c3e090f46d489c349319f31e24f546c0febee63dd99af9a2e8415cb7a6"
+}

@@ -1,0 +1,193 @@
+{
+  "format": "childplay_local_verification_v1",
+  "passed": true,
+  "verified_at_utc": "2026-12-29T16:48:48.135676+00:00",
+  "run_id": "20261229_vitl_ssd_v1",
+  "completion_time_utc8": "2026-12-30T00:18:57.289321+08:00",
+  "archive_manifest_sha256": "f9832047b10efd00741bc17e76c6e4a1e8aeeaad5f4566f32014db84018c6a0e",
+  "verifier_sha256": "9866888f17d522a960a25566e35f43defa526a4d81c7e56674ce9ad7d950e776",
+  "server_verification_sha256": "a87b110c56b640d72fc509ab980a0bac0ffe5df404990936271f96e28490a25b",
+  "archived_files_checked": 22,
+  "archived_bytes": 11927581,
+  "all_original_reference_hashes_match": true,
+  "archived_frame_receipt_entries_match": 9883,
+  "queries_per_variant": 21390,
+  "total_predictions_checked": 85560,
+  "query_gt_sha256": "b53ea5959cd6e797e314401da9e6535cf3e50b81797ff1effbcde414c740c68f",
+  "annotation_counts": {
+    "raw_person_queries": 25030,
+    "valid_outside_queries": 1259,
+    "valid_inside_queries": 21390,
+    "excluded_state": 2381
+  },
+  "cells": {
+    "official": {
+      "metrics": {
+        "full": {
+          "persons": 21390,
+          "frames": 9883,
+          "auc": 0.9475737337963085,
+          "l2": 0.10188673810523302,
+          "routing_gt_point_coverage": null,
+          "route_kept_queries": null,
+          "route_missed_queries": null
+        },
+        "child": {
+          "persons": 12806,
+          "frames": 8978,
+          "auc": 0.9510305606490966,
+          "l2": 0.09734929742937534,
+          "routing_gt_point_coverage": null,
+          "route_kept_queries": null,
+          "route_missed_queries": null
+        },
+        "adult": {
+          "persons": 8584,
+          "frames": 7946,
+          "auc": 0.942416682925292,
+          "l2": 0.10865589762236177,
+          "routing_gt_point_coverage": null,
+          "route_kept_queries": null,
+          "route_missed_queries": null
+        }
+      },
+      "prediction_sha256": "accf55fbd8bf0d8beaf8133973d99c53534daababfa3d53af18141208d931408",
+      "query_gt_sha256": "b53ea5959cd6e797e314401da9e6535cf3e50b81797ff1effbcde414c740c68f",
+      "gzip_crc_and_length_valid": true,
+      "max_l2_recompute_error": 1.1102230246251565e-16,
+      "max_aggregate_error": 1.1102230246251565e-16,
+      "token_trace_matches": true,
+      "lineage": {
+        "completed_parent_report_reused_exactly": true
+      }
+    },
+    "gs_dense": {
+      "metrics": {
+        "full": {
+          "persons": 21390,
+          "frames": 9883,
+          "auc": 0.9550638039437641,
+          "l2": 0.09309741279724776,
+          "routing_gt_point_coverage": null,
+          "route_kept_queries": null,
+          "route_missed_queries": null
+        },
+        "child": {
+          "persons": 12806,
+          "frames": 8978,
+          "auc": 0.9591562846567074,
+          "l2": 0.08971797348212777,
+          "routing_gt_point_coverage": null,
+          "route_kept_queries": null,
+          "route_missed_queries": null
+        },
+        "adult": {
+          "persons": 8584,
+          "frames": 7946,
+          "auc": 0.948958455853136,
+          "l2": 0.09813901343441302,
+          "routing_gt_point_coverage": null,
+          "route_kept_queries": null,
+          "route_missed_queries": null
+        }
+      },
+      "prediction_sha256": "950e1738b8ead6d41ecc810847b0722de196feb0dfd43f324647a392ee2a4508",
+      "query_gt_sha256": "b53ea5959cd6e797e314401da9e6535cf3e50b81797ff1effbcde414c740c68f",
+      "gzip_crc_and_length_valid": true,
+      "max_l2_recompute_error": 1.1102230246251565e-16,
+      "max_aggregate_error": 0.0,
+      "token_trace_matches": true,
+      "lineage": {
+        "completed_parent_report_reused_exactly": true
+      }
+    },
+    "gr_k100": {
+      "metrics": {
+        "full": {
+          "persons": 21390,
+          "frames": 9883,
+          "auc": 0.9500745524533362,
+          "l2": 0.09288099225274193,
+          "routing_gt_point_coverage": 1.0,
+          "route_kept_queries": 21390,
+          "route_missed_queries": 0
+        },
+        "child": {
+          "persons": 12806,
+          "frames": 8978,
+          "auc": 0.955713090679122,
+          "l2": 0.08941863930748258,
+          "routing_gt_point_coverage": 1.0,
+          "route_kept_queries": 12806,
+          "route_missed_queries": 0
+        },
+        "adult": {
+          "persons": 8584,
+          "frames": 7946,
+          "auc": 0.941662725738586,
+          "l2": 0.09804628719880337,
+          "routing_gt_point_coverage": 1.0,
+          "route_kept_queries": 8584,
+          "route_missed_queries": 0
+        }
+      },
+      "prediction_sha256": "9ed9ff49f38a2c1147ed9fd132cd2c61c9ac7eae6791fa94d886f4df96c1e5cd",
+      "query_gt_sha256": "b53ea5959cd6e797e314401da9e6535cf3e50b81797ff1effbcde414c740c68f",
+      "gzip_crc_and_length_valid": true,
+      "max_l2_recompute_error": 1.1102230246251565e-16,
+      "max_aggregate_error": 1.3877787807814457e-17,
+      "token_trace_matches": true,
+      "lineage": {
+        "preserved_prefix_queries": 10300,
+        "complete_parent_rows": 10303,
+        "recomputed_overlap_queries": 3,
+        "all_overlap_rows_exactly_equal": true,
+        "parent_gzip_eof": false
+      }
+    },
+    "gr_k50": {
+      "metrics": {
+        "full": {
+          "persons": 21390,
+          "frames": 9883,
+          "auc": 0.9535514556797624,
+          "l2": 0.0938095356462664,
+          "routing_gt_point_coverage": 0.9887330528284245,
+          "route_kept_queries": 21149,
+          "route_missed_queries": 241
+        },
+        "child": {
+          "persons": 12806,
+          "frames": 8978,
+          "auc": 0.9590634045108166,
+          "l2": 0.08953025898588217,
+          "routing_gt_point_coverage": 0.9873496798375762,
+          "route_kept_queries": 12644,
+          "route_missed_queries": 162
+        },
+        "adult": {
+          "persons": 8584,
+          "frames": 7946,
+          "auc": 0.9453284807577585,
+          "l2": 0.10019355439194212,
+          "routing_gt_point_coverage": 0.9907968313140727,
+          "route_kept_queries": 8505,
+          "route_missed_queries": 79
+        }
+      },
+      "prediction_sha256": "1824931f6e2a2866854fc92f56102c419ada7c2b2a52469c21a5fac04303d555",
+      "query_gt_sha256": "b53ea5959cd6e797e314401da9e6535cf3e50b81797ff1effbcde414c740c68f",
+      "gzip_crc_and_length_valid": true,
+      "max_l2_recompute_error": 1.1102230246251565e-16,
+      "max_aggregate_error": 0.0,
+      "token_trace_matches": true,
+      "lineage": {}
+    }
+  },
+  "scope": {
+    "auc": "reaggregate saved per-query AUC; full heatmaps are not archived",
+    "l2": "independently recompute each L2 from native-grid prediction and GT, then reaggregate",
+    "weights_and_csv": "readonly server verification; no weights, images or videos downloaded",
+    "budget": "saved first-batch trace and original runtime per-batch budget assertions"
+  }
+}

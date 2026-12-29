@@ -123,6 +123,24 @@
 | VAT | Baseline (VAT) | 448x448 | 2860033 | 88529665 | 53612207232 | 107224414464 | 18.2932 | 54.6651 |
 | VAT | GazeSpot (VAT) | 512x512 | 3548675 | 89218307 | 70539907723 | 141079815446 | 23.1668 | 43.1653 |
 
+## CP-ZS-01　GF → ChildPlay test · ViT-L · 零样本补测 · FP32 · batch 4 · 源权重
+
+| 变体 | 骨干 | 输入 px | GF 权重来源 | 权重 SHA 前缀 |
+| --- | --- | --- | --- | --- |
+| 官方 Gaze-LLE-L | DINOv2 ViT-L/14 | 448x448 | 官方 GF | abb2950b3f |
+| A GS-L dense | DINOv3 ViT-L/16 | 512x512 | epoch_14 | 835ffc33fa |
+
+## CP-ZS-01　GF → ChildPlay test · 有效画内查询 · 零样本补测 · 20261229_vitl_ssd_v1
+
+| 变体 | 子集 | 帧 | 画内查询 | AUC ↑ | 归一化 L2 ↓ |
+| --- | --- | --- | --- | --- | --- |
+| 官方 Gaze-LLE-L | full | 9883 | 21390 | 0.947573734 | 0.101886738 |
+| 官方 Gaze-LLE-L | child | 8978 | 12806 | 0.951030561 | 0.097349297 |
+| 官方 Gaze-LLE-L | adult | 7946 | 8584 | 0.942416683 | 0.108655898 |
+| A GS-L dense | full | 9883 | 21390 | 0.955063804 | 0.093097413 |
+| A GS-L dense | child | 8978 | 12806 | 0.959156285 | 0.089717973 |
+| A GS-L dense | adult | 7946 | 8584 | 0.948958456 | 0.098139013 |
+
 ## 文献　Gaze-LLE 表 5 · GF 直接跨数据集测试 · 无目标域微调
 
 | DINOv2 | VAT AUC | VAT L2 | GOO-real AUC | GOO-real L2 | ChildPlay AUC | ChildPlay L2 |

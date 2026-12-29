@@ -1,0 +1,220 @@
+{
+  "completed": true,
+  "request": {
+    "protocol": "childplay_test_gf_zero_shot_v1",
+    "run_id": "20261229_vitl_ssd_v1",
+    "training_dataset": "gazefollow",
+    "target_training": false,
+    "target_checkpoint_selection": false,
+    "seed": 0,
+    "precision": "fp32",
+    "people_per_image": 1,
+    "prepared": {
+      "path": "/tmp/fb-childplay-ssd-v1/test_preprocessed.json",
+      "sha256": "0d151d6b39c42caafc3953de1a0ad6bd30c5666bb2d9a96640ee5e82fc6ed901"
+    },
+    "weights": {
+      "evidence": {
+        "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/gazespot_router_v1/FINAL_RESULTS_20261221.json",
+        "sha256": "b165e04e78d398da09a810fa69e987671468c9a09e3e2ebc3ea82c18844da298"
+      },
+      "artifacts": {
+        "official": {
+          "path": "/home/fb/src/paper/gazelleV1/checkpoints/gazelle_dinov2_vitl14.pt",
+          "sha256": "abb2950b3f953d145465eb81811ef61abeb61874e009c5a712dc89036f3c4bde"
+        },
+        "gs_dense": {
+          "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_vitl_sasa_ggsf/2026-03-22_13-49-56/epoch_14.pt",
+          "sha256": "835ffc33fa352a4e9773573cc951cc22db01eb4b23a367bd284168d7003c85e4"
+        },
+        "gr": {
+          "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+          "sha256": "6bb34775facd467989e1fbbd3e1174c969c58aeadbba51a8fd26981e7f0aa171"
+        },
+        "dinov3": {
+          "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth",
+          "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
+        },
+        "dinov2": {
+          "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov2_vitl14_pretrain.pth",
+          "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428"
+        }
+      },
+      "model_config": {
+        "model": "gazelle_dinov3_vitl16",
+        "router_stage": "backbone_sparse",
+        "route_after_block": 11,
+        "keep_ratio": 0.5,
+        "router_hidden_dim": 256,
+        "router_temperature": 1.0,
+        "escape_tokens": 8,
+        "spatial_prior": "ggsf",
+        "fusion": "sasa"
+      },
+      "selection_epoch_1based": 3,
+      "core_sources": {
+        "gazelle/backbone.py": "d9b90538e7754e6619c42af3fec986a4e6c9be8975e224ab45aa2ff7fa25bd8a",
+        "gazelle/model.py": "3e74fa14933ec408efaa0ee7937c395652f7f0eb8acd8599c44d206522484d56",
+        "gazelle/ablation_variants.py": "bed475342ae040115d8834474887209a2b3bbd95af8ca1035832805aa0cba528",
+        "gazelle/routing/backbone.py": "6fb704ce1e0c0b94581e1f2b8ee36496164b9a948e1de89ea5b811c5d58d3b28",
+        "gazelle/routing/model.py": "b34af29355e8086cad1f3b30d46247dbb2686e6f2033c017e21224be721097aa",
+        "gazelle/routing/router.py": "29597a02b64d0142faa9da97b989f5c819ab627fb8cb17aaab870ee415b000e9"
+      },
+      "native_sources": {
+        "dinov2": "fed535ae3e3b91e8157aae276586f25c7d9f916c5871657384069aaf127b2530",
+        "dinov3": "4c147dfa46d31cc9956d30766f7f9fd52ab12cb31b08324ee9a1cd34eeb47039"
+      }
+    },
+    "metric": {
+      "auc": "macro query ROC AUC on ChildPlay aspect-ratio evaluation grid; positive Gaussian support at 3 sigma",
+      "evaluation_grid": "longer image side 512 then divide both integer sides by 4, as ChildPlay author code",
+      "prediction_resize": "OpenCV INTER_LINEAR from native heatmap to the common evaluation grid for AUC only",
+      "l2": "native heatmap argmax (column/width,row/height), normalized XY Euclidean distance; macro query mean",
+      "population": "all valid GT-inside test queries; one person per model image; full/child/adult",
+      "sigma": "mean(evaluation_width,evaluation_height)/64*3; positive support from int(pt-3*sigma) to int(pt+3*sigma+1)",
+      "ap": null,
+      "p_head": null,
+      "scope": "project adaptation of ChildPlay author metric code; Gaze-LLE exact ChildPlay preprocessing unpublished",
+      "reference": "https://github.com/idiap/geomgaze/blob/4906405325cf7b7ec93c28de5a8a1b594810c432/eval_on_vat_childplay.py#L121-L162"
+    },
+    "batch_size": 4,
+    "sources": {
+      "cscwd_router/code/data_prep/childplay.py": "1ccf2dd56e757b1b3b077aded27960bc575f4a298d17053666fe337c24b9a0e3",
+      "data_prep/preprocess_childplay.py": "721c6bfa95d8447b358e3e3c5159a54b6e17100aee03e40f35e6b51556ad596c",
+      "cscwd_router/code/stag/childplay.py": "0283b9c4880f954c077f73db585906dc434e33de47f2f5829cdae3694b4154a9",
+      "cscwd_router/code/stag/childplay_models.py": "fcf6ece109f20997dac560f8543d3ef1beb1e3850b826b614e39440d117e3d42",
+      "cscwd_router/code/scripts/eval_childplay_zero_shot.py": "652d1320ab273f2d93b30e6c2a1dfe5de7c7be29bc7abe7fc2813d5f9b6eb266",
+      "cscwd_router/code/scripts/run_childplay_zero_shot.sh": "4a67fee487fd20d7472a5cfe6a15f7e04b0c1e5d76c0773911af4ba2c5a85abf",
+      "gazelle/model_v0_dinov2.py": "31fa02c1355b5804df59a653090941f4300bc1f5b3bfd2443e870c8057cc3143",
+      "gazelle/backbone_v0_dinov2.py": "68c98efcb799c9cb8af248aa8719d0eaefd24619dca13cafd972b1b0707819bf",
+      "gazelle/utils.py": "0d609b25241913603a7b4ae8f87d3340075748fd608bb76274b6f6441d77717c",
+      "cscwd_router/code/scripts/stage_childplay_ssd.py": "7f297e5a5f4ef000f64d667f23e8e040bc50c17b027ce35c175f2b9ffdb9d894",
+      "cscwd_router/code/scripts/resume_childplay_ssd.py": "3e3e102850c462e4ee23a38da7643ad50f75d22e03a00ffb67eaa7195b33010f"
+    },
+    "delivery": {
+      "parent_manifest": {
+        "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/manifest.json",
+        "sha256": "c5332b1d15f67ae245765503cffd88f9ffdd61c987f95098c2db08a07a8f519e"
+      },
+      "ssd_receipt": {
+        "path": "/tmp/fb-childplay-ssd-v1/ssd_cache.json",
+        "sha256": "5cc79779e3ec5bae28e2d33d9ad4c57b976af028592d08a66f051a4fc9a05383"
+      },
+      "workers": 4,
+      "tensor_cache_frames_per_worker": 64,
+      "prefix_policy": "preserve original batch size and global batch boundaries"
+    }
+  },
+  "metrics": {
+    "official": {
+      "full": {
+        "persons": 21390,
+        "frames": 9883,
+        "auc": 0.9475737337963085,
+        "l2": 0.10188673810523302,
+        "routing_gt_point_coverage": null
+      },
+      "child": {
+        "persons": 12806,
+        "frames": 8978,
+        "auc": 0.9510305606490965,
+        "l2": 0.09734929742937534,
+        "routing_gt_point_coverage": null
+      },
+      "adult": {
+        "persons": 8584,
+        "frames": 7946,
+        "auc": 0.9424166829252921,
+        "l2": 0.10865589762236177,
+        "routing_gt_point_coverage": null
+      }
+    },
+    "gs_dense": {
+      "full": {
+        "persons": 21390,
+        "frames": 9883,
+        "auc": 0.9550638039437641,
+        "l2": 0.09309741279724776,
+        "routing_gt_point_coverage": null
+      },
+      "child": {
+        "persons": 12806,
+        "frames": 8978,
+        "auc": 0.9591562846567074,
+        "l2": 0.08971797348212777,
+        "routing_gt_point_coverage": null
+      },
+      "adult": {
+        "persons": 8584,
+        "frames": 7946,
+        "auc": 0.948958455853136,
+        "l2": 0.09813901343441302,
+        "routing_gt_point_coverage": null
+      }
+    },
+    "gr_k100": {
+      "full": {
+        "persons": 21390,
+        "frames": 9883,
+        "auc": 0.9500745524533362,
+        "l2": 0.09288099225274193,
+        "routing_gt_point_coverage": 1.0
+      },
+      "child": {
+        "persons": 12806,
+        "frames": 8978,
+        "auc": 0.955713090679122,
+        "l2": 0.08941863930748258,
+        "routing_gt_point_coverage": 1.0
+      },
+      "adult": {
+        "persons": 8584,
+        "frames": 7946,
+        "auc": 0.941662725738586,
+        "l2": 0.09804628719880336,
+        "routing_gt_point_coverage": 1.0
+      }
+    },
+    "gr_k50": {
+      "full": {
+        "persons": 21390,
+        "frames": 9883,
+        "auc": 0.9535514556797624,
+        "l2": 0.0938095356462664,
+        "routing_gt_point_coverage": 0.9887330528284245
+      },
+      "child": {
+        "persons": 12806,
+        "frames": 8978,
+        "auc": 0.9590634045108166,
+        "l2": 0.08953025898588217,
+        "routing_gt_point_coverage": 0.9873496798375762
+      },
+      "adult": {
+        "persons": 8584,
+        "frames": 7946,
+        "auc": 0.9453284807577585,
+        "l2": 0.10019355439194212,
+        "routing_gt_point_coverage": 0.9907968313140727
+      }
+    }
+  },
+  "reports": {
+    "official": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/official/summary.json",
+      "sha256": "215226d51acabafc667762417a099ea2ca28d02ab981c4fcaf09175f288b9c93"
+    },
+    "gs_dense": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/gs_dense/summary.json",
+      "sha256": "b1a3c926cfb13ede79d8a9d4ec4140e72860c33b99bff8ac48792a8130095ba9"
+    },
+    "gr_k100": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/gr_k100/summary.json",
+      "sha256": "8b0d48d9f60fc18d4ddea5d4a42409b0180ef9e075cd248578bfcffbd9f21169"
+    },
+    "gr_k50": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/gr_k50/summary.json",
+      "sha256": "e89e1593e62aa9bb161046a0301121b7368d2bede99ad316704251b6fa27d5a3"
+    }
+  }
+}

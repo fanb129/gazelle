@@ -14,6 +14,7 @@
 | GS-03 分组 | MM 第 5–7 页表 1、3 含 AP，ICASSP 第 4 页表 3 含 ≥4 合并行。分组沿用各稿基线名称，≥4 的 7.5% 为稿件展示值。骨干表 0.139 的运行[待核实](../../icassp2027/rebuttal/reviews_analysis_zh.md)，不作扰动降幅分母。 |
 | GS-03 扰动 | [=4](../../rebuttal/results/p0/vat_crowd_bbox_noise_test_crowd_eq4.json) · [>4](../../rebuttal/results/p0/vat_crowd_bbox_noise_test_crowd_gt4.json) · [≥4](../../rebuttal/results/p0/vat_crowd_bbox_noise_test_crowd_ge4.json) 的 `metadata` 与 `results`。末层和 GS 分别为 `train_vat_vitb_v0/2026-03-20_22-30-50` 与 `train_vat_sasa_ggsf/2026-03-12_19-24-13`。 |
 | GS-03 GOO-real、开销 | ICASSP 第 4 页表 2，[GOO 实测](../../rebuttal/results/p0/gooreal_eval.json) 和[开销实测](../../rebuttal/results/p0/complexity_latency.json)。GOO 基线按 JSON 为 DINOv3 末层。权重由结果来源及 [help.md](../../help.md) 第 93–100 行映射，命令输出名带 `1`，归档 JSON 不含权重 SHA。开销以 JSON 的 448²/512² 为准。 |
+| CP-ZS-01 官方 / GS 零样本补测 | [四组汇总](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/summary.json) 的 `metrics.{official,gs_dense}.{full,child,adult}`；逐单元见 [official](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/official/summary.json)、[GS](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/gs_dense/summary.json)。GF 权重分别为 `abb2950b3f`、历史 `epoch_14 / 835ffc33fa`。两组原完成结果由 `20261228_vitl_seed0` 原样复用，与第 4 章为同一批预测，未重复训练或推理。 |
 | ChildPlay 文献 | [Gaze-LLE 正文](../../cscwd_router/latex/reading_gazelle/gazelle_cvpr2025_main.pdf) 第 4 页式 (3)、第 5 页训练设置、第 6 页表 3–5、第 7 页图 3。[补充材料](../../cscwd_router/latex/reading_gazelle/gazelle_cvpr2025_supplement.pdf) 第 6 页表 15、第 8–9 页 §15 与图 9。仅录文献值。 |
 
 ## 第 4 章
@@ -29,6 +30,7 @@
 | SR-03 GOO-real | [W11 文献来源与协议](../../cscwd_router/results/W11_GOOREAL_REVIEW.md) · [实测](../../cscwd_router/results/gooreal_zero_shot_seed0/summary.json) 的 `metrics` 和各模型 `reports`。 |
 | SR 补充 | [E2](../../cscwd_router/results/testselected_k050_seed0/vat/) · [E2C](../../cscwd_router/results/vat_continue_k050_lr1e5_seed0/) · [W20 AP](../../cscwd_router/results/overnight_20261126/ap/) 各自的 vitb、vitl 目录。[W20 更新步数](../../cscwd_router/results/W20_OVERNIGHT_REVIEW.md) · [R1 逐轮](../../cscwd_router/results/vatl_epoch_selection_history.json)。初值取转移运行的 `initial_test.json` 和 E2C 的 `probes.json`。 |
 | GR-01/02 | [机器汇总](../../cscwd_router/results/gazespot_router_v1/FINAL_RESULTS_20261221.json) 的 `models.{b,l}.datasets` 及 `sources`。B 为 `247c7d9 / 20261217_v1`，L 为 `8560767 / 20261219_vitl_v1`。每个数据集的 `evaluation/accuracy.json` 中 A 为历史完整 GS，B 与 C 共用选中的 GR 权重。 |
+| CP-ZS-01 四组零样本补测 | [manifest](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/manifest.json)、[四组指标](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/summary.json)；official / A / B / C 分别对应 `official / gs_dense / gr_k100 / gr_k50`。A 为上述历史 GS，B/C 共用 GR-02 GF 第 3 轮 `6bb34775fa`。GT 点命中数由[本地核对](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/verification.json)的 `cells.{gr_k100,gr_k50}.metrics.{full,child,adult}` 取值。 |
 | GR-03 | [原测](../../cscwd_router/results/gazespot_router_v1/FINAL_REVIEW_20261221.md) 对应机器汇总的 `compute`、`timing_original`。[L 同卡](../../cscwd_router/results/gazespot_router_v1/L_GF_B1_RECHECK_REVIEW_20261221.md) 与 [B 跨卡](../../cscwd_router/results/gazespot_router_v1/B_GPU3_GF_B1_REVIEW_20261225.md) 分别取 `L_GF_B1_recheck` 和 `B_GF_B1_GPU3_supplement_20261225`。各 `evaluation/` 下查 `complexity.json`，计时查该目录与两次复核子目录的 `timing_b*_{forward,reverse}.json`。每个顺序合并 5×200 个时延样本取中位数，正反序取几何均值，显存取最大 allocated。 |
 | 早期路由 | [归档摘录](../../cscwd_router/results/WRITING_EVIDENCE_20261122.json) 的 `gazefollow`、`vat_holdout`。本机 [experiments/coverage_router](../../experiments/coverage_router/) 下 `{gf,vat}_splitclean_{配置}_seed{seed}/summary.json` 取 `selection.metrics`。另见 `eval_holdout*.json`、`gf_sparse_init_controls/`、`gf_{配置}_seed3106/history.jsonl`、`query_unit_*.json`、`benchmark_*.json`、`formal_efficiency/`、`stage_profile_*.json`。计时输入为预加载的合成张量。 |
 
@@ -58,12 +60,27 @@
 | ChildPlay 作者基准 | `idiap/geomgaze` 固定到 `4906405325cf7b7ec93c28de5a8a1b594810c432`。[数据类](https://github.com/idiap/geomgaze/blob/4906405325cf7b7ec93c28de5a8a1b594810c432/datasets/childplay.py#L57-L123) 排除四类状态和 `inside_visible/gaze_x=-1`，使用标注头框并转成方框。[训练器](https://github.com/idiap/geomgaze/blob/4906405325cf7b7ec93c28de5a8a1b594810c432/train.py#L94-L103) 训练 stride 3，val/test 全量。[评估器](https://github.com/idiap/geomgaze/blob/4906405325cf7b7ec93c28de5a8a1b594810c432/eval_on_vat_childplay.py#L121-L162) 用有效画内查询算 AUC/L2。这些是 ChildPlay 基准实现，不能据此补写 Gaze-LLE 未公开的细节。 |
 | P.Head 与数据条件 | [compute_lah.py](https://github.com/idiap/geomgaze/blob/4906405325cf7b7ec93c28de5a8a1b594810c432/compute_lah.py#L39-L127) 需要 `LAH_annotations/ChildPlay-test/` 检测框、`childplay_gt_looking_head*.csv` 和按 path/pid 配对的预测，排除与查询者高度重叠的框。本地未找到这些文件，服务器[数据索引](../../research/experiments/DATASETS.md) 未登记，计算条件待核实。 |
 
+## CP-ZS-01 实测归档
+
+`20261229_vitl_ssd_v1` 于 2026-12-30 00:18:57 +08:00 完成。第 3、4 章的 CP-ZS-01 表引用同一个 [summary.json](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/summary.json)，保留 JSON 精确值、表内显示 9 位小数。[核对说明](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/VERIFICATION.md)与[机器记录](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/verification.json)提供 85,560 条预测的 SHA/CRC、身份、GT、分组汇总及 L2 独立复算结果。
+
+| 变体 | 实际执行来源 | 逐查询本地归档 |
+|---|---|---|
+| official | `c27e5de / 20261228_vitl_seed0`，官方 DINOv2-L/14 GF，448² | [official.jsonl.gz](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/predictions/official.jsonl.gz) |
+| A dense | `c27e5de / 20261228_vitl_seed0`，完整 DINOv3-L/16 GS GF，512² | [gs_dense.jsonl.gz](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/predictions/gs_dense.jsonl.gz) |
+| B K100 | 原运行前缀 10,300 条 + `80f3105 / 20261229_vitl_ssd_v1` 续算 11,090 条，DINOv3-L/16，512² | [gr_k100.jsonl.gz](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/predictions/gr_k100.jsonl.gz) |
+| C K50 | `80f3105 / 20261229_vitl_ssd_v1`，21,390 条，DINOv3-L/16，512² | [gr_k50.jsonl.gz](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/predictions/gr_k50.jsonl.gz) |
+
+协议为固定 GF 权重、FP32、TF32 关闭、batch 4、单图单人、test 全部有效画内查询。无 VAT 权重、ChildPlay 训练或目标域选模。full/child/adult 分别为 21,390/12,806/8,584 条查询、9,883/8,978/7,946 帧，子集帧可重叠。头框取标注方框，AUC 使用共同长宽比网格，L2 使用原生 64² 热图 argmax，定义见 manifest 的 `metric` 与准备清单的 `audit`。这是本项目对公开基准的适配，与上方 Gaze-LLE 文献表 4/5 各自独立；official 与 GS 的骨干及输入尺寸不同，不能将差值单独归因于某一组件。
+
+所有原报告保留服务器路径与原字节，[archive_manifest.json](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/archive_manifest.json)给出服务器到本地路径映射、SHA 和压缩方式。准备清单、四份预测、父报告、K100 原前缀及 SSD 回执均随 Git 归档，可用同目录 `verify_archive.py` 离线复核。AUC 为重聚合已保存的逐查询值，L2 独立复算；模型权重和 45 个原 CSV 的 SHA 另由[服务器只读记录](../../cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/provenance/server_readonly_verification.json)核实。提速观察仅作排障记录，不并入章节模型时延或吞吐表。SR、AP、P.Head 本轮未测，不补 0。
+
 ## 覆盖与缺项
 
 | 项目 | 本轮收录边界 |
 |---|---|
-| 数值核查 | GS-03 JSON 与配套 CSV 一致。SR K50 的来源与 K100 对照、GR 全部 A/B/C 的原始精度和算量逐值核对。GR 十组“数据集/骨干/批量/日期”各含三变体、两顺序，每顺序 1000 个样本，共 60000 个时延样本，已重新聚合。 |
+| 数值核查 | GS-03 JSON 与配套 CSV 一致。SR K50 的来源与 K100 对照、GR 全部 A/B/C 的原始精度和算量逐值核对。GR 十组“数据集/骨干/批量/日期”各含三变体、两顺序，每顺序 1000 个样本，共 60000 个时延样本，已重新聚合。CP-ZS-01 四组共 85,560 条预测已在本地校验，跨章复用与单权重指标保持一致。 |
 | 仅有稿件的结果 | GS 原主表、顺序消融、骨干表、MM 答复中的先验/融合/特征分析保留稿件精度。部分行没有独立运行清单、原始数值或权重 SHA，不能补成精确复现。附录 SASA 图仅录三个示例的柱顶显示值。 |
 | 本地历史工件 | `experiments/coverage_router/` 中早期 JSON/JSONL 在本机可读，受 Git 忽略。来源映射可在本机使用，换机须结合已跟踪的 `WRITING_EVIDENCE_20261122.json` 与原始工件核查。未改动这些记录。 |
-| 未收录的测量 | 合成数据工程 smoke、未完成的 scene_head 与中断轮次、逐查询全量明细、重复摘要、曲线及案例的人工估读。小报告提供的逐轮实测已录；早期摘要中非有限的 `best_metrics` 不作正式指标，采用同一轮原始评测。 |
-| 尚无结果 | 我们的 ChildPlay、GR 的 ChildPlay 多人与条件化消融、VD-01 新视频方法均无实测，不建结果行。GS 同分辨率受控计时、GR 新种子及独立稠密重训对照缺项。 |
+| 未收录的测量 | 合成数据工程 smoke、未完成的 scene_head 与中断轮次、重复摘要、曲线及案例的人工估读。逐查询全量明细不逐行放入章节表，CP-ZS-01 明细另随归档同步。小报告提供的逐轮实测已录；早期摘要中非有限的 `best_metrics` 不作正式指标，采用同一轮原始评测。 |
+| 尚无结果 | ChildPlay 的 SR、目标域微调、多人和条件化消融，以及 VD-01 新视频方法均无本次实测，不建结果行。GS 同分辨率受控计时、GR 新种子及独立稠密重训对照缺项。 |

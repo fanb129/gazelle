@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "chapter_tables": {
+    "03_gazespot.md": {
+      "tables": 16,
+      "rows": 78,
+      "added_accuracy_rows": 6,
+      "added_coverage_rows": 0,
+      "legacy_content_unchanged": true
+    },
+    "04_router.md": {
+      "tables": 43,
+      "rows": 569,
+      "added_accuracy_rows": 12,
+      "added_coverage_rows": 6,
+      "legacy_content_unchanged": true
+    }
+  },
+  "new_local_links_checked": 33,
+  "tracked_changes_within_scope": true,
+  "original_table_content_unchanged": true,
+  "archive_verification_sha256": "73f52e8e1351928b0a1ee9e6308c54b28f6c211c14f1eb41534abc2b14cb4deb"
+}

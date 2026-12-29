@@ -1,0 +1,66 @@
+{
+  "switch_time": "2026-12-29 23:42:24 +0800",
+  "old_processes": [
+    {
+      "pid": 2779080,
+      "state": "S",
+      "elapsed_s": 97815.94000000006,
+      "cmdline": "bash cscwd_router/code/scripts/run_childplay_zero_shot.sh"
+    },
+    {
+      "pid": 2475656,
+      "state": "S",
+      "elapsed_s": 76325.15000000002,
+      "cmdline": "/home/fb/anaconda3/envs/py310/bin/python -u cscwd_router/code/scripts/eval_childplay_zero_shot.py --prepared /newhome/fb/dataset/ChildPlay/processed/test_zero_shot_v1/test_preprocessed.json --run-id 20261228_vitl_seed0 --batch-size 4 --workers 2 --resume"
+    },
+    {
+      "pid": 1970213,
+      "state": "D",
+      "elapsed_s": 17051.810000000056,
+      "cmdline": "/home/fb/anaconda3/envs/py310/bin/python -u cscwd_router/code/scripts/eval_childplay_zero_shot.py --prepared /newhome/fb/dataset/ChildPlay/processed/test_zero_shot_v1/test_preprocessed.json --run-id 20261228_vitl_seed0 --batch-size 4 --workers 2 --resume"
+    },
+    {
+      "pid": 1970214,
+      "state": "D",
+      "elapsed_s": 17051.75,
+      "cmdline": "/home/fb/anaconda3/envs/py310/bin/python -u cscwd_router/code/scripts/eval_childplay_zero_shot.py --prepared /newhome/fb/dataset/ChildPlay/processed/test_zero_shot_v1/test_preprocessed.json --run-id 20261228_vitl_seed0 --batch-size 4 --workers 2 --resume"
+    }
+  ],
+  "all_old_processes_stopped": true,
+  "parent_manifest": {
+    "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/manifest.json",
+    "sha256": "c5332b1d15f67ae245765503cffd88f9ffdd61c987f95098c2db08a07a8f519e"
+  },
+  "ssd_receipt": {
+    "path": "/tmp/fb-childplay-ssd-v1/ssd_cache.json",
+    "sha256": "5cc79779e3ec5bae28e2d33d9ad4c57b976af028592d08a66f051a4fc9a05383"
+  },
+  "source_check": {
+    "path": "/home/fb/src/paper/gazelleV1/logs/childplay/20261229_source_check.json",
+    "sha256": "19120d5640874f03f47525a7809803acdc89bc9d514aef484c4cdfc31d7eb268"
+  },
+  "input_check": {
+    "path": "/home/fb/src/paper/gazelleV1/logs/childplay/20261229_ssd_input_check.json",
+    "sha256": "07d8d328721b9dfdb6ea10a365f107c55b1a52e79e6a0d4e45eb3c8ecb69bdc5"
+  },
+  "k100_prefix": {
+    "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/childplay_zero_shot_v1/20261228_vitl_seed0/gr_k100/predictions.jsonl.gz.tmp",
+    "sha256": "b3cf46c0ea6f64800225738e68927ef59c877f7333846208e930f3183831e2be",
+    "complete_json_rows": 10303,
+    "reused_rows": 10300,
+    "dropped_tail_rows": 3,
+    "gzip_eof": false,
+    "original_batch_size": 4
+  },
+  "old_k100_mean_queries_per_second": 0.6040414477993812,
+  "completed_parent_reports": {
+    "official": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/official/summary.json",
+      "sha256": "f59201c3a21ea6e61697b8ac13b53c497d032349e1d53a647ed00d250a08022c"
+    },
+    "gs_dense": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/gs_dense/summary.json",
+      "sha256": "140065680f6bfe12ad06bb5e7bad7acb85a318bde750b4cf93bb5936e1160c85"
+    }
+  }
+}

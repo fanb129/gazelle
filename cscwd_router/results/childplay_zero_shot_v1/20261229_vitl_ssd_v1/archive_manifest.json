@@ -1,0 +1,254 @@
+{
+  "format": "childplay_result_archive_v1",
+  "run_id": "20261229_vitl_ssd_v1",
+  "server": "fb@3090.lab",
+  "server_repository": "/home/fb/src/paper/gazelleV1",
+  "synced_at": "2026-12-30 00:45:07 +0800",
+  "source_final_sha256": "8bfe6efc5acc23a06282006807893b392ae0e4f1c66b4a92e63251c3703b6677",
+  "files": [
+    {
+      "source": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/manifest.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/manifest.json",
+      "encoding": "identity",
+      "source_sha256": "c4a5fb88cddacb5b61cba3bdc10e5013442c609dc34b979828497e5bf3a8ee38",
+      "source_bytes": 5805,
+      "sha256": "c4a5fb88cddacb5b61cba3bdc10e5013442c609dc34b979828497e5bf3a8ee38",
+      "bytes": 5805,
+      "aliases": [],
+      "source_mtime_ns": 1798558971137094108
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/summary.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/summary.json",
+      "encoding": "identity",
+      "source_sha256": "8bfe6efc5acc23a06282006807893b392ae0e4f1c66b4a92e63251c3703b6677",
+      "source_bytes": 9423,
+      "sha256": "8bfe6efc5acc23a06282006807893b392ae0e4f1c66b4a92e63251c3703b6677",
+      "bytes": 9423,
+      "aliases": [],
+      "source_mtime_ns": 1798561137289321162
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/acceleration_audit.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/acceleration_audit.json",
+      "encoding": "identity",
+      "source_sha256": "ee58000890ea291652d263d2a75cfa6d49a3eaf7478262fdba5d679e06ee07de",
+      "source_bytes": 10520,
+      "sha256": "ee58000890ea291652d263d2a75cfa6d49a3eaf7478262fdba5d679e06ee07de",
+      "bytes": 10520,
+      "aliases": [],
+      "source_mtime_ns": 1798559191235925833
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/manifest.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/manifest.json",
+      "encoding": "identity",
+      "source_sha256": "c5332b1d15f67ae245765503cffd88f9ffdd61c987f95098c2db08a07a8f519e",
+      "source_bytes": 5020,
+      "sha256": "c5332b1d15f67ae245765503cffd88f9ffdd61c987f95098c2db08a07a8f519e",
+      "bytes": 5020,
+      "aliases": [],
+      "source_mtime_ns": 1798506389126298496
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/official/summary.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/official/summary.json",
+      "encoding": "identity",
+      "source_sha256": "f59201c3a21ea6e61697b8ac13b53c497d032349e1d53a647ed00d250a08022c",
+      "source_bytes": 25748,
+      "sha256": "f59201c3a21ea6e61697b8ac13b53c497d032349e1d53a647ed00d250a08022c",
+      "bytes": 25748,
+      "aliases": [],
+      "source_mtime_ns": 1798509150931951463
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/gs_dense/summary.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/gs_dense/summary.json",
+      "encoding": "identity",
+      "source_sha256": "140065680f6bfe12ad06bb5e7bad7acb85a318bde750b4cf93bb5936e1160c85",
+      "source_bytes": 25747,
+      "sha256": "140065680f6bfe12ad06bb5e7bad7acb85a318bde750b4cf93bb5936e1160c85",
+      "bytes": 25747,
+      "aliases": [],
+      "source_mtime_ns": 1798541874946848456
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/official/summary.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/official/summary.json",
+      "encoding": "identity",
+      "source_sha256": "215226d51acabafc667762417a099ea2ca28d02ab981c4fcaf09175f288b9c93",
+      "source_bytes": 32058,
+      "sha256": "215226d51acabafc667762417a099ea2ca28d02ab981c4fcaf09175f288b9c93",
+      "bytes": 32058,
+      "aliases": [],
+      "source_mtime_ns": 1798558972765115299
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/childplay_zero_shot_v1/20261228_vitl_seed0/official/predictions.jsonl.gz",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/predictions/official.jsonl.gz",
+      "encoding": "identity",
+      "source_sha256": "accf55fbd8bf0d8beaf8133973d99c53534daababfa3d53af18141208d931408",
+      "source_bytes": 2016124,
+      "sha256": "accf55fbd8bf0d8beaf8133973d99c53534daababfa3d53af18141208d931408",
+      "bytes": 2016124,
+      "aliases": [],
+      "source_mtime_ns": 1798509150823951189
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/gs_dense/summary.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/gs_dense/summary.json",
+      "encoding": "identity",
+      "source_sha256": "b1a3c926cfb13ede79d8a9d4ec4140e72860c33b99bff8ac48792a8130095ba9",
+      "source_bytes": 32057,
+      "sha256": "b1a3c926cfb13ede79d8a9d4ec4140e72860c33b99bff8ac48792a8130095ba9",
+      "bytes": 32057,
+      "aliases": [],
+      "source_mtime_ns": 1798558974073132322
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/childplay_zero_shot_v1/20261228_vitl_seed0/gs_dense/predictions.jsonl.gz",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/predictions/gs_dense.jsonl.gz",
+      "encoding": "identity",
+      "source_sha256": "950e1738b8ead6d41ecc810847b0722de196feb0dfd43f324647a392ee2a4508",
+      "source_bytes": 2018066,
+      "sha256": "950e1738b8ead6d41ecc810847b0722de196feb0dfd43f324647a392ee2a4508",
+      "bytes": 2018066,
+      "aliases": [],
+      "source_mtime_ns": 1798541874706849325
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/gr_k100/summary.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/gr_k100/summary.json",
+      "encoding": "identity",
+      "source_sha256": "8b0d48d9f60fc18d4ddea5d4a42409b0180ef9e075cd248578bfcffbd9f21169",
+      "source_bytes": 27168,
+      "sha256": "8b0d48d9f60fc18d4ddea5d4a42409b0180ef9e075cd248578bfcffbd9f21169",
+      "bytes": 27168,
+      "aliases": [],
+      "source_mtime_ns": 1798559777611267541
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/childplay_zero_shot_v1/20261229_vitl_ssd_v1/gr_k100/predictions.jsonl.gz",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/predictions/gr_k100.jsonl.gz",
+      "encoding": "identity",
+      "source_sha256": "9ed9ff49f38a2c1147ed9fd132cd2c61c9ac7eae6791fa94d886f4df96c1e5cd",
+      "source_bytes": 2018279,
+      "sha256": "9ed9ff49f38a2c1147ed9fd132cd2c61c9ac7eae6791fa94d886f4df96c1e5cd",
+      "bytes": 2018279,
+      "aliases": [],
+      "source_mtime_ns": 1798559777423265214
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/gr_k50/summary.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/gr_k50/summary.json",
+      "encoding": "identity",
+      "source_sha256": "e89e1593e62aa9bb161046a0301121b7368d2bede99ad316704251b6fa27d5a3",
+      "source_bytes": 26828,
+      "sha256": "e89e1593e62aa9bb161046a0301121b7368d2bede99ad316704251b6fa27d5a3",
+      "bytes": 26828,
+      "aliases": [],
+      "source_mtime_ns": 1798561136605344535
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/childplay_zero_shot_v1/20261229_vitl_ssd_v1/gr_k50/predictions.jsonl.gz",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/predictions/gr_k50.jsonl.gz",
+      "encoding": "identity",
+      "source_sha256": "1824931f6e2a2866854fc92f56102c419ada7c2b2a52469c21a5fac04303d555",
+      "source_bytes": 2019017,
+      "sha256": "1824931f6e2a2866854fc92f56102c419ada7c2b2a52469c21a5fac04303d555",
+      "bytes": 2019017,
+      "aliases": [],
+      "source_mtime_ns": 1798561136097361908
+    },
+    {
+      "source": "/tmp/fb-childplay-ssd-v1/test_preprocessed.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/prepared/test_preprocessed.json.gz",
+      "encoding": "gzip",
+      "source_sha256": "0d151d6b39c42caafc3953de1a0ad6bd30c5666bb2d9a96640ee5e82fc6ed901",
+      "source_bytes": 18515526,
+      "sha256": "725d64202a824dcee7fbe77071ba90f1062940c6f0482acb90c9dd5d5f17552d",
+      "bytes": 2018155,
+      "aliases": [
+        "/newhome/fb/dataset/ChildPlay/processed/test_zero_shot_v1/test_preprocessed.json"
+      ],
+      "source_mtime_ns": 1798558858763620486
+    },
+    {
+      "source": "/tmp/fb-childplay-ssd-v1/ssd_cache.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/provenance/ssd_cache.json.gz",
+      "encoding": "gzip",
+      "source_sha256": "5cc79779e3ec5bae28e2d33d9ad4c57b976af028592d08a66f051a4fc9a05383",
+      "source_bytes": 2130396,
+      "sha256": "2ec36f752601128bee281ea5b4478c50c1dd4ad947ed5036ae68683404bd3000",
+      "bytes": 554862,
+      "aliases": [],
+      "source_mtime_ns": 1798558858919622547
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/childplay_zero_shot_v1/20261228_vitl_seed0/gr_k100/predictions.jsonl.gz.tmp",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/provenance/gr_k100_parent_predictions.jsonl.gz.tmp",
+      "encoding": "identity",
+      "source_sha256": "b3cf46c0ea6f64800225738e68927ef59c877f7333846208e930f3183831e2be",
+      "source_bytes": 973476,
+      "sha256": "b3cf46c0ea6f64800225738e68927ef59c877f7333846208e930f3183831e2be",
+      "bytes": 973476,
+      "aliases": [],
+      "source_mtime_ns": 1798558849511498116
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/logs/childplay/20261229_source_check.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/provenance/20261229_source_check.json",
+      "encoding": "identity",
+      "source_sha256": "19120d5640874f03f47525a7809803acdc89bc9d514aef484c4cdfc31d7eb268",
+      "source_bytes": 1200,
+      "sha256": "19120d5640874f03f47525a7809803acdc89bc9d514aef484c4cdfc31d7eb268",
+      "bytes": 1200,
+      "aliases": [],
+      "source_mtime_ns": 1798558759686300640
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/logs/childplay/20261229_ssd_input_check.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/provenance/20261229_ssd_input_check.json",
+      "encoding": "identity",
+      "source_sha256": "07d8d328721b9dfdb6ea10a365f107c55b1a52e79e6a0d4e45eb3c8ecb69bdc5",
+      "source_bytes": 950,
+      "sha256": "07d8d328721b9dfdb6ea10a365f107c55b1a52e79e6a0d4e45eb3c8ecb69bdc5",
+      "bytes": 950,
+      "aliases": [],
+      "source_mtime_ns": 1798558581247860692
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/logs/childplay/20261229_ssd_switch.json",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/provenance/20261229_ssd_switch.json",
+      "encoding": "identity",
+      "source_sha256": "9e14228f6cb71ebdfc922a2602848fa46cb938f615f4f81d0994f07dd1a403d6",
+      "source_bytes": 3115,
+      "sha256": "9e14228f6cb71ebdfc922a2602848fa46cb938f615f4f81d0994f07dd1a403d6",
+      "bytes": 3115,
+      "aliases": [],
+      "source_mtime_ns": 1798558945624761473
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/logs/childplay/20261229_vitl_ssd_v1.log",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/provenance/evaluation.txt",
+      "encoding": "identity",
+      "source_sha256": "c49280a8e05918cac752b9f1d028c457f4172b7d904f1d40c641c2535a883a06",
+      "source_bytes": 41778,
+      "sha256": "c49280a8e05918cac752b9f1d028c457f4172b7d904f1d40c641c2535a883a06",
+      "bytes": 41778,
+      "aliases": [],
+      "source_mtime_ns": 1798561137289321162
+    },
+    {
+      "source": "/home/fb/src/paper/gazelleV1/logs/childplay/20261228_vitl_seed0.log",
+      "local": "cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/provenance/parent_evaluation.txt",
+      "encoding": "identity",
+      "source_sha256": "8261cbd452bb65becdb69a0e85e57e219ec287d38bdb605a0c096c890a462c85",
+      "source_bytes": 62185,
+      "sha256": "8261cbd452bb65becdb69a0e85e57e219ec287d38bdb605a0c096c890a462c85",
+      "bytes": 62185,
+      "aliases": [],
+      "source_mtime_ns": 1798558859075624609
+    }
+  ]
+}
