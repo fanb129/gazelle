@@ -1,0 +1,117 @@
+{
+  "recorded_utc": "2026-12-29T01:51:58.966104+00:00",
+  "local_git_head": "c27e5def9e231f14909ebd9e09f884c4edcda24a",
+  "branch": "codex/coverage-aware-router",
+  "modifications": "task code is an uncommitted overlay; original model and experiment files unchanged",
+  "command": "/opt/anaconda3/bin/python cscwd_router/vr01/analyze.py --predictions cscwd_router/vr01/inputs/c_k50_predictions.jsonl.gz --test-annotation cscwd_router/vr01/inputs/test_preprocessed.json --train-annotation cscwd_router/vr01/inputs/train_preprocessed.json --output-dir cscwd_router/vr01/results/20261229_cpu_final",
+  "verification": {
+    "unit_tests": 7,
+    "unit_tests_passed": 7,
+    "syntax_check": "passed",
+    "figure": "rendered and visually inspected",
+    "server_prepare": "passed read-only; no model forward"
+  },
+  "artifacts": [
+    {
+      "path": "cscwd_router/vr01/.gitignore",
+      "bytes": 130,
+      "sha256": "baf30f59241f3a8d9afdfeaa420810baa602bb2e57d952bde09ddb92de50dc7d"
+    },
+    {
+      "path": "cscwd_router/vr01/PLAN.md",
+      "bytes": 2557,
+      "sha256": "dcabfac00a4b777bf1d8491f577ee8fcb21ff215e3830a3bb963b6ecdd3d1b62"
+    },
+    {
+      "path": "cscwd_router/vr01/README.md",
+      "bytes": 9608,
+      "sha256": "1db1e30aa9125f4f72923c2bc4fc3e2a2170f9bbd7ef050515b9f5a97441f08d"
+    },
+    {
+      "path": "cscwd_router/vr01/analyze.py",
+      "bytes": 20224,
+      "sha256": "1ae199070f6d1e0d49ec8e75b1a16a5f2028b2f1cbe85287c50a526af773fae2"
+    },
+    {
+      "path": "cscwd_router/vr01/export_features.py",
+      "bytes": 8715,
+      "sha256": "ec691977e761c5f60e63178b9049f33da8d7337572ee353e1474f8a9b7c7f2e5"
+    },
+    {
+      "path": "cscwd_router/vr01/features.py",
+      "bytes": 2638,
+      "sha256": "b4d4e6fc3473079e2149290ff96b9cb5a627e97939025e4d6fbbc543d06cc523"
+    },
+    {
+      "path": "cscwd_router/vr01/plot_results.py",
+      "bytes": 2191,
+      "sha256": "ca0f4b31d7159b759bd0689097b1d8665a9460e757eb9fc2c4580765979362f6"
+    },
+    {
+      "path": "cscwd_router/vr01/results/20261229_audit/prepare_check.json",
+      "bytes": 1503,
+      "sha256": "492f99f562ad4034f4f6109a3dd081a11f14402a6c180427fdcb0c89b7aa12ca"
+    },
+    {
+      "path": "cscwd_router/vr01/results/20261229_audit/server_inventory.json",
+      "bytes": 2383,
+      "sha256": "1f493ec89205d32175a0933baf52a1321f6f634e323c1d18108e11f39391ca24"
+    },
+    {
+      "path": "cscwd_router/vr01/results/20261229_audit/tests.txt",
+      "bytes": 910,
+      "sha256": "087204c17c189bd6d7746fb2703b985cc11b33b5bdce413ad7e27e28be7f2dcf"
+    },
+    {
+      "path": "cscwd_router/vr01/results/20261229_cpu_final/REPORT.md",
+      "bytes": 10975,
+      "sha256": "cc4b3b0dcb176149410dd544c52630888e5a68a02f41bd381138f46ac3a74675"
+    },
+    {
+      "path": "cscwd_router/vr01/results/20261229_cpu_final/analysis.json",
+      "bytes": 28669,
+      "sha256": "4ad44e6beab82450f19a52f5ef4c9e56ffa113172d1efd9229173fce3ef61478"
+    },
+    {
+      "path": "cscwd_router/vr01/results/20261229_cpu_final/clip_workpoints.csv",
+      "bytes": 136055,
+      "sha256": "a78b3b21625b0b4f452b0a69d42fe8c7d15ce45a426b0a00cfeaa4720af409aa"
+    },
+    {
+      "path": "cscwd_router/vr01/results/20261229_cpu_final/errors_inout_ge_0.9.csv",
+      "bytes": 306113,
+      "sha256": "8781e9f2839ff9ee7a52c56dd0ef0b238dbec7a179ce6e09010b10e6769bccf5"
+    },
+    {
+      "path": "cscwd_router/vr01/results/20261229_cpu_final/risk_coverage.csv",
+      "bytes": 34459,
+      "sha256": "27ae3f9d472ed8f642b879744e1a51ee7efb451c485e863654ab76c644a83167"
+    },
+    {
+      "path": "cscwd_router/vr01/results/20261229_cpu_final/risk_coverage.pdf",
+      "bytes": 21787,
+      "sha256": "ce4726597bbcdbdc3801f5f2f47940fd8898bda2de4c8492fba7cd3459d535d9"
+    },
+    {
+      "path": "cscwd_router/vr01/results/20261229_cpu_final/risk_coverage.png",
+      "bytes": 116803,
+      "sha256": "13ac268004f571dce48b6ce7e216c47ab63ebffbb9d820d807ac72ee7557d276"
+    },
+    {
+      "path": "cscwd_router/vr01/results/20261229_cpu_final/risk_coverage.svg",
+      "bytes": 59472,
+      "sha256": "1493c628eb55512a5b9abcb639c261176a822b941b575f7453a834e11058955f"
+    },
+    {
+      "path": "cscwd_router/vr01/results/20261229_cpu_final/workpoints.csv",
+      "bytes": 3709,
+      "sha256": "2401bcb1f51c25c52735c2f928e66398919e37bd5ab3cfc101e7b33ffe0d4ce6"
+    },
+    {
+      "path": "cscwd_router/vr01/test_vr01.py",
+      "bytes": 3562,
+      "sha256": "bc990c194c7c7d4f76e6c254ea11d36b718a52e6d8413164ef7b0dc1b0ef124c"
+    }
+  ],
+  "committed_text_normalization": "CSV line endings LF; SVG trailing whitespace removed; numeric content unchanged"
+}

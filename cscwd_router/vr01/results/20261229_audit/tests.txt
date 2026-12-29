@@ -1,0 +1,12 @@
+test_alignment_rejects_reorder_and_label (test_vr01.ReliabilityTests.test_alignment_rejects_reorder_and_label) ... ok
+test_conditional_fit_uses_only_inside_supervision (test_vr01.ReliabilityTests.test_conditional_fit_uses_only_inside_supervision) ... ok
+test_equal_counts_and_stable_ties (test_vr01.ReliabilityTests.test_equal_counts_and_stable_ties) ... ok
+test_identical_decisions_have_zero_paired_difference (test_vr01.ReliabilityTests.test_identical_decisions_have_zero_paired_difference) ... ok
+test_no_truth_feature_leakage (test_vr01.ReliabilityTests.test_no_truth_feature_leakage) ... ok
+test_outside_joint_error_without_l2 (test_vr01.ReliabilityTests.test_outside_joint_error_without_l2) ... ok
+test_person_support_not_shared_mask (test_vr01.ReliabilityTests.test_person_support_not_shared_mask) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.027s
+
+OK

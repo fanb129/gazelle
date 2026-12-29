@@ -1,0 +1,7 @@
+inputs/
+results/20261229_cpu_v1/
+results/20261229_cpu_v2/
+results/20261229_cpu_v3/
+!results/
+!results/**/*.json
+!results/**/*.csv

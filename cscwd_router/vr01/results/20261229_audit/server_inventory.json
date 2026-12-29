@@ -1,0 +1,54 @@
+{
+  "observed_utc": "2026-12-29T01:41:14.453901+00:00",
+  "server": "fb@3090.lab",
+  "source_root": "/home/fb/src/paper/gazelleV1_gazespot_vitl",
+  "git_head": "856076701ead8a744614418229f770dea80525fb",
+  "git_status": "?? checkpoints\n?? cscwd_router/results/gazespot_router_v1/gazefollow/\n?? cscwd_router/results/gazespot_router_v1/preflight/\n?? cscwd_router/results/gazespot_router_v1/vat/\n?? dinov3\n?? experiments\n",
+  "artifacts": [
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/evaluation/c_k50_predictions.jsonl.gz",
+      "bytes": 1366679,
+      "sha256": "924a84cc1c7766c795eae9541d264b8f38fdd42b3fc7a6c1759ced9684f6faba"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/predictions.jsonl.gz",
+      "bytes": 1366673,
+      "sha256": "c2b7c158eaa9fbe9c85d1ffb0c31efd58147a711b773fda9f6ca1ec01aa5bcb7"
+    },
+    {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+      "bytes": 18830710,
+      "sha256": "6dd1befcf1b63cfd7fd3ffa6928ec8e11f32efa268cac8e941859310618bc739"
+    }
+  ],
+  "data": {
+    "train": {
+      "path": "/newhome/fb/dataset/videoattentiontarget/train_preprocessed.json",
+      "bytes": 42972643,
+      "sha256": "9831fe491277083dfc82cb843729a37e622c88c510e9c2c9e345158c03389e43",
+      "clips": 475,
+      "frames": 58507,
+      "persons": 132563,
+      "rate6_persons": 22641
+    },
+    "test": {
+      "path": "/newhome/fb/dataset/videoattentiontarget/test_preprocessed.json",
+      "bytes": 10318375,
+      "sha256": "75c1097ac5ba417326b158f5f177720ae1c834b00d82f2588b3c28abc3b2c4aa",
+      "clips": 131,
+      "frames": 13127,
+      "persons": 31978,
+      "rate6_persons": 5461
+    }
+  },
+  "feature_search_scope": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router",
+  "notes": [
+    "read-only inspection; no inference or server writes",
+    "GR experiment directory has no train predictions or Router feature export"
+  ],
+  "duplicate_prediction_content": {
+    "rows_each": 31978,
+    "uncompressed_sha256_each": "3b9c10547d576560148e32f5533dd62cdeefb268d8e65ad781f1702fd46bc00d",
+    "meaning": "both files are identical full-test exports, not train predictions"
+  }
+}
