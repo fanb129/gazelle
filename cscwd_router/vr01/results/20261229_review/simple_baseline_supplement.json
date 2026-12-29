@@ -1,0 +1,66 @@
+{
+  "B3_vs_B1": {
+    "clip": {
+      "groups": 131,
+      "draws": 2000,
+      "valid_draws": 2000,
+      "risk_delta_ci95": [
+        -0.08081222656264919,
+        -0.016511705303699078
+      ],
+      "fraction_delta_below_zero": 0.997,
+      "groups_both_selected": 102,
+      "first_lower_risk_groups": 53,
+      "first_higher_risk_groups": 41,
+      "equal_risk_groups": 8,
+      "method": "paired cluster bootstrap, fixed selection masks; resampled coverage varies"
+    },
+    "program": {
+      "groups": 10,
+      "draws": 2000,
+      "valid_draws": 2000,
+      "risk_delta_ci95": [
+        -0.07064176467804054,
+        -0.0252244589328218
+      ],
+      "fraction_delta_below_zero": 0.999,
+      "groups_both_selected": 10,
+      "first_lower_risk_groups": 8,
+      "first_higher_risk_groups": 2,
+      "equal_risk_groups": 0,
+      "method": "paired cluster bootstrap, fixed selection masks; resampled coverage varies"
+    }
+  },
+  "B3_vs_B2_entropy": {
+    "clip": {
+      "groups": 131,
+      "draws": 2000,
+      "valid_draws": 2000,
+      "risk_delta_ci95": [
+        -0.06334262950213983,
+        0.0010652845568023353
+      ],
+      "fraction_delta_below_zero": 0.971,
+      "groups_both_selected": 106,
+      "first_lower_risk_groups": 61,
+      "first_higher_risk_groups": 33,
+      "equal_risk_groups": 12,
+      "method": "paired cluster bootstrap, fixed selection masks; resampled coverage varies"
+    },
+    "program": {
+      "groups": 10,
+      "draws": 2000,
+      "valid_draws": 2000,
+      "risk_delta_ci95": [
+        -0.047821002445346435,
+        -0.007816876287296
+      ],
+      "fraction_delta_below_zero": 0.9935,
+      "groups_both_selected": 10,
+      "first_lower_risk_groups": 8,
+      "first_higher_risk_groups": 2,
+      "equal_risk_groups": 0,
+      "method": "paired cluster bootstrap, fixed selection masks; resampled coverage varies"
+    }
+  }
+}

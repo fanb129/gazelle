@@ -1,12 +1,13 @@
 # VR-01 · VAT 完整 GR-L K50 单帧可靠性
 
-本目录只处理第五章 VR-01。结果入口：[首轮报告](results/20261229_cpu_final/REPORT.md)、[原始统计](results/20261229_cpu_final/analysis.json)、[服务器只读核查](results/20261229_audit/server_inventory.json)。未修改模型、投稿文件、旧实验或分章汇总表。
+本目录只处理第五章 VR-01。正式入口：[审查结论](results/20261229_review/REVIEW.md)、[完整对照](results/20261229_review/fit/REPORT.md)、[统计及系数](results/20261229_review/fit/analysis.json)、[复现步骤](results/20261229_review/REPRODUCE.md)。早期仅 B1/B2 的结果另见[首轮报告](results/20261229_cpu_final/REPORT.md)。模型、投稿文件、旧实验和分章汇总表均保留原样。
 
 ## 当前完成与缺口
 
-- 已验证 B0、B1、B2-entropy，以及原始预测/检查点/标注身份和逐人物查询对齐。
-- 已实现 B2-full、B3、B4、B5、B4_shuffled 的 train-only 拟合与 test 对照；没有真实 train 特征，尚未取得这些方法的实测结果。
-- 已实现独立冻结前向导出和同设备计时入口；已通过原服务器 `prepare` 身份核查。用户已授权 GPU 补测；首个 smoke 发现 TF32 设置导致预测不一致，修正版 smoke 已逐查询通过，见 [补测状态](results/20261229_feature_export/PROGRESS.md)。
+- 已完成官方 train rate-6 与完整 test 的冻结特征导出、身份与标签核查。新 test 基础预测解压后与原文件逐字节相同。
+- B0、B1、B2-entropy、B2-full、B3、B4、B5 和 Router 乱序控制均有实测结果；6 次轻量拟合只用 train，56 个工作点独立复核通过。
+- 主要 50% 覆盖下：B3 25.34%、B4 25.51%、B5 24.82%。B4 未验证独立增量，B5 对最强简单基线 B3 相对降险 2.07%，未达 10% 门槛。
+- 在线额外开销 ≤5% 尚未测量，时间机制尚未评估。执行建议及范围见正式审查，主线决策交 Master 归并。
 
 ## 本地复现（已执行）
 
@@ -28,25 +29,25 @@ MPLCONFIGDIR=/private/tmp/vr01_mpl /opt/anaconda3/bin/python cscwd_router/vr01/p
 
 输入副本不纳入版本管理。输出目录必须是新路径，防止覆盖旧结果。`20261229_cpu_v1/v2/v3` 是本次实现过程中的中间输出，本地保留、不纳入版本管理；最终采用 `20261229_cpu_final`。评估半径、覆盖率与后加诊断见 [PLAN.md](PLAN.md)。
 
-## 完整视图缺失字段和最短补测（进行中）
+## 本轮数据范围与导出依据
 
-| 数据视图 | 人物数 | 当前可用 | 尚缺 |
+| 数据视图 | 人物数 | 当前可用 | 范围 |
 |---|---:|---|---|
-| train rate-6 | 22,641 | 官方标注 | 全部冻结预测、热图统计和 Router 统计 |
-| train rate-1 | 132,563 | 官方标注 | 同上；首轮不要求全量前向 |
-| test rate-1 | 31,978 | 画内分数、原始坐标、熵、逐人 AUC/L2、标签 | 峰值/分离候选峰统计、人物 Router 支持统计 |
+| train rate-6 | 22,641 | 全部冻结预测、热图及人物 Router 统计、标签 | 本轮拟合视图，已完成 |
+| train rate-1 | 132,563 | 官方标注 | 已核查身份，本轮不要求完整前向 |
+| test rate-1 | 31,978 | 全部冻结预测、热图及人物 Router 统计、标签 | 完整 test，已完成 |
 
 原预测中的 `gt_point_hits`、`gt_point_count` 是真值诊断，不能替代 Router 推理特征。`actual_kept_patches` 恒为 512，也不是人物置信度。`support_probs` 是当前查询人物的分布；共享 `image_hard_masks` 仅提供最终预测峰是否被保留，不能作为人物支持分布。
 
-最短一次冻结导出为 train rate-6 + 完整 test，共 **54,619 次人物查询**，batch_size=4 时约 13,655 个 batch。关闭增强、FP32、K50，不反向、不训练底座、不换检查点。固定完整 test 用于与原预测逐行对齐，不能仅补一个 test 子集。轻量估计器随后在本地 CPU 拟合。
+本轮冻结导出为 train rate-6 + 完整 test，共 **54,619 次人物查询**，batch_size=4。关闭增强、FP32、K50，原检查点保持冻结。完整 test 已与原预测逐行对齐，轻量估计器在本地 CPU 拟合。
 
-资源规划：建议预留 **1 张 RTX 3090、30–90 分钟**，这是未实测的排程区间。先用每 split 256 个查询 smoke 估计吞吐和完整时间，再启动全量。历史 [decoder 首轮记录](../results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/sparse_decoder_history.json) 的 22,641 次训练查询约 1,124 s，只提供量级参考，不能充当前向测速。输出只存标量和身份信息，预计数至数十 MB，实际大小待测。
+实测 train 导出 3,415.59 s、test 4,457.06 s，合计 131.21 分钟，另有启动开销；两次 smoke 共额外 1,024 查询。共用 GPU 0 的导出耗时含加载、GT 统计和文件处理，不代替净前向计时。两个完整 feature 压缩文件合计约 8.60 MB，留在服务器和被忽略的本地输入缓存，Git 保存 manifest、SHA 和小结果。
 
-2026-12-29 首个 smoke 已将排程更新为约 1–2 小时（小批次启动开销较大，待完整任务修正）。准确率导出须沿用原脚本的后端设置：服务器 PyTorch 2.6.0+cu124 默认 `cuda.matmul.allow_tf32=False`、`cudnn.allow_tf32=True`；不能从独立效率计时复制关闭两者的设置。导出 manifest 现会记录实际选项，依据见 [backend_defaults.json](results/20261229_feature_export/backend_defaults.json) 与 [官方文档](https://github.com/pytorch/pytorch/blob/main/docs/source/notes/cuda.md)。
+准确率导出沿用原脚本的后端设置：服务器 PyTorch 2.6.0+cu124，`cuda.matmul.allow_tf32=False`、`cudnn.allow_tf32=True`。原始 smoke 的额外覆盖已修正，失败版本未进入正式数据。依据见 [backend_defaults.json](results/20261229_feature_export/backend_defaults.json)、[完整 manifest](results/20261229_review/20261229_gpu0_features/export_manifest.json) 与[官方文档](https://github.com/pytorch/pytorch/blob/main/docs/source/notes/cuda.md)。
 
 用户已明确指定继续使用 0 卡。实际 `20261229_gpu0_features` 使用 `--allow-shared-gpu`，记录其他计算进程和显卡状态；原先需要空闲卡的完整尝试已在前向前停止。此选项只用于冻结特征导出，独立开销计时仍核查其他计算进程，不能用共用状态下的导出吞吐代替 ≤5% 在线开销测量。
 
-把本目录 `export_features.py` 与 `features.py` 放到服务器独立目录，例如 `/home/fb/src/paper/vr01_tools_20261229/`；不复制本地旧版模型代码，也不更改原执行目录的代码。以下为命令模板，本轮实际工具版本、run_id 和执行情况见[补测状态](results/20261229_feature_export/PROGRESS.md)：
+以下导出命令作为执行依据保留。当前结果已完成，直接复用正式输入即可复现 CPU 对照，见 [REPRODUCE.md](results/20261229_review/REPRODUCE.md)。原前向在服务器独立目录使用 `export_features.py` 与 `features.py`，模型代码来自保留的原执行 checkout；实际工具版本、run_id 和异常记录见[补测状态](results/20261229_feature_export/PROGRESS.md)。
 
 ```bash
 vr01_root=/home/fb/src/paper/gazelleV1_gazespot_vitl
@@ -76,16 +77,16 @@ export CUDA_VISIBLE_DEVICES=SELECT_FREE_GPU
   --batch-size 4 --workers 8
 ```
 
-两次命令输出 `export_manifest.json`，逐 split 写清查询数、指标、SHA、执行版本、精度与采样率。smoke 只核查执行与成本。完整导出后将两个 `*_features.jsonl.gz` 和 manifest 回传本地 inputs 子目录，执行：
+`export_manifest.json` 记录每 split 查询数、指标、SHA、执行版本、精度和采样率。正式特征已缓存到 `inputs/20261229_gpu0_features/`；新建输出目录可复现已完成的 CPU 对照：
 
 ```bash
 /opt/anaconda3/bin/python cscwd_router/vr01/analyze.py \
   --predictions cscwd_router/vr01/inputs/c_k50_predictions.jsonl.gz \
   --test-annotation cscwd_router/vr01/inputs/test_preprocessed.json \
   --train-annotation cscwd_router/vr01/inputs/train_preprocessed.json \
-  --train-features cscwd_router/vr01/inputs/20261229_features/train_features.jsonl.gz \
-  --test-features cscwd_router/vr01/inputs/20261229_features/test_features.jsonl.gz \
-  --feature-manifest cscwd_router/vr01/inputs/20261229_features/export_manifest.json \
+  --train-features cscwd_router/vr01/inputs/20261229_gpu0_features/train_features.jsonl.gz \
+  --test-features cscwd_router/vr01/inputs/20261229_gpu0_features/test_features.jsonl.gz \
+  --feature-manifest cscwd_router/vr01/inputs/20261229_gpu0_features/export_manifest.json \
   --train-rate 6 --output-dir cscwd_router/vr01/results/NEW_FIT_RUN_ID
 ```
 
@@ -115,4 +116,4 @@ export CUDA_VISIBLE_DEVICES=SELECT_FREE_GPU
 
 ## 继续或停止
 
-当前只支持继续这一轮特征补测；不支持进入 UI、时序、ChildPlay 或 K100。补测后先看 B4 对 B3 和容量相同的乱序对照，再看 B5 对 B4。主要工作点对最强简单基线需相对降险 ≥10%，多个工作点方向一致，并保留片段簇区间和节目分组敏感性。Router 无独立增益则删去该贡献，交 Master 评估分级输出/恢复是否还有价值，不在本会话自行改研究方向。
+本轮已按既定主要点和分组核查完成，当前 Router 特征增量未通过可行性门槛，B5 对最强简单基线的降险也不足 10%。建议保留 B3 简单基线，停止当前 Router 可靠性增量主张；分级输出和恢复是否还有独立价值由 Master 另行决定。证据和限制见正式审查，本轮没有验证时间机制。

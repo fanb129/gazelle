@@ -1,0 +1,224 @@
+{
+  "metrics": {
+    "auc": 0.9473096290204688,
+    "l2": 0.0886211459872166,
+    "inout_ap": 0.8923226088490369
+  },
+  "diagnostics": {
+    "all": {
+      "count": 31978,
+      "denominator_all": 31978,
+      "coverage": 1.0,
+      "actual_outside": 11323,
+      "inside_miss": 5254,
+      "inside_hit": 15401,
+      "joint_errors": 16577,
+      "risk": 0.5183876415035337,
+      "inside_mean_l2": 0.0886211459872166,
+      "inside_l2_quantiles": [
+        0.02701201435941214,
+        0.2678765717395903,
+        0.38684375773183605
+      ]
+    },
+    "inout_ge_0.5": {
+      "count": 24245,
+      "denominator_all": 31978,
+      "coverage": 0.7581774970292076,
+      "actual_outside": 5073,
+      "inside_miss": 4576,
+      "inside_hit": 14596,
+      "joint_errors": 9649,
+      "risk": 0.3979789647349969,
+      "inside_mean_l2": 0.08246395112661532,
+      "inside_l2_quantiles": [
+        0.025744585046557123,
+        0.2505769374308109,
+        0.3586336382089039
+      ]
+    },
+    "inout_ge_0.7": {
+      "count": 19007,
+      "denominator_all": 31978,
+      "coverage": 0.5943773844518107,
+      "actual_outside": 2517,
+      "inside_miss": 3740,
+      "inside_hit": 12750,
+      "joint_errors": 6257,
+      "risk": 0.32919450728678906,
+      "inside_mean_l2": 0.07738475264539804,
+      "inside_l2_quantiles": [
+        0.02309879718444542,
+        0.24299394986397962,
+        0.34103530739188476
+      ]
+    },
+    "inout_ge_0.8": {
+      "count": 15287,
+      "denominator_all": 31978,
+      "coverage": 0.47804740759272,
+      "actual_outside": 1563,
+      "inside_miss": 3012,
+      "inside_hit": 10712,
+      "joint_errors": 4575,
+      "risk": 0.2992738928501341,
+      "inside_mean_l2": 0.07396686321936047,
+      "inside_l2_quantiles": [
+        0.021608868962724962,
+        0.2415048151719612,
+        0.3284474486159775
+      ]
+    },
+    "inout_ge_0.9": {
+      "count": 10280,
+      "denominator_all": 31978,
+      "coverage": 0.3214710113202827,
+      "actual_outside": 852,
+      "inside_miss": 1872,
+      "inside_hit": 7556,
+      "joint_errors": 2724,
+      "risk": 0.2649805447470817,
+      "inside_mean_l2": 0.06576990175846752,
+      "inside_l2_quantiles": [
+        0.01980246615716584,
+        0.23209526810490486,
+        0.3065103183312722
+      ]
+    },
+    "inout_ge_0.95": {
+      "count": 5095,
+      "denominator_all": 31978,
+      "coverage": 0.15932828819813621,
+      "actual_outside": 467,
+      "inside_miss": 983,
+      "inside_hit": 3645,
+      "joint_errors": 1450,
+      "risk": 0.2845927379784102,
+      "inside_mean_l2": 0.06529112225832027,
+      "inside_l2_quantiles": [
+        0.017952597745671827,
+        0.23960377579856498,
+        0.28617979258650755
+      ]
+    },
+    "entropy_le_0.6": {
+      "count": 31,
+      "denominator_all": 31978,
+      "coverage": 0.0009694164738257552,
+      "actual_outside": 25,
+      "inside_miss": 0,
+      "inside_hit": 6,
+      "joint_errors": 25,
+      "risk": 0.8064516129032258,
+      "inside_mean_l2": 0.029446820696698513,
+      "inside_l2_quantiles": [
+        0.032459388486612055,
+        0.03806428607843803,
+        0.04051111515104362
+      ]
+    },
+    "inout_ge_0.9_entropy_le_0.6": {
+      "count": 0,
+      "denominator_all": 31978,
+      "coverage": 0.0,
+      "actual_outside": 0,
+      "inside_miss": 0,
+      "inside_hit": 0,
+      "joint_errors": 0,
+      "risk": null,
+      "inside_mean_l2": null,
+      "inside_l2_quantiles": null
+    },
+    "entropy_quartile_1": {
+      "count": 7995,
+      "denominator_all": 31978,
+      "coverage": 0.25001563574957786,
+      "actual_outside": 968,
+      "inside_miss": 332,
+      "inside_hit": 6695,
+      "joint_errors": 1300,
+      "risk": 0.16260162601626016,
+      "inside_mean_l2": 0.030442981857368944,
+      "inside_l2_quantiles": [
+        0.01703080854344108,
+        0.049538828552322674,
+        0.09017956730639103
+      ]
+    },
+    "entropy_quartile_2": {
+      "count": 7994,
+      "denominator_all": 31978,
+      "coverage": 0.24998436425042217,
+      "actual_outside": 1850,
+      "inside_miss": 1354,
+      "inside_hit": 4790,
+      "joint_errors": 3204,
+      "risk": 0.4008006004503378,
+      "inside_mean_l2": 0.07432883977548585,
+      "inside_l2_quantiles": [
+        0.026480389722288826,
+        0.21280489256359797,
+        0.32466344998249974
+      ]
+    },
+    "entropy_quartile_3": {
+      "count": 7994,
+      "denominator_all": 31978,
+      "coverage": 0.24998436425042217,
+      "actual_outside": 3221,
+      "inside_miss": 1860,
+      "inside_hit": 2913,
+      "joint_errors": 5081,
+      "risk": 0.6356017012759569,
+      "inside_mean_l2": 0.12449635889830929,
+      "inside_l2_quantiles": [
+        0.04828733665259843,
+        0.34306086356164195,
+        0.4553193506823391
+      ]
+    },
+    "entropy_quartile_4": {
+      "count": 7995,
+      "denominator_all": 31978,
+      "coverage": 0.25001563574957786,
+      "actual_outside": 5284,
+      "inside_miss": 1708,
+      "inside_hit": 1003,
+      "joint_errors": 6992,
+      "risk": 0.8745465916197623,
+      "inside_mean_l2": 0.20864973229509842,
+      "inside_l2_quantiles": [
+        0.15822530774830432,
+        0.47652037609823733,
+        0.602924694277421
+      ]
+    },
+    "inout_ge_0.9_entropy_bottom_quartile": {
+      "count": 4825,
+      "denominator_all": 31978,
+      "coverage": 0.15088498342610546,
+      "actual_outside": 293,
+      "inside_miss": 169,
+      "inside_hit": 4363,
+      "joint_errors": 462,
+      "risk": 0.09575129533678757,
+      "inside_mean_l2": 0.027213254994069607,
+      "inside_l2_quantiles": [
+        0.015407562141032687,
+        0.03788857574522956,
+        0.0726317297756422
+      ]
+    }
+  },
+  "statuses": {
+    "B0": "verified",
+    "B1": "verified",
+    "B2_entropy": "verified (simplified)",
+    "B2_full": "verified train-only fit",
+    "B3": "verified train-only fit",
+    "B4": "verified train-only fit",
+    "B5": "verified train-only hierarchical fit (two estimators)",
+    "B4_shuffled": "verified separate train/test joint Router-row permutation, seed0"
+  },
+  "offline_seconds": 40.846289166016504
+}

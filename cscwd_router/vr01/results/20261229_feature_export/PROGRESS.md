@@ -1,45 +1,25 @@
-# VR-01 冻结特征补测
+# VR-01 冻结特征补测 · 已完成
 
-用户已于 2026-12-29 明确同意提交、推送并继续补测。首轮 CPU 结果已以 `c6d049f` 推送到 `origin/codex/coverage-aware-router`。
+**完整导出和 CPU 对照审查已完成，当前 Router 可靠性增量未通过预定门槛。** 正式结论见 [审查报告](../20261229_review/REVIEW.md)，全组结果见 [完整对照](../20261229_review/fit/REPORT.md)；当前任务摘要见 [交接](../../../../research/handoffs/ch05_feasibility.md)。
 
-当前原执行源仍为服务器 `8560767`，使用 GPU 0（`GPU-9abd86a3-e5fb-bca1-4843-b29aefbfbd46`）。独立工具目录 `/home/fb/src/paper/vr01_tools_20261229_c6d049f/`，产物根 `/home/fb/src/paper/gazelleV1/experiments/vr01/`。没有修改原模型、权重或旧结果。
+## 实际执行
 
-首个 `20261229_c6d049f_smoke` 已完成各 256 次 train/test 查询，但原预测一致性未通过，见 [smoke_audit.json](smoke_audit.json)。test 坐标与 L2 一致；画内分数最大差 0.00446218、熵最大差 0.000617019。该次结果不能用于拟合或正式可靠性表。完整 manifest 已保存；导出进程在收工时仍停留于 I/O 等待，已在保存产物后终止本人进程以释放 GPU。
+- 原模型执行源 `8560767`，完整 GR-02 C（VAT ViT-L K50），检查点 SHA `6dd1befcf1b6…`。原模型、权重、投稿和旧结果未修改。
+- 正式 run_id `20261229_gpu0_features`，服务器产物根 `/home/fb/src/paper/gazelleV1/experiments/vr01/20261229_gpu0_features/`。train rate-6 22,641、test rate-1 31,978 查询全部完成。
+- 用户明确指定继续使用 0 卡，导出采用 `--allow-shared-gpu`。GPU UUID `GPU-9abd86a3-e5fb-bca1-4843-b29aefbfbd46`；[启动记录](gpu0_launch.json) 和 [负载快照](gpu0_resource_snapshot_01.json) 保留实际资源条件。
+- 原覆盖层 `c6d049f`；后端修正及 smoke 证据 `b0567e6`；实际共享卡导出代码 `4e339e2`；CPU 分析和报告工具版本 `e1f0cbf`。完整 manifest 和 SHA 见 [归档清单](../20261229_review/ARCHIVE_MANIFEST.json)。
+- 新 test 基础预测与原文件解压内容逐字节一致；新增熵统计最大差 2.27e-7，未放宽 1e-6 容差。数据核查、系数、图表和独立复核均已正式归档。
 
-原因已验证：原 `accuracy()` 未覆盖 TF32 后端默认值；导出器误用了效率计时中关闭两类 TF32 的设置。按 [PyTorch 当前文档](https://github.com/pytorch/pytorch/blob/main/docs/source/notes/cuda.md)，矩阵乘法 TF32 默认关闭、cuDNN TF32 默认允许。已移除导出器的额外覆盖，并记录实际后端选项。
+## 保留的异常与纠正依据
 
-第二次 `20261229_c6d049f_smoke_v2` 已通过，见 [smoke_v2_audit.json](smoke_v2_audit.json)。各 split 256 查询的键、标签、L2 均核对；test 原坐标、画内分数、逐人 AUC 和 L2 的最大差均为 0，熵最大差 1.7660e-7，在既定 1e-6 容差内。实际后端与 [backend_defaults.json](backend_defaults.json) 一致。可以放行全量，尚无 B3–B5 结果。
+首个各 256 查询 smoke 完成但分数不一致：导出器错误覆盖了原准确率脚本的 cuDNN TF32 默认值，见 [smoke_audit.json](smoke_audit.json)。修正后第二次 smoke 的坐标、分数、AUC、L2 全部一致，见 [smoke_v2_audit.json](smoke_v2_audit.json) 与 [backend_defaults.json](backend_defaults.json)。失败版本没有混入正式特征。
 
-首次启动和身份检查受共享服务器 I/O 影响较大。首个 smoke 的 train/test 导出分别 62.75/29.80 s，含各 split 初始化和小批次启动，不能充当稳定吞吐。按较快一段线性外推 54,619 查询约 106 分钟；当前排程按约 1–2 小时估计，以完整任务进度修正。两次 smoke 的额外查询单列成本。
+前一完整尝试 `20261229_defaults_v2_features` 在 GPU 前停止，零查询。原因是 0 卡被另一用户占用；用户随后明确要求继续使用 0 卡，按共用模式重启正式任务。记录见 [full_launch.json](full_launch.json) 和 [first_full_attempt_pause.json](first_full_attempt_pause.json)，没有操作其他用户的进程。
 
-**当前全量：`20261229_gpu0_features`，PID `3362624`，UTC 2026-12-29 02:56:49 启动。** train rate-6 22,641 与完整 test 31,978 查询。[gpu0_launch.json](gpu0_launch.json) 保存确切命令、GPU UUID、PID、日志和 SHA。用户明确要求继续使用 0 卡，故传入 `--allow-shared-gpu`，记录共用状态而不等待整卡空闲；此导出耗时不能用于无干扰在线开销结论。服务器 `export_features_v5.py` 保留已通过 smoke 的数值路径，仅增加进度和资源状态记录。任务脱离 SSH 持续运行，尚未完成；之后本地 CPU 拟合及同设备开销补测仍按 PLAN。完整 test 仍须逐查询核对，不以 smoke 替代全量身份检查。
+## 结果及下一步
 
-原完整尝试 `20261229_defaults_v2_features`（PID `3303594`）在 GPU 前被暂停后终止，零查询；原因是另一用户开始占用 0 卡，记录见 [full_launch.json](full_launch.json) 和 [first_full_attempt_pause.json](first_full_attempt_pause.json)。用户随后明确指定继续使用 0 卡，按当前共用模式重启。没有操作其他用户的进程。执行覆盖层的后端修正与 smoke 证据已以 `b0567e6` 推送。
+主要 50% 覆盖（每方法 15,989 点）：B3 25.34%、B4 25.51%、B5 24.82%。B4 对 B3 未见稳定独立增益；B5 对最强简单基线 B3 相对降险 2.07%，低于 10% 门槛，分组区间跨零。B3 对仅画内分数的降低可保留为简单基线。完整统计、分组区间、阈值和校准见正式报告。
 
-## 暂停对话后接手
+完整导出合计 131.21 分钟，另有启动开销；两次 smoke 额外 1,024 查询。本地分析 40.85 s，拟合及打分约 1.52 s。在线额外开销 ≤5% 仍未核实，不能用共用卡导出吞吐代替。
 
-用户准备暂停对话，等待实验完成后唤醒。最后一次核查：PID `3362624` 存活，train 已到 `16,804 / 22,641`，完整 test 尚未开始，最终 manifest 尚未生成。只结束了本地 SSH 监控，没有停止独立导出任务。当前执行代码和 GPU 0 记录已推送 `4e339e2`；报告工具为后续 CPU 汇总准备，不影响在跑的冻结前向。
-
-恢复后先只读检查，不重复启动：
-
-```bash
-ssh fb@3090.lab 'ps -p 3362624 -o pid,stat,etime,args; tail -n 15 /home/fb/src/paper/gazelleV1/experiments/vr01/20261229_gpu0_features.log; ls -lh /home/fb/src/paper/gazelleV1/experiments/vr01/20261229_gpu0_features/'
-```
-
-确认 `export_manifest.json` 已完整写入、两 split 均完成，再回传两个 feature 文件和 manifest 到 `cscwd_router/vr01/inputs/20261229_gpu0_features/`。原预测/官方标注副本已在 inputs，无需重新下载。后续确切步骤：
-
-```bash
-scp -r fb@3090.lab:/home/fb/src/paper/gazelleV1/experiments/vr01/20261229_gpu0_features cscwd_router/vr01/inputs/
-/opt/anaconda3/bin/python cscwd_router/vr01/analyze.py \
-  --predictions cscwd_router/vr01/inputs/c_k50_predictions.jsonl.gz \
-  --test-annotation cscwd_router/vr01/inputs/test_preprocessed.json \
-  --train-annotation cscwd_router/vr01/inputs/train_preprocessed.json \
-  --train-features cscwd_router/vr01/inputs/20261229_gpu0_features/train_features.jsonl.gz \
-  --test-features cscwd_router/vr01/inputs/20261229_gpu0_features/test_features.jsonl.gz \
-  --feature-manifest cscwd_router/vr01/inputs/20261229_gpu0_features/export_manifest.json \
-  --train-rate 6 --output-dir cscwd_router/vr01/results/20261229_fit_v1
-MPLCONFIGDIR=/private/tmp/vr01_mpl /opt/anaconda3/bin/python cscwd_router/vr01/plot_results.py cscwd_router/vr01/results/20261229_fit_v1
-/opt/anaconda3/bin/python cscwd_router/vr01/report_fit.py cscwd_router/vr01/results/20261229_fit_v1
-```
-
-分析器会核对 SHA、完整查询和标签，以及新 test 对原预测的 1e-6 容差，任一项失败先定位，不生成混合版本结论。B2-full/B3/B4/B5/乱序消融尚无真实拟合结果。报告工具已通过语法检查，待真实数据生成后检查数值和图。在线开销仍待核实；共用 0 卡导出耗时不作 ≤5% 结论。
+当前不重复启动导出或扩大实验范围。复现步骤见 [REPRODUCE.md](../20261229_review/REPRODUCE.md)。Master 负责归并停止当前 Router 可靠性增量主张的建议，并决定是否另评分级输出与恢复。

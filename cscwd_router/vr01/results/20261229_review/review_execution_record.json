@@ -1,0 +1,43 @@
+{
+  "reviewed_utc": "2026-12-29T05:52:52.369809+00:00",
+  "workspace_head": "e1f0cbf565057523d4b39c44067207c34043d98d",
+  "mode": "read-only project review; derived CPU audit and train-only fits in a temporary directory; no GPU work",
+  "artifacts": [
+    {
+      "path": "/Users/fanb/src/gazelle/cscwd_router/vr01/analyze.py",
+      "sha256": "1ae199070f6d1e0d49ec8e75b1a16a5f2028b2f1cbe85287c50a526af773fae2"
+    },
+    {
+      "path": "/Users/fanb/src/gazelle/cscwd_router/vr01/features.py",
+      "sha256": "b4d4e6fc3473079e2149290ff96b9cb5a627e97939025e4d6fbbc543d06cc523"
+    },
+    {
+      "path": "/Users/fanb/src/gazelle/cscwd_router/vr01/export_features.py",
+      "sha256": "8295296b52350fd5b9723e4f35f7c3592b105c1103aa257fb4a300588fffe319"
+    },
+    {
+      "path": "/private/tmp/gazelle_vr01_review.78hjb4/20261229_gpu0_features/export_manifest.json",
+      "sha256": "701cce269842edf318a84e968974e2815d03a1855ae42aeb8db2cf4b9a10a751"
+    },
+    {
+      "path": "/private/tmp/gazelle_vr01_review.78hjb4/fit/analysis.json",
+      "sha256": "c80a0268dd1be2702dd66c386c967bebe017dcf5ff3b050d94bd764258e420f8"
+    },
+    {
+      "path": "/private/tmp/gazelle_vr01_review.78hjb4/integrity_audit.json",
+      "sha256": "32d368c664929c544740315b03f8c1b77d9afe764cd71bc314d87f1e808e3fc8"
+    },
+    {
+      "path": "/private/tmp/gazelle_vr01_review.78hjb4/independent_checks.json",
+      "sha256": "bad2ad0c8322891f2ab6d96601a623e2480920aa89f2b3c7efd7f83d114b19fe"
+    },
+    {
+      "path": "/private/tmp/gazelle_vr01_review.78hjb4/REVIEW.md",
+      "sha256": "84be2483e98adda004d71453e750090d0e07421f6960f4773014ef1243357cdb"
+    },
+    {
+      "path": "/private/tmp/gazelle_vr01_review.78hjb4/simple_baseline_supplement.json",
+      "sha256": "281a13da19b49ece13d7640e70928819a477181f6669be114144b9de23ac3af6"
+    }
+  ]
+}

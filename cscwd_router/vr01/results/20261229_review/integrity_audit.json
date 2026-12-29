@@ -1,0 +1,152 @@
+{
+  "train": {
+    "persons": 22641,
+    "unique_queries": 22641,
+    "max_l2_recompute_error": 1.1102230246251565e-16,
+    "clips": 475,
+    "source_programs": 40,
+    "inframe": 15169,
+    "feature_ranges": {
+      "inout_score": [
+        0.030041353777050972,
+        0.9941881895065308
+      ],
+      "heatmap_entropy_normalized": [
+        0.527990900800092,
+        0.9497261176524893
+      ],
+      "heatmap_peak": [
+        0.044218603521585464,
+        0.9300397634506226
+      ],
+      "heatmap_peak_mass_3x3": [
+        0.008168286103031459,
+        0.2313385639406019
+      ],
+      "heatmap_second_peak": [
+        0.03499685227870941,
+        0.65509033203125
+      ],
+      "heatmap_peak_margin": [
+        2.086162567138672e-06,
+        0.8077502474188805
+      ],
+      "heatmap_peak_distance": [
+        0.10004881620988826,
+        1.1601496738029107
+      ],
+      "router_peak_support": [
+        9.348618590365732e-08,
+        0.9000755548477173
+      ],
+      "router_peak_mass_3x3": [
+        2.069980403973659e-06,
+        0.965316161093142
+      ],
+      "router_peak_percentile": [
+        0.0009765625,
+        1.0
+      ],
+      "router_candidate_margin": [
+        -0.7683547909691697,
+        0.9000728160078779
+      ],
+      "router_peak_distance": [
+        0.0,
+        1.2161430451431279
+      ],
+      "router_entropy_normalized": [
+        0.06694306765591282,
+        0.8828692712286239
+      ],
+      "router_heatmap_overlap": [
+        7.550171389631311e-05,
+        0.06614119949811814
+      ],
+      "router_peak_kept": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "test": {
+    "persons": 31978,
+    "unique_queries": 31978,
+    "max_l2_recompute_error": 1.1102230246251565e-16,
+    "clips": 131,
+    "source_programs": 10,
+    "inframe": 20655,
+    "feature_ranges": {
+      "inout_score": [
+        0.03934704512357712,
+        0.9962742328643799
+      ],
+      "heatmap_entropy_normalized": [
+        0.5775708567580964,
+        0.9418803887196244
+      ],
+      "heatmap_peak": [
+        0.0455075167119503,
+        0.8963662981987
+      ],
+      "heatmap_peak_mass_3x3": [
+        0.008601457855112411,
+        0.18064280396165044
+      ],
+      "heatmap_second_peak": [
+        0.03610514476895332,
+        0.6654929518699646
+      ],
+      "heatmap_peak_margin": [
+        3.7044286727905273e-05,
+        0.7577433809638023
+      ],
+      "heatmap_peak_distance": [
+        0.10004881620988826,
+        1.0426687887939294
+      ],
+      "router_peak_support": [
+        2.2395722965029563e-07,
+        0.8565910458564758
+      ],
+      "router_peak_mass_3x3": [
+        4.141642449440042e-06,
+        0.9313290941008745
+      ],
+      "router_peak_percentile": [
+        0.037109375,
+        1.0
+      ],
+      "router_candidate_margin": [
+        -0.804999278858304,
+        0.8551166380057111
+      ],
+      "router_peak_distance": [
+        0.0,
+        1.1163950423685156
+      ],
+      "router_entropy_normalized": [
+        0.09449656611608494,
+        0.8431663974474306
+      ],
+      "router_heatmap_overlap": [
+        4.518234744986614e-05,
+        0.05792124511606686
+      ],
+      "router_peak_kept": [
+        0.0,
+        1.0
+      ]
+    },
+    "max_differences": {
+      "prediction_xy": 0.0,
+      "inout_score": 0.0,
+      "heatmap_entropy_normalized": 2.266690671826055e-07,
+      "auc": 0.0,
+      "l2": 0.0
+    }
+  },
+  "test_base_content_identical": true,
+  "test_base_uncompressed_sha256": "3b9c10547d576560148e32f5533dd62cdeefb268d8e65ad781f1702fd46bc00d",
+  "total_export_seconds": 7872.643266585888
+}

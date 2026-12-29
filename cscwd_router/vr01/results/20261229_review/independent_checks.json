@@ -1,0 +1,53 @@
+{
+  "matched_workpoints": 56,
+  "high_score_low_entropy": {
+    "queries": 4825,
+    "errors": 462
+  },
+  "methods": {
+    "B1": {
+      "selected": 15989,
+      "joint_errors": 4852,
+      "high_score_low_entropy_selected": 4825,
+      "high_score_low_entropy_errors_retained": 462
+    },
+    "B2_entropy": {
+      "selected": 15989,
+      "joint_errors": 4504,
+      "high_score_low_entropy_selected": 4825,
+      "high_score_low_entropy_errors_retained": 462
+    },
+    "B2_full": {
+      "selected": 15989,
+      "joint_errors": 4308,
+      "high_score_low_entropy_selected": 4819,
+      "high_score_low_entropy_errors_retained": 456
+    },
+    "B3": {
+      "selected": 15989,
+      "joint_errors": 4052,
+      "high_score_low_entropy_selected": 4825,
+      "high_score_low_entropy_errors_retained": 462
+    },
+    "B4": {
+      "selected": 15989,
+      "joint_errors": 4079,
+      "high_score_low_entropy_selected": 4825,
+      "high_score_low_entropy_errors_retained": 462
+    },
+    "B5": {
+      "selected": 15989,
+      "joint_errors": 3968,
+      "high_score_low_entropy_selected": 4825,
+      "high_score_low_entropy_errors_retained": 462
+    },
+    "B4_shuffled": {
+      "selected": 15989,
+      "joint_errors": 4058,
+      "high_score_low_entropy_selected": 4825,
+      "high_score_low_entropy_errors_retained": 462
+    }
+  },
+  "B3_vs_B1_relative_reduction": 0.1648804616652927,
+  "B3_vs_B2_entropy_relative_reduction": 0.10035523978685612
+}
