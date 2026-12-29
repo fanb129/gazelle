@@ -15,3 +15,31 @@
 **当前全量：`20261229_gpu0_features`，PID `3362624`，UTC 2026-12-29 02:56:49 启动。** train rate-6 22,641 与完整 test 31,978 查询。[gpu0_launch.json](gpu0_launch.json) 保存确切命令、GPU UUID、PID、日志和 SHA。用户明确要求继续使用 0 卡，故传入 `--allow-shared-gpu`，记录共用状态而不等待整卡空闲；此导出耗时不能用于无干扰在线开销结论。服务器 `export_features_v5.py` 保留已通过 smoke 的数值路径，仅增加进度和资源状态记录。任务脱离 SSH 持续运行，尚未完成；之后本地 CPU 拟合及同设备开销补测仍按 PLAN。完整 test 仍须逐查询核对，不以 smoke 替代全量身份检查。
 
 原完整尝试 `20261229_defaults_v2_features`（PID `3303594`）在 GPU 前被暂停后终止，零查询；原因是另一用户开始占用 0 卡，记录见 [full_launch.json](full_launch.json) 和 [first_full_attempt_pause.json](first_full_attempt_pause.json)。用户随后明确指定继续使用 0 卡，按当前共用模式重启。没有操作其他用户的进程。执行覆盖层的后端修正与 smoke 证据已以 `b0567e6` 推送。
+
+## 暂停对话后接手
+
+用户准备暂停对话，等待实验完成后唤醒。最后一次核查：PID `3362624` 存活，train 已到 `16,804 / 22,641`，完整 test 尚未开始，最终 manifest 尚未生成。只结束了本地 SSH 监控，没有停止独立导出任务。当前执行代码和 GPU 0 记录已推送 `4e339e2`；报告工具为后续 CPU 汇总准备，不影响在跑的冻结前向。
+
+恢复后先只读检查，不重复启动：
+
+```bash
+ssh fb@3090.lab 'ps -p 3362624 -o pid,stat,etime,args; tail -n 15 /home/fb/src/paper/gazelleV1/experiments/vr01/20261229_gpu0_features.log; ls -lh /home/fb/src/paper/gazelleV1/experiments/vr01/20261229_gpu0_features/'
+```
+
+确认 `export_manifest.json` 已完整写入、两 split 均完成，再回传两个 feature 文件和 manifest 到 `cscwd_router/vr01/inputs/20261229_gpu0_features/`。原预测/官方标注副本已在 inputs，无需重新下载。后续确切步骤：
+
+```bash
+scp -r fb@3090.lab:/home/fb/src/paper/gazelleV1/experiments/vr01/20261229_gpu0_features cscwd_router/vr01/inputs/
+/opt/anaconda3/bin/python cscwd_router/vr01/analyze.py \
+  --predictions cscwd_router/vr01/inputs/c_k50_predictions.jsonl.gz \
+  --test-annotation cscwd_router/vr01/inputs/test_preprocessed.json \
+  --train-annotation cscwd_router/vr01/inputs/train_preprocessed.json \
+  --train-features cscwd_router/vr01/inputs/20261229_gpu0_features/train_features.jsonl.gz \
+  --test-features cscwd_router/vr01/inputs/20261229_gpu0_features/test_features.jsonl.gz \
+  --feature-manifest cscwd_router/vr01/inputs/20261229_gpu0_features/export_manifest.json \
+  --train-rate 6 --output-dir cscwd_router/vr01/results/20261229_fit_v1
+MPLCONFIGDIR=/private/tmp/vr01_mpl /opt/anaconda3/bin/python cscwd_router/vr01/plot_results.py cscwd_router/vr01/results/20261229_fit_v1
+/opt/anaconda3/bin/python cscwd_router/vr01/report_fit.py cscwd_router/vr01/results/20261229_fit_v1
+```
+
+分析器会核对 SHA、完整查询和标签，以及新 test 对原预测的 1e-6 容差，任一项失败先定位，不生成混合版本结论。B2-full/B3/B4/B5/乱序消融尚无真实拟合结果。报告工具已通过语法检查，待真实数据生成后检查数值和图。在线开销仍待核实；共用 0 卡导出耗时不作 ≤5% 结论。

@@ -1,0 +1,8 @@
+{
+  "observed_utc": "2026-12-29T03:17:35.649611+00:00",
+  "gpu": "GPU-9abd86a3-e5fb-bca1-4843-b29aefbfbd46, NVIDIA GeForce RTX 3090, 68, 41 %, 2593 MiB, 24576 MiB, 207.78 W",
+  "compute_apps": [
+    "3184273, 606 MiB",
+    "3362624, 1958 MiB"
+  ]
+}

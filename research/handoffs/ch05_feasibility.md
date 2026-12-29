@@ -8,6 +8,8 @@
 
 2026-12-29 用户明确同意提交、推送并继续。首轮代码/结果已推送 `c6d049f`，后端修正和 smoke 证据已推送 `b0567e6`；其余 Master 文档和分章表仍保留未提交。见 [补测状态](../../cscwd_router/vr01/results/20261229_feature_export/PROGRESS.md)。首个 smoke 因额外关闭 cuDNN TF32 而不符合原预测容差；修正后 `smoke_v2` 已通过：256 个 test 查询的坐标、分数、AUC、L2 完全一致，熵最大差 1.77e-7。按用户随后“继续使用0卡”的指示，完整导出改为 `20261229_gpu0_features`、PID `3362624`，允许共用 0 卡并记录负载。前一完整尝试在 GPU 前停止，零查询。B3–B5 仍无实测数；没有放宽容差或改动原模型、权重、旧结果。
 
+用户拟暂停对话，独立导出继续。最后核查 train 16,804/22,641，test 尚未开始；已结束本地监控，未停止服务器任务。恢复时先查现有 PID、日志和最终 manifest，避免重复启动；回传与分析命令已写在补测状态的“暂停对话后接手”。
+
 ## 2026-12-29 接手结果与下一步
 
 - 证据入口：[首轮报告](../../cscwd_router/vr01/results/20261229_cpu_final/REPORT.md)、[数据与统计](../../cscwd_router/vr01/results/20261229_cpu_final/analysis.json)、[代码及补测步骤](../../cscwd_router/vr01/README.md)。本地分支 `codex/coverage-aware-router`、HEAD `c27e5de`；原服务器执行 checkout 为 `8560767`。检查点和完整预测的全 SHA 已核对；原 `prepare` 身份检查通过。
