@@ -44,6 +44,8 @@ MPLCONFIGDIR=/private/tmp/vr01_mpl /opt/anaconda3/bin/python cscwd_router/vr01/p
 
 2026-12-29 首个 smoke 已将排程更新为约 1–2 小时（小批次启动开销较大，待完整任务修正）。准确率导出须沿用原脚本的后端设置：服务器 PyTorch 2.6.0+cu124 默认 `cuda.matmul.allow_tf32=False`、`cudnn.allow_tf32=True`；不能从独立效率计时复制关闭两者的设置。导出 manifest 现会记录实际选项，依据见 [backend_defaults.json](results/20261229_feature_export/backend_defaults.json) 与 [官方文档](https://github.com/pytorch/pytorch/blob/main/docs/source/notes/cuda.md)。
 
+用户已明确指定继续使用 0 卡。实际 `20261229_gpu0_features` 使用 `--allow-shared-gpu`，记录其他计算进程和显卡状态；原先需要空闲卡的完整尝试已在前向前停止。此选项只用于冻结特征导出，独立开销计时仍核查其他计算进程，不能用共用状态下的导出吞吐代替 ≤5% 在线开销测量。
+
 把本目录 `export_features.py` 与 `features.py` 放到服务器独立目录，例如 `/home/fb/src/paper/vr01_tools_20261229/`；不复制本地旧版模型代码，也不更改原执行目录的代码。以下为命令模板，本轮实际工具版本、run_id 和执行情况见[补测状态](results/20261229_feature_export/PROGRESS.md)：
 
 ```bash

@@ -22,7 +22,7 @@ def main(args):
         '--source-root',str(root),'--preflight',str(root/'cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json'),
         '--source-summary',str(root/'cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/summary.json'),
         '--data-path','/newhome/fb/dataset/videoattentiontarget','--output-dir',str(output),
-        '--batch-size','4','--workers','8']
+        '--batch-size','4','--workers','8','--allow-shared-gpu']
     env={**os.environ,'CUDA_VISIBLE_DEVICES':args.gpu,'OMP_NUM_THREADS':'4',
          'PYTHONDONTWRITEBYTECODE':'1','PYTHONUNBUFFERED':'1'}
     with log_path.open('x') as log:

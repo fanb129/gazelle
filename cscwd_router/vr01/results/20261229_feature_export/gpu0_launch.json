@@ -1,0 +1,30 @@
+{
+  "pid": 3362624,
+  "launched_utc": "2026-12-29T02:56:49.216786+00:00",
+  "command": [
+    "/home/fb/anaconda3/envs/py310/bin/python",
+    "-B",
+    "-u",
+    "/home/fb/src/paper/vr01_tools_20261229_c6d049f/export_features_v5.py",
+    "--source-root",
+    "/home/fb/src/paper/gazelleV1_gazespot_vitl",
+    "--preflight",
+    "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/preflight/20261219_vitl_v1/preflight.json",
+    "--source-summary",
+    "/home/fb/src/paper/gazelleV1_gazespot_vitl/cscwd_router/results/gazespot_router_v1/vat/vitl/seed0/20261219_vitl_v1/summary.json",
+    "--data-path",
+    "/newhome/fb/dataset/videoattentiontarget",
+    "--output-dir",
+    "/home/fb/src/paper/gazelleV1/experiments/vr01/20261229_gpu0_features",
+    "--batch-size",
+    "4",
+    "--workers",
+    "8",
+    "--allow-shared-gpu"
+  ],
+  "gpu": "GPU-9abd86a3-e5fb-bca1-4843-b29aefbfbd46",
+  "log": "/home/fb/src/paper/gazelleV1/experiments/vr01/20261229_gpu0_features.log",
+  "output": "/home/fb/src/paper/gazelleV1/experiments/vr01/20261229_gpu0_features",
+  "tool_sha256": "8295296b52350fd5b9723e4f35f7c3592b105c1103aa257fb4a300588fffe319",
+  "launcher_sha256": "cf1bf00f0cfe95a0375e50c2576bff05d8af9fc55701747f72ce25a95555a5a9"
+}

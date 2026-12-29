@@ -12,4 +12,6 @@
 
 首次启动和身份检查受共享服务器 I/O 影响较大。首个 smoke 的 train/test 导出分别 62.75/29.80 s，含各 split 初始化和小批次启动，不能充当稳定吞吐。按较快一段线性外推 54,619 查询约 106 分钟；当前排程按约 1–2 小时估计，以完整任务进度修正。两次 smoke 的额外查询单列成本。
 
-全量安排：`20261229_defaults_v2_features`，train rate-6 22,641 与完整 test 31,978 查询。服务器 `export_features_v3.py` 仅在已通过 smoke 的修正版上增加每 200 查询进度日志及模型加载后 GPU 空闲检查，数值路径未改；`launch_export.py` 保存独立 PID、日志、命令和 SHA，保证 SSH 退出后继续运行。当前已完成代码和启动器准备，待启动；之后本地 CPU 拟合及同设备开销补测仍按 PLAN。完整 test 仍须逐查询核对，不以 smoke 替代全量身份检查。
+**当前全量：`20261229_gpu0_features`，PID `3362624`，UTC 2026-12-29 02:56:49 启动。** train rate-6 22,641 与完整 test 31,978 查询。[gpu0_launch.json](gpu0_launch.json) 保存确切命令、GPU UUID、PID、日志和 SHA。用户明确要求继续使用 0 卡，故传入 `--allow-shared-gpu`，记录共用状态而不等待整卡空闲；此导出耗时不能用于无干扰在线开销结论。服务器 `export_features_v5.py` 保留已通过 smoke 的数值路径，仅增加进度和资源状态记录。任务脱离 SSH 持续运行，尚未完成；之后本地 CPU 拟合及同设备开销补测仍按 PLAN。完整 test 仍须逐查询核对，不以 smoke 替代全量身份检查。
+
+原完整尝试 `20261229_defaults_v2_features`（PID `3303594`）在 GPU 前被暂停后终止，零查询；原因是另一用户开始占用 0 卡，记录见 [full_launch.json](full_launch.json) 和 [first_full_attempt_pause.json](first_full_attempt_pause.json)。用户随后明确指定继续使用 0 卡，按当前共用模式重启。没有操作其他用户的进程。执行覆盖层的后端修正与 smoke 证据已以 `b0567e6` 推送。

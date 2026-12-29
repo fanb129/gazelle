@@ -1,0 +1,8 @@
+{
+  "pid": 3303594,
+  "state": "paused_before_gpu",
+  "observed_utc": "2026-12-29T02:54:27.733464+00:00",
+  "reason": "GPU 0 acquired by another user before model initialization",
+  "gpu": "GPU-9abd86a3-e5fb-bca1-4843-b29aefbfbd46",
+  "compute_processes": "GPU-9abd86a3-e5fb-bca1-4843-b29aefbfbd46, 3184273, 600 MiB\nGPU-2a918114-c4d4-6fc2-23fb-e065099e45cb, 2784525, 7450 MiB\nGPU-685a94d3-6485-ef42-c5a5-63d112b04098, 2475656, 1896 MiB\nGPU-87edac17-70b3-879d-62d4-826791c67e44, 2801855, 1142 MiB\nGPU-87edac17-70b3-879d-62d4-826791c67e44, 2801851, 1018 MiB\nGPU-87edac17-70b3-879d-62d4-826791c67e44, 2801853, 630 MiB\nGPU-87edac17-70b3-879d-62d4-826791c67e44, 2802354, 1070 MiB\nGPU-87edac17-70b3-879d-62d4-826791c67e44, 2802359, 964 MiB\nGPU-87edac17-70b3-879d-62d4-826791c67e44, 3216842, 416 MiB\n"
+}

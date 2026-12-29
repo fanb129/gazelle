@@ -1,5 +1,6 @@
 """Run only after authorization: frozen GR-02 C feature export on original 8560767."""
 import argparse
+import csv
 import gzip
 import hashlib
 import json
@@ -41,7 +42,16 @@ def main(args):
     # Original accuracy() inherits PyTorch backend defaults. Do not copy the
     # stricter TF32 flags from the separate efficiency benchmark into accuracy.
     model,transform=variant_model('vat',payload,request['dense_checkpoint']['path'],'c_k50')
-    gpu_before=gpu_snapshot() if args.device=='cuda' else None
+    gpu_before=None
+    if args.device=='cuda':
+        if args.allow_shared_gpu:
+            fields=('uuid','name','driver_version','pstate','temperature.gpu','memory.used','utilization.gpu')
+            text=subprocess.check_output(['nvidia-smi','-i',os.environ['CUDA_VISIBLE_DEVICES'],
+                '--query-gpu='+','.join(fields),'--format=csv,noheader,nounits'],text=True)
+            gpu_before=dict(zip(fields,[v.strip() for v in next(csv.reader(text.splitlines()))]))
+            gpu_before['compute_apps']=subprocess.check_output(['nvidia-smi','-i',os.environ['CUDA_VISIBLE_DEVICES'],
+                '--query-compute-apps=pid,used_memory','--format=csv,noheader,nounits'],text=True).strip().splitlines()
+        else:gpu_before=gpu_snapshot()
     model.to(args.device)
 
     def extra(output):
@@ -80,7 +90,7 @@ def main(args):
                     float32_matmul_precision=torch.get_float32_matmul_precision()),
                 partial=args.max_queries>0,environment=dict(torch=str(torch.__version__),
                 cuda=torch.version.cuda,device=args.device,cuda_visible_devices=os.environ.get('CUDA_VISIBLE_DEVICES'),
-                gpu_before=gpu_before),
+                gpu_before=gpu_before,shared_gpu_allowed=args.allow_shared_gpu),
                 splits={})
     first_inputs=None;first_input_keys=None
     splits=[] if args.timing_only else [('train',args.train_rate),('test',1)]
@@ -151,6 +161,7 @@ if __name__=='__main__':
     p.add_argument('--output-dir',required=True);p.add_argument('--device',choices=('cuda','cpu'),default='cuda')
     p.add_argument('--batch-size',type=int,default=4);p.add_argument('--workers',type=int,default=8)
     p.add_argument('--train-rate',type=int,choices=(1,6),default=6)
+    p.add_argument('--allow-shared-gpu',action='store_true')
     p.add_argument('--max-queries',type=int,default=0)
     p.add_argument('--timing-iters',type=int,default=0);p.add_argument('--warmup',type=int,default=50)
     p.add_argument('--repeats',type=int,default=5)
