@@ -11,6 +11,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import zipfile
+import zlib
 
 import cv2
 import numpy as np
@@ -147,6 +148,55 @@ HAS_MODELS = all(importlib.util.find_spec(n) for n in ("torch", "torchvision", "
 
 @unittest.skipUnless(HAS_MODELS, "model dependency set unavailable")
 class ModelTests(unittest.TestCase):
+    def test_ssd_copy_tensor_reuse_and_partial_gzip(self):
+        import torch
+        from cscwd_router.code.scripts import stage_childplay_ssd as stage
+        from cscwd_router.code.scripts import resume_childplay_ssd as resume
+        fixture = PreparationTests()
+        fixture.setUp()
+        try:
+            payload = fixture.prepare()
+            target = fixture.root/"ssd"
+            with contextlib.redirect_stdout(io.StringIO()):
+                stage.stage(fixture.prepared, target)
+            prepared = target/"test_preprocessed.json"
+            parent = {"prepared": data.reference(fixture.prepared)}
+            copied, _ = resume.load_ssd(prepared, parent)
+            self.assertEqual(copied, payload)
+            with contextlib.redirect_stdout(io.StringIO()):
+                stage.stage(fixture.prepared, fixture.root/"ssd_decode", fixture.root/"clips.zip")
+            decoded, _ = resume.load_ssd(fixture.root/"ssd_decode/test_preprocessed.json", parent)
+            self.assertEqual(decoded, payload)
+            calls = []
+            def transform(image):
+                calls.append(1)
+                return torch.from_numpy(np.asarray(image).copy()).permute(2, 0, 1).float()/255
+            plain = metrics.ChildPlayTest(payload["records"], fixture.prepared.parent, transform)
+            cached = metrics.ChildPlayTest(payload["records"], target, transform, cache_frames=1)
+            for i in range(2):
+                torch.testing.assert_close(plain[i][0], cached[i][0], rtol=0, atol=0)
+            self.assertEqual(len(calls), 3)
+            self.assertEqual(len(cached.cache), 1)
+            records = [{**payload["records"][0], "index": i, "query_id": f"q/{i}"} for i in range(10)]
+            rows = [{**r, "auc": .5, "l2": .2, "prediction": [.25, .5], "gt_point_kept": True} for r in records]
+            compressor = zlib.compressobj(wbits=31)
+            raw = b"".join(json.dumps(r).encode()+b"\n" for r in rows[:7])+b'{"partial"'
+            prefix = fixture.root/"partial.gz.tmp"
+            prefix.write_bytes(compressor.compress(raw)+compressor.flush(zlib.Z_SYNC_FLUSH))
+            recovered, proof = resume.recover_prefix(prefix, records, "gr_k100", 4)
+            self.assertEqual(recovered, rows[:4])
+            self.assertEqual(proof["complete_json_rows"], 7)
+            self.assertFalse(proof["gzip_eof"])
+            rows[0]["person_id"] += 1
+            prefix.write_bytes(gzip.compress(b"".join(json.dumps(r).encode()+b"\n" for r in rows[:4])))
+            with self.assertRaisesRegex(ValueError, "query/GT mismatch"):
+                resume.recover_prefix(prefix, records, "gr_k100", 4)
+            (target/payload["frames"][0]["path"]).write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "changed after verified"):
+                resume.load_ssd(prepared, parent)
+        finally:
+            fixture.tearDown()
+
     def test_four_cell_output_and_resume_with_generated_frames(self):
         import torch
         from torch import nn
@@ -181,6 +231,7 @@ class ModelTests(unittest.TestCase):
         try:
             for row in fixture.rows[:2]:
                 row.update(gaze_x=16, gaze_y=6)
+            fixture.rows.extend([{**fixture.rows[0], "person_id": i} for i in range(3, 7)])
             write_csv(fixture.root/f"annotations/test/{fixture.clip}.csv", fixture.rows)
             fixture.prepare()
             args = cli.parse_args(["--prepared", str(fixture.prepared), "--device", "cpu", "--workers", "0",
@@ -199,9 +250,43 @@ class ModelTests(unittest.TestCase):
             for variant in models.VARIANTS:
                 rows = fixture.root/"artifacts"/args.run_id/variant/"predictions.jsonl.gz"
                 with gzip.open(rows, "rt") as handle:
-                    self.assertEqual(len([json.loads(r) for r in handle]), 2)
-                self.assertEqual(result["metrics"][variant]["full"]["persons"], 2)
+                    saved_rows = [json.loads(r) for r in handle]
+                    self.assertEqual(len(saved_rows), 6)
+                self.assertEqual(result["metrics"][variant]["full"]["persons"], 6)
                 self.assertEqual(result["metrics"][variant]["full"]["l2"], 0)
+                payload = data.load_prepared(fixture.prepared)
+                with contextlib.redirect_stdout(io.StringIO()):
+                    values, trace, identities = metrics.evaluate(
+                        Fake(variant), transform, payload, fixture.prepared.parent,
+                        fixture.root/f"continued_{variant}.gz", variant=variant,
+                        batch_size=4, workers=0, device="cpu", prefix_rows=saved_rows[:4], cache_frames=2)
+                self.assertEqual(values, result["metrics"][variant])
+                self.assertEqual(trace["reused_prefix_queries"], 4)
+                with gzip.open(fixture.root/f"continued_{variant}.gz", "rt") as handle:
+                    self.assertEqual([json.loads(r) for r in handle], saved_rows)
+                saved = json.loads((fixture.root/"reports"/args.run_id/variant/"summary.json").read_text())
+                self.assertEqual(identities, saved["query_gt_sha256"])
+            from cscwd_router.code.scripts import resume_childplay_ssd as fast
+            from cscwd_router.code.scripts import stage_childplay_ssd as stage
+            for variant in ("gr_k100", "gr_k50"):
+                (fixture.root/"reports"/args.run_id/variant/"summary.json").unlink()
+            artifact = fixture.root/"artifacts"/args.run_id/"gr_k100"/"predictions.jsonl.gz"
+            artifact.rename(artifact.with_name(artifact.name+".tmp"))
+            with contextlib.redirect_stdout(io.StringIO()):
+                stage.stage(fixture.prepared, fixture.root/"ssd")
+            fast_args = fast.parse_args(["--prepared", str(fixture.root/"ssd/test_preprocessed.json"),
+                "--parent-run-id", args.run_id, "--run-id", "generated_ssd_check", "--device", "cpu", "--workers", "0",
+                "--report-root", str(fixture.root/"reports"), "--artifact-root", str(fixture.root/"artifacts")])
+            with patch.object(fast, "fixed_sources", return_value=({}, {"artifacts": {}})), \
+                    patch.object(fast, "build_cell", side_effect=lambda variant, *_: (Fake(variant), transform)), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                fast.run(fast_args)
+                fast_args.resume = True
+                fast.run(fast_args)
+            continued = json.loads((fixture.root/"reports"/fast_args.run_id/"summary.json").read_text())
+            self.assertEqual(continued["metrics"], result["metrics"])
+            continued_k100 = json.loads((fixture.root/"reports"/fast_args.run_id/"gr_k100/summary.json").read_text())
+            self.assertEqual(continued_k100["prefix"]["reused_rows"], 4)
         finally:
             fixture.tearDown()
 

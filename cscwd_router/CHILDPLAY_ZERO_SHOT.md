@@ -83,3 +83,41 @@ bash -n cscwd_router/code/scripts/run_childplay_zero_shot.sh
 ```
 
 本地检查仅使用生成的 MP4/CSV、热图和小模型，不产生 ChildPlay 实测。服务器大权重、真实视频解码与 CUDA 集成须由本次用户启动后的记录验收。
+
+## 已启动任务的 SSD 提速与断点继续
+
+2026-12-29 用户授权实施提速。原运行 `20261228_vitl_seed0` 的 official、gs_dense 已完成，gr_k100 进行中。提速保持原始 FP32、TF32 关闭、batch=4、查询顺序、模型权重及指标。四个 worker 各缓存最近 64 帧的原始预处理张量，重复人物查询复用同一张量。缓存只影响数据供给，不合并人物或改变 forward。
+
+`stage_childplay_ssd.py` 将已有缓存复制到 SSD。加 `--clips-zip` 时，从原 ZIP 的 45 个 test MP4 在 SSD 重建同编码 PNG，核对 ZIP 成员 CRC/大小、OpenCV 版本和每帧原 SHA。两种方式均保存原标注清单字节和校验回执。运行入口检查回执、清单 SHA、文件大小及 mtime，省去反复读取机械盘上的整套 PNG。
+
+以下命令分两步执行。第一步可在原任务运行期间准备 SSD 缓存。
+
+```bash
+cd /home/fb/src/paper/gazelleV1
+git pull --ff-only origin codex/coverage-aware-router
+PYTHONPATH="$PWD/.cscwd_eval_deps:$PWD" OMP_NUM_THREADS=4 \
+  /home/fb/anaconda3/envs/py310/bin/python -u \
+  cscwd_router/code/scripts/stage_childplay_ssd.py \
+  --prepared /newhome/fb/dataset/ChildPlay/processed/test_zero_shot_v1/test_preprocessed.json \
+  --destination /tmp/fb-childplay-ssd-v1 \
+  --clips-zip /newhome/fb/dataset/ChildPlay/clips.zip
+```
+
+第二步必须在原评测已停止、旧 gzip 不再写入后执行。仅停止本次 ChildPlay 原流水线及其已核实 PID，不使用宽泛的进程匹配来终止任务。
+
+```bash
+cd /home/fb/src/paper/gazelleV1
+CUDA_VISIBLE_DEVICES=2 OMP_NUM_THREADS=4 PYTHONPATH="$PWD/.cscwd_eval_deps:$PWD" \
+  nohup /home/fb/anaconda3/envs/py310/bin/python -u \
+  cscwd_router/code/scripts/resume_childplay_ssd.py \
+  --prepared /tmp/fb-childplay-ssd-v1/test_preprocessed.json \
+  --parent-run-id 20261228_vitl_seed0 --run-id 20261229_vitl_ssd_v1 \
+  --workers 4 --cache-frames 64 --resume \
+  > logs/childplay/20261229_vitl_ssd_v1.log 2>&1 < /dev/null &
+```
+
+新 run_id 下的完整单元引用旧报告、预测 SHA 和原 request，保留真实执行来源。中断单元读取旧 `.gz.tmp` 中完整 JSON 行，逐条核对查询、GT 及数值，保留原 batch 边界前的行，最多重算末尾一个 batch。新输出不修改旧 gzip，报告保留旧文件 SHA、完整行数和复用行数。K50 只执行一次。新汇总要求四组查询/GT 摘要一致。
+
+新日志每 200 个新增查询记录累计耗时、加载等待、forward/传输、指标/输出时间。这些时间用于本次排障，不作为论文 GPU 效率测量。SSD 临时缓存位于 `/tmp`，主机重启或清理后须重新准备。新入口再次中断时，只复用已完成单元，未完成单元仍从原父运行的固定前缀继续。
+
+本地现有 9 项测试通过，新增覆盖原 PNG 与视频重建的 SHA 一致、SSD 张量逐值相等、同帧缓存命中、缺 trailer 的 gzip 恢复、错位 GT 拒绝、固定 batch 的逐行结果及四组续算汇总一致。

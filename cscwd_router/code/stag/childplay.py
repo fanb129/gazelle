@@ -3,6 +3,8 @@ import gzip
 import hashlib
 import json
 from pathlib import Path
+from collections import OrderedDict
+import time
 
 import cv2
 import numpy as np
@@ -51,16 +53,26 @@ def query_metrics(heatmap, record):
 
 
 class ChildPlayTest:
-    def __init__(self, records, root, transform):
+    def __init__(self, records, root, transform, cache_frames=0):
         self.records, self.root, self.transform = records, Path(root), transform
+        self.cache_frames, self.cache = cache_frames, OrderedDict()
 
     def __len__(self):
         return len(self.records)
 
     def __getitem__(self, index):
         from PIL import Image
-        with Image.open(self.root/self.records[index]["path"]) as image:
+        path = self.records[index]["path"]
+        if path in self.cache:
+            tensor = self.cache.pop(path)
+            self.cache[path] = tensor
+            return tensor, index
+        with Image.open(self.root/path) as image:
             tensor = self.transform(image.convert("RGB"))
+        if self.cache_frames:
+            self.cache[path] = tensor
+            if len(self.cache) > self.cache_frames:
+                self.cache.popitem(last=False)
         return tensor, index
 
 
@@ -83,18 +95,35 @@ def summarize(rows):
     return output
 
 
-def evaluate(model, transform, payload, prepared_root, output, *, variant, batch_size, workers, device):
+def evaluate(model, transform, payload, prepared_root, output, *, variant, batch_size, workers, device,
+             prefix_rows=(), cache_frames=0):
     import torch
-    from torch.utils.data import DataLoader
+    from torch.utils.data import DataLoader, Subset
     records = payload["records"]
-    loader = DataLoader(ChildPlayTest(records, prepared_root, transform), batch_size=batch_size,
+    start = len(prefix_rows)
+    if start % batch_size or start >= len(records):
+        if start:
+            raise ValueError("continuation must end at an original full-batch boundary before EOF")
+    dataset = ChildPlayTest(records, prepared_root, transform, cache_frames)
+    loader = DataLoader(Subset(dataset, range(start, len(records))), batch_size=batch_size,
                         num_workers=workers, shuffle=False, collate_fn=collate, pin_memory=device == "cuda")
     rows, trace, identities = [], None, hashlib.sha256()
+    times = dict(data_wait=0., forward_and_transfer=0., metrics_and_output=0.)
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     temporary = output.with_name(output.name + ".tmp")
     with torch.inference_mode(), gzip.open(temporary, "wt", encoding="utf-8") as stream:
+        for i, row in enumerate(prefix_rows):
+            r = records[i]
+            if any(row.get(k) != v for k, v in r.items()):
+                raise ValueError(f"prefix query/GT mismatch at {i}")
+            rows.append(row)
+            identities.update(json.dumps(r, sort_keys=True).encode() + b"\n")
+            stream.write(json.dumps(row, allow_nan=False)+"\n")
+        started = last_end = time.monotonic()
         for batch_index, (images, indices) in enumerate(loader):
+            ready = time.monotonic()
+            times["data_wait"] += ready-last_end
             boxes = [[records[i]["bbox_norm"]] for i in indices]
             block_trace, hooks = [], []
             if trace is None:
@@ -109,6 +138,8 @@ def evaluate(model, transform, payload, prepared_root, output, *, variant, batch
             if result.get("inout") is not None:
                 raise ValueError("GF-only protocol must have no inout branch")
             heat = torch.cat(result["heatmap"]).float().cpu().numpy()
+            finished_forward = time.monotonic()
+            times["forward_and_transfer"] += finished_forward-ready
             if heat.shape != (len(indices), 64, 64):
                 raise ValueError(f"unexpected native heatmaps: {heat.shape}")
             route = result.get("routing")
@@ -133,9 +164,16 @@ def evaluate(model, transform, payload, prepared_root, output, *, variant, batch
                 rows.append(row)
                 identities.update(json.dumps(r, sort_keys=True).encode() + b"\n")
                 stream.write(json.dumps(row, allow_nan=False) + "\n")
+            last_end = time.monotonic()
+            times["metrics_and_output"] += last_end-finished_forward
             if batch_index % 50 == 0:
-                print(json.dumps({"variant": variant, "processed": len(rows), "total": len(records)}), flush=True)
+                print(json.dumps({"variant": variant, "processed": len(rows), "total": len(records),
+                                  "new_queries": len(rows)-start, "elapsed_s": last_end-started,
+                                  "stage_seconds": times}), flush=True)
     if len(rows) != len(records):
         raise ValueError("incomplete ChildPlay test predictions")
     temporary.replace(output)
+    trace["stage_seconds"] = times
+    trace["new_queries"] = len(rows)-start
+    trace["reused_prefix_queries"] = start
     return summarize(rows), trace, identities.hexdigest()
