@@ -13,4 +13,4 @@
 
 ## 证据与缺项
 
-建议绘制“位置先验进入编码或解码的阶段”对比图及方法输入/外部依赖表。先查 [Mi 原文](https://arxiv.org/abs/2606.29334)、[历史文献调研](../../cscwd_v0/literature_review.md)、[第 4 章稿件参考文献](../../cscwd_router/latex/ieee_template/IEEEtran/references.bib)。旧综述仅供检索。写作前逐项核对初版、正式发表版本、指标定义与引用键。第 5 章定向后再补相应的因果调度研究。
+建议绘制“位置先验进入编码或解码的阶段”对比图及方法输入/外部依赖表。先查 [Mi 原文](https://arxiv.org/abs/2606.29334)、[历史文献调研](../../cscwd_v0/literature_review.md)、[第 4 章稿件参考文献](../../cscwd_router/latex/ieee_template/IEEEtran/references.bib)。旧综述仅供检索。写作前逐项核对初版、正式发表版本、指标定义与引用键。第 5 章补充预测不确定性、选择性输出、风险与覆盖率、因果状态恢复的对照研究。

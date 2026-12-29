@@ -16,6 +16,7 @@
 | TM-01 | 早期时序候选，第 5 章背景 | [当前帧](../../cscwd_v0/results/r4_current_frame_comparison.md) · [历史效用](../../cscwd_v0/results/r4_history_utility.md) | 已归档 |
 | TM-02 | ConvLSTM，第 5 章背景 | [停止记录](../../cscwd_v1/results/convlstm_v1_stopped_summary.json) | 6 轮，已停止 |
 | VR-01 | GR-02 C，VAT 错误分布、Router 增量与等报点覆盖率对照 | [正式审查](../../cscwd_router/vr01/results/20261229_review/REVIEW.md) · [全组结果](../../cscwd_router/vr01/results/20261229_review/fit/REPORT.md) · [交接](../handoffs/ch05_feasibility.md) | 完整导出与 B0–B5 审查已完成；B4/B5 未过既定增益门槛，保留 B3 基线，在线开销待核实 |
+| VR-02 | 冻结 B3，未报点时的状态信息与同人重入恢复 | [任务说明](../handoffs/ch05_vr02.md) | 已确认执行，结果待验证 |
 | VD-01 | GR-02 逐人物互补性和增量耗时 | [旧方案](../handoffs/ch05_vd01.md) | 暂缓，暂无四格结果 |
 
 ## 查错示例
