@@ -1,0 +1,1409 @@
+method,clip,denominator,outputs,correct,wrong,defer,coverage,risk
+defer_all,images/CBS This Morning/11118_11359,98,0,0,0,98,0.0,
+defer_all,images/CBS This Morning/12137_12258,181,0,0,0,181,0.0,
+defer_all,images/CBS This Morning/12407_12648,197,0,0,0,197,0.0,
+defer_all,images/CBS This Morning/1738_1919,439,0,0,0,439,0.0,
+defer_all,images/CBS This Morning/1948_2128,124,0,0,0,124,0.0,
+defer_all,images/CBS This Morning/2487_2818,736,0,0,0,736,0.0,
+defer_all,images/CBS This Morning/3446_3567,154,0,0,0,154,0.0,
+defer_all,images/CBS This Morning/4165_4256,105,0,0,0,105,0.0,
+defer_all,images/CBS This Morning/5544_5635,213,0,0,0,213,0.0,
+defer_all,images/CBS This Morning/5784_5995,409,0,0,0,409,0.0,
+defer_all,images/CBS This Morning/7162_7283,363,0,0,0,363,0.0,
+defer_all,images/Downton Abby/12287_12348,23,0,0,0,23,0.0,
+defer_all,images/Downton Abby/12797_12948,9,0,0,0,9,0.0,
+defer_all,images/Downton Abby/13066_13217,240,0,0,0,240,0.0,
+defer_all,images/Downton Abby/13906_14116,106,0,0,0,106,0.0,
+defer_all,images/Downton Abby/15434_15495,227,0,0,0,227,0.0,
+defer_all,images/Downton Abby/15764_15795,26,0,0,0,26,0.0,
+defer_all,images/Downton Abby/15794_15825,9,0,0,0,9,0.0,
+defer_all,images/Downton Abby/17292_17533,1027,0,0,0,1027,0.0,
+defer_all,images/Downton Abby/2307_2458,130,0,0,0,130,0.0,
+defer_all,images/Downton Abby/2967_3177,294,0,0,0,294,0.0,
+defer_all,images/Downton Abby/3176_3267,105,0,0,0,105,0.0,
+defer_all,images/Downton Abby/4615_4736,53,0,0,0,53,0.0,
+defer_all,images/Downton Abby/4735_4856,119,0,0,0,119,0.0,
+defer_all,images/Downton Abby/6323_6504,3,0,0,0,3,0.0,
+defer_all,images/Downton Abby/6953_7043,6,0,0,0,6,0.0,
+defer_all,images/Downton Abby/7072_7133,6,0,0,0,6,0.0,
+defer_all,images/Downton Abby/8391_8482,50,0,0,0,50,0.0,
+defer_all,images/Downton Abby/9770_9861,132,0,0,0,132,0.0,
+defer_all,images/Hell's Kitchen/104235_104266,35,0,0,0,35,0.0,
+defer_all,images/Hell's Kitchen/110799_110830,14,0,0,0,14,0.0,
+defer_all,images/Hell's Kitchen/1348_1379,10,0,0,0,10,0.0,
+defer_all,images/Hell's Kitchen/209_270,33,0,0,0,33,0.0,
+defer_all,images/Hell's Kitchen/52807_52838,70,0,0,0,70,0.0,
+defer_all,images/Hell's Kitchen/57032_57093,32,0,0,0,32,0.0,
+defer_all,images/Hell's Kitchen/61048_61079,20,0,0,0,20,0.0,
+defer_all,images/Hell's Kitchen/659_720,10,0,0,0,10,0.0,
+defer_all,images/Hell's Kitchen/90719_90750,15,0,0,0,15,0.0,
+defer_all,images/I Wanna Marry Harry/16159_16232,34,0,0,0,34,0.0,
+defer_all,images/I Wanna Marry Harry/17070_17119,8,0,0,0,8,0.0,
+defer_all,images/I Wanna Marry Harry/21794_21867,49,0,0,0,49,0.0,
+defer_all,images/I Wanna Marry Harry/22729_22778,38,0,0,0,38,0.0,
+defer_all,images/I Wanna Marry Harry/43972_44092,119,0,0,0,119,0.0,
+defer_all,images/I Wanna Marry Harry/53058_53083,26,0,0,0,26,0.0,
+defer_all,images/I Wanna Marry Harry/53994_54042,82,0,0,0,82,0.0,
+defer_all,images/I Wanna Marry Harry/56127_56200,128,0,0,0,128,0.0,
+defer_all,images/I Wanna Marry Harry/5706_5779,183,0,0,0,183,0.0,
+defer_all,images/I Wanna Marry Harry/5994_6114,118,0,0,0,118,0.0,
+defer_all,images/I Wanna Marry Harry/6137_6162,26,0,0,0,26,0.0,
+defer_all,images/I Wanna Marry Harry/9062_9111,68,0,0,0,68,0.0,
+defer_all,images/I Wanna Marry Harry/9110_9135,32,0,0,0,32,0.0,
+defer_all,images/I Wanna Marry Harry/9134_9255,309,0,0,0,309,0.0,
+defer_all,images/It's Always Sunny in Philadelphia/25230_25410,243,0,0,0,243,0.0,
+defer_all,images/It's Always Sunny in Philadelphia/25440_25530,182,0,0,0,182,0.0,
+defer_all,images/It's Always Sunny in Philadelphia/28440_28560,161,0,0,0,161,0.0,
+defer_all,images/It's Always Sunny in Philadelphia/31320_31590,351,0,0,0,351,0.0,
+defer_all,images/It's Always Sunny in Philadelphia/37380_37500,47,0,0,0,47,0.0,
+defer_all,images/It's Always Sunny in Philadelphia/46470_46710,529,0,0,0,529,0.0,
+defer_all,images/It's Always Sunny in Philadelphia/53310_53430,298,0,0,0,298,0.0,
+defer_all,images/It's Always Sunny in Philadelphia/57300_57420,68,0,0,0,68,0.0,
+defer_all,images/It's Always Sunny in Philadelphia/59310_59370,167,0,0,0,167,0.0,
+defer_all,images/It's Always Sunny in Philadelphia/66300_66420,247,0,0,0,247,0.0,
+defer_all,images/It's Always Sunny in Philadelphia/69270_69300,16,0,0,0,16,0.0,
+defer_all,images/Jamie Oliver/1175_1225,79,0,0,0,79,0.0,
+defer_all,images/Jamie Oliver/1225_1300,60,0,0,0,60,0.0,
+defer_all,images/Jamie Oliver/1300_1350,59,0,0,0,59,0.0,
+defer_all,images/Jamie Oliver/1450_1525,32,0,0,0,32,0.0,
+defer_all,images/Jamie Oliver/1800_1850,2,0,0,0,2,0.0,
+defer_all,images/Jamie Oliver/1900_1925,32,0,0,0,32,0.0,
+defer_all,images/Jamie Oliver/2250_2275,24,0,0,0,24,0.0,
+defer_all,images/Jamie Oliver/2575_2675,69,0,0,0,69,0.0,
+defer_all,images/Jamie Oliver/4200_4225,14,0,0,0,14,0.0,
+defer_all,images/Jamie Oliver/4675_4750,105,0,0,0,105,0.0,
+defer_all,images/Jamie Oliver/5200_5375,150,0,0,0,150,0.0,
+defer_all,images/Jamie Oliver/725_800,33,0,0,0,33,0.0,
+defer_all,images/MLB Interview/1078_1139,176,0,0,0,176,0.0,
+defer_all,images/MLB Interview/18341_18942,1087,0,0,0,1087,0.0,
+defer_all,images/MLB Interview/1918_2098,429,0,0,0,429,0.0,
+defer_all,images/MLB Interview/6593_7193,826,0,0,0,826,0.0,
+defer_all,images/Survivor/11178_11269,144,0,0,0,144,0.0,
+defer_all,images/Survivor/12257_12378,198,0,0,0,198,0.0,
+defer_all,images/Survivor/13336_13397,90,0,0,0,90,0.0,
+defer_all,images/Survivor/14055_14116,46,0,0,0,46,0.0,
+defer_all,images/Survivor/15524_15675,232,0,0,0,232,0.0,
+defer_all,images/Survivor/23496_23557,54,0,0,0,54,0.0,
+defer_all,images/Survivor/24275_24336,65,0,0,0,65,0.0,
+defer_all,images/Survivor/2517_2578,91,0,0,0,91,0.0,
+defer_all,images/Survivor/4045_4076,36,0,0,0,36,0.0,
+defer_all,images/Survivor/539_600,40,0,0,0,40,0.0,
+defer_all,images/Survivor/6743_6834,143,0,0,0,143,0.0,
+defer_all,images/Survivor/719_810,234,0,0,0,234,0.0,
+defer_all,images/Survivor/7372_7463,267,0,0,0,267,0.0,
+defer_all,images/Survivor/7672_7733,27,0,0,0,27,0.0,
+defer_all,images/Survivor/8391_8512,24,0,0,0,24,0.0,
+defer_all,images/Survivor/8811_8872,61,0,0,0,61,0.0,
+defer_all,images/Titanic/0_120,116,0,0,0,116,0.0,
+defer_all,images/Titanic/1006_1127,122,0,0,0,122,0.0,
+defer_all,images/Titanic/10261_10286,57,0,0,0,57,0.0,
+defer_all,images/Titanic/10369_10490,86,0,0,0,86,0.0,
+defer_all,images/Titanic/1318_1367,130,0,0,0,130,0.0,
+defer_all,images/Titanic/13426_13607,175,0,0,0,175,0.0,
+defer_all,images/Titanic/16423_16544,185,0,0,0,185,0.0,
+defer_all,images/Titanic/16903_16964,32,0,0,0,32,0.0,
+defer_all,images/Titanic/1738_1919,142,0,0,0,142,0.0,
+defer_all,images/Titanic/18881_19001,153,0,0,0,153,0.0,
+defer_all,images/Titanic/22657_22778,244,0,0,0,244,0.0,
+defer_all,images/Titanic/22897_23077,153,0,0,0,153,0.0,
+defer_all,images/Titanic/3236_3537,93,0,0,0,93,0.0,
+defer_all,images/Titanic/359_420,110,0,0,0,110,0.0,
+defer_all,images/Titanic/3776_3897,122,0,0,0,122,0.0,
+defer_all,images/Titanic/419_600,103,0,0,0,103,0.0,
+defer_all,images/Titanic/4255_4376,81,0,0,0,81,0.0,
+defer_all,images/Titanic/6173_6294,74,0,0,0,74,0.0,
+defer_all,images/Titanic/6293_6474,110,0,0,0,110,0.0,
+defer_all,images/Titanic/6533_6714,63,0,0,0,63,0.0,
+defer_all,images/Titanic/7732_7853,60,0,0,0,60,0.0,
+defer_all,images/Titanic/8331_8452,79,0,0,0,79,0.0,
+defer_all,images/Titanic/8367_8512,89,0,0,0,89,0.0,
+defer_all,images/Titanic/9830_9891,108,0,0,0,108,0.0,
+defer_all,images/West World/22872_23016,290,0,0,0,290,0.0,
+defer_all,images/West World/24168_24240,119,0,0,0,119,0.0,
+defer_all,images/West World/26400_26472,7,0,0,0,7,0.0,
+defer_all,images/West World/33264_33408,144,0,0,0,144,0.0,
+defer_all,images/West World/37512_37656,150,0,0,0,150,0.0,
+defer_all,images/West World/45648_45696,48,0,0,0,48,0.0,
+defer_all,images/West World/66360_66456,89,0,0,0,89,0.0,
+defer_all,images/West World/66648_66720,144,0,0,0,144,0.0,
+defer_all,images/West World/74424_74568,183,0,0,0,183,0.0,
+raw_binary_0_5,images/CBS This Morning/11118_11359,98,98,92,6,0,1.0,0.061224489795918366
+raw_binary_0_5,images/CBS This Morning/12137_12258,181,181,162,19,0,1.0,0.10497237569060773
+raw_binary_0_5,images/CBS This Morning/12407_12648,197,197,164,33,0,1.0,0.16751269035532995
+raw_binary_0_5,images/CBS This Morning/1738_1919,439,439,247,192,0,1.0,0.43735763097949887
+raw_binary_0_5,images/CBS This Morning/1948_2128,124,124,122,2,0,1.0,0.016129032258064516
+raw_binary_0_5,images/CBS This Morning/2487_2818,736,736,542,194,0,1.0,0.26358695652173914
+raw_binary_0_5,images/CBS This Morning/3446_3567,154,154,94,60,0,1.0,0.38961038961038963
+raw_binary_0_5,images/CBS This Morning/4165_4256,105,105,92,13,0,1.0,0.12380952380952381
+raw_binary_0_5,images/CBS This Morning/5544_5635,213,213,213,0,0,1.0,0.0
+raw_binary_0_5,images/CBS This Morning/5784_5995,409,409,258,151,0,1.0,0.3691931540342298
+raw_binary_0_5,images/CBS This Morning/7162_7283,363,363,222,141,0,1.0,0.3884297520661157
+raw_binary_0_5,images/Downton Abby/12287_12348,23,23,22,1,0,1.0,0.043478260869565216
+raw_binary_0_5,images/Downton Abby/12797_12948,9,9,9,0,0,1.0,0.0
+raw_binary_0_5,images/Downton Abby/13066_13217,240,240,235,5,0,1.0,0.020833333333333332
+raw_binary_0_5,images/Downton Abby/13906_14116,106,106,70,36,0,1.0,0.33962264150943394
+raw_binary_0_5,images/Downton Abby/15434_15495,227,227,222,5,0,1.0,0.022026431718061675
+raw_binary_0_5,images/Downton Abby/15764_15795,26,26,0,26,0,1.0,1.0
+raw_binary_0_5,images/Downton Abby/15794_15825,9,9,2,7,0,1.0,0.7777777777777778
+raw_binary_0_5,images/Downton Abby/17292_17533,1027,1027,747,280,0,1.0,0.2726387536514119
+raw_binary_0_5,images/Downton Abby/2307_2458,130,130,33,97,0,1.0,0.7461538461538462
+raw_binary_0_5,images/Downton Abby/2967_3177,294,294,236,58,0,1.0,0.19727891156462585
+raw_binary_0_5,images/Downton Abby/3176_3267,105,105,89,16,0,1.0,0.1523809523809524
+raw_binary_0_5,images/Downton Abby/4615_4736,53,53,50,3,0,1.0,0.05660377358490566
+raw_binary_0_5,images/Downton Abby/4735_4856,119,119,95,24,0,1.0,0.20168067226890757
+raw_binary_0_5,images/Downton Abby/6323_6504,3,3,0,3,0,1.0,1.0
+raw_binary_0_5,images/Downton Abby/6953_7043,6,6,0,6,0,1.0,1.0
+raw_binary_0_5,images/Downton Abby/7072_7133,6,6,2,4,0,1.0,0.6666666666666666
+raw_binary_0_5,images/Downton Abby/8391_8482,50,50,26,24,0,1.0,0.48
+raw_binary_0_5,images/Downton Abby/9770_9861,132,132,85,47,0,1.0,0.3560606060606061
+raw_binary_0_5,images/Hell's Kitchen/104235_104266,35,35,27,8,0,1.0,0.22857142857142856
+raw_binary_0_5,images/Hell's Kitchen/110799_110830,14,14,5,9,0,1.0,0.6428571428571429
+raw_binary_0_5,images/Hell's Kitchen/1348_1379,10,10,5,5,0,1.0,0.5
+raw_binary_0_5,images/Hell's Kitchen/209_270,33,33,29,4,0,1.0,0.12121212121212122
+raw_binary_0_5,images/Hell's Kitchen/52807_52838,70,70,70,0,0,1.0,0.0
+raw_binary_0_5,images/Hell's Kitchen/57032_57093,32,32,12,20,0,1.0,0.625
+raw_binary_0_5,images/Hell's Kitchen/61048_61079,20,20,20,0,0,1.0,0.0
+raw_binary_0_5,images/Hell's Kitchen/659_720,10,10,8,2,0,1.0,0.2
+raw_binary_0_5,images/Hell's Kitchen/90719_90750,15,15,15,0,0,1.0,0.0
+raw_binary_0_5,images/I Wanna Marry Harry/16159_16232,34,34,29,5,0,1.0,0.14705882352941177
+raw_binary_0_5,images/I Wanna Marry Harry/17070_17119,8,8,1,7,0,1.0,0.875
+raw_binary_0_5,images/I Wanna Marry Harry/21794_21867,49,49,11,38,0,1.0,0.7755102040816326
+raw_binary_0_5,images/I Wanna Marry Harry/22729_22778,38,38,35,3,0,1.0,0.07894736842105263
+raw_binary_0_5,images/I Wanna Marry Harry/43972_44092,119,119,74,45,0,1.0,0.37815126050420167
+raw_binary_0_5,images/I Wanna Marry Harry/53058_53083,26,26,26,0,0,1.0,0.0
+raw_binary_0_5,images/I Wanna Marry Harry/53994_54042,82,82,60,22,0,1.0,0.2682926829268293
+raw_binary_0_5,images/I Wanna Marry Harry/56127_56200,128,128,100,28,0,1.0,0.21875
+raw_binary_0_5,images/I Wanna Marry Harry/5706_5779,183,183,127,56,0,1.0,0.30601092896174864
+raw_binary_0_5,images/I Wanna Marry Harry/5994_6114,118,118,117,1,0,1.0,0.00847457627118644
+raw_binary_0_5,images/I Wanna Marry Harry/6137_6162,26,26,7,19,0,1.0,0.7307692307692307
+raw_binary_0_5,images/I Wanna Marry Harry/9062_9111,68,68,48,20,0,1.0,0.29411764705882354
+raw_binary_0_5,images/I Wanna Marry Harry/9110_9135,32,32,22,10,0,1.0,0.3125
+raw_binary_0_5,images/I Wanna Marry Harry/9134_9255,309,309,194,115,0,1.0,0.37216828478964403
+raw_binary_0_5,images/It's Always Sunny in Philadelphia/25230_25410,243,243,232,11,0,1.0,0.04526748971193416
+raw_binary_0_5,images/It's Always Sunny in Philadelphia/25440_25530,182,182,122,60,0,1.0,0.32967032967032966
+raw_binary_0_5,images/It's Always Sunny in Philadelphia/28440_28560,161,161,94,67,0,1.0,0.4161490683229814
+raw_binary_0_5,images/It's Always Sunny in Philadelphia/31320_31590,351,351,133,218,0,1.0,0.6210826210826211
+raw_binary_0_5,images/It's Always Sunny in Philadelphia/37380_37500,47,47,47,0,0,1.0,0.0
+raw_binary_0_5,images/It's Always Sunny in Philadelphia/46470_46710,529,529,459,70,0,1.0,0.1323251417769376
+raw_binary_0_5,images/It's Always Sunny in Philadelphia/53310_53430,298,298,261,37,0,1.0,0.12416107382550336
+raw_binary_0_5,images/It's Always Sunny in Philadelphia/57300_57420,68,68,66,2,0,1.0,0.029411764705882353
+raw_binary_0_5,images/It's Always Sunny in Philadelphia/59310_59370,167,167,167,0,0,1.0,0.0
+raw_binary_0_5,images/It's Always Sunny in Philadelphia/66300_66420,247,247,212,35,0,1.0,0.1417004048582996
+raw_binary_0_5,images/It's Always Sunny in Philadelphia/69270_69300,16,16,16,0,0,1.0,0.0
+raw_binary_0_5,images/Jamie Oliver/1175_1225,79,79,45,34,0,1.0,0.43037974683544306
+raw_binary_0_5,images/Jamie Oliver/1225_1300,60,60,32,28,0,1.0,0.4666666666666667
+raw_binary_0_5,images/Jamie Oliver/1300_1350,59,59,57,2,0,1.0,0.03389830508474576
+raw_binary_0_5,images/Jamie Oliver/1450_1525,32,32,29,3,0,1.0,0.09375
+raw_binary_0_5,images/Jamie Oliver/1800_1850,2,2,2,0,0,1.0,0.0
+raw_binary_0_5,images/Jamie Oliver/1900_1925,32,32,27,5,0,1.0,0.15625
+raw_binary_0_5,images/Jamie Oliver/2250_2275,24,24,22,2,0,1.0,0.08333333333333333
+raw_binary_0_5,images/Jamie Oliver/2575_2675,69,69,66,3,0,1.0,0.043478260869565216
+raw_binary_0_5,images/Jamie Oliver/4200_4225,14,14,4,10,0,1.0,0.7142857142857143
+raw_binary_0_5,images/Jamie Oliver/4675_4750,105,105,97,8,0,1.0,0.0761904761904762
+raw_binary_0_5,images/Jamie Oliver/5200_5375,150,150,128,22,0,1.0,0.14666666666666667
+raw_binary_0_5,images/Jamie Oliver/725_800,33,33,23,10,0,1.0,0.30303030303030304
+raw_binary_0_5,images/MLB Interview/1078_1139,176,176,153,23,0,1.0,0.13068181818181818
+raw_binary_0_5,images/MLB Interview/18341_18942,1087,1087,680,407,0,1.0,0.37442502299908004
+raw_binary_0_5,images/MLB Interview/1918_2098,429,429,260,169,0,1.0,0.3939393939393939
+raw_binary_0_5,images/MLB Interview/6593_7193,826,826,203,623,0,1.0,0.7542372881355932
+raw_binary_0_5,images/Survivor/11178_11269,144,144,103,41,0,1.0,0.2847222222222222
+raw_binary_0_5,images/Survivor/12257_12378,198,198,191,7,0,1.0,0.03535353535353535
+raw_binary_0_5,images/Survivor/13336_13397,90,90,59,31,0,1.0,0.34444444444444444
+raw_binary_0_5,images/Survivor/14055_14116,46,46,7,39,0,1.0,0.8478260869565217
+raw_binary_0_5,images/Survivor/15524_15675,232,232,232,0,0,1.0,0.0
+raw_binary_0_5,images/Survivor/23496_23557,54,54,12,42,0,1.0,0.7777777777777778
+raw_binary_0_5,images/Survivor/24275_24336,65,65,55,10,0,1.0,0.15384615384615385
+raw_binary_0_5,images/Survivor/2517_2578,91,91,36,55,0,1.0,0.6043956043956044
+raw_binary_0_5,images/Survivor/4045_4076,36,36,31,5,0,1.0,0.1388888888888889
+raw_binary_0_5,images/Survivor/539_600,40,40,40,0,0,1.0,0.0
+raw_binary_0_5,images/Survivor/6743_6834,143,143,90,53,0,1.0,0.3706293706293706
+raw_binary_0_5,images/Survivor/719_810,234,234,82,152,0,1.0,0.6495726495726496
+raw_binary_0_5,images/Survivor/7372_7463,267,267,79,188,0,1.0,0.704119850187266
+raw_binary_0_5,images/Survivor/7672_7733,27,27,17,10,0,1.0,0.37037037037037035
+raw_binary_0_5,images/Survivor/8391_8512,24,24,24,0,0,1.0,0.0
+raw_binary_0_5,images/Survivor/8811_8872,61,61,25,36,0,1.0,0.5901639344262295
+raw_binary_0_5,images/Titanic/0_120,116,116,103,13,0,1.0,0.11206896551724138
+raw_binary_0_5,images/Titanic/1006_1127,122,122,122,0,0,1.0,0.0
+raw_binary_0_5,images/Titanic/10261_10286,57,57,27,30,0,1.0,0.5263157894736842
+raw_binary_0_5,images/Titanic/10369_10490,86,86,56,30,0,1.0,0.3488372093023256
+raw_binary_0_5,images/Titanic/1318_1367,130,130,122,8,0,1.0,0.06153846153846154
+raw_binary_0_5,images/Titanic/13426_13607,175,175,151,24,0,1.0,0.13714285714285715
+raw_binary_0_5,images/Titanic/16423_16544,185,185,167,18,0,1.0,0.0972972972972973
+raw_binary_0_5,images/Titanic/16903_16964,32,32,30,2,0,1.0,0.0625
+raw_binary_0_5,images/Titanic/1738_1919,142,142,70,72,0,1.0,0.5070422535211268
+raw_binary_0_5,images/Titanic/18881_19001,153,153,134,19,0,1.0,0.12418300653594772
+raw_binary_0_5,images/Titanic/22657_22778,244,244,219,25,0,1.0,0.10245901639344263
+raw_binary_0_5,images/Titanic/22897_23077,153,153,93,60,0,1.0,0.39215686274509803
+raw_binary_0_5,images/Titanic/3236_3537,93,93,93,0,0,1.0,0.0
+raw_binary_0_5,images/Titanic/359_420,110,110,85,25,0,1.0,0.22727272727272727
+raw_binary_0_5,images/Titanic/3776_3897,122,122,75,47,0,1.0,0.38524590163934425
+raw_binary_0_5,images/Titanic/419_600,103,103,81,22,0,1.0,0.21359223300970873
+raw_binary_0_5,images/Titanic/4255_4376,81,81,81,0,0,1.0,0.0
+raw_binary_0_5,images/Titanic/6173_6294,74,74,51,23,0,1.0,0.3108108108108108
+raw_binary_0_5,images/Titanic/6293_6474,110,110,61,49,0,1.0,0.44545454545454544
+raw_binary_0_5,images/Titanic/6533_6714,63,63,40,23,0,1.0,0.36507936507936506
+raw_binary_0_5,images/Titanic/7732_7853,60,60,54,6,0,1.0,0.1
+raw_binary_0_5,images/Titanic/8331_8452,79,79,79,0,0,1.0,0.0
+raw_binary_0_5,images/Titanic/8367_8512,89,89,69,20,0,1.0,0.2247191011235955
+raw_binary_0_5,images/Titanic/9830_9891,108,108,57,51,0,1.0,0.4722222222222222
+raw_binary_0_5,images/West World/22872_23016,290,290,242,48,0,1.0,0.16551724137931034
+raw_binary_0_5,images/West World/24168_24240,119,119,118,1,0,1.0,0.008403361344537815
+raw_binary_0_5,images/West World/26400_26472,7,7,5,2,0,1.0,0.2857142857142857
+raw_binary_0_5,images/West World/33264_33408,144,144,108,36,0,1.0,0.25
+raw_binary_0_5,images/West World/37512_37656,150,150,134,16,0,1.0,0.10666666666666667
+raw_binary_0_5,images/West World/45648_45696,48,48,25,23,0,1.0,0.4791666666666667
+raw_binary_0_5,images/West World/66360_66456,89,89,32,57,0,1.0,0.6404494382022472
+raw_binary_0_5,images/West World/66648_66720,144,144,113,31,0,1.0,0.2152777777777778
+raw_binary_0_5,images/West World/74424_74568,183,183,157,26,0,1.0,0.14207650273224043
+raw_binary_train_min,images/CBS This Morning/11118_11359,98,98,88,10,0,1.0,0.10204081632653061
+raw_binary_train_min,images/CBS This Morning/12137_12258,181,181,162,19,0,1.0,0.10497237569060773
+raw_binary_train_min,images/CBS This Morning/12407_12648,197,197,164,33,0,1.0,0.16751269035532995
+raw_binary_train_min,images/CBS This Morning/1738_1919,439,439,153,286,0,1.0,0.6514806378132119
+raw_binary_train_min,images/CBS This Morning/1948_2128,124,124,119,5,0,1.0,0.04032258064516129
+raw_binary_train_min,images/CBS This Morning/2487_2818,736,736,606,130,0,1.0,0.1766304347826087
+raw_binary_train_min,images/CBS This Morning/3446_3567,154,154,81,73,0,1.0,0.474025974025974
+raw_binary_train_min,images/CBS This Morning/4165_4256,105,105,98,7,0,1.0,0.06666666666666667
+raw_binary_train_min,images/CBS This Morning/5544_5635,213,213,213,0,0,1.0,0.0
+raw_binary_train_min,images/CBS This Morning/5784_5995,409,409,232,177,0,1.0,0.43276283618581907
+raw_binary_train_min,images/CBS This Morning/7162_7283,363,363,233,130,0,1.0,0.3581267217630854
+raw_binary_train_min,images/Downton Abby/12287_12348,23,23,23,0,0,1.0,0.0
+raw_binary_train_min,images/Downton Abby/12797_12948,9,9,9,0,0,1.0,0.0
+raw_binary_train_min,images/Downton Abby/13066_13217,240,240,227,13,0,1.0,0.05416666666666667
+raw_binary_train_min,images/Downton Abby/13906_14116,106,106,78,28,0,1.0,0.2641509433962264
+raw_binary_train_min,images/Downton Abby/15434_15495,227,227,222,5,0,1.0,0.022026431718061675
+raw_binary_train_min,images/Downton Abby/15764_15795,26,26,20,6,0,1.0,0.23076923076923078
+raw_binary_train_min,images/Downton Abby/15794_15825,9,9,3,6,0,1.0,0.6666666666666666
+raw_binary_train_min,images/Downton Abby/17292_17533,1027,1027,732,295,0,1.0,0.2872444011684518
+raw_binary_train_min,images/Downton Abby/2307_2458,130,130,108,22,0,1.0,0.16923076923076924
+raw_binary_train_min,images/Downton Abby/2967_3177,294,294,264,30,0,1.0,0.10204081632653061
+raw_binary_train_min,images/Downton Abby/3176_3267,105,105,89,16,0,1.0,0.1523809523809524
+raw_binary_train_min,images/Downton Abby/4615_4736,53,53,50,3,0,1.0,0.05660377358490566
+raw_binary_train_min,images/Downton Abby/4735_4856,119,119,95,24,0,1.0,0.20168067226890757
+raw_binary_train_min,images/Downton Abby/6323_6504,3,3,0,3,0,1.0,1.0
+raw_binary_train_min,images/Downton Abby/6953_7043,6,6,0,6,0,1.0,1.0
+raw_binary_train_min,images/Downton Abby/7072_7133,6,6,6,0,0,1.0,0.0
+raw_binary_train_min,images/Downton Abby/8391_8482,50,50,36,14,0,1.0,0.28
+raw_binary_train_min,images/Downton Abby/9770_9861,132,132,96,36,0,1.0,0.2727272727272727
+raw_binary_train_min,images/Hell's Kitchen/104235_104266,35,35,24,11,0,1.0,0.3142857142857143
+raw_binary_train_min,images/Hell's Kitchen/110799_110830,14,14,7,7,0,1.0,0.5
+raw_binary_train_min,images/Hell's Kitchen/1348_1379,10,10,5,5,0,1.0,0.5
+raw_binary_train_min,images/Hell's Kitchen/209_270,33,33,26,7,0,1.0,0.21212121212121213
+raw_binary_train_min,images/Hell's Kitchen/52807_52838,70,70,54,16,0,1.0,0.22857142857142856
+raw_binary_train_min,images/Hell's Kitchen/57032_57093,32,32,10,22,0,1.0,0.6875
+raw_binary_train_min,images/Hell's Kitchen/61048_61079,20,20,19,1,0,1.0,0.05
+raw_binary_train_min,images/Hell's Kitchen/659_720,10,10,5,5,0,1.0,0.5
+raw_binary_train_min,images/Hell's Kitchen/90719_90750,15,15,15,0,0,1.0,0.0
+raw_binary_train_min,images/I Wanna Marry Harry/16159_16232,34,34,29,5,0,1.0,0.14705882352941177
+raw_binary_train_min,images/I Wanna Marry Harry/17070_17119,8,8,1,7,0,1.0,0.875
+raw_binary_train_min,images/I Wanna Marry Harry/21794_21867,49,49,32,17,0,1.0,0.3469387755102041
+raw_binary_train_min,images/I Wanna Marry Harry/22729_22778,38,38,36,2,0,1.0,0.05263157894736842
+raw_binary_train_min,images/I Wanna Marry Harry/43972_44092,119,119,54,65,0,1.0,0.5462184873949579
+raw_binary_train_min,images/I Wanna Marry Harry/53058_53083,26,26,26,0,0,1.0,0.0
+raw_binary_train_min,images/I Wanna Marry Harry/53994_54042,82,82,76,6,0,1.0,0.07317073170731707
+raw_binary_train_min,images/I Wanna Marry Harry/56127_56200,128,128,95,33,0,1.0,0.2578125
+raw_binary_train_min,images/I Wanna Marry Harry/5706_5779,183,183,139,44,0,1.0,0.24043715846994534
+raw_binary_train_min,images/I Wanna Marry Harry/5994_6114,118,118,110,8,0,1.0,0.06779661016949153
+raw_binary_train_min,images/I Wanna Marry Harry/6137_6162,26,26,8,18,0,1.0,0.6923076923076923
+raw_binary_train_min,images/I Wanna Marry Harry/9062_9111,68,68,55,13,0,1.0,0.19117647058823528
+raw_binary_train_min,images/I Wanna Marry Harry/9110_9135,32,32,25,7,0,1.0,0.21875
+raw_binary_train_min,images/I Wanna Marry Harry/9134_9255,309,309,182,127,0,1.0,0.4110032362459547
+raw_binary_train_min,images/It's Always Sunny in Philadelphia/25230_25410,243,243,236,7,0,1.0,0.02880658436213992
+raw_binary_train_min,images/It's Always Sunny in Philadelphia/25440_25530,182,182,77,105,0,1.0,0.5769230769230769
+raw_binary_train_min,images/It's Always Sunny in Philadelphia/28440_28560,161,161,118,43,0,1.0,0.2670807453416149
+raw_binary_train_min,images/It's Always Sunny in Philadelphia/31320_31590,351,351,115,236,0,1.0,0.6723646723646723
+raw_binary_train_min,images/It's Always Sunny in Philadelphia/37380_37500,47,47,47,0,0,1.0,0.0
+raw_binary_train_min,images/It's Always Sunny in Philadelphia/46470_46710,529,529,466,63,0,1.0,0.11909262759924386
+raw_binary_train_min,images/It's Always Sunny in Philadelphia/53310_53430,298,298,273,25,0,1.0,0.08389261744966443
+raw_binary_train_min,images/It's Always Sunny in Philadelphia/57300_57420,68,68,51,17,0,1.0,0.25
+raw_binary_train_min,images/It's Always Sunny in Philadelphia/59310_59370,167,167,166,1,0,1.0,0.005988023952095809
+raw_binary_train_min,images/It's Always Sunny in Philadelphia/66300_66420,247,247,225,22,0,1.0,0.08906882591093117
+raw_binary_train_min,images/It's Always Sunny in Philadelphia/69270_69300,16,16,16,0,0,1.0,0.0
+raw_binary_train_min,images/Jamie Oliver/1175_1225,79,79,51,28,0,1.0,0.35443037974683544
+raw_binary_train_min,images/Jamie Oliver/1225_1300,60,60,48,12,0,1.0,0.2
+raw_binary_train_min,images/Jamie Oliver/1300_1350,59,59,57,2,0,1.0,0.03389830508474576
+raw_binary_train_min,images/Jamie Oliver/1450_1525,32,32,29,3,0,1.0,0.09375
+raw_binary_train_min,images/Jamie Oliver/1800_1850,2,2,2,0,0,1.0,0.0
+raw_binary_train_min,images/Jamie Oliver/1900_1925,32,32,26,6,0,1.0,0.1875
+raw_binary_train_min,images/Jamie Oliver/2250_2275,24,24,22,2,0,1.0,0.08333333333333333
+raw_binary_train_min,images/Jamie Oliver/2575_2675,69,69,67,2,0,1.0,0.028985507246376812
+raw_binary_train_min,images/Jamie Oliver/4200_4225,14,14,7,7,0,1.0,0.5
+raw_binary_train_min,images/Jamie Oliver/4675_4750,105,105,98,7,0,1.0,0.06666666666666667
+raw_binary_train_min,images/Jamie Oliver/5200_5375,150,150,121,29,0,1.0,0.19333333333333333
+raw_binary_train_min,images/Jamie Oliver/725_800,33,33,16,17,0,1.0,0.5151515151515151
+raw_binary_train_min,images/MLB Interview/1078_1139,176,176,167,9,0,1.0,0.05113636363636364
+raw_binary_train_min,images/MLB Interview/18341_18942,1087,1087,749,338,0,1.0,0.3109475620975161
+raw_binary_train_min,images/MLB Interview/1918_2098,429,429,277,152,0,1.0,0.3543123543123543
+raw_binary_train_min,images/MLB Interview/6593_7193,826,826,307,519,0,1.0,0.6283292978208233
+raw_binary_train_min,images/Survivor/11178_11269,144,144,71,73,0,1.0,0.5069444444444444
+raw_binary_train_min,images/Survivor/12257_12378,198,198,173,25,0,1.0,0.12626262626262627
+raw_binary_train_min,images/Survivor/13336_13397,90,90,60,30,0,1.0,0.3333333333333333
+raw_binary_train_min,images/Survivor/14055_14116,46,46,28,18,0,1.0,0.391304347826087
+raw_binary_train_min,images/Survivor/15524_15675,232,232,232,0,0,1.0,0.0
+raw_binary_train_min,images/Survivor/23496_23557,54,54,32,22,0,1.0,0.4074074074074074
+raw_binary_train_min,images/Survivor/24275_24336,65,65,61,4,0,1.0,0.06153846153846154
+raw_binary_train_min,images/Survivor/2517_2578,91,91,43,48,0,1.0,0.5274725274725275
+raw_binary_train_min,images/Survivor/4045_4076,36,36,23,13,0,1.0,0.3611111111111111
+raw_binary_train_min,images/Survivor/539_600,40,40,40,0,0,1.0,0.0
+raw_binary_train_min,images/Survivor/6743_6834,143,143,88,55,0,1.0,0.38461538461538464
+raw_binary_train_min,images/Survivor/719_810,234,234,204,30,0,1.0,0.1282051282051282
+raw_binary_train_min,images/Survivor/7372_7463,267,267,122,145,0,1.0,0.5430711610486891
+raw_binary_train_min,images/Survivor/7672_7733,27,27,27,0,0,1.0,0.0
+raw_binary_train_min,images/Survivor/8391_8512,24,24,24,0,0,1.0,0.0
+raw_binary_train_min,images/Survivor/8811_8872,61,61,13,48,0,1.0,0.7868852459016393
+raw_binary_train_min,images/Titanic/0_120,116,116,112,4,0,1.0,0.034482758620689655
+raw_binary_train_min,images/Titanic/1006_1127,122,122,122,0,0,1.0,0.0
+raw_binary_train_min,images/Titanic/10261_10286,57,57,32,25,0,1.0,0.43859649122807015
+raw_binary_train_min,images/Titanic/10369_10490,86,86,40,46,0,1.0,0.5348837209302325
+raw_binary_train_min,images/Titanic/1318_1367,130,130,122,8,0,1.0,0.06153846153846154
+raw_binary_train_min,images/Titanic/13426_13607,175,175,164,11,0,1.0,0.06285714285714286
+raw_binary_train_min,images/Titanic/16423_16544,185,185,103,82,0,1.0,0.44324324324324327
+raw_binary_train_min,images/Titanic/16903_16964,32,32,27,5,0,1.0,0.15625
+raw_binary_train_min,images/Titanic/1738_1919,142,142,113,29,0,1.0,0.20422535211267606
+raw_binary_train_min,images/Titanic/18881_19001,153,153,153,0,0,1.0,0.0
+raw_binary_train_min,images/Titanic/22657_22778,244,244,219,25,0,1.0,0.10245901639344263
+raw_binary_train_min,images/Titanic/22897_23077,153,153,57,96,0,1.0,0.6274509803921569
+raw_binary_train_min,images/Titanic/3236_3537,93,93,93,0,0,1.0,0.0
+raw_binary_train_min,images/Titanic/359_420,110,110,79,31,0,1.0,0.2818181818181818
+raw_binary_train_min,images/Titanic/3776_3897,122,122,90,32,0,1.0,0.26229508196721313
+raw_binary_train_min,images/Titanic/419_600,103,103,78,25,0,1.0,0.24271844660194175
+raw_binary_train_min,images/Titanic/4255_4376,81,81,55,26,0,1.0,0.32098765432098764
+raw_binary_train_min,images/Titanic/6173_6294,74,74,56,18,0,1.0,0.24324324324324326
+raw_binary_train_min,images/Titanic/6293_6474,110,110,61,49,0,1.0,0.44545454545454544
+raw_binary_train_min,images/Titanic/6533_6714,63,63,45,18,0,1.0,0.2857142857142857
+raw_binary_train_min,images/Titanic/7732_7853,60,60,53,7,0,1.0,0.11666666666666667
+raw_binary_train_min,images/Titanic/8331_8452,79,79,79,0,0,1.0,0.0
+raw_binary_train_min,images/Titanic/8367_8512,89,89,68,21,0,1.0,0.23595505617977527
+raw_binary_train_min,images/Titanic/9830_9891,108,108,95,13,0,1.0,0.12037037037037036
+raw_binary_train_min,images/West World/22872_23016,290,290,255,35,0,1.0,0.1206896551724138
+raw_binary_train_min,images/West World/24168_24240,119,119,117,2,0,1.0,0.01680672268907563
+raw_binary_train_min,images/West World/26400_26472,7,7,4,3,0,1.0,0.42857142857142855
+raw_binary_train_min,images/West World/33264_33408,144,144,38,106,0,1.0,0.7361111111111112
+raw_binary_train_min,images/West World/37512_37656,150,150,116,34,0,1.0,0.22666666666666666
+raw_binary_train_min,images/West World/45648_45696,48,48,22,26,0,1.0,0.5416666666666666
+raw_binary_train_min,images/West World/66360_66456,89,89,25,64,0,1.0,0.7191011235955056
+raw_binary_train_min,images/West World/66648_66720,144,144,114,30,0,1.0,0.20833333333333334
+raw_binary_train_min,images/West World/74424_74568,183,183,159,24,0,1.0,0.13114754098360656
+dual_0.01,images/CBS This Morning/11118_11359,98,0,0,0,98,0.0,
+dual_0.01,images/CBS This Morning/12137_12258,181,0,0,0,181,0.0,
+dual_0.01,images/CBS This Morning/12407_12648,197,0,0,0,197,0.0,
+dual_0.01,images/CBS This Morning/1738_1919,439,0,0,0,439,0.0,
+dual_0.01,images/CBS This Morning/1948_2128,124,15,15,0,109,0.12096774193548387,0.0
+dual_0.01,images/CBS This Morning/2487_2818,736,26,26,0,710,0.035326086956521736,0.0
+dual_0.01,images/CBS This Morning/3446_3567,154,0,0,0,154,0.0,
+dual_0.01,images/CBS This Morning/4165_4256,105,0,0,0,105,0.0,
+dual_0.01,images/CBS This Morning/5544_5635,213,34,34,0,179,0.1596244131455399,0.0
+dual_0.01,images/CBS This Morning/5784_5995,409,0,0,0,409,0.0,
+dual_0.01,images/CBS This Morning/7162_7283,363,0,0,0,363,0.0,
+dual_0.01,images/Downton Abby/12287_12348,23,0,0,0,23,0.0,
+dual_0.01,images/Downton Abby/12797_12948,9,0,0,0,9,0.0,
+dual_0.01,images/Downton Abby/13066_13217,240,0,0,0,240,0.0,
+dual_0.01,images/Downton Abby/13906_14116,106,0,0,0,106,0.0,
+dual_0.01,images/Downton Abby/15434_15495,227,0,0,0,227,0.0,
+dual_0.01,images/Downton Abby/15764_15795,26,0,0,0,26,0.0,
+dual_0.01,images/Downton Abby/15794_15825,9,0,0,0,9,0.0,
+dual_0.01,images/Downton Abby/17292_17533,1027,42,42,0,985,0.04089581304771178,0.0
+dual_0.01,images/Downton Abby/2307_2458,130,0,0,0,130,0.0,
+dual_0.01,images/Downton Abby/2967_3177,294,0,0,0,294,0.0,
+dual_0.01,images/Downton Abby/3176_3267,105,0,0,0,105,0.0,
+dual_0.01,images/Downton Abby/4615_4736,53,0,0,0,53,0.0,
+dual_0.01,images/Downton Abby/4735_4856,119,0,0,0,119,0.0,
+dual_0.01,images/Downton Abby/6323_6504,3,0,0,0,3,0.0,
+dual_0.01,images/Downton Abby/6953_7043,6,0,0,0,6,0.0,
+dual_0.01,images/Downton Abby/7072_7133,6,0,0,0,6,0.0,
+dual_0.01,images/Downton Abby/8391_8482,50,0,0,0,50,0.0,
+dual_0.01,images/Downton Abby/9770_9861,132,0,0,0,132,0.0,
+dual_0.01,images/Hell's Kitchen/104235_104266,35,0,0,0,35,0.0,
+dual_0.01,images/Hell's Kitchen/110799_110830,14,0,0,0,14,0.0,
+dual_0.01,images/Hell's Kitchen/1348_1379,10,0,0,0,10,0.0,
+dual_0.01,images/Hell's Kitchen/209_270,33,0,0,0,33,0.0,
+dual_0.01,images/Hell's Kitchen/52807_52838,70,0,0,0,70,0.0,
+dual_0.01,images/Hell's Kitchen/57032_57093,32,0,0,0,32,0.0,
+dual_0.01,images/Hell's Kitchen/61048_61079,20,0,0,0,20,0.0,
+dual_0.01,images/Hell's Kitchen/659_720,10,0,0,0,10,0.0,
+dual_0.01,images/Hell's Kitchen/90719_90750,15,0,0,0,15,0.0,
+dual_0.01,images/I Wanna Marry Harry/16159_16232,34,0,0,0,34,0.0,
+dual_0.01,images/I Wanna Marry Harry/17070_17119,8,0,0,0,8,0.0,
+dual_0.01,images/I Wanna Marry Harry/21794_21867,49,0,0,0,49,0.0,
+dual_0.01,images/I Wanna Marry Harry/22729_22778,38,0,0,0,38,0.0,
+dual_0.01,images/I Wanna Marry Harry/43972_44092,119,0,0,0,119,0.0,
+dual_0.01,images/I Wanna Marry Harry/53058_53083,26,0,0,0,26,0.0,
+dual_0.01,images/I Wanna Marry Harry/53994_54042,82,0,0,0,82,0.0,
+dual_0.01,images/I Wanna Marry Harry/56127_56200,128,9,9,0,119,0.0703125,0.0
+dual_0.01,images/I Wanna Marry Harry/5706_5779,183,0,0,0,183,0.0,
+dual_0.01,images/I Wanna Marry Harry/5994_6114,118,0,0,0,118,0.0,
+dual_0.01,images/I Wanna Marry Harry/6137_6162,26,0,0,0,26,0.0,
+dual_0.01,images/I Wanna Marry Harry/9062_9111,68,0,0,0,68,0.0,
+dual_0.01,images/I Wanna Marry Harry/9110_9135,32,0,0,0,32,0.0,
+dual_0.01,images/I Wanna Marry Harry/9134_9255,309,0,0,0,309,0.0,
+dual_0.01,images/It's Always Sunny in Philadelphia/25230_25410,243,0,0,0,243,0.0,
+dual_0.01,images/It's Always Sunny in Philadelphia/25440_25530,182,0,0,0,182,0.0,
+dual_0.01,images/It's Always Sunny in Philadelphia/28440_28560,161,2,2,0,159,0.012422360248447204,0.0
+dual_0.01,images/It's Always Sunny in Philadelphia/31320_31590,351,0,0,0,351,0.0,
+dual_0.01,images/It's Always Sunny in Philadelphia/37380_37500,47,0,0,0,47,0.0,
+dual_0.01,images/It's Always Sunny in Philadelphia/46470_46710,529,93,93,0,436,0.17580340264650285,0.0
+dual_0.01,images/It's Always Sunny in Philadelphia/53310_53430,298,0,0,0,298,0.0,
+dual_0.01,images/It's Always Sunny in Philadelphia/57300_57420,68,0,0,0,68,0.0,
+dual_0.01,images/It's Always Sunny in Philadelphia/59310_59370,167,0,0,0,167,0.0,
+dual_0.01,images/It's Always Sunny in Philadelphia/66300_66420,247,7,7,0,240,0.02834008097165992,0.0
+dual_0.01,images/It's Always Sunny in Philadelphia/69270_69300,16,0,0,0,16,0.0,
+dual_0.01,images/Jamie Oliver/1175_1225,79,0,0,0,79,0.0,
+dual_0.01,images/Jamie Oliver/1225_1300,60,0,0,0,60,0.0,
+dual_0.01,images/Jamie Oliver/1300_1350,59,0,0,0,59,0.0,
+dual_0.01,images/Jamie Oliver/1450_1525,32,0,0,0,32,0.0,
+dual_0.01,images/Jamie Oliver/1800_1850,2,0,0,0,2,0.0,
+dual_0.01,images/Jamie Oliver/1900_1925,32,0,0,0,32,0.0,
+dual_0.01,images/Jamie Oliver/2250_2275,24,0,0,0,24,0.0,
+dual_0.01,images/Jamie Oliver/2575_2675,69,0,0,0,69,0.0,
+dual_0.01,images/Jamie Oliver/4200_4225,14,0,0,0,14,0.0,
+dual_0.01,images/Jamie Oliver/4675_4750,105,4,4,0,101,0.0380952380952381,0.0
+dual_0.01,images/Jamie Oliver/5200_5375,150,0,0,0,150,0.0,
+dual_0.01,images/Jamie Oliver/725_800,33,0,0,0,33,0.0,
+dual_0.01,images/MLB Interview/1078_1139,176,8,8,0,168,0.045454545454545456,0.0
+dual_0.01,images/MLB Interview/18341_18942,1087,0,0,0,1087,0.0,
+dual_0.01,images/MLB Interview/1918_2098,429,18,18,0,411,0.04195804195804196,0.0
+dual_0.01,images/MLB Interview/6593_7193,826,0,0,0,826,0.0,
+dual_0.01,images/Survivor/11178_11269,144,0,0,0,144,0.0,
+dual_0.01,images/Survivor/12257_12378,198,36,36,0,162,0.18181818181818182,0.0
+dual_0.01,images/Survivor/13336_13397,90,37,37,0,53,0.4111111111111111,0.0
+dual_0.01,images/Survivor/14055_14116,46,0,0,0,46,0.0,
+dual_0.01,images/Survivor/15524_15675,232,0,0,0,232,0.0,
+dual_0.01,images/Survivor/23496_23557,54,0,0,0,54,0.0,
+dual_0.01,images/Survivor/24275_24336,65,0,0,0,65,0.0,
+dual_0.01,images/Survivor/2517_2578,91,0,0,0,91,0.0,
+dual_0.01,images/Survivor/4045_4076,36,0,0,0,36,0.0,
+dual_0.01,images/Survivor/539_600,40,0,0,0,40,0.0,
+dual_0.01,images/Survivor/6743_6834,143,0,0,0,143,0.0,
+dual_0.01,images/Survivor/719_810,234,0,0,0,234,0.0,
+dual_0.01,images/Survivor/7372_7463,267,0,0,0,267,0.0,
+dual_0.01,images/Survivor/7672_7733,27,0,0,0,27,0.0,
+dual_0.01,images/Survivor/8391_8512,24,0,0,0,24,0.0,
+dual_0.01,images/Survivor/8811_8872,61,4,4,0,57,0.06557377049180328,0.0
+dual_0.01,images/Titanic/0_120,116,22,22,0,94,0.1896551724137931,0.0
+dual_0.01,images/Titanic/1006_1127,122,59,59,0,63,0.48360655737704916,0.0
+dual_0.01,images/Titanic/10261_10286,57,0,0,0,57,0.0,
+dual_0.01,images/Titanic/10369_10490,86,0,0,0,86,0.0,
+dual_0.01,images/Titanic/1318_1367,130,0,0,0,130,0.0,
+dual_0.01,images/Titanic/13426_13607,175,0,0,0,175,0.0,
+dual_0.01,images/Titanic/16423_16544,185,0,0,0,185,0.0,
+dual_0.01,images/Titanic/16903_16964,32,0,0,0,32,0.0,
+dual_0.01,images/Titanic/1738_1919,142,0,0,0,142,0.0,
+dual_0.01,images/Titanic/18881_19001,153,0,0,0,153,0.0,
+dual_0.01,images/Titanic/22657_22778,244,0,0,0,244,0.0,
+dual_0.01,images/Titanic/22897_23077,153,0,0,0,153,0.0,
+dual_0.01,images/Titanic/3236_3537,93,0,0,0,93,0.0,
+dual_0.01,images/Titanic/359_420,110,11,11,0,99,0.1,0.0
+dual_0.01,images/Titanic/3776_3897,122,0,0,0,122,0.0,
+dual_0.01,images/Titanic/419_600,103,0,0,0,103,0.0,
+dual_0.01,images/Titanic/4255_4376,81,0,0,0,81,0.0,
+dual_0.01,images/Titanic/6173_6294,74,0,0,0,74,0.0,
+dual_0.01,images/Titanic/6293_6474,110,0,0,0,110,0.0,
+dual_0.01,images/Titanic/6533_6714,63,0,0,0,63,0.0,
+dual_0.01,images/Titanic/7732_7853,60,0,0,0,60,0.0,
+dual_0.01,images/Titanic/8331_8452,79,0,0,0,79,0.0,
+dual_0.01,images/Titanic/8367_8512,89,0,0,0,89,0.0,
+dual_0.01,images/Titanic/9830_9891,108,0,0,0,108,0.0,
+dual_0.01,images/West World/22872_23016,290,4,4,0,286,0.013793103448275862,0.0
+dual_0.01,images/West World/24168_24240,119,0,0,0,119,0.0,
+dual_0.01,images/West World/26400_26472,7,0,0,0,7,0.0,
+dual_0.01,images/West World/33264_33408,144,0,0,0,144,0.0,
+dual_0.01,images/West World/37512_37656,150,0,0,0,150,0.0,
+dual_0.01,images/West World/45648_45696,48,10,10,0,38,0.20833333333333334,0.0
+dual_0.01,images/West World/66360_66456,89,0,0,0,89,0.0,
+dual_0.01,images/West World/66648_66720,144,0,0,0,144,0.0,
+dual_0.01,images/West World/74424_74568,183,0,0,0,183,0.0,
+dual_0.02,images/CBS This Morning/11118_11359,98,0,0,0,98,0.0,
+dual_0.02,images/CBS This Morning/12137_12258,181,0,0,0,181,0.0,
+dual_0.02,images/CBS This Morning/12407_12648,197,0,0,0,197,0.0,
+dual_0.02,images/CBS This Morning/1738_1919,439,0,0,0,439,0.0,
+dual_0.02,images/CBS This Morning/1948_2128,124,17,17,0,107,0.13709677419354838,0.0
+dual_0.02,images/CBS This Morning/2487_2818,736,40,40,0,696,0.05434782608695652,0.0
+dual_0.02,images/CBS This Morning/3446_3567,154,0,0,0,154,0.0,
+dual_0.02,images/CBS This Morning/4165_4256,105,0,0,0,105,0.0,
+dual_0.02,images/CBS This Morning/5544_5635,213,47,47,0,166,0.22065727699530516,0.0
+dual_0.02,images/CBS This Morning/5784_5995,409,0,0,0,409,0.0,
+dual_0.02,images/CBS This Morning/7162_7283,363,0,0,0,363,0.0,
+dual_0.02,images/Downton Abby/12287_12348,23,0,0,0,23,0.0,
+dual_0.02,images/Downton Abby/12797_12948,9,0,0,0,9,0.0,
+dual_0.02,images/Downton Abby/13066_13217,240,0,0,0,240,0.0,
+dual_0.02,images/Downton Abby/13906_14116,106,0,0,0,106,0.0,
+dual_0.02,images/Downton Abby/15434_15495,227,0,0,0,227,0.0,
+dual_0.02,images/Downton Abby/15764_15795,26,0,0,0,26,0.0,
+dual_0.02,images/Downton Abby/15794_15825,9,0,0,0,9,0.0,
+dual_0.02,images/Downton Abby/17292_17533,1027,43,43,0,984,0.04186952288218111,0.0
+dual_0.02,images/Downton Abby/2307_2458,130,0,0,0,130,0.0,
+dual_0.02,images/Downton Abby/2967_3177,294,0,0,0,294,0.0,
+dual_0.02,images/Downton Abby/3176_3267,105,0,0,0,105,0.0,
+dual_0.02,images/Downton Abby/4615_4736,53,0,0,0,53,0.0,
+dual_0.02,images/Downton Abby/4735_4856,119,0,0,0,119,0.0,
+dual_0.02,images/Downton Abby/6323_6504,3,0,0,0,3,0.0,
+dual_0.02,images/Downton Abby/6953_7043,6,0,0,0,6,0.0,
+dual_0.02,images/Downton Abby/7072_7133,6,0,0,0,6,0.0,
+dual_0.02,images/Downton Abby/8391_8482,50,0,0,0,50,0.0,
+dual_0.02,images/Downton Abby/9770_9861,132,0,0,0,132,0.0,
+dual_0.02,images/Hell's Kitchen/104235_104266,35,0,0,0,35,0.0,
+dual_0.02,images/Hell's Kitchen/110799_110830,14,0,0,0,14,0.0,
+dual_0.02,images/Hell's Kitchen/1348_1379,10,0,0,0,10,0.0,
+dual_0.02,images/Hell's Kitchen/209_270,33,0,0,0,33,0.0,
+dual_0.02,images/Hell's Kitchen/52807_52838,70,0,0,0,70,0.0,
+dual_0.02,images/Hell's Kitchen/57032_57093,32,0,0,0,32,0.0,
+dual_0.02,images/Hell's Kitchen/61048_61079,20,0,0,0,20,0.0,
+dual_0.02,images/Hell's Kitchen/659_720,10,0,0,0,10,0.0,
+dual_0.02,images/Hell's Kitchen/90719_90750,15,8,8,0,7,0.5333333333333333,0.0
+dual_0.02,images/I Wanna Marry Harry/16159_16232,34,2,1,1,32,0.058823529411764705,0.5
+dual_0.02,images/I Wanna Marry Harry/17070_17119,8,1,0,1,7,0.125,1.0
+dual_0.02,images/I Wanna Marry Harry/21794_21867,49,0,0,0,49,0.0,
+dual_0.02,images/I Wanna Marry Harry/22729_22778,38,0,0,0,38,0.0,
+dual_0.02,images/I Wanna Marry Harry/43972_44092,119,0,0,0,119,0.0,
+dual_0.02,images/I Wanna Marry Harry/53058_53083,26,0,0,0,26,0.0,
+dual_0.02,images/I Wanna Marry Harry/53994_54042,82,0,0,0,82,0.0,
+dual_0.02,images/I Wanna Marry Harry/56127_56200,128,19,19,0,109,0.1484375,0.0
+dual_0.02,images/I Wanna Marry Harry/5706_5779,183,0,0,0,183,0.0,
+dual_0.02,images/I Wanna Marry Harry/5994_6114,118,0,0,0,118,0.0,
+dual_0.02,images/I Wanna Marry Harry/6137_6162,26,0,0,0,26,0.0,
+dual_0.02,images/I Wanna Marry Harry/9062_9111,68,0,0,0,68,0.0,
+dual_0.02,images/I Wanna Marry Harry/9110_9135,32,0,0,0,32,0.0,
+dual_0.02,images/I Wanna Marry Harry/9134_9255,309,0,0,0,309,0.0,
+dual_0.02,images/It's Always Sunny in Philadelphia/25230_25410,243,0,0,0,243,0.0,
+dual_0.02,images/It's Always Sunny in Philadelphia/25440_25530,182,0,0,0,182,0.0,
+dual_0.02,images/It's Always Sunny in Philadelphia/28440_28560,161,2,2,0,159,0.012422360248447204,0.0
+dual_0.02,images/It's Always Sunny in Philadelphia/31320_31590,351,0,0,0,351,0.0,
+dual_0.02,images/It's Always Sunny in Philadelphia/37380_37500,47,0,0,0,47,0.0,
+dual_0.02,images/It's Always Sunny in Philadelphia/46470_46710,529,124,124,0,405,0.23440453686200377,0.0
+dual_0.02,images/It's Always Sunny in Philadelphia/53310_53430,298,0,0,0,298,0.0,
+dual_0.02,images/It's Always Sunny in Philadelphia/57300_57420,68,0,0,0,68,0.0,
+dual_0.02,images/It's Always Sunny in Philadelphia/59310_59370,167,0,0,0,167,0.0,
+dual_0.02,images/It's Always Sunny in Philadelphia/66300_66420,247,10,10,0,237,0.04048582995951417,0.0
+dual_0.02,images/It's Always Sunny in Philadelphia/69270_69300,16,0,0,0,16,0.0,
+dual_0.02,images/Jamie Oliver/1175_1225,79,0,0,0,79,0.0,
+dual_0.02,images/Jamie Oliver/1225_1300,60,0,0,0,60,0.0,
+dual_0.02,images/Jamie Oliver/1300_1350,59,0,0,0,59,0.0,
+dual_0.02,images/Jamie Oliver/1450_1525,32,0,0,0,32,0.0,
+dual_0.02,images/Jamie Oliver/1800_1850,2,0,0,0,2,0.0,
+dual_0.02,images/Jamie Oliver/1900_1925,32,0,0,0,32,0.0,
+dual_0.02,images/Jamie Oliver/2250_2275,24,0,0,0,24,0.0,
+dual_0.02,images/Jamie Oliver/2575_2675,69,0,0,0,69,0.0,
+dual_0.02,images/Jamie Oliver/4200_4225,14,0,0,0,14,0.0,
+dual_0.02,images/Jamie Oliver/4675_4750,105,11,11,0,94,0.10476190476190476,0.0
+dual_0.02,images/Jamie Oliver/5200_5375,150,0,0,0,150,0.0,
+dual_0.02,images/Jamie Oliver/725_800,33,0,0,0,33,0.0,
+dual_0.02,images/MLB Interview/1078_1139,176,9,9,0,167,0.05113636363636364,0.0
+dual_0.02,images/MLB Interview/18341_18942,1087,0,0,0,1087,0.0,
+dual_0.02,images/MLB Interview/1918_2098,429,24,24,0,405,0.055944055944055944,0.0
+dual_0.02,images/MLB Interview/6593_7193,826,14,13,1,812,0.01694915254237288,0.07142857142857142
+dual_0.02,images/Survivor/11178_11269,144,0,0,0,144,0.0,
+dual_0.02,images/Survivor/12257_12378,198,37,37,0,161,0.18686868686868688,0.0
+dual_0.02,images/Survivor/13336_13397,90,49,49,0,41,0.5444444444444444,0.0
+dual_0.02,images/Survivor/14055_14116,46,0,0,0,46,0.0,
+dual_0.02,images/Survivor/15524_15675,232,46,46,0,186,0.19827586206896552,0.0
+dual_0.02,images/Survivor/23496_23557,54,0,0,0,54,0.0,
+dual_0.02,images/Survivor/24275_24336,65,0,0,0,65,0.0,
+dual_0.02,images/Survivor/2517_2578,91,0,0,0,91,0.0,
+dual_0.02,images/Survivor/4045_4076,36,0,0,0,36,0.0,
+dual_0.02,images/Survivor/539_600,40,0,0,0,40,0.0,
+dual_0.02,images/Survivor/6743_6834,143,0,0,0,143,0.0,
+dual_0.02,images/Survivor/719_810,234,0,0,0,234,0.0,
+dual_0.02,images/Survivor/7372_7463,267,0,0,0,267,0.0,
+dual_0.02,images/Survivor/7672_7733,27,0,0,0,27,0.0,
+dual_0.02,images/Survivor/8391_8512,24,0,0,0,24,0.0,
+dual_0.02,images/Survivor/8811_8872,61,4,4,0,57,0.06557377049180328,0.0
+dual_0.02,images/Titanic/0_120,116,23,23,0,93,0.19827586206896552,0.0
+dual_0.02,images/Titanic/1006_1127,122,65,65,0,57,0.5327868852459017,0.0
+dual_0.02,images/Titanic/10261_10286,57,0,0,0,57,0.0,
+dual_0.02,images/Titanic/10369_10490,86,0,0,0,86,0.0,
+dual_0.02,images/Titanic/1318_1367,130,1,1,0,129,0.007692307692307693,0.0
+dual_0.02,images/Titanic/13426_13607,175,0,0,0,175,0.0,
+dual_0.02,images/Titanic/16423_16544,185,0,0,0,185,0.0,
+dual_0.02,images/Titanic/16903_16964,32,0,0,0,32,0.0,
+dual_0.02,images/Titanic/1738_1919,142,0,0,0,142,0.0,
+dual_0.02,images/Titanic/18881_19001,153,0,0,0,153,0.0,
+dual_0.02,images/Titanic/22657_22778,244,0,0,0,244,0.0,
+dual_0.02,images/Titanic/22897_23077,153,0,0,0,153,0.0,
+dual_0.02,images/Titanic/3236_3537,93,0,0,0,93,0.0,
+dual_0.02,images/Titanic/359_420,110,20,20,0,90,0.18181818181818182,0.0
+dual_0.02,images/Titanic/3776_3897,122,0,0,0,122,0.0,
+dual_0.02,images/Titanic/419_600,103,0,0,0,103,0.0,
+dual_0.02,images/Titanic/4255_4376,81,0,0,0,81,0.0,
+dual_0.02,images/Titanic/6173_6294,74,0,0,0,74,0.0,
+dual_0.02,images/Titanic/6293_6474,110,0,0,0,110,0.0,
+dual_0.02,images/Titanic/6533_6714,63,0,0,0,63,0.0,
+dual_0.02,images/Titanic/7732_7853,60,0,0,0,60,0.0,
+dual_0.02,images/Titanic/8331_8452,79,0,0,0,79,0.0,
+dual_0.02,images/Titanic/8367_8512,89,3,3,0,86,0.033707865168539325,0.0
+dual_0.02,images/Titanic/9830_9891,108,0,0,0,108,0.0,
+dual_0.02,images/West World/22872_23016,290,21,21,0,269,0.07241379310344828,0.0
+dual_0.02,images/West World/24168_24240,119,0,0,0,119,0.0,
+dual_0.02,images/West World/26400_26472,7,0,0,0,7,0.0,
+dual_0.02,images/West World/33264_33408,144,0,0,0,144,0.0,
+dual_0.02,images/West World/37512_37656,150,0,0,0,150,0.0,
+dual_0.02,images/West World/45648_45696,48,19,19,0,29,0.3958333333333333,0.0
+dual_0.02,images/West World/66360_66456,89,0,0,0,89,0.0,
+dual_0.02,images/West World/66648_66720,144,0,0,0,144,0.0,
+dual_0.02,images/West World/74424_74568,183,0,0,0,183,0.0,
+dual_0.05,images/CBS This Morning/11118_11359,98,17,16,1,81,0.17346938775510204,0.058823529411764705
+dual_0.05,images/CBS This Morning/12137_12258,181,2,2,0,179,0.011049723756906077,0.0
+dual_0.05,images/CBS This Morning/12407_12648,197,46,44,2,151,0.233502538071066,0.043478260869565216
+dual_0.05,images/CBS This Morning/1738_1919,439,0,0,0,439,0.0,
+dual_0.05,images/CBS This Morning/1948_2128,124,69,69,0,55,0.5564516129032258,0.0
+dual_0.05,images/CBS This Morning/2487_2818,736,149,149,0,587,0.20244565217391305,0.0
+dual_0.05,images/CBS This Morning/3446_3567,154,0,0,0,154,0.0,
+dual_0.05,images/CBS This Morning/4165_4256,105,11,11,0,94,0.10476190476190476,0.0
+dual_0.05,images/CBS This Morning/5544_5635,213,62,62,0,151,0.29107981220657275,0.0
+dual_0.05,images/CBS This Morning/5784_5995,409,0,0,0,409,0.0,
+dual_0.05,images/CBS This Morning/7162_7283,363,5,5,0,358,0.013774104683195593,0.0
+dual_0.05,images/Downton Abby/12287_12348,23,0,0,0,23,0.0,
+dual_0.05,images/Downton Abby/12797_12948,9,0,0,0,9,0.0,
+dual_0.05,images/Downton Abby/13066_13217,240,10,10,0,230,0.041666666666666664,0.0
+dual_0.05,images/Downton Abby/13906_14116,106,0,0,0,106,0.0,
+dual_0.05,images/Downton Abby/15434_15495,227,6,6,0,221,0.02643171806167401,0.0
+dual_0.05,images/Downton Abby/15764_15795,26,0,0,0,26,0.0,
+dual_0.05,images/Downton Abby/15794_15825,9,0,0,0,9,0.0,
+dual_0.05,images/Downton Abby/17292_17533,1027,192,192,0,835,0.186952288218111,0.0
+dual_0.05,images/Downton Abby/2307_2458,130,0,0,0,130,0.0,
+dual_0.05,images/Downton Abby/2967_3177,294,172,172,0,122,0.5850340136054422,0.0
+dual_0.05,images/Downton Abby/3176_3267,105,0,0,0,105,0.0,
+dual_0.05,images/Downton Abby/4615_4736,53,0,0,0,53,0.0,
+dual_0.05,images/Downton Abby/4735_4856,119,0,0,0,119,0.0,
+dual_0.05,images/Downton Abby/6323_6504,3,0,0,0,3,0.0,
+dual_0.05,images/Downton Abby/6953_7043,6,0,0,0,6,0.0,
+dual_0.05,images/Downton Abby/7072_7133,6,0,0,0,6,0.0,
+dual_0.05,images/Downton Abby/8391_8482,50,0,0,0,50,0.0,
+dual_0.05,images/Downton Abby/9770_9861,132,0,0,0,132,0.0,
+dual_0.05,images/Hell's Kitchen/104235_104266,35,0,0,0,35,0.0,
+dual_0.05,images/Hell's Kitchen/110799_110830,14,0,0,0,14,0.0,
+dual_0.05,images/Hell's Kitchen/1348_1379,10,3,3,0,7,0.3,0.0
+dual_0.05,images/Hell's Kitchen/209_270,33,10,10,0,23,0.30303030303030304,0.0
+dual_0.05,images/Hell's Kitchen/52807_52838,70,0,0,0,70,0.0,
+dual_0.05,images/Hell's Kitchen/57032_57093,32,6,6,0,26,0.1875,0.0
+dual_0.05,images/Hell's Kitchen/61048_61079,20,4,4,0,16,0.2,0.0
+dual_0.05,images/Hell's Kitchen/659_720,10,2,2,0,8,0.2,0.0
+dual_0.05,images/Hell's Kitchen/90719_90750,15,10,10,0,5,0.6666666666666666,0.0
+dual_0.05,images/I Wanna Marry Harry/16159_16232,34,28,23,5,6,0.8235294117647058,0.17857142857142858
+dual_0.05,images/I Wanna Marry Harry/17070_17119,8,4,0,4,4,0.5,1.0
+dual_0.05,images/I Wanna Marry Harry/21794_21867,49,0,0,0,49,0.0,
+dual_0.05,images/I Wanna Marry Harry/22729_22778,38,1,1,0,37,0.02631578947368421,0.0
+dual_0.05,images/I Wanna Marry Harry/43972_44092,119,22,22,0,97,0.18487394957983194,0.0
+dual_0.05,images/I Wanna Marry Harry/53058_53083,26,16,16,0,10,0.6153846153846154,0.0
+dual_0.05,images/I Wanna Marry Harry/53994_54042,82,3,3,0,79,0.036585365853658534,0.0
+dual_0.05,images/I Wanna Marry Harry/56127_56200,128,39,38,1,89,0.3046875,0.02564102564102564
+dual_0.05,images/I Wanna Marry Harry/5706_5779,183,10,10,0,173,0.0546448087431694,0.0
+dual_0.05,images/I Wanna Marry Harry/5994_6114,118,2,2,0,116,0.01694915254237288,0.0
+dual_0.05,images/I Wanna Marry Harry/6137_6162,26,1,1,0,25,0.038461538461538464,0.0
+dual_0.05,images/I Wanna Marry Harry/9062_9111,68,3,3,0,65,0.04411764705882353,0.0
+dual_0.05,images/I Wanna Marry Harry/9110_9135,32,0,0,0,32,0.0,
+dual_0.05,images/I Wanna Marry Harry/9134_9255,309,16,16,0,293,0.05177993527508091,0.0
+dual_0.05,images/It's Always Sunny in Philadelphia/25230_25410,243,2,2,0,241,0.00823045267489712,0.0
+dual_0.05,images/It's Always Sunny in Philadelphia/25440_25530,182,0,0,0,182,0.0,
+dual_0.05,images/It's Always Sunny in Philadelphia/28440_28560,161,11,11,0,150,0.06832298136645963,0.0
+dual_0.05,images/It's Always Sunny in Philadelphia/31320_31590,351,0,0,0,351,0.0,
+dual_0.05,images/It's Always Sunny in Philadelphia/37380_37500,47,0,0,0,47,0.0,
+dual_0.05,images/It's Always Sunny in Philadelphia/46470_46710,529,237,237,0,292,0.44801512287334594,0.0
+dual_0.05,images/It's Always Sunny in Philadelphia/53310_53430,298,3,3,0,295,0.010067114093959731,0.0
+dual_0.05,images/It's Always Sunny in Philadelphia/57300_57420,68,0,0,0,68,0.0,
+dual_0.05,images/It's Always Sunny in Philadelphia/59310_59370,167,2,2,0,165,0.011976047904191617,0.0
+dual_0.05,images/It's Always Sunny in Philadelphia/66300_66420,247,44,41,3,203,0.17813765182186234,0.06818181818181818
+dual_0.05,images/It's Always Sunny in Philadelphia/69270_69300,16,0,0,0,16,0.0,
+dual_0.05,images/Jamie Oliver/1175_1225,79,20,20,0,59,0.25316455696202533,0.0
+dual_0.05,images/Jamie Oliver/1225_1300,60,0,0,0,60,0.0,
+dual_0.05,images/Jamie Oliver/1300_1350,59,1,1,0,58,0.01694915254237288,0.0
+dual_0.05,images/Jamie Oliver/1450_1525,32,2,1,1,30,0.0625,0.5
+dual_0.05,images/Jamie Oliver/1800_1850,2,0,0,0,2,0.0,
+dual_0.05,images/Jamie Oliver/1900_1925,32,0,0,0,32,0.0,
+dual_0.05,images/Jamie Oliver/2250_2275,24,0,0,0,24,0.0,
+dual_0.05,images/Jamie Oliver/2575_2675,69,2,2,0,67,0.028985507246376812,0.0
+dual_0.05,images/Jamie Oliver/4200_4225,14,0,0,0,14,0.0,
+dual_0.05,images/Jamie Oliver/4675_4750,105,67,67,0,38,0.638095238095238,0.0
+dual_0.05,images/Jamie Oliver/5200_5375,150,0,0,0,150,0.0,
+dual_0.05,images/Jamie Oliver/725_800,33,0,0,0,33,0.0,
+dual_0.05,images/MLB Interview/1078_1139,176,50,50,0,126,0.2840909090909091,0.0
+dual_0.05,images/MLB Interview/18341_18942,1087,33,23,10,1054,0.03035878564857406,0.30303030303030304
+dual_0.05,images/MLB Interview/1918_2098,429,94,94,0,335,0.2191142191142191,0.0
+dual_0.05,images/MLB Interview/6593_7193,826,120,110,10,706,0.14527845036319612,0.08333333333333333
+dual_0.05,images/Survivor/11178_11269,144,20,20,0,124,0.1388888888888889,0.0
+dual_0.05,images/Survivor/12257_12378,198,51,51,0,147,0.25757575757575757,0.0
+dual_0.05,images/Survivor/13336_13397,90,59,59,0,31,0.6555555555555556,0.0
+dual_0.05,images/Survivor/14055_14116,46,0,0,0,46,0.0,
+dual_0.05,images/Survivor/15524_15675,232,152,152,0,80,0.6551724137931034,0.0
+dual_0.05,images/Survivor/23496_23557,54,0,0,0,54,0.0,
+dual_0.05,images/Survivor/24275_24336,65,0,0,0,65,0.0,
+dual_0.05,images/Survivor/2517_2578,91,0,0,0,91,0.0,
+dual_0.05,images/Survivor/4045_4076,36,0,0,0,36,0.0,
+dual_0.05,images/Survivor/539_600,40,4,4,0,36,0.1,0.0
+dual_0.05,images/Survivor/6743_6834,143,0,0,0,143,0.0,
+dual_0.05,images/Survivor/719_810,234,3,3,0,231,0.01282051282051282,0.0
+dual_0.05,images/Survivor/7372_7463,267,0,0,0,267,0.0,
+dual_0.05,images/Survivor/7672_7733,27,0,0,0,27,0.0,
+dual_0.05,images/Survivor/8391_8512,24,0,0,0,24,0.0,
+dual_0.05,images/Survivor/8811_8872,61,14,13,1,47,0.22950819672131148,0.07142857142857142
+dual_0.05,images/Titanic/0_120,116,37,37,0,79,0.31896551724137934,0.0
+dual_0.05,images/Titanic/1006_1127,122,97,97,0,25,0.7950819672131147,0.0
+dual_0.05,images/Titanic/10261_10286,57,0,0,0,57,0.0,
+dual_0.05,images/Titanic/10369_10490,86,9,2,7,77,0.10465116279069768,0.7777777777777778
+dual_0.05,images/Titanic/1318_1367,130,10,10,0,120,0.07692307692307693,0.0
+dual_0.05,images/Titanic/13426_13607,175,38,38,0,137,0.21714285714285714,0.0
+dual_0.05,images/Titanic/16423_16544,185,0,0,0,185,0.0,
+dual_0.05,images/Titanic/16903_16964,32,0,0,0,32,0.0,
+dual_0.05,images/Titanic/1738_1919,142,6,2,4,136,0.04225352112676056,0.6666666666666666
+dual_0.05,images/Titanic/18881_19001,153,6,6,0,147,0.0392156862745098,0.0
+dual_0.05,images/Titanic/22657_22778,244,99,99,0,145,0.4057377049180328,0.0
+dual_0.05,images/Titanic/22897_23077,153,14,5,9,139,0.0915032679738562,0.6428571428571429
+dual_0.05,images/Titanic/3236_3537,93,82,82,0,11,0.8817204301075269,0.0
+dual_0.05,images/Titanic/359_420,110,25,25,0,85,0.22727272727272727,0.0
+dual_0.05,images/Titanic/3776_3897,122,0,0,0,122,0.0,
+dual_0.05,images/Titanic/419_600,103,0,0,0,103,0.0,
+dual_0.05,images/Titanic/4255_4376,81,0,0,0,81,0.0,
+dual_0.05,images/Titanic/6173_6294,74,8,2,6,66,0.10810810810810811,0.75
+dual_0.05,images/Titanic/6293_6474,110,0,0,0,110,0.0,
+dual_0.05,images/Titanic/6533_6714,63,22,22,0,41,0.3492063492063492,0.0
+dual_0.05,images/Titanic/7732_7853,60,0,0,0,60,0.0,
+dual_0.05,images/Titanic/8331_8452,79,0,0,0,79,0.0,
+dual_0.05,images/Titanic/8367_8512,89,19,19,0,70,0.21348314606741572,0.0
+dual_0.05,images/Titanic/9830_9891,108,0,0,0,108,0.0,
+dual_0.05,images/West World/22872_23016,290,87,87,0,203,0.3,0.0
+dual_0.05,images/West World/24168_24240,119,43,43,0,76,0.36134453781512604,0.0
+dual_0.05,images/West World/26400_26472,7,0,0,0,7,0.0,
+dual_0.05,images/West World/33264_33408,144,3,3,0,141,0.020833333333333332,0.0
+dual_0.05,images/West World/37512_37656,150,4,4,0,146,0.02666666666666667,0.0
+dual_0.05,images/West World/45648_45696,48,21,21,0,27,0.4375,0.0
+dual_0.05,images/West World/66360_66456,89,0,0,0,89,0.0,
+dual_0.05,images/West World/66648_66720,144,0,0,0,144,0.0,
+dual_0.05,images/West World/74424_74568,183,0,0,0,183,0.0,
+dual_0.10,images/CBS This Morning/11118_11359,98,28,27,1,70,0.2857142857142857,0.03571428571428571
+dual_0.10,images/CBS This Morning/12137_12258,181,30,30,0,151,0.16574585635359115,0.0
+dual_0.10,images/CBS This Morning/12407_12648,197,145,122,23,52,0.7360406091370558,0.15862068965517243
+dual_0.10,images/CBS This Morning/1738_1919,439,49,10,39,390,0.11161731207289294,0.7959183673469388
+dual_0.10,images/CBS This Morning/1948_2128,124,116,115,1,8,0.9354838709677419,0.008620689655172414
+dual_0.10,images/CBS This Morning/2487_2818,736,416,370,46,320,0.5652173913043478,0.11057692307692307
+dual_0.10,images/CBS This Morning/3446_3567,154,0,0,0,154,0.0,
+dual_0.10,images/CBS This Morning/4165_4256,105,84,84,0,21,0.8,0.0
+dual_0.10,images/CBS This Morning/5544_5635,213,210,210,0,3,0.9859154929577465,0.0
+dual_0.10,images/CBS This Morning/5784_5995,409,26,23,3,383,0.06356968215158924,0.11538461538461539
+dual_0.10,images/CBS This Morning/7162_7283,363,35,35,0,328,0.09641873278236915,0.0
+dual_0.10,images/Downton Abby/12287_12348,23,7,7,0,16,0.30434782608695654,0.0
+dual_0.10,images/Downton Abby/12797_12948,9,1,1,0,8,0.1111111111111111,0.0
+dual_0.10,images/Downton Abby/13066_13217,240,44,44,0,196,0.18333333333333332,0.0
+dual_0.10,images/Downton Abby/13906_14116,106,4,4,0,102,0.03773584905660377,0.0
+dual_0.10,images/Downton Abby/15434_15495,227,155,151,4,72,0.6828193832599119,0.025806451612903226
+dual_0.10,images/Downton Abby/15764_15795,26,0,0,0,26,0.0,
+dual_0.10,images/Downton Abby/15794_15825,9,1,1,0,8,0.1111111111111111,0.0
+dual_0.10,images/Downton Abby/17292_17533,1027,382,271,111,645,0.37195715676728336,0.2905759162303665
+dual_0.10,images/Downton Abby/2307_2458,130,26,9,17,104,0.2,0.6538461538461539
+dual_0.10,images/Downton Abby/2967_3177,294,214,214,0,80,0.7278911564625851,0.0
+dual_0.10,images/Downton Abby/3176_3267,105,21,21,0,84,0.2,0.0
+dual_0.10,images/Downton Abby/4615_4736,53,2,2,0,51,0.03773584905660377,0.0
+dual_0.10,images/Downton Abby/4735_4856,119,21,21,0,98,0.17647058823529413,0.0
+dual_0.10,images/Downton Abby/6323_6504,3,0,0,0,3,0.0,
+dual_0.10,images/Downton Abby/6953_7043,6,0,0,0,6,0.0,
+dual_0.10,images/Downton Abby/7072_7133,6,0,0,0,6,0.0,
+dual_0.10,images/Downton Abby/8391_8482,50,2,2,0,48,0.04,0.0
+dual_0.10,images/Downton Abby/9770_9861,132,30,10,20,102,0.22727272727272727,0.6666666666666666
+dual_0.10,images/Hell's Kitchen/104235_104266,35,7,7,0,28,0.2,0.0
+dual_0.10,images/Hell's Kitchen/110799_110830,14,4,4,0,10,0.2857142857142857,0.0
+dual_0.10,images/Hell's Kitchen/1348_1379,10,5,5,0,5,0.5,0.0
+dual_0.10,images/Hell's Kitchen/209_270,33,25,24,1,8,0.7575757575757576,0.04
+dual_0.10,images/Hell's Kitchen/52807_52838,70,13,13,0,57,0.18571428571428572,0.0
+dual_0.10,images/Hell's Kitchen/57032_57093,32,24,9,15,8,0.75,0.625
+dual_0.10,images/Hell's Kitchen/61048_61079,20,7,7,0,13,0.35,0.0
+dual_0.10,images/Hell's Kitchen/659_720,10,2,2,0,8,0.2,0.0
+dual_0.10,images/Hell's Kitchen/90719_90750,15,10,10,0,5,0.6666666666666666,0.0
+dual_0.10,images/I Wanna Marry Harry/16159_16232,34,34,29,5,0,1.0,0.14705882352941177
+dual_0.10,images/I Wanna Marry Harry/17070_17119,8,4,0,4,4,0.5,1.0
+dual_0.10,images/I Wanna Marry Harry/21794_21867,49,1,1,0,48,0.02040816326530612,0.0
+dual_0.10,images/I Wanna Marry Harry/22729_22778,38,13,13,0,25,0.34210526315789475,0.0
+dual_0.10,images/I Wanna Marry Harry/43972_44092,119,72,52,20,47,0.6050420168067226,0.2777777777777778
+dual_0.10,images/I Wanna Marry Harry/53058_53083,26,26,26,0,0,1.0,0.0
+dual_0.10,images/I Wanna Marry Harry/53994_54042,82,42,42,0,40,0.5121951219512195,0.0
+dual_0.10,images/I Wanna Marry Harry/56127_56200,128,109,92,17,19,0.8515625,0.1559633027522936
+dual_0.10,images/I Wanna Marry Harry/5706_5779,183,64,64,0,119,0.34972677595628415,0.0
+dual_0.10,images/I Wanna Marry Harry/5994_6114,118,29,29,0,89,0.2457627118644068,0.0
+dual_0.10,images/I Wanna Marry Harry/6137_6162,26,24,6,18,2,0.9230769230769231,0.75
+dual_0.10,images/I Wanna Marry Harry/9062_9111,68,38,38,0,30,0.5588235294117647,0.0
+dual_0.10,images/I Wanna Marry Harry/9110_9135,32,9,2,7,23,0.28125,0.7777777777777778
+dual_0.10,images/I Wanna Marry Harry/9134_9255,309,220,159,61,89,0.7119741100323624,0.2772727272727273
+dual_0.10,images/It's Always Sunny in Philadelphia/25230_25410,243,80,80,0,163,0.3292181069958848,0.0
+dual_0.10,images/It's Always Sunny in Philadelphia/25440_25530,182,12,11,1,170,0.06593406593406594,0.08333333333333333
+dual_0.10,images/It's Always Sunny in Philadelphia/28440_28560,161,75,71,4,86,0.4658385093167702,0.05333333333333334
+dual_0.10,images/It's Always Sunny in Philadelphia/31320_31590,351,4,4,0,347,0.011396011396011397,0.0
+dual_0.10,images/It's Always Sunny in Philadelphia/37380_37500,47,0,0,0,47,0.0,
+dual_0.10,images/It's Always Sunny in Philadelphia/46470_46710,529,323,314,9,206,0.610586011342155,0.02786377708978328
+dual_0.10,images/It's Always Sunny in Philadelphia/53310_53430,298,161,158,3,137,0.540268456375839,0.018633540372670808
+dual_0.10,images/It's Always Sunny in Philadelphia/57300_57420,68,0,0,0,68,0.0,
+dual_0.10,images/It's Always Sunny in Philadelphia/59310_59370,167,43,43,0,124,0.25748502994011974,0.0
+dual_0.10,images/It's Always Sunny in Philadelphia/66300_66420,247,146,142,4,101,0.5910931174089069,0.0273972602739726
+dual_0.10,images/It's Always Sunny in Philadelphia/69270_69300,16,15,15,0,1,0.9375,0.0
+dual_0.10,images/Jamie Oliver/1175_1225,79,40,39,1,39,0.5063291139240507,0.025
+dual_0.10,images/Jamie Oliver/1225_1300,60,18,18,0,42,0.3,0.0
+dual_0.10,images/Jamie Oliver/1300_1350,59,12,12,0,47,0.2033898305084746,0.0
+dual_0.10,images/Jamie Oliver/1450_1525,32,26,24,2,6,0.8125,0.07692307692307693
+dual_0.10,images/Jamie Oliver/1800_1850,2,2,2,0,0,1.0,0.0
+dual_0.10,images/Jamie Oliver/1900_1925,32,0,0,0,32,0.0,
+dual_0.10,images/Jamie Oliver/2250_2275,24,0,0,0,24,0.0,
+dual_0.10,images/Jamie Oliver/2575_2675,69,32,32,0,37,0.463768115942029,0.0
+dual_0.10,images/Jamie Oliver/4200_4225,14,0,0,0,14,0.0,
+dual_0.10,images/Jamie Oliver/4675_4750,105,92,92,0,13,0.8761904761904762,0.0
+dual_0.10,images/Jamie Oliver/5200_5375,150,0,0,0,150,0.0,
+dual_0.10,images/Jamie Oliver/725_800,33,6,4,2,27,0.18181818181818182,0.3333333333333333
+dual_0.10,images/MLB Interview/1078_1139,176,113,112,1,63,0.6420454545454546,0.008849557522123894
+dual_0.10,images/MLB Interview/18341_18942,1087,282,246,36,805,0.2594296228150874,0.1276595744680851
+dual_0.10,images/MLB Interview/1918_2098,429,122,122,0,307,0.28438228438228436,0.0
+dual_0.10,images/MLB Interview/6593_7193,826,224,163,61,602,0.2711864406779661,0.27232142857142855
+dual_0.10,images/Survivor/11178_11269,144,41,28,13,103,0.2847222222222222,0.3170731707317073
+dual_0.10,images/Survivor/12257_12378,198,61,60,1,137,0.30808080808080807,0.01639344262295082
+dual_0.10,images/Survivor/13336_13397,90,59,59,0,31,0.6555555555555556,0.0
+dual_0.10,images/Survivor/14055_14116,46,2,2,0,44,0.043478260869565216,0.0
+dual_0.10,images/Survivor/15524_15675,232,197,197,0,35,0.8491379310344828,0.0
+dual_0.10,images/Survivor/23496_23557,54,9,9,0,45,0.16666666666666666,0.0
+dual_0.10,images/Survivor/24275_24336,65,12,12,0,53,0.18461538461538463,0.0
+dual_0.10,images/Survivor/2517_2578,91,6,6,0,85,0.06593406593406594,0.0
+dual_0.10,images/Survivor/4045_4076,36,14,14,0,22,0.3888888888888889,0.0
+dual_0.10,images/Survivor/539_600,40,39,39,0,1,0.975,0.0
+dual_0.10,images/Survivor/6743_6834,143,10,8,2,133,0.06993006993006994,0.2
+dual_0.10,images/Survivor/719_810,234,78,78,0,156,0.3333333333333333,0.0
+dual_0.10,images/Survivor/7372_7463,267,68,22,46,199,0.2546816479400749,0.6764705882352942
+dual_0.10,images/Survivor/7672_7733,27,3,3,0,24,0.1111111111111111,0.0
+dual_0.10,images/Survivor/8391_8512,24,0,0,0,24,0.0,
+dual_0.10,images/Survivor/8811_8872,61,30,13,17,31,0.4918032786885246,0.5666666666666667
+dual_0.10,images/Titanic/0_120,116,82,82,0,34,0.7068965517241379,0.0
+dual_0.10,images/Titanic/1006_1127,122,122,122,0,0,1.0,0.0
+dual_0.10,images/Titanic/10261_10286,57,16,15,1,41,0.2807017543859649,0.0625
+dual_0.10,images/Titanic/10369_10490,86,28,5,23,58,0.32558139534883723,0.8214285714285714
+dual_0.10,images/Titanic/1318_1367,130,40,40,0,90,0.3076923076923077,0.0
+dual_0.10,images/Titanic/13426_13607,175,68,65,3,107,0.38857142857142857,0.04411764705882353
+dual_0.10,images/Titanic/16423_16544,185,8,1,7,177,0.043243243243243246,0.875
+dual_0.10,images/Titanic/16903_16964,32,0,0,0,32,0.0,
+dual_0.10,images/Titanic/1738_1919,142,37,27,10,105,0.2605633802816901,0.2702702702702703
+dual_0.10,images/Titanic/18881_19001,153,78,78,0,75,0.5098039215686274,0.0
+dual_0.10,images/Titanic/22657_22778,244,236,211,25,8,0.9672131147540983,0.1059322033898305
+dual_0.10,images/Titanic/22897_23077,153,59,35,24,94,0.38562091503267976,0.4067796610169492
+dual_0.10,images/Titanic/3236_3537,93,93,93,0,0,1.0,0.0
+dual_0.10,images/Titanic/359_420,110,52,30,22,58,0.4727272727272727,0.4230769230769231
+dual_0.10,images/Titanic/3776_3897,122,55,55,0,67,0.45081967213114754,0.0
+dual_0.10,images/Titanic/419_600,103,25,20,5,78,0.24271844660194175,0.2
+dual_0.10,images/Titanic/4255_4376,81,0,0,0,81,0.0,
+dual_0.10,images/Titanic/6173_6294,74,28,13,15,46,0.3783783783783784,0.5357142857142857
+dual_0.10,images/Titanic/6293_6474,110,17,17,0,93,0.15454545454545454,0.0
+dual_0.10,images/Titanic/6533_6714,63,30,30,0,33,0.47619047619047616,0.0
+dual_0.10,images/Titanic/7732_7853,60,21,21,0,39,0.35,0.0
+dual_0.10,images/Titanic/8331_8452,79,8,8,0,71,0.10126582278481013,0.0
+dual_0.10,images/Titanic/8367_8512,89,40,40,0,49,0.449438202247191,0.0
+dual_0.10,images/Titanic/9830_9891,108,13,13,0,95,0.12037037037037036,0.0
+dual_0.10,images/West World/22872_23016,290,197,181,16,93,0.6793103448275862,0.08121827411167512
+dual_0.10,images/West World/24168_24240,119,95,94,1,24,0.7983193277310925,0.010526315789473684
+dual_0.10,images/West World/26400_26472,7,2,0,2,5,0.2857142857142857,1.0
+dual_0.10,images/West World/33264_33408,144,37,35,2,107,0.2569444444444444,0.05405405405405406
+dual_0.10,images/West World/37512_37656,150,18,12,6,132,0.12,0.3333333333333333
+dual_0.10,images/West World/45648_45696,48,22,22,0,26,0.4583333333333333,0.0
+dual_0.10,images/West World/66360_66456,89,25,0,25,64,0.2808988764044944,1.0
+dual_0.10,images/West World/66648_66720,144,79,76,3,65,0.5486111111111112,0.0379746835443038
+dual_0.10,images/West World/74424_74568,183,0,0,0,183,0.0,
+dual_0.15,images/CBS This Morning/11118_11359,98,45,43,2,53,0.45918367346938777,0.044444444444444446
+dual_0.15,images/CBS This Morning/12137_12258,181,76,68,8,105,0.4198895027624309,0.10526315789473684
+dual_0.15,images/CBS This Morning/12407_12648,197,197,164,33,0,1.0,0.16751269035532995
+dual_0.15,images/CBS This Morning/1738_1919,439,310,127,183,129,0.7061503416856492,0.5903225806451613
+dual_0.15,images/CBS This Morning/1948_2128,124,121,119,2,3,0.9758064516129032,0.01652892561983471
+dual_0.15,images/CBS This Morning/2487_2818,736,541,473,68,195,0.7350543478260869,0.1256931608133087
+dual_0.15,images/CBS This Morning/3446_3567,154,77,37,40,77,0.5,0.5194805194805194
+dual_0.15,images/CBS This Morning/4165_4256,105,90,89,1,15,0.8571428571428571,0.011111111111111112
+dual_0.15,images/CBS This Morning/5544_5635,213,213,213,0,0,1.0,0.0
+dual_0.15,images/CBS This Morning/5784_5995,409,265,161,104,144,0.6479217603911981,0.39245283018867927
+dual_0.15,images/CBS This Morning/7162_7283,363,154,66,88,209,0.42424242424242425,0.5714285714285714
+dual_0.15,images/Downton Abby/12287_12348,23,10,10,0,13,0.43478260869565216,0.0
+dual_0.15,images/Downton Abby/12797_12948,9,3,3,0,6,0.3333333333333333,0.0
+dual_0.15,images/Downton Abby/13066_13217,240,85,85,0,155,0.3541666666666667,0.0
+dual_0.15,images/Downton Abby/13906_14116,106,39,37,2,67,0.36792452830188677,0.05128205128205128
+dual_0.15,images/Downton Abby/15434_15495,227,197,192,5,30,0.8678414096916299,0.025380710659898477
+dual_0.15,images/Downton Abby/15764_15795,26,0,0,0,26,0.0,
+dual_0.15,images/Downton Abby/15794_15825,9,3,2,1,6,0.3333333333333333,0.3333333333333333
+dual_0.15,images/Downton Abby/17292_17533,1027,653,455,198,374,0.6358325219084713,0.30321592649310875
+dual_0.15,images/Downton Abby/2307_2458,130,54,37,17,76,0.4153846153846154,0.3148148148148148
+dual_0.15,images/Downton Abby/2967_3177,294,229,229,0,65,0.7789115646258503,0.0
+dual_0.15,images/Downton Abby/3176_3267,105,80,76,4,25,0.7619047619047619,0.05
+dual_0.15,images/Downton Abby/4615_4736,53,8,7,1,45,0.1509433962264151,0.125
+dual_0.15,images/Downton Abby/4735_4856,119,39,36,3,80,0.3277310924369748,0.07692307692307693
+dual_0.15,images/Downton Abby/6323_6504,3,0,0,0,3,0.0,
+dual_0.15,images/Downton Abby/6953_7043,6,0,0,0,6,0.0,
+dual_0.15,images/Downton Abby/7072_7133,6,1,1,0,5,0.16666666666666666,0.0
+dual_0.15,images/Downton Abby/8391_8482,50,20,19,1,30,0.4,0.05
+dual_0.15,images/Downton Abby/9770_9861,132,72,46,26,60,0.5454545454545454,0.3611111111111111
+dual_0.15,images/Hell's Kitchen/104235_104266,35,18,16,2,17,0.5142857142857142,0.1111111111111111
+dual_0.15,images/Hell's Kitchen/110799_110830,14,5,5,0,9,0.35714285714285715,0.0
+dual_0.15,images/Hell's Kitchen/1348_1379,10,7,5,2,3,0.7,0.2857142857142857
+dual_0.15,images/Hell's Kitchen/209_270,33,28,26,2,5,0.8484848484848485,0.07142857142857142
+dual_0.15,images/Hell's Kitchen/52807_52838,70,27,27,0,43,0.38571428571428573,0.0
+dual_0.15,images/Hell's Kitchen/57032_57093,32,29,9,20,3,0.90625,0.6896551724137931
+dual_0.15,images/Hell's Kitchen/61048_61079,20,10,10,0,10,0.5,0.0
+dual_0.15,images/Hell's Kitchen/659_720,10,3,2,1,7,0.3,0.3333333333333333
+dual_0.15,images/Hell's Kitchen/90719_90750,15,15,15,0,0,1.0,0.0
+dual_0.15,images/I Wanna Marry Harry/16159_16232,34,34,29,5,0,1.0,0.14705882352941177
+dual_0.15,images/I Wanna Marry Harry/17070_17119,8,6,1,5,2,0.75,0.8333333333333334
+dual_0.15,images/I Wanna Marry Harry/21794_21867,49,8,8,0,41,0.16326530612244897,0.0
+dual_0.15,images/I Wanna Marry Harry/22729_22778,38,20,20,0,18,0.5263157894736842,0.0
+dual_0.15,images/I Wanna Marry Harry/43972_44092,119,82,54,28,37,0.6890756302521008,0.34146341463414637
+dual_0.15,images/I Wanna Marry Harry/53058_53083,26,26,26,0,0,1.0,0.0
+dual_0.15,images/I Wanna Marry Harry/53994_54042,82,61,61,0,21,0.7439024390243902,0.0
+dual_0.15,images/I Wanna Marry Harry/56127_56200,128,124,95,29,4,0.96875,0.23387096774193547
+dual_0.15,images/I Wanna Marry Harry/5706_5779,183,89,81,8,94,0.48633879781420764,0.0898876404494382
+dual_0.15,images/I Wanna Marry Harry/5994_6114,118,44,44,0,74,0.3728813559322034,0.0
+dual_0.15,images/I Wanna Marry Harry/6137_6162,26,25,7,18,1,0.9615384615384616,0.72
+dual_0.15,images/I Wanna Marry Harry/9062_9111,68,47,47,0,21,0.6911764705882353,0.0
+dual_0.15,images/I Wanna Marry Harry/9110_9135,32,29,22,7,3,0.90625,0.2413793103448276
+dual_0.15,images/I Wanna Marry Harry/9134_9255,309,286,176,110,23,0.9255663430420712,0.38461538461538464
+dual_0.15,images/It's Always Sunny in Philadelphia/25230_25410,243,144,143,1,99,0.5925925925925926,0.006944444444444444
+dual_0.15,images/It's Always Sunny in Philadelphia/25440_25530,182,63,33,30,119,0.34615384615384615,0.47619047619047616
+dual_0.15,images/It's Always Sunny in Philadelphia/28440_28560,161,102,93,9,59,0.6335403726708074,0.08823529411764706
+dual_0.15,images/It's Always Sunny in Philadelphia/31320_31590,351,84,25,59,267,0.23931623931623933,0.7023809523809523
+dual_0.15,images/It's Always Sunny in Philadelphia/37380_37500,47,45,45,0,2,0.9574468085106383,0.0
+dual_0.15,images/It's Always Sunny in Philadelphia/46470_46710,529,411,383,28,118,0.776937618147448,0.0681265206812652
+dual_0.15,images/It's Always Sunny in Philadelphia/53310_53430,298,209,205,4,89,0.7013422818791947,0.019138755980861243
+dual_0.15,images/It's Always Sunny in Philadelphia/57300_57420,68,10,8,2,58,0.14705882352941177,0.2
+dual_0.15,images/It's Always Sunny in Philadelphia/59310_59370,167,152,152,0,15,0.9101796407185628,0.0
+dual_0.15,images/It's Always Sunny in Philadelphia/66300_66420,247,203,192,11,44,0.8218623481781376,0.054187192118226604
+dual_0.15,images/It's Always Sunny in Philadelphia/69270_69300,16,16,16,0,0,1.0,0.0
+dual_0.15,images/Jamie Oliver/1175_1225,79,48,43,5,31,0.6075949367088608,0.10416666666666667
+dual_0.15,images/Jamie Oliver/1225_1300,60,28,28,0,32,0.4666666666666667,0.0
+dual_0.15,images/Jamie Oliver/1300_1350,59,25,24,1,34,0.423728813559322,0.04
+dual_0.15,images/Jamie Oliver/1450_1525,32,32,29,3,0,1.0,0.09375
+dual_0.15,images/Jamie Oliver/1800_1850,2,2,2,0,0,1.0,0.0
+dual_0.15,images/Jamie Oliver/1900_1925,32,2,2,0,30,0.0625,0.0
+dual_0.15,images/Jamie Oliver/2250_2275,24,6,6,0,18,0.25,0.0
+dual_0.15,images/Jamie Oliver/2575_2675,69,48,47,1,21,0.6956521739130435,0.020833333333333332
+dual_0.15,images/Jamie Oliver/4200_4225,14,4,1,3,10,0.2857142857142857,0.75
+dual_0.15,images/Jamie Oliver/4675_4750,105,98,97,1,7,0.9333333333333333,0.01020408163265306
+dual_0.15,images/Jamie Oliver/5200_5375,150,10,9,1,140,0.06666666666666667,0.1
+dual_0.15,images/Jamie Oliver/725_800,33,15,7,8,18,0.45454545454545453,0.5333333333333333
+dual_0.15,images/MLB Interview/1078_1139,176,137,133,4,39,0.7784090909090909,0.029197080291970802
+dual_0.15,images/MLB Interview/18341_18942,1087,429,341,88,658,0.39466421343146274,0.20512820512820512
+dual_0.15,images/MLB Interview/1918_2098,429,156,150,6,273,0.36363636363636365,0.038461538461538464
+dual_0.15,images/MLB Interview/6593_7193,826,315,204,111,511,0.3813559322033898,0.3523809523809524
+dual_0.15,images/Survivor/11178_11269,144,71,29,42,73,0.4930555555555556,0.5915492957746479
+dual_0.15,images/Survivor/12257_12378,198,77,73,4,121,0.3888888888888889,0.05194805194805195
+dual_0.15,images/Survivor/13336_13397,90,59,59,0,31,0.6555555555555556,0.0
+dual_0.15,images/Survivor/14055_14116,46,9,8,1,37,0.1956521739130435,0.1111111111111111
+dual_0.15,images/Survivor/15524_15675,232,229,229,0,3,0.9870689655172413,0.0
+dual_0.15,images/Survivor/23496_23557,54,12,12,0,42,0.2222222222222222,0.0
+dual_0.15,images/Survivor/24275_24336,65,30,30,0,35,0.46153846153846156,0.0
+dual_0.15,images/Survivor/2517_2578,91,29,26,3,62,0.31868131868131866,0.10344827586206896
+dual_0.15,images/Survivor/4045_4076,36,27,22,5,9,0.75,0.18518518518518517
+dual_0.15,images/Survivor/539_600,40,40,40,0,0,1.0,0.0
+dual_0.15,images/Survivor/6743_6834,143,46,36,10,97,0.32167832167832167,0.21739130434782608
+dual_0.15,images/Survivor/719_810,234,83,83,0,151,0.3547008547008547,0.0
+dual_0.15,images/Survivor/7372_7463,267,143,50,93,124,0.5355805243445693,0.6503496503496503
+dual_0.15,images/Survivor/7672_7733,27,13,13,0,14,0.48148148148148145,0.0
+dual_0.15,images/Survivor/8391_8512,24,14,14,0,10,0.5833333333333334,0.0
+dual_0.15,images/Survivor/8811_8872,61,50,13,37,11,0.819672131147541,0.74
+dual_0.15,images/Titanic/0_120,116,104,104,0,12,0.896551724137931,0.0
+dual_0.15,images/Titanic/1006_1127,122,122,122,0,0,1.0,0.0
+dual_0.15,images/Titanic/10261_10286,57,31,21,10,26,0.543859649122807,0.3225806451612903
+dual_0.15,images/Titanic/10369_10490,86,31,8,23,55,0.36046511627906974,0.7419354838709677
+dual_0.15,images/Titanic/1318_1367,130,90,82,8,40,0.6923076923076923,0.08888888888888889
+dual_0.15,images/Titanic/13426_13607,175,79,76,3,96,0.4514285714285714,0.0379746835443038
+dual_0.15,images/Titanic/16423_16544,185,24,6,18,161,0.12972972972972974,0.75
+dual_0.15,images/Titanic/16903_16964,32,12,10,2,20,0.375,0.16666666666666666
+dual_0.15,images/Titanic/1738_1919,142,77,65,12,65,0.5422535211267606,0.15584415584415584
+dual_0.15,images/Titanic/18881_19001,153,135,135,0,18,0.8823529411764706,0.0
+dual_0.15,images/Titanic/22657_22778,244,244,219,25,0,1.0,0.10245901639344263
+dual_0.15,images/Titanic/22897_23077,153,95,46,49,58,0.6209150326797386,0.5157894736842106
+dual_0.15,images/Titanic/3236_3537,93,93,93,0,0,1.0,0.0
+dual_0.15,images/Titanic/359_420,110,55,30,25,55,0.5,0.45454545454545453
+dual_0.15,images/Titanic/3776_3897,122,76,76,0,46,0.6229508196721312,0.0
+dual_0.15,images/Titanic/419_600,103,40,33,7,63,0.3883495145631068,0.175
+dual_0.15,images/Titanic/4255_4376,81,0,0,0,81,0.0,
+dual_0.15,images/Titanic/6173_6294,74,40,25,15,34,0.5405405405405406,0.375
+dual_0.15,images/Titanic/6293_6474,110,41,41,0,69,0.37272727272727274,0.0
+dual_0.15,images/Titanic/6533_6714,63,40,40,0,23,0.6349206349206349,0.0
+dual_0.15,images/Titanic/7732_7853,60,23,21,2,37,0.38333333333333336,0.08695652173913043
+dual_0.15,images/Titanic/8331_8452,79,13,13,0,66,0.16455696202531644,0.0
+dual_0.15,images/Titanic/8367_8512,89,58,52,6,31,0.651685393258427,0.10344827586206896
+dual_0.15,images/Titanic/9830_9891,108,57,57,0,51,0.5277777777777778,0.0
+dual_0.15,images/West World/22872_23016,290,241,221,20,49,0.8310344827586207,0.08298755186721991
+dual_0.15,images/West World/24168_24240,119,118,117,1,1,0.9915966386554622,0.00847457627118644
+dual_0.15,images/West World/26400_26472,7,2,0,2,5,0.2857142857142857,1.0
+dual_0.15,images/West World/33264_33408,144,72,35,37,72,0.5,0.5138888888888888
+dual_0.15,images/West World/37512_37656,150,25,16,9,125,0.16666666666666666,0.36
+dual_0.15,images/West World/45648_45696,48,45,22,23,3,0.9375,0.5111111111111111
+dual_0.15,images/West World/66360_66456,89,61,6,55,28,0.6853932584269663,0.9016393442622951
+dual_0.15,images/West World/66648_66720,144,101,98,3,43,0.7013888888888888,0.0297029702970297
+dual_0.15,images/West World/74424_74568,183,78,78,0,105,0.4262295081967213,0.0
+dual_0.20,images/CBS This Morning/11118_11359,98,81,73,8,17,0.826530612244898,0.09876543209876543
+dual_0.20,images/CBS This Morning/12137_12258,181,178,159,19,3,0.9834254143646409,0.10674157303370786
+dual_0.20,images/CBS This Morning/12407_12648,197,197,164,33,0,1.0,0.16751269035532995
+dual_0.20,images/CBS This Morning/1738_1919,439,431,144,287,8,0.9817767653758542,0.665893271461717
+dual_0.20,images/CBS This Morning/1948_2128,124,124,119,5,0,1.0,0.04032258064516129
+dual_0.20,images/CBS This Morning/2487_2818,736,682,583,99,54,0.9266304347826086,0.14516129032258066
+dual_0.20,images/CBS This Morning/3446_3567,154,135,62,73,19,0.8766233766233766,0.5407407407407407
+dual_0.20,images/CBS This Morning/4165_4256,105,100,97,3,5,0.9523809523809523,0.03
+dual_0.20,images/CBS This Morning/5544_5635,213,213,213,0,0,1.0,0.0
+dual_0.20,images/CBS This Morning/5784_5995,409,404,231,173,5,0.9877750611246944,0.4282178217821782
+dual_0.20,images/CBS This Morning/7162_7283,363,346,231,115,17,0.953168044077135,0.33236994219653176
+dual_0.20,images/Downton Abby/12287_12348,23,20,20,0,3,0.8695652173913043,0.0
+dual_0.20,images/Downton Abby/12797_12948,9,9,9,0,0,1.0,0.0
+dual_0.20,images/Downton Abby/13066_13217,240,172,158,14,68,0.7166666666666667,0.08139534883720931
+dual_0.20,images/Downton Abby/13906_14116,106,85,75,10,21,0.8018867924528302,0.11764705882352941
+dual_0.20,images/Downton Abby/15434_15495,227,224,219,5,3,0.986784140969163,0.022321428571428572
+dual_0.20,images/Downton Abby/15764_15795,26,20,20,0,6,0.7692307692307693,0.0
+dual_0.20,images/Downton Abby/15794_15825,9,5,3,2,4,0.5555555555555556,0.4
+dual_0.20,images/Downton Abby/17292_17533,1027,900,628,272,127,0.8763388510223953,0.3022222222222222
+dual_0.20,images/Downton Abby/2307_2458,130,125,108,17,5,0.9615384615384616,0.136
+dual_0.20,images/Downton Abby/2967_3177,294,274,261,13,20,0.9319727891156463,0.04744525547445255
+dual_0.20,images/Downton Abby/3176_3267,105,98,85,13,7,0.9333333333333333,0.1326530612244898
+dual_0.20,images/Downton Abby/4615_4736,53,43,40,3,10,0.8113207547169812,0.06976744186046512
+dual_0.20,images/Downton Abby/4735_4856,119,84,65,19,35,0.7058823529411765,0.2261904761904762
+dual_0.20,images/Downton Abby/6323_6504,3,3,0,3,0,1.0,1.0
+dual_0.20,images/Downton Abby/6953_7043,6,1,0,1,5,0.16666666666666666,1.0
+dual_0.20,images/Downton Abby/7072_7133,6,5,5,0,1,0.8333333333333334,0.0
+dual_0.20,images/Downton Abby/8391_8482,50,45,34,11,5,0.9,0.24444444444444444
+dual_0.20,images/Downton Abby/9770_9861,132,110,76,34,22,0.8333333333333334,0.3090909090909091
+dual_0.20,images/Hell's Kitchen/104235_104266,35,31,21,10,4,0.8857142857142857,0.3225806451612903
+dual_0.20,images/Hell's Kitchen/110799_110830,14,9,7,2,5,0.6428571428571429,0.2222222222222222
+dual_0.20,images/Hell's Kitchen/1348_1379,10,10,5,5,0,1.0,0.5
+dual_0.20,images/Hell's Kitchen/209_270,33,31,26,5,2,0.9393939393939394,0.16129032258064516
+dual_0.20,images/Hell's Kitchen/52807_52838,70,58,42,16,12,0.8285714285714286,0.27586206896551724
+dual_0.20,images/Hell's Kitchen/57032_57093,32,31,9,22,1,0.96875,0.7096774193548387
+dual_0.20,images/Hell's Kitchen/61048_61079,20,13,12,1,7,0.65,0.07692307692307693
+dual_0.20,images/Hell's Kitchen/659_720,10,10,5,5,0,1.0,0.5
+dual_0.20,images/Hell's Kitchen/90719_90750,15,15,15,0,0,1.0,0.0
+dual_0.20,images/I Wanna Marry Harry/16159_16232,34,34,29,5,0,1.0,0.14705882352941177
+dual_0.20,images/I Wanna Marry Harry/17070_17119,8,6,1,5,2,0.75,0.8333333333333334
+dual_0.20,images/I Wanna Marry Harry/21794_21867,49,36,32,4,13,0.7346938775510204,0.1111111111111111
+dual_0.20,images/I Wanna Marry Harry/22729_22778,38,32,30,2,6,0.8421052631578947,0.0625
+dual_0.20,images/I Wanna Marry Harry/43972_44092,119,115,54,61,4,0.9663865546218487,0.5304347826086957
+dual_0.20,images/I Wanna Marry Harry/53058_53083,26,26,26,0,0,1.0,0.0
+dual_0.20,images/I Wanna Marry Harry/53994_54042,82,76,76,0,6,0.926829268292683,0.0
+dual_0.20,images/I Wanna Marry Harry/56127_56200,128,128,95,33,0,1.0,0.2578125
+dual_0.20,images/I Wanna Marry Harry/5706_5779,183,148,121,27,35,0.8087431693989071,0.18243243243243243
+dual_0.20,images/I Wanna Marry Harry/5994_6114,118,82,73,9,36,0.6949152542372882,0.10975609756097561
+dual_0.20,images/I Wanna Marry Harry/6137_6162,26,26,8,18,0,1.0,0.6923076923076923
+dual_0.20,images/I Wanna Marry Harry/9062_9111,68,59,54,5,9,0.8676470588235294,0.0847457627118644
+dual_0.20,images/I Wanna Marry Harry/9110_9135,32,32,25,7,0,1.0,0.21875
+dual_0.20,images/I Wanna Marry Harry/9134_9255,309,309,182,127,0,1.0,0.4110032362459547
+dual_0.20,images/It's Always Sunny in Philadelphia/25230_25410,243,234,230,4,9,0.9629629629629629,0.017094017094017096
+dual_0.20,images/It's Always Sunny in Philadelphia/25440_25530,182,157,60,97,25,0.8626373626373627,0.6178343949044586
+dual_0.20,images/It's Always Sunny in Philadelphia/28440_28560,161,138,118,20,23,0.8571428571428571,0.14492753623188406
+dual_0.20,images/It's Always Sunny in Philadelphia/31320_31590,351,283,89,194,68,0.8062678062678063,0.6855123674911661
+dual_0.20,images/It's Always Sunny in Philadelphia/37380_37500,47,47,47,0,0,1.0,0.0
+dual_0.20,images/It's Always Sunny in Philadelphia/46470_46710,529,508,448,60,21,0.9603024574669187,0.11811023622047244
+dual_0.20,images/It's Always Sunny in Philadelphia/53310_53430,298,269,245,24,29,0.9026845637583892,0.08921933085501858
+dual_0.20,images/It's Always Sunny in Philadelphia/57300_57420,68,52,35,17,16,0.7647058823529411,0.3269230769230769
+dual_0.20,images/It's Always Sunny in Philadelphia/59310_59370,167,165,164,1,2,0.9880239520958084,0.006060606060606061
+dual_0.20,images/It's Always Sunny in Philadelphia/66300_66420,247,232,215,17,15,0.9392712550607287,0.07327586206896551
+dual_0.20,images/It's Always Sunny in Philadelphia/69270_69300,16,16,16,0,0,1.0,0.0
+dual_0.20,images/Jamie Oliver/1175_1225,79,73,51,22,6,0.9240506329113924,0.3013698630136986
+dual_0.20,images/Jamie Oliver/1225_1300,60,53,49,4,7,0.8833333333333333,0.07547169811320754
+dual_0.20,images/Jamie Oliver/1300_1350,59,53,52,1,6,0.8983050847457628,0.018867924528301886
+dual_0.20,images/Jamie Oliver/1450_1525,32,32,29,3,0,1.0,0.09375
+dual_0.20,images/Jamie Oliver/1800_1850,2,2,2,0,0,1.0,0.0
+dual_0.20,images/Jamie Oliver/1900_1925,32,22,19,3,10,0.6875,0.13636363636363635
+dual_0.20,images/Jamie Oliver/2250_2275,24,20,18,2,4,0.8333333333333334,0.1
+dual_0.20,images/Jamie Oliver/2575_2675,69,67,65,2,2,0.9710144927536232,0.029850746268656716
+dual_0.20,images/Jamie Oliver/4200_4225,14,11,7,4,3,0.7857142857142857,0.36363636363636365
+dual_0.20,images/Jamie Oliver/4675_4750,105,103,98,5,2,0.9809523809523809,0.04854368932038835
+dual_0.20,images/Jamie Oliver/5200_5375,150,107,85,22,43,0.7133333333333334,0.205607476635514
+dual_0.20,images/Jamie Oliver/725_800,33,31,14,17,2,0.9393939393939394,0.5483870967741935
+dual_0.20,images/MLB Interview/1078_1139,176,174,166,8,2,0.9886363636363636,0.04597701149425287
+dual_0.20,images/MLB Interview/18341_18942,1087,808,556,252,279,0.7433302667893285,0.3118811881188119
+dual_0.20,images/MLB Interview/1918_2098,429,305,222,83,124,0.710955710955711,0.2721311475409836
+dual_0.20,images/MLB Interview/6593_7193,826,626,308,318,200,0.7578692493946732,0.5079872204472844
+dual_0.20,images/Survivor/11178_11269,144,126,53,73,18,0.875,0.5793650793650794
+dual_0.20,images/Survivor/12257_12378,198,161,136,25,37,0.8131313131313131,0.15527950310559005
+dual_0.20,images/Survivor/13336_13397,90,65,60,5,25,0.7222222222222222,0.07692307692307693
+dual_0.20,images/Survivor/14055_14116,46,37,28,9,9,0.8043478260869565,0.24324324324324326
+dual_0.20,images/Survivor/15524_15675,232,232,232,0,0,1.0,0.0
+dual_0.20,images/Survivor/23496_23557,54,32,32,0,22,0.5925925925925926,0.0
+dual_0.20,images/Survivor/24275_24336,65,55,55,0,10,0.8461538461538461,0.0
+dual_0.20,images/Survivor/2517_2578,91,64,39,25,27,0.7032967032967034,0.390625
+dual_0.20,images/Survivor/4045_4076,36,36,23,13,0,1.0,0.3611111111111111
+dual_0.20,images/Survivor/539_600,40,40,40,0,0,1.0,0.0
+dual_0.20,images/Survivor/6743_6834,143,111,69,42,32,0.7762237762237763,0.3783783783783784
+dual_0.20,images/Survivor/719_810,234,208,205,3,26,0.8888888888888888,0.014423076923076924
+dual_0.20,images/Survivor/7372_7463,267,234,121,113,33,0.8764044943820225,0.4829059829059829
+dual_0.20,images/Survivor/7672_7733,27,25,25,0,2,0.9259259259259259,0.0
+dual_0.20,images/Survivor/8391_8512,24,24,24,0,0,1.0,0.0
+dual_0.20,images/Survivor/8811_8872,61,61,13,48,0,1.0,0.7868852459016393
+dual_0.20,images/Titanic/0_120,116,113,112,1,3,0.9741379310344828,0.008849557522123894
+dual_0.20,images/Titanic/1006_1127,122,122,122,0,0,1.0,0.0
+dual_0.20,images/Titanic/10261_10286,57,51,30,21,6,0.8947368421052632,0.4117647058823529
+dual_0.20,images/Titanic/10369_10490,86,75,31,44,11,0.872093023255814,0.5866666666666667
+dual_0.20,images/Titanic/1318_1367,130,118,110,8,12,0.9076923076923077,0.06779661016949153
+dual_0.20,images/Titanic/13426_13607,175,145,141,4,30,0.8285714285714286,0.027586206896551724
+dual_0.20,images/Titanic/16423_16544,185,106,22,84,79,0.572972972972973,0.7924528301886793
+dual_0.20,images/Titanic/16903_16964,32,26,19,7,6,0.8125,0.2692307692307692
+dual_0.20,images/Titanic/1738_1919,142,131,113,18,11,0.9225352112676056,0.13740458015267176
+dual_0.20,images/Titanic/18881_19001,153,153,153,0,0,1.0,0.0
+dual_0.20,images/Titanic/22657_22778,244,244,219,25,0,1.0,0.10245901639344263
+dual_0.20,images/Titanic/22897_23077,153,153,57,96,0,1.0,0.6274509803921569
+dual_0.20,images/Titanic/3236_3537,93,93,93,0,0,1.0,0.0
+dual_0.20,images/Titanic/359_420,110,87,56,31,23,0.7909090909090909,0.3563218390804598
+dual_0.20,images/Titanic/3776_3897,122,96,90,6,26,0.7868852459016393,0.0625
+dual_0.20,images/Titanic/419_600,103,75,53,22,28,0.7281553398058253,0.29333333333333333
+dual_0.20,images/Titanic/4255_4376,81,56,30,26,25,0.691358024691358,0.4642857142857143
+dual_0.20,images/Titanic/6173_6294,74,62,47,15,12,0.8378378378378378,0.24193548387096775
+dual_0.20,images/Titanic/6293_6474,110,101,59,42,9,0.9181818181818182,0.4158415841584158
+dual_0.20,images/Titanic/6533_6714,63,46,45,1,17,0.7301587301587301,0.021739130434782608
+dual_0.20,images/Titanic/7732_7853,60,42,36,6,18,0.7,0.14285714285714285
+dual_0.20,images/Titanic/8331_8452,79,42,42,0,37,0.5316455696202531,0.0
+dual_0.20,images/Titanic/8367_8512,89,75,54,21,14,0.8426966292134831,0.28
+dual_0.20,images/Titanic/9830_9891,108,96,95,1,12,0.8888888888888888,0.010416666666666666
+dual_0.20,images/West World/22872_23016,290,278,245,33,12,0.9586206896551724,0.11870503597122302
+dual_0.20,images/West World/24168_24240,119,119,117,2,0,1.0,0.01680672268907563
+dual_0.20,images/West World/26400_26472,7,4,1,3,3,0.5714285714285714,0.75
+dual_0.20,images/West World/33264_33408,144,142,35,107,2,0.9861111111111112,0.7535211267605634
+dual_0.20,images/West World/37512_37656,150,85,53,32,65,0.5666666666666667,0.3764705882352941
+dual_0.20,images/West World/45648_45696,48,48,22,26,0,1.0,0.5416666666666666
+dual_0.20,images/West World/66360_66456,89,81,18,63,8,0.9101123595505618,0.7777777777777778
+dual_0.20,images/West World/66648_66720,144,117,108,9,27,0.8125,0.07692307692307693
+dual_0.20,images/West World/74424_74568,183,153,136,17,30,0.8360655737704918,0.1111111111111111
+dual_0.25,images/CBS This Morning/11118_11359,98,93,87,6,5,0.9489795918367347,0.06451612903225806
+dual_0.25,images/CBS This Morning/12137_12258,181,181,162,19,0,1.0,0.10497237569060773
+dual_0.25,images/CBS This Morning/12407_12648,197,197,164,33,0,1.0,0.16751269035532995
+dual_0.25,images/CBS This Morning/1738_1919,439,335,147,188,104,0.7630979498861048,0.5611940298507463
+dual_0.25,images/CBS This Morning/1948_2128,124,121,119,2,3,0.9758064516129032,0.01652892561983471
+dual_0.25,images/CBS This Morning/2487_2818,736,618,515,103,118,0.8396739130434783,0.16666666666666666
+dual_0.25,images/CBS This Morning/3446_3567,154,99,60,39,55,0.6428571428571429,0.3939393939393939
+dual_0.25,images/CBS This Morning/4165_4256,105,98,92,6,7,0.9333333333333333,0.061224489795918366
+dual_0.25,images/CBS This Morning/5544_5635,213,213,213,0,0,1.0,0.0
+dual_0.25,images/CBS This Morning/5784_5995,409,297,190,107,112,0.726161369193154,0.3602693602693603
+dual_0.25,images/CBS This Morning/7162_7283,363,291,192,99,72,0.8016528925619835,0.3402061855670103
+dual_0.25,images/Downton Abby/12287_12348,23,22,22,0,1,0.9565217391304348,0.0
+dual_0.25,images/Downton Abby/12797_12948,9,9,9,0,0,1.0,0.0
+dual_0.25,images/Downton Abby/13066_13217,240,220,220,0,20,0.9166666666666666,0.0
+dual_0.25,images/Downton Abby/13906_14116,106,98,70,28,8,0.9245283018867925,0.2857142857142857
+dual_0.25,images/Downton Abby/15434_15495,227,227,222,5,0,1.0,0.022026431718061675
+dual_0.25,images/Downton Abby/15764_15795,26,6,0,6,20,0.23076923076923078,1.0
+dual_0.25,images/Downton Abby/15794_15825,9,8,2,6,1,0.8888888888888888,0.75
+dual_0.25,images/Downton Abby/17292_17533,1027,890,669,221,137,0.866601752677702,0.24831460674157305
+dual_0.25,images/Downton Abby/2307_2458,130,55,33,22,75,0.4230769230769231,0.4
+dual_0.25,images/Downton Abby/2967_3177,294,264,235,29,30,0.8979591836734694,0.10984848484848485
+dual_0.25,images/Downton Abby/3176_3267,105,87,80,7,18,0.8285714285714286,0.08045977011494253
+dual_0.25,images/Downton Abby/4615_4736,53,49,48,1,4,0.9245283018867925,0.02040816326530612
+dual_0.25,images/Downton Abby/4735_4856,119,88,79,9,31,0.7394957983193278,0.10227272727272728
+dual_0.25,images/Downton Abby/6323_6504,3,3,0,3,0,1.0,1.0
+dual_0.25,images/Downton Abby/6953_7043,6,6,0,6,0,1.0,1.0
+dual_0.25,images/Downton Abby/7072_7133,6,2,2,0,4,0.3333333333333333,0.0
+dual_0.25,images/Downton Abby/8391_8482,50,30,21,9,20,0.6,0.3
+dual_0.25,images/Downton Abby/9770_9861,132,107,78,29,25,0.8106060606060606,0.27102803738317754
+dual_0.25,images/Hell's Kitchen/104235_104266,35,32,24,8,3,0.9142857142857143,0.25
+dual_0.25,images/Hell's Kitchen/110799_110830,14,12,5,7,2,0.8571428571428571,0.5833333333333334
+dual_0.25,images/Hell's Kitchen/1348_1379,10,10,5,5,0,1.0,0.5
+dual_0.25,images/Hell's Kitchen/209_270,33,30,26,4,3,0.9090909090909091,0.13333333333333333
+dual_0.25,images/Hell's Kitchen/52807_52838,70,54,54,0,16,0.7714285714285715,0.0
+dual_0.25,images/Hell's Kitchen/57032_57093,32,30,10,20,2,0.9375,0.6666666666666666
+dual_0.25,images/Hell's Kitchen/61048_61079,20,19,19,0,1,0.95,0.0
+dual_0.25,images/Hell's Kitchen/659_720,10,5,4,1,5,0.5,0.2
+dual_0.25,images/Hell's Kitchen/90719_90750,15,15,15,0,0,1.0,0.0
+dual_0.25,images/I Wanna Marry Harry/16159_16232,34,34,29,5,0,1.0,0.14705882352941177
+dual_0.25,images/I Wanna Marry Harry/17070_17119,8,8,1,7,0,1.0,0.875
+dual_0.25,images/I Wanna Marry Harry/21794_21867,49,28,11,17,21,0.5714285714285714,0.6071428571428571
+dual_0.25,images/I Wanna Marry Harry/22729_22778,38,33,33,0,5,0.868421052631579,0.0
+dual_0.25,images/I Wanna Marry Harry/43972_44092,119,99,54,45,20,0.8319327731092437,0.45454545454545453
+dual_0.25,images/I Wanna Marry Harry/53058_53083,26,26,26,0,0,1.0,0.0
+dual_0.25,images/I Wanna Marry Harry/53994_54042,82,66,60,6,16,0.8048780487804879,0.09090909090909091
+dual_0.25,images/I Wanna Marry Harry/56127_56200,128,123,95,28,5,0.9609375,0.22764227642276422
+dual_0.25,images/I Wanna Marry Harry/5706_5779,183,136,111,25,47,0.7431693989071039,0.18382352941176472
+dual_0.25,images/I Wanna Marry Harry/5994_6114,118,110,109,1,8,0.9322033898305084,0.00909090909090909
+dual_0.25,images/I Wanna Marry Harry/6137_6162,26,25,7,18,1,0.9615384615384616,0.72
+dual_0.25,images/I Wanna Marry Harry/9062_9111,68,61,48,13,7,0.8970588235294118,0.21311475409836064
+dual_0.25,images/I Wanna Marry Harry/9110_9135,32,29,22,7,3,0.90625,0.2413793103448276
+dual_0.25,images/I Wanna Marry Harry/9134_9255,309,285,176,109,24,0.9223300970873787,0.3824561403508772
+dual_0.25,images/It's Always Sunny in Philadelphia/25230_25410,243,237,231,6,6,0.9753086419753086,0.02531645569620253
+dual_0.25,images/It's Always Sunny in Philadelphia/25440_25530,182,83,50,33,99,0.45604395604395603,0.39759036144578314
+dual_0.25,images/It's Always Sunny in Philadelphia/28440_28560,161,133,92,41,28,0.8260869565217391,0.3082706766917293
+dual_0.25,images/It's Always Sunny in Philadelphia/31320_31590,351,210,53,157,141,0.5982905982905983,0.7476190476190476
+dual_0.25,images/It's Always Sunny in Philadelphia/37380_37500,47,47,47,0,0,1.0,0.0
+dual_0.25,images/It's Always Sunny in Philadelphia/46470_46710,529,460,427,33,69,0.8695652173913043,0.07173913043478261
+dual_0.25,images/It's Always Sunny in Philadelphia/53310_53430,298,258,247,11,40,0.8657718120805369,0.04263565891472868
+dual_0.25,images/It's Always Sunny in Philadelphia/57300_57420,68,53,51,2,15,0.7794117647058824,0.03773584905660377
+dual_0.25,images/It's Always Sunny in Philadelphia/59310_59370,167,166,166,0,1,0.9940119760479041,0.0
+dual_0.25,images/It's Always Sunny in Philadelphia/66300_66420,247,228,209,19,19,0.9230769230769231,0.08333333333333333
+dual_0.25,images/It's Always Sunny in Philadelphia/69270_69300,16,16,16,0,0,1.0,0.0
+dual_0.25,images/Jamie Oliver/1175_1225,79,73,45,28,6,0.9240506329113924,0.3835616438356164
+dual_0.25,images/Jamie Oliver/1225_1300,60,43,32,11,17,0.7166666666666667,0.2558139534883721
+dual_0.25,images/Jamie Oliver/1300_1350,59,59,57,2,0,1.0,0.03389830508474576
+dual_0.25,images/Jamie Oliver/1450_1525,32,32,29,3,0,1.0,0.09375
+dual_0.25,images/Jamie Oliver/1800_1850,2,2,2,0,0,1.0,0.0
+dual_0.25,images/Jamie Oliver/1900_1925,32,29,25,4,3,0.90625,0.13793103448275862
+dual_0.25,images/Jamie Oliver/2250_2275,24,24,22,2,0,1.0,0.08333333333333333
+dual_0.25,images/Jamie Oliver/2575_2675,69,68,66,2,1,0.9855072463768116,0.029411764705882353
+dual_0.25,images/Jamie Oliver/4200_4225,14,11,4,7,3,0.7857142857142857,0.6363636363636364
+dual_0.25,images/Jamie Oliver/4675_4750,105,104,97,7,1,0.9904761904761905,0.0673076923076923
+dual_0.25,images/Jamie Oliver/5200_5375,150,130,114,16,20,0.8666666666666667,0.12307692307692308
+dual_0.25,images/Jamie Oliver/725_800,33,26,16,10,7,0.7878787878787878,0.38461538461538464
+dual_0.25,images/MLB Interview/1078_1139,176,160,152,8,16,0.9090909090909091,0.05
+dual_0.25,images/MLB Interview/18341_18942,1087,774,558,216,313,0.7120515179392825,0.27906976744186046
+dual_0.25,images/MLB Interview/1918_2098,429,310,209,101,119,0.7226107226107226,0.3258064516129032
+dual_0.25,images/MLB Interview/6593_7193,826,721,203,518,105,0.8728813559322034,0.7184466019417476
+dual_0.25,images/Survivor/11178_11269,144,112,71,41,32,0.7777777777777778,0.36607142857142855
+dual_0.25,images/Survivor/12257_12378,198,174,170,4,24,0.8787878787878788,0.022988505747126436
+dual_0.25,images/Survivor/13336_13397,90,89,59,30,1,0.9888888888888889,0.33707865168539325
+dual_0.25,images/Survivor/14055_14116,46,24,7,17,22,0.5217391304347826,0.7083333333333334
+dual_0.25,images/Survivor/15524_15675,232,232,232,0,0,1.0,0.0
+dual_0.25,images/Survivor/23496_23557,54,33,12,21,21,0.6111111111111112,0.6363636363636364
+dual_0.25,images/Survivor/24275_24336,65,59,55,4,6,0.9076923076923077,0.06779661016949153
+dual_0.25,images/Survivor/2517_2578,91,83,36,47,8,0.9120879120879121,0.5662650602409639
+dual_0.25,images/Survivor/4045_4076,36,26,22,4,10,0.7222222222222222,0.15384615384615385
+dual_0.25,images/Survivor/539_600,40,40,40,0,0,1.0,0.0
+dual_0.25,images/Survivor/6743_6834,143,135,86,49,8,0.9440559440559441,0.362962962962963
+dual_0.25,images/Survivor/719_810,234,108,82,26,126,0.46153846153846156,0.24074074074074073
+dual_0.25,images/Survivor/7372_7463,267,184,60,124,83,0.6891385767790262,0.6739130434782609
+dual_0.25,images/Survivor/7672_7733,27,17,17,0,10,0.6296296296296297,0.0
+dual_0.25,images/Survivor/8391_8512,24,24,24,0,0,1.0,0.0
+dual_0.25,images/Survivor/8811_8872,61,49,13,36,12,0.8032786885245902,0.7346938775510204
+dual_0.25,images/Titanic/0_120,116,107,103,4,9,0.9224137931034483,0.037383177570093455
+dual_0.25,images/Titanic/1006_1127,122,122,122,0,0,1.0,0.0
+dual_0.25,images/Titanic/10261_10286,57,48,25,23,9,0.8421052631578947,0.4791666666666667
+dual_0.25,images/Titanic/10369_10490,86,68,38,30,18,0.7906976744186046,0.4411764705882353
+dual_0.25,images/Titanic/1318_1367,130,130,122,8,0,1.0,0.06153846153846154
+dual_0.25,images/Titanic/13426_13607,175,161,150,11,14,0.92,0.06832298136645963
+dual_0.25,images/Titanic/16423_16544,185,116,99,17,69,0.6270270270270271,0.14655172413793102
+dual_0.25,images/Titanic/16903_16964,32,27,25,2,5,0.84375,0.07407407407407407
+dual_0.25,images/Titanic/1738_1919,142,97,70,27,45,0.6830985915492958,0.27835051546391754
+dual_0.25,images/Titanic/18881_19001,153,134,134,0,19,0.8758169934640523,0.0
+dual_0.25,images/Titanic/22657_22778,244,244,219,25,0,1.0,0.10245901639344263
+dual_0.25,images/Titanic/22897_23077,153,93,45,48,60,0.6078431372549019,0.5161290322580645
+dual_0.25,images/Titanic/3236_3537,93,93,93,0,0,1.0,0.0
+dual_0.25,images/Titanic/359_420,110,104,79,25,6,0.9454545454545454,0.2403846153846154
+dual_0.25,images/Titanic/3776_3897,122,107,75,32,15,0.8770491803278688,0.29906542056074764
+dual_0.25,images/Titanic/419_600,103,73,64,9,30,0.7087378640776699,0.1232876712328767
+dual_0.25,images/Titanic/4255_4376,81,53,53,0,28,0.654320987654321,0.0
+dual_0.25,images/Titanic/6173_6294,74,69,51,18,5,0.9324324324324325,0.2608695652173913
+dual_0.25,images/Titanic/6293_6474,110,110,61,49,0,1.0,0.44545454545454544
+dual_0.25,images/Titanic/6533_6714,63,58,40,18,5,0.9206349206349206,0.3103448275862069
+dual_0.25,images/Titanic/7732_7853,60,54,50,4,6,0.9,0.07407407407407407
+dual_0.25,images/Titanic/8331_8452,79,79,79,0,0,1.0,0.0
+dual_0.25,images/Titanic/8367_8512,89,88,68,20,1,0.9887640449438202,0.22727272727272727
+dual_0.25,images/Titanic/9830_9891,108,70,57,13,38,0.6481481481481481,0.18571428571428572
+dual_0.25,images/West World/22872_23016,290,251,230,21,39,0.8655172413793103,0.08366533864541832
+dual_0.25,images/West World/24168_24240,119,118,117,1,1,0.9915966386554622,0.00847457627118644
+dual_0.25,images/West World/26400_26472,7,6,4,2,1,0.8571428571428571,0.3333333333333333
+dual_0.25,images/West World/33264_33408,144,73,37,36,71,0.5069444444444444,0.4931506849315068
+dual_0.25,images/West World/37512_37656,150,126,112,14,24,0.84,0.1111111111111111
+dual_0.25,images/West World/45648_45696,48,45,22,23,3,0.9375,0.5111111111111111
+dual_0.25,images/West World/66360_66456,89,80,24,56,9,0.898876404494382,0.7
+dual_0.25,images/West World/66648_66720,144,143,113,30,1,0.9930555555555556,0.2097902097902098
+dual_0.25,images/West World/74424_74568,183,179,156,23,4,0.9781420765027322,0.12849162011173185
+dual_0.30,images/CBS This Morning/11118_11359,98,98,92,6,0,1.0,0.061224489795918366
+dual_0.30,images/CBS This Morning/12137_12258,181,181,162,19,0,1.0,0.10497237569060773
+dual_0.30,images/CBS This Morning/12407_12648,197,197,164,33,0,1.0,0.16751269035532995
+dual_0.30,images/CBS This Morning/1738_1919,439,370,180,190,69,0.8428246013667426,0.5135135135135135
+dual_0.30,images/CBS This Morning/1948_2128,124,123,121,2,1,0.9919354838709677,0.016260162601626018
+dual_0.30,images/CBS This Morning/2487_2818,736,689,531,158,47,0.936141304347826,0.22931785195936139
+dual_0.30,images/CBS This Morning/3446_3567,154,116,69,47,38,0.7532467532467533,0.4051724137931034
+dual_0.30,images/CBS This Morning/4165_4256,105,104,92,12,1,0.9904761904761905,0.11538461538461539
+dual_0.30,images/CBS This Morning/5544_5635,213,213,213,0,0,1.0,0.0
+dual_0.30,images/CBS This Morning/5784_5995,409,325,191,134,84,0.7946210268948656,0.4123076923076923
+dual_0.30,images/CBS This Morning/7162_7283,363,330,193,137,33,0.9090909090909091,0.41515151515151516
+dual_0.30,images/Downton Abby/12287_12348,23,22,22,0,1,0.9565217391304348,0.0
+dual_0.30,images/Downton Abby/12797_12948,9,9,9,0,0,1.0,0.0
+dual_0.30,images/Downton Abby/13066_13217,240,236,235,1,4,0.9833333333333333,0.00423728813559322
+dual_0.30,images/Downton Abby/13906_14116,106,104,70,34,2,0.9811320754716981,0.3269230769230769
+dual_0.30,images/Downton Abby/15434_15495,227,227,222,5,0,1.0,0.022026431718061675
+dual_0.30,images/Downton Abby/15764_15795,26,23,0,23,3,0.8846153846153846,1.0
+dual_0.30,images/Downton Abby/15794_15825,9,8,2,6,1,0.8888888888888888,0.75
+dual_0.30,images/Downton Abby/17292_17533,1027,962,715,247,65,0.9367088607594937,0.25675675675675674
+dual_0.30,images/Downton Abby/2307_2458,130,103,33,70,27,0.7923076923076923,0.6796116504854369
+dual_0.30,images/Downton Abby/2967_3177,294,279,236,43,15,0.9489795918367347,0.15412186379928317
+dual_0.30,images/Downton Abby/3176_3267,105,90,82,8,15,0.8571428571428571,0.08888888888888889
+dual_0.30,images/Downton Abby/4615_4736,53,51,50,1,2,0.9622641509433962,0.0196078431372549
+dual_0.30,images/Downton Abby/4735_4856,119,109,93,16,10,0.9159663865546218,0.14678899082568808
+dual_0.30,images/Downton Abby/6323_6504,3,3,0,3,0,1.0,1.0
+dual_0.30,images/Downton Abby/6953_7043,6,6,0,6,0,1.0,1.0
+dual_0.30,images/Downton Abby/7072_7133,6,3,2,1,3,0.5,0.3333333333333333
+dual_0.30,images/Downton Abby/8391_8482,50,39,24,15,11,0.78,0.38461538461538464
+dual_0.30,images/Downton Abby/9770_9861,132,118,83,35,14,0.8939393939393939,0.2966101694915254
+dual_0.30,images/Hell's Kitchen/104235_104266,35,33,25,8,2,0.9428571428571428,0.24242424242424243
+dual_0.30,images/Hell's Kitchen/110799_110830,14,14,5,9,0,1.0,0.6428571428571429
+dual_0.30,images/Hell's Kitchen/1348_1379,10,10,5,5,0,1.0,0.5
+dual_0.30,images/Hell's Kitchen/209_270,33,32,28,4,1,0.9696969696969697,0.125
+dual_0.30,images/Hell's Kitchen/52807_52838,70,65,65,0,5,0.9285714285714286,0.0
+dual_0.30,images/Hell's Kitchen/57032_57093,32,31,11,20,1,0.96875,0.6451612903225806
+dual_0.30,images/Hell's Kitchen/61048_61079,20,20,20,0,0,1.0,0.0
+dual_0.30,images/Hell's Kitchen/659_720,10,7,5,2,3,0.7,0.2857142857142857
+dual_0.30,images/Hell's Kitchen/90719_90750,15,15,15,0,0,1.0,0.0
+dual_0.30,images/I Wanna Marry Harry/16159_16232,34,34,29,5,0,1.0,0.14705882352941177
+dual_0.30,images/I Wanna Marry Harry/17070_17119,8,8,1,7,0,1.0,0.875
+dual_0.30,images/I Wanna Marry Harry/21794_21867,49,43,11,32,6,0.8775510204081632,0.7441860465116279
+dual_0.30,images/I Wanna Marry Harry/22729_22778,38,35,34,1,3,0.9210526315789473,0.02857142857142857
+dual_0.30,images/I Wanna Marry Harry/43972_44092,119,113,68,45,6,0.9495798319327731,0.39823008849557523
+dual_0.30,images/I Wanna Marry Harry/53058_53083,26,26,26,0,0,1.0,0.0
+dual_0.30,images/I Wanna Marry Harry/53994_54042,82,71,60,11,11,0.8658536585365854,0.15492957746478872
+dual_0.30,images/I Wanna Marry Harry/56127_56200,128,123,95,28,5,0.9609375,0.22764227642276422
+dual_0.30,images/I Wanna Marry Harry/5706_5779,183,168,125,43,15,0.9180327868852459,0.25595238095238093
+dual_0.30,images/I Wanna Marry Harry/5994_6114,118,118,117,1,0,1.0,0.00847457627118644
+dual_0.30,images/I Wanna Marry Harry/6137_6162,26,25,7,18,1,0.9615384615384616,0.72
+dual_0.30,images/I Wanna Marry Harry/9062_9111,68,64,48,16,4,0.9411764705882353,0.25
+dual_0.30,images/I Wanna Marry Harry/9110_9135,32,29,22,7,3,0.90625,0.2413793103448276
+dual_0.30,images/I Wanna Marry Harry/9134_9255,309,291,179,112,18,0.941747572815534,0.3848797250859107
+dual_0.30,images/It's Always Sunny in Philadelphia/25230_25410,243,241,232,9,2,0.9917695473251029,0.03734439834024896
+dual_0.30,images/It's Always Sunny in Philadelphia/25440_25530,182,144,96,48,38,0.7912087912087912,0.3333333333333333
+dual_0.30,images/It's Always Sunny in Philadelphia/28440_28560,161,152,94,58,9,0.9440993788819876,0.3815789473684211
+dual_0.30,images/It's Always Sunny in Philadelphia/31320_31590,351,285,87,198,66,0.811965811965812,0.6947368421052632
+dual_0.30,images/It's Always Sunny in Philadelphia/37380_37500,47,47,47,0,0,1.0,0.0
+dual_0.30,images/It's Always Sunny in Philadelphia/46470_46710,529,495,450,45,34,0.9357277882797732,0.09090909090909091
+dual_0.30,images/It's Always Sunny in Philadelphia/53310_53430,298,280,259,21,18,0.9395973154362416,0.075
+dual_0.30,images/It's Always Sunny in Philadelphia/57300_57420,68,60,58,2,8,0.8823529411764706,0.03333333333333333
+dual_0.30,images/It's Always Sunny in Philadelphia/59310_59370,167,167,167,0,0,1.0,0.0
+dual_0.30,images/It's Always Sunny in Philadelphia/66300_66420,247,233,210,23,14,0.9433198380566802,0.09871244635193133
+dual_0.30,images/It's Always Sunny in Philadelphia/69270_69300,16,16,16,0,0,1.0,0.0
+dual_0.30,images/Jamie Oliver/1175_1225,79,75,45,30,4,0.9493670886075949,0.4
+dual_0.30,images/Jamie Oliver/1225_1300,60,50,32,18,10,0.8333333333333334,0.36
+dual_0.30,images/Jamie Oliver/1300_1350,59,59,57,2,0,1.0,0.03389830508474576
+dual_0.30,images/Jamie Oliver/1450_1525,32,32,29,3,0,1.0,0.09375
+dual_0.30,images/Jamie Oliver/1800_1850,2,2,2,0,0,1.0,0.0
+dual_0.30,images/Jamie Oliver/1900_1925,32,32,27,5,0,1.0,0.15625
+dual_0.30,images/Jamie Oliver/2250_2275,24,24,22,2,0,1.0,0.08333333333333333
+dual_0.30,images/Jamie Oliver/2575_2675,69,68,66,2,1,0.9855072463768116,0.029411764705882353
+dual_0.30,images/Jamie Oliver/4200_4225,14,14,4,10,0,1.0,0.7142857142857143
+dual_0.30,images/Jamie Oliver/4675_4750,105,105,97,8,0,1.0,0.0761904761904762
+dual_0.30,images/Jamie Oliver/5200_5375,150,147,126,21,3,0.98,0.14285714285714285
+dual_0.30,images/Jamie Oliver/725_800,33,30,20,10,3,0.9090909090909091,0.3333333333333333
+dual_0.30,images/MLB Interview/1078_1139,176,166,152,14,10,0.9431818181818182,0.08433734939759036
+dual_0.30,images/MLB Interview/18341_18942,1087,954,638,316,133,0.8776448942042319,0.3312368972746331
+dual_0.30,images/MLB Interview/1918_2098,429,392,251,141,37,0.9137529137529138,0.3596938775510204
+dual_0.30,images/MLB Interview/6593_7193,826,787,203,584,39,0.9527845036319612,0.7420584498094028
+dual_0.30,images/Survivor/11178_11269,144,119,78,41,25,0.8263888888888888,0.3445378151260504
+dual_0.30,images/Survivor/12257_12378,198,187,183,4,11,0.9444444444444444,0.0213903743315508
+dual_0.30,images/Survivor/13336_13397,90,90,59,31,0,1.0,0.34444444444444444
+dual_0.30,images/Survivor/14055_14116,46,37,7,30,9,0.8043478260869565,0.8108108108108109
+dual_0.30,images/Survivor/15524_15675,232,232,232,0,0,1.0,0.0
+dual_0.30,images/Survivor/23496_23557,54,42,12,30,12,0.7777777777777778,0.7142857142857143
+dual_0.30,images/Survivor/24275_24336,65,63,55,8,2,0.9692307692307692,0.12698412698412698
+dual_0.30,images/Survivor/2517_2578,91,88,36,52,3,0.967032967032967,0.5909090909090909
+dual_0.30,images/Survivor/4045_4076,36,30,26,4,6,0.8333333333333334,0.13333333333333333
+dual_0.30,images/Survivor/539_600,40,40,40,0,0,1.0,0.0
+dual_0.30,images/Survivor/6743_6834,143,143,90,53,0,1.0,0.3706293706293706
+dual_0.30,images/Survivor/719_810,234,190,82,108,44,0.811965811965812,0.5684210526315789
+dual_0.30,images/Survivor/7372_7463,267,235,70,165,32,0.8801498127340824,0.7021276595744681
+dual_0.30,images/Survivor/7672_7733,27,17,17,0,10,0.6296296296296297,0.0
+dual_0.30,images/Survivor/8391_8512,24,24,24,0,0,1.0,0.0
+dual_0.30,images/Survivor/8811_8872,61,51,15,36,10,0.8360655737704918,0.7058823529411765
+dual_0.30,images/Titanic/0_120,116,113,103,10,3,0.9741379310344828,0.08849557522123894
+dual_0.30,images/Titanic/1006_1127,122,122,122,0,0,1.0,0.0
+dual_0.30,images/Titanic/10261_10286,57,53,27,26,4,0.9298245614035088,0.49056603773584906
+dual_0.30,images/Titanic/10369_10490,86,85,55,30,1,0.9883720930232558,0.35294117647058826
+dual_0.30,images/Titanic/1318_1367,130,130,122,8,0,1.0,0.06153846153846154
+dual_0.30,images/Titanic/13426_13607,175,168,151,17,7,0.96,0.10119047619047619
+dual_0.30,images/Titanic/16423_16544,185,176,158,18,9,0.9513513513513514,0.10227272727272728
+dual_0.30,images/Titanic/16903_16964,32,29,27,2,3,0.90625,0.06896551724137931
+dual_0.30,images/Titanic/1738_1919,142,119,70,49,23,0.8380281690140845,0.4117647058823529
+dual_0.30,images/Titanic/18881_19001,153,139,134,5,14,0.9084967320261438,0.03597122302158273
+dual_0.30,images/Titanic/22657_22778,244,244,219,25,0,1.0,0.10245901639344263
+dual_0.30,images/Titanic/22897_23077,153,114,64,50,39,0.7450980392156863,0.43859649122807015
+dual_0.30,images/Titanic/3236_3537,93,93,93,0,0,1.0,0.0
+dual_0.30,images/Titanic/359_420,110,108,83,25,2,0.9818181818181818,0.23148148148148148
+dual_0.30,images/Titanic/3776_3897,122,114,75,39,8,0.9344262295081968,0.34210526315789475
+dual_0.30,images/Titanic/419_600,103,93,76,17,10,0.9029126213592233,0.1827956989247312
+dual_0.30,images/Titanic/4255_4376,81,81,81,0,0,1.0,0.0
+dual_0.30,images/Titanic/6173_6294,74,73,51,22,1,0.9864864864864865,0.3013698630136986
+dual_0.30,images/Titanic/6293_6474,110,110,61,49,0,1.0,0.44545454545454544
+dual_0.30,images/Titanic/6533_6714,63,63,40,23,0,1.0,0.36507936507936506
+dual_0.30,images/Titanic/7732_7853,60,58,54,4,2,0.9666666666666667,0.06896551724137931
+dual_0.30,images/Titanic/8331_8452,79,79,79,0,0,1.0,0.0
+dual_0.30,images/Titanic/8367_8512,89,89,69,20,0,1.0,0.2247191011235955
+dual_0.30,images/Titanic/9830_9891,108,89,57,32,19,0.8240740740740741,0.3595505617977528
+dual_0.30,images/West World/22872_23016,290,271,239,32,19,0.9344827586206896,0.11808118081180811
+dual_0.30,images/West World/24168_24240,119,118,117,1,1,0.9915966386554622,0.00847457627118644
+dual_0.30,images/West World/26400_26472,7,6,4,2,1,0.8571428571428571,0.3333333333333333
+dual_0.30,images/West World/33264_33408,144,89,53,36,55,0.6180555555555556,0.4044943820224719
+dual_0.30,images/West World/37512_37656,150,145,130,15,5,0.9666666666666667,0.10344827586206896
+dual_0.30,images/West World/45648_45696,48,45,22,23,3,0.9375,0.5111111111111111
+dual_0.30,images/West World/66360_66456,89,85,28,57,4,0.9550561797752809,0.6705882352941176
+dual_0.30,images/West World/66648_66720,144,144,113,31,0,1.0,0.2152777777777778
+dual_0.30,images/West World/74424_74568,183,183,157,26,0,1.0,0.14207650273224043

@@ -1,0 +1,157 @@
+{
+  "run_id": "20261229_vr02_cpu_v1",
+  "created_at_utc": "2026-12-29T07:23:03.043861+00:00",
+  "git_head": "ec00da03486f029955e58d0d30139f1df4fa43a4",
+  "source_status": "VR-02 implementation uncommitted; content pinned by SHA256; no commit/push",
+  "environment": {
+    "python": "3.12.4",
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "matplotlib": "3.8.4",
+    "scikit_learn": "1.4.2"
+  },
+  "files": {
+    "cscwd_router/vr02/.gitignore": {
+      "bytes": 68,
+      "sha256": "e675bb00348e5ab643a65d63a8f04d99e80d09430a22f1342ac412b5d2781e90"
+    },
+    "cscwd_router/vr02/PLAN.md": {
+      "bytes": 4724,
+      "sha256": "4978472d53afb5f21b24c1b96b515667fd387c1510d137b0d61ad804fb8ee6ce"
+    },
+    "cscwd_router/vr02/README.md": {
+      "bytes": 3741,
+      "sha256": "16f10c0b384f5d57c74ad1243619096fddf22d9c896cb5d26f60874e43eab2a1"
+    },
+    "cscwd_router/vr02/audit.py": {
+      "bytes": 6550,
+      "sha256": "1c47b4dfacf6119a59e1b42705a01bde25b71d775432bb8cfcd575cf2bd447cd"
+    },
+    "cscwd_router/vr02/report.py": {
+      "bytes": 16716,
+      "sha256": "aa6e7e5878974e7778ffd5ce7613f4a132d96c8f1c2c005b50f8b1a2c2ab18fa"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/A_per_video.csv": {
+      "bytes": 109545,
+      "sha256": "8fe0f7637e420415787c32fe45947a8f98e6018ca74f73af9c0e0d7e2e5773e8"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/A_results.json": {
+      "bytes": 11082,
+      "sha256": "16e4d84963c215a306059b759ed9a1b7c8d96afbb95b2000b515fccbee7ee75c"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/A_risk_coverage.csv": {
+      "bytes": 831,
+      "sha256": "125ba606bf004aa8fa35f734aa8aa5742b77f8c77472889cf3b236a08a9ab84f"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/A_risk_coverage.pdf": {
+      "bytes": 20691,
+      "sha256": "f97fb342f8aec5da088cf4763304449d2796aa2b78748f4234bc281c664f5552"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/A_risk_coverage.png": {
+      "bytes": 99841,
+      "sha256": "f657762954a6e8a9f85ccc5c681382e6f10f4a65e3e7659b4665d01cc4f5bcd5"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/B_events.csv": {
+      "bytes": 73665,
+      "sha256": "951d5fea0a163cf9e1870ea8e8298d5c852c58de1dfa358da0f83f6caf3cbcb7"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/B_identity_audit.json": {
+      "bytes": 806,
+      "sha256": "ca4365d347ce7b33bc75f9790a06c659b17c983eaa6b52d3bda61a528e4ff1af"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/B_identity_map.csv": {
+      "bytes": 3035680,
+      "sha256": "2acd40805fed0c22dd7c02a8b7e2ff171b0f039d5cdf25495791df292ec9c62a"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/B_per_video.csv": {
+      "bytes": 30670,
+      "sha256": "8fc237b211ea8b0728ff297618665547b56a49747f04b1a29440c463a699282f"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/B_query_decisions.csv": {
+      "bytes": 1609185,
+      "sha256": "fd23d6ad429aafd677c8ade7bc6eaa1938202f5ebcee4e0c9882e8a8acecaaa0"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/B_results.json": {
+      "bytes": 7877,
+      "sha256": "226da64e409e076279a8f895e15968a73eb946649fab87244738845440485371"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/B_tradeoffs.pdf": {
+      "bytes": 18178,
+      "sha256": "e65fb79d3886bf1f053271e743a5b972905eb83b9b70c8b908c6117969a4fae5"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/B_tradeoffs.png": {
+      "bytes": 77634,
+      "sha256": "d3f079a4ab60d017314517c0e391fa92a24d7fa60ffbf58d4d168606c9d700e3"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/REPORT.md": {
+      "bytes": 11436,
+      "sha256": "1e6dd388256b899da6c1620db3cab199834975460242e34685fe5cb351c95eb7"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/VERIFICATION.md": {
+      "bytes": 1099,
+      "sha256": "753d215fb93889d50adf5c684508c6a36f8a3573e275b6f197ff5539f8e65676"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/execution.json": {
+      "bytes": 2350,
+      "sha256": "85c1e832d29e7df69a8988a4efe9305cd869fa98927c27473eee4d4516da0e63"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/independent_audit.json": {
+      "bytes": 396,
+      "sha256": "6535b985faee9b40b72d0d7d75ab9a33db525f019b227304c05a9f891021a60c"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/run_output.txt": {
+      "bytes": 5769,
+      "sha256": "cf6da353eb472168f5ff713f532866d354e6de5622041eec446a3040ee73f89b"
+    },
+    "cscwd_router/vr02/results/20261229_vr02_cpu_v1/train_selection.json": {
+      "bytes": 7970,
+      "sha256": "bb2e5983a205c58407aee118c2c30ca0d4a5ec5616781b19a548c659d7a853eb"
+    },
+    "cscwd_router/vr02/run.py": {
+      "bytes": 26750,
+      "sha256": "33759cf3becf74c92263fd70ebfd8fbd6afe4c1848b06ef603090228f7ce22d9"
+    },
+    "cscwd_router/vr02/test_vr02.py": {
+      "bytes": 3534,
+      "sha256": "216ed5946c76be9e68e86ea5baf334aed6841c0cbab8d66b3ecd77aa900ab901"
+    },
+    "research/experiments/INDEX.md": {
+      "bytes": 4805,
+      "sha256": "3131c7ec5aab290caaef6ef3e576541088e8cc52855182d91e735419450ae04d"
+    },
+    "research/handoffs/ch05_vr02.md": {
+      "bytes": 6974,
+      "sha256": "0dd0aabd22d30fd85f081495cdc5c21f665d582779471820a8cd5efbec8e0964"
+    }
+  },
+  "read_only_inputs": {
+    "cscwd_router/vr02/inputs/test_preprocessed_tracks.json": {
+      "bytes": 8544154,
+      "sha256": "ee3a7514aa72507849c04c299f0394ee4b31721c3fbb1d05147708196cc4de82"
+    },
+    "cscwd_router/vr02/inputs/native_test_annotations.tar.gz": {
+      "bytes": 239542,
+      "sha256": "ebcb5220cb9268196be2eb98e0f82244c9e2b131fefa081b6f5f27bbacde3ee6"
+    },
+    "cscwd_router/vr01/inputs/train_preprocessed.json": {
+      "bytes": 42972643,
+      "sha256": "9831fe491277083dfc82cb843729a37e622c88c510e9c2c9e345158c03389e43"
+    },
+    "cscwd_router/vr01/inputs/test_preprocessed.json": {
+      "bytes": 10318375,
+      "sha256": "75c1097ac5ba417326b158f5f177720ae1c834b00d82f2588b3c28abc3b2c4aa"
+    },
+    "cscwd_router/vr01/inputs/c_k50_predictions.jsonl.gz": {
+      "bytes": 1366679,
+      "sha256": "924a84cc1c7766c795eae9541d264b8f38fdd42b3fc7a6c1759ced9684f6faba"
+    },
+    "cscwd_router/vr01/inputs/20261229_gpu0_features/train_features.jsonl.gz": {
+      "bytes": 3726630,
+      "sha256": "2585575e2d7465bf9cd743baeac5a9afa420cc0bd91411674a831999c21b7d18"
+    },
+    "cscwd_router/vr01/inputs/20261229_gpu0_features/test_features.jsonl.gz": {
+      "bytes": 4870281,
+      "sha256": "6c0e8e27c78b866312c3552851266cea854a866840afd99da4b0d2ef1619ee02"
+    }
+  }
+}

@@ -1,0 +1,754 @@
+method,track_id,clip,start_frame,duration,recovered,delay,restricted_wait
+B3_single,test/CBS This Morning/11118_11359/s00,images/CBS This Morning/11118_11359,11326,34,True,0,0
+B3_single,test/CBS This Morning/11118_11359/s01,images/CBS This Morning/11118_11359,11178,83,True,0,0
+B3_single,test/CBS This Morning/11118_11359/s01,images/CBS This Morning/11118_11359,11274,86,True,5,5
+B3_single,test/CBS This Morning/11118_11359/s02,images/CBS This Morning/11118_11359,11304,56,False,,56
+B3_single,test/CBS This Morning/11118_11359/s03,images/CBS This Morning/11118_11359,11175,127,True,0,0
+B3_single,test/CBS This Morning/11118_11359/s03,images/CBS This Morning/11118_11359,11313,47,True,35,35
+B3_single,test/CBS This Morning/12137_12258/s00,images/CBS This Morning/12137_12258,12148,78,False,,78
+B3_single,test/CBS This Morning/12137_12258/s00,images/CBS This Morning/12137_12258,12229,30,True,6,6
+B3_single,test/CBS This Morning/12137_12258/s01,images/CBS This Morning/12137_12258,12141,11,True,0,0
+B3_single,test/CBS This Morning/12137_12258/s01,images/CBS This Morning/12137_12258,12153,58,False,,58
+B3_single,test/CBS This Morning/12137_12258/s01,images/CBS This Morning/12137_12258,12213,10,False,,10
+B3_single,test/CBS This Morning/12137_12258/s01,images/CBS This Morning/12137_12258,12224,35,True,0,0
+B3_single,test/CBS This Morning/12137_12258/s02,images/CBS This Morning/12137_12258,12144,11,True,0,0
+B3_single,test/CBS This Morning/12137_12258/s02,images/CBS This Morning/12137_12258,12156,43,False,,43
+B3_single,test/CBS This Morning/12137_12258/s02,images/CBS This Morning/12137_12258,12201,58,True,0,0
+B3_single,test/CBS This Morning/12137_12258/s03,images/CBS This Morning/12137_12258,12224,35,True,0,0
+B3_single,test/CBS This Morning/12407_12648/s00,images/CBS This Morning/12407_12648,12432,63,True,1,1
+B3_single,test/CBS This Morning/12407_12648/s00,images/CBS This Morning/12407_12648,12496,45,False,,45
+B3_single,test/CBS This Morning/12407_12648/s00,images/CBS This Morning/12407_12648,12542,74,True,0,0
+B3_single,test/CBS This Morning/12407_12648/s00,images/CBS This Morning/12407_12648,12625,24,True,6,6
+B3_single,test/CBS This Morning/12407_12648/s01,images/CBS This Morning/12407_12648,12433,81,True,0,0
+B3_single,test/CBS This Morning/12407_12648/s01,images/CBS This Morning/12407_12648,12520,49,True,0,0
+B3_single,test/CBS This Morning/12407_12648/s01,images/CBS This Morning/12407_12648,12589,27,True,3,3
+B3_single,test/CBS This Morning/12407_12648/s01,images/CBS This Morning/12407_12648,12621,28,True,4,4
+B3_single,test/CBS This Morning/12407_12648/s02,images/CBS This Morning/12407_12648,12514,64,True,0,0
+B3_single,test/CBS This Morning/12407_12648/s02,images/CBS This Morning/12407_12648,12600,49,False,,49
+B3_single,test/CBS This Morning/12407_12648/s03,images/CBS This Morning/12407_12648,12447,202,True,1,1
+B3_single,test/CBS This Morning/1738_1919/s00,images/CBS This Morning/1738_1919,1763,53,False,,53
+B3_single,test/CBS This Morning/1738_1919/s00,images/CBS This Morning/1738_1919,1890,30,False,,30
+B3_single,test/CBS This Morning/1738_1919/s01,images/CBS This Morning/1738_1919,1760,81,False,,81
+B3_single,test/CBS This Morning/1738_1919/s01,images/CBS This Morning/1738_1919,1845,75,False,,75
+B3_single,test/CBS This Morning/1738_1919/s02,images/CBS This Morning/1738_1919,1767,105,True,3,3
+B3_single,test/CBS This Morning/1738_1919/s02,images/CBS This Morning/1738_1919,1880,21,False,,21
+B3_single,test/CBS This Morning/1738_1919/s02,images/CBS This Morning/1738_1919,1912,8,True,0,0
+B3_single,test/CBS This Morning/1738_1919/s04,images/CBS This Morning/1738_1919,1779,141,True,1,1
+B3_single,test/CBS This Morning/1948_2128/s00,images/CBS This Morning/1948_2128,2096,33,True,5,5
+B3_single,test/CBS This Morning/2487_2818/s00,images/CBS This Morning/2487_2818,2606,90,True,3,3
+B3_single,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2508,12,True,2,2
+B3_single,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2607,23,True,0,0
+B3_single,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2741,31,True,0,0
+B3_single,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2773,24,False,,24
+B3_single,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2798,21,True,0,0
+B3_single,test/CBS This Morning/2487_2818/s02,images/CBS This Morning/2487_2818,2502,43,True,1,1
+B3_single,test/CBS This Morning/2487_2818/s02,images/CBS This Morning/2487_2818,2722,97,True,9,9
+B3_single,test/CBS This Morning/4165_4256/s00,images/CBS This Morning/4165_4256,4212,45,True,0,0
+B3_single,test/CBS This Morning/4165_4256/s01,images/CBS This Morning/4165_4256,4201,8,True,0,0
+B3_single,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5827,14,True,0,0
+B3_single,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5852,16,True,0,0
+B3_single,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5886,18,True,0,0
+B3_single,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5909,7,True,6,6
+B3_single,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5920,36,True,0,0
+B3_single,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5994,2,True,0,0
+B3_single,test/CBS This Morning/5784_5995/s03,images/CBS This Morning/5784_5995,5835,161,False,,161
+B3_single,test/CBS This Morning/5784_5995/s04,images/CBS This Morning/5784_5995,5931,31,False,,31
+B3_single,test/CBS This Morning/5784_5995/s04,images/CBS This Morning/5784_5995,5968,28,False,,28
+B3_single,test/CBS This Morning/7162_7283/s00,images/CBS This Morning/7162_7283,7217,67,True,5,5
+B3_single,test/CBS This Morning/7162_7283/s05,images/CBS This Morning/7162_7283,7199,21,False,,21
+B3_single,test/CBS This Morning/7162_7283/s05,images/CBS This Morning/7162_7283,7241,29,False,,29
+B3_single,test/Downton Abby/12287_12348/s01,images/Downton Abby/12287_12348,12333,16,False,,16
+B3_single,test/Downton Abby/12797_12948/s01,images/Downton Abby/12797_12948,12880,69,True,0,0
+B3_single,test/Downton Abby/13906_14116/s00,images/Downton Abby/13906_14116,14108,9,True,0,0
+B3_single,test/Downton Abby/13906_14116/s01,images/Downton Abby/13906_14116,14035,60,True,10,10
+B3_single,test/Downton Abby/13906_14116/s01,images/Downton Abby/13906_14116,14099,18,True,0,0
+B3_single,test/Downton Abby/15434_15495/s03,images/Downton Abby/15434_15495,15469,27,True,9,9
+B3_single,test/Downton Abby/15434_15495/s05,images/Downton Abby/15434_15495,15469,27,False,,27
+B3_single,test/Downton Abby/17292_17533/s01,images/Downton Abby/17292_17533,17328,206,True,0,0
+B3_single,test/Downton Abby/17292_17533/s03,images/Downton Abby/17292_17533,17483,51,False,,51
+B3_single,test/Downton Abby/17292_17533/s04,images/Downton Abby/17292_17533,17481,30,False,,30
+B3_single,test/Downton Abby/17292_17533/s05,images/Downton Abby/17292_17533,17417,8,False,,8
+B3_single,test/Downton Abby/17292_17533/s05,images/Downton Abby/17292_17533,17494,40,False,,40
+B3_single,test/Downton Abby/17292_17533/s06,images/Downton Abby/17292_17533,17402,89,False,,89
+B3_single,test/Downton Abby/17292_17533/s06,images/Downton Abby/17292_17533,17502,32,False,,32
+B3_single,test/Downton Abby/2307_2458/s00,images/Downton Abby/2307_2458,2442,17,False,,17
+B3_single,test/Downton Abby/2967_3177/s00,images/Downton Abby/2967_3177,3116,37,True,1,1
+B3_single,test/Downton Abby/2967_3177/s01,images/Downton Abby/2967_3177,3037,12,True,7,7
+B3_single,test/Downton Abby/2967_3177/s01,images/Downton Abby/2967_3177,3111,42,True,0,0
+B3_single,test/Downton Abby/3176_3267/s00,images/Downton Abby/3176_3267,3235,33,True,0,0
+B3_single,test/Downton Abby/3176_3267/s01,images/Downton Abby/3176_3267,3243,9,True,0,0
+B3_single,test/Downton Abby/3176_3267/s01,images/Downton Abby/3176_3267,3257,11,False,,11
+B3_single,test/Downton Abby/4615_4736/s00,images/Downton Abby/4615_4736,4655,82,True,41,41
+B3_single,test/Downton Abby/4735_4856/s00,images/Downton Abby/4735_4856,4749,31,False,,31
+B3_single,test/Downton Abby/4735_4856/s00,images/Downton Abby/4735_4856,4784,4,False,,4
+B3_single,test/Downton Abby/4735_4856/s00,images/Downton Abby/4735_4856,4829,15,False,,15
+B3_single,test/Downton Abby/4735_4856/s00,images/Downton Abby/4735_4856,4845,12,False,,12
+B3_single,test/Downton Abby/6323_6504/s01,images/Downton Abby/6323_6504,6451,54,True,0,0
+B3_single,test/Downton Abby/8391_8482/s00,images/Downton Abby/8391_8482,8411,26,True,6,6
+B3_single,test/Downton Abby/8391_8482/s00,images/Downton Abby/8391_8482,8443,22,True,0,0
+B3_single,test/Downton Abby/9770_9861/s00,images/Downton Abby/9770_9861,9821,41,False,,41
+B3_single,test/Downton Abby/9770_9861/s01,images/Downton Abby/9770_9861,9811,24,False,,24
+B3_single,test/Hell's Kitchen/104235_104266/s00,images/Hell's Kitchen/104235_104266,104251,16,False,,16
+B3_single,test/Hell's Kitchen/110799_110830/s00,images/Hell's Kitchen/110799_110830,110822,4,True,0,0
+B3_single,test/Hell's Kitchen/209_270/s00,images/Hell's Kitchen/209_270,243,17,True,4,4
+B3_single,test/Hell's Kitchen/61048_61079/s00,images/Hell's Kitchen/61048_61079,61061,19,True,15,15
+B3_single,test/Hell's Kitchen/659_720/s00,images/Hell's Kitchen/659_720,660,22,True,0,0
+B3_single,test/Hell's Kitchen/659_720/s00,images/Hell's Kitchen/659_720,683,38,True,3,3
+B3_single,test/I Wanna Marry Harry/16159_16232/s00,images/I Wanna Marry Harry/16159_16232,16182,31,True,0,0
+B3_single,test/I Wanna Marry Harry/16159_16232/s00,images/I Wanna Marry Harry/16159_16232,16215,18,True,0,0
+B3_single,test/I Wanna Marry Harry/16159_16232/s01,images/I Wanna Marry Harry/16159_16232,16212,21,True,0,0
+B3_single,test/I Wanna Marry Harry/17070_17119/s00,images/I Wanna Marry Harry/17070_17119,17118,2,False,,2
+B3_single,test/I Wanna Marry Harry/17070_17119/s01,images/I Wanna Marry Harry/17070_17119,17094,21,True,0,0
+B3_single,test/I Wanna Marry Harry/21794_21867/s00,images/I Wanna Marry Harry/21794_21867,21820,8,False,,8
+B3_single,test/I Wanna Marry Harry/22729_22778/s00,images/I Wanna Marry Harry/22729_22778,22745,11,True,0,0
+B3_single,test/I Wanna Marry Harry/22729_22778/s00,images/I Wanna Marry Harry/22729_22778,22757,22,True,9,9
+B3_single,test/I Wanna Marry Harry/43972_44092/s00,images/I Wanna Marry Harry/43972_44092,44021,48,False,,48
+B3_single,test/I Wanna Marry Harry/56127_56200/s00,images/I Wanna Marry Harry/56127_56200,56180,21,False,,21
+B3_single,test/I Wanna Marry Harry/56127_56200/s01,images/I Wanna Marry Harry/56127_56200,56173,8,False,,8
+B3_single,test/I Wanna Marry Harry/56127_56200/s01,images/I Wanna Marry Harry/56127_56200,56197,4,False,,4
+B3_single,test/I Wanna Marry Harry/5706_5779/s00,images/I Wanna Marry Harry/5706_5779,5722,26,True,2,2
+B3_single,test/I Wanna Marry Harry/5706_5779/s01,images/I Wanna Marry Harry/5706_5779,5730,34,False,,34
+B3_single,test/I Wanna Marry Harry/5706_5779/s02,images/I Wanna Marry Harry/5706_5779,5752,14,False,,14
+B3_single,test/I Wanna Marry Harry/5994_6114/s00,images/I Wanna Marry Harry/5994_6114,6016,99,True,15,15
+B3_single,test/I Wanna Marry Harry/6137_6162/s00,images/I Wanna Marry Harry/6137_6162,6145,18,False,,18
+B3_single,test/I Wanna Marry Harry/9062_9111/s00,images/I Wanna Marry Harry/9062_9111,9090,17,True,1,1
+B3_single,test/I Wanna Marry Harry/9110_9135/s00,images/I Wanna Marry Harry/9110_9135,9129,7,False,,7
+B3_single,test/I Wanna Marry Harry/9134_9255/s00,images/I Wanna Marry Harry/9134_9255,9192,43,False,,43
+B3_single,test/I Wanna Marry Harry/9134_9255/s00,images/I Wanna Marry Harry/9134_9255,9238,13,False,,13
+B3_single,test/I Wanna Marry Harry/9134_9255/s01,images/I Wanna Marry Harry/9134_9255,9179,21,False,,21
+B3_single,test/It's Always Sunny in Philadelphia/25230_25410/s01,images/It's Always Sunny in Philadelphia/25230_25410,25270,52,True,2,2
+B3_single,test/It's Always Sunny in Philadelphia/25230_25410/s01,images/It's Always Sunny in Philadelphia/25230_25410,25341,19,True,0,0
+B3_single,test/It's Always Sunny in Philadelphia/25230_25410/s01,images/It's Always Sunny in Philadelphia/25230_25410,25407,2,False,,2
+B3_single,test/It's Always Sunny in Philadelphia/25230_25410/s01,images/It's Always Sunny in Philadelphia/25230_25410,25410,1,True,0,0
+B3_single,test/It's Always Sunny in Philadelphia/25440_25530/s01,images/It's Always Sunny in Philadelphia/25440_25530,25444,10,False,,10
+B3_single,test/It's Always Sunny in Philadelphia/25440_25530/s01,images/It's Always Sunny in Philadelphia/25440_25530,25516,15,False,,15
+B3_single,test/It's Always Sunny in Philadelphia/28440_28560/s00,images/It's Always Sunny in Philadelphia/28440_28560,28453,2,False,,2
+B3_single,test/It's Always Sunny in Philadelphia/28440_28560/s00,images/It's Always Sunny in Philadelphia/28440_28560,28456,38,True,3,3
+B3_single,test/It's Always Sunny in Philadelphia/28440_28560/s01,images/It's Always Sunny in Philadelphia/28440_28560,28454,27,True,0,0
+B3_single,test/It's Always Sunny in Philadelphia/28440_28560/s01,images/It's Always Sunny in Philadelphia/28440_28560,28552,9,True,0,0
+B3_single,test/It's Always Sunny in Philadelphia/31320_31590/s00,images/It's Always Sunny in Philadelphia/31320_31590,31382,25,True,2,2
+B3_single,test/It's Always Sunny in Philadelphia/31320_31590/s00,images/It's Always Sunny in Philadelphia/31320_31590,31414,58,False,,58
+B3_single,test/It's Always Sunny in Philadelphia/31320_31590/s00,images/It's Always Sunny in Philadelphia/31320_31590,31474,117,True,8,8
+B3_single,test/It's Always Sunny in Philadelphia/31320_31590/s01,images/It's Always Sunny in Philadelphia/31320_31590,31354,24,False,,24
+B3_single,test/It's Always Sunny in Philadelphia/31320_31590/s01,images/It's Always Sunny in Philadelphia/31320_31590,31532,52,True,0,0
+B3_single,test/It's Always Sunny in Philadelphia/46470_46710/s00,images/It's Always Sunny in Philadelphia/46470_46710,46590,62,True,22,22
+B3_single,test/It's Always Sunny in Philadelphia/46470_46710/s00,images/It's Always Sunny in Philadelphia/46470_46710,46668,43,True,6,6
+B3_single,test/It's Always Sunny in Philadelphia/46470_46710/s01,images/It's Always Sunny in Philadelphia/46470_46710,46682,29,True,7,7
+B3_single,test/It's Always Sunny in Philadelphia/46470_46710/s02,images/It's Always Sunny in Philadelphia/46470_46710,46578,2,False,,2
+B3_single,test/It's Always Sunny in Philadelphia/46470_46710/s02,images/It's Always Sunny in Philadelphia/46470_46710,46587,5,False,,5
+B3_single,test/It's Always Sunny in Philadelphia/46470_46710/s02,images/It's Always Sunny in Philadelphia/46470_46710,46594,117,True,5,5
+B3_single,test/It's Always Sunny in Philadelphia/46470_46710/s03,images/It's Always Sunny in Philadelphia/46470_46710,46608,7,True,0,0
+B3_single,test/It's Always Sunny in Philadelphia/46470_46710/s03,images/It's Always Sunny in Philadelphia/46470_46710,46680,31,True,0,0
+B3_single,test/It's Always Sunny in Philadelphia/53310_53430/s01,images/It's Always Sunny in Philadelphia/53310_53430,53409,9,False,,9
+B3_single,test/It's Always Sunny in Philadelphia/53310_53430/s01,images/It's Always Sunny in Philadelphia/53310_53430,53424,7,False,,7
+B3_single,test/It's Always Sunny in Philadelphia/53310_53430/s02,images/It's Always Sunny in Philadelphia/53310_53430,53416,15,False,,15
+B3_single,test/It's Always Sunny in Philadelphia/66300_66420/s00,images/It's Always Sunny in Philadelphia/66300_66420,66365,56,True,0,0
+B3_single,test/It's Always Sunny in Philadelphia/66300_66420/s01,images/It's Always Sunny in Philadelphia/66300_66420,66304,63,True,3,3
+B3_single,test/It's Always Sunny in Philadelphia/66300_66420/s01,images/It's Always Sunny in Philadelphia/66300_66420,66400,21,True,0,0
+B3_single,test/It's Always Sunny in Philadelphia/66300_66420/s02,images/It's Always Sunny in Philadelphia/66300_66420,66304,34,True,0,0
+B3_single,test/It's Always Sunny in Philadelphia/66300_66420/s02,images/It's Always Sunny in Philadelphia/66300_66420,66344,31,True,5,5
+B3_single,test/It's Always Sunny in Philadelphia/66300_66420/s03,images/It's Always Sunny in Philadelphia/66300_66420,66349,72,True,22,22
+B3_single,test/Jamie Oliver/1175_1225/s01,images/Jamie Oliver/1175_1225,1222,4,False,,4
+B3_single,test/Jamie Oliver/1225_1300/s00,images/Jamie Oliver/1225_1300,1273,25,True,0,0
+B3_single,test/Jamie Oliver/1225_1300/s01,images/Jamie Oliver/1225_1300,1236,45,True,0,0
+B3_single,test/Jamie Oliver/1300_1350/s00,images/Jamie Oliver/1300_1350,1309,19,True,0,0
+B3_single,test/Jamie Oliver/1300_1350/s00,images/Jamie Oliver/1300_1350,1330,21,True,18,18
+B3_single,test/Jamie Oliver/1300_1350/s01,images/Jamie Oliver/1300_1350,1326,25,False,,25
+B3_single,test/Jamie Oliver/1450_1525/s00,images/Jamie Oliver/1450_1525,1485,41,True,0,0
+B3_single,test/Jamie Oliver/1450_1525/s01,images/Jamie Oliver/1450_1525,1513,11,True,0,0
+B3_single,test/Jamie Oliver/1900_1925/s00,images/Jamie Oliver/1900_1925,1909,10,True,7,7
+B3_single,test/Jamie Oliver/1900_1925/s00,images/Jamie Oliver/1900_1925,1920,6,False,,6
+B3_single,test/Jamie Oliver/1900_1925/s01,images/Jamie Oliver/1900_1925,1905,7,True,0,0
+B3_single,test/Jamie Oliver/1900_1925/s01,images/Jamie Oliver/1900_1925,1915,11,True,7,7
+B3_single,test/Jamie Oliver/2250_2275/s00,images/Jamie Oliver/2250_2275,2261,15,True,10,10
+B3_single,test/Jamie Oliver/2250_2275/s01,images/Jamie Oliver/2250_2275,2265,11,False,,11
+B3_single,test/Jamie Oliver/2575_2675/s00,images/Jamie Oliver/2575_2675,2602,14,True,0,0
+B3_single,test/Jamie Oliver/2575_2675/s00,images/Jamie Oliver/2575_2675,2627,13,True,0,0
+B3_single,test/Jamie Oliver/2575_2675/s00,images/Jamie Oliver/2575_2675,2641,10,True,1,1
+B3_single,test/Jamie Oliver/2575_2675/s00,images/Jamie Oliver/2575_2675,2652,24,True,10,10
+B3_single,test/Jamie Oliver/4200_4225/s00,images/Jamie Oliver/4200_4225,4210,16,True,4,4
+B3_single,test/Jamie Oliver/4200_4225/s01,images/Jamie Oliver/4200_4225,4210,16,True,3,3
+B3_single,test/Jamie Oliver/4675_4750/s00,images/Jamie Oliver/4675_4750,4710,41,True,2,2
+B3_single,test/Jamie Oliver/5200_5375/s00,images/Jamie Oliver/5200_5375,5272,24,True,0,0
+B3_single,test/Jamie Oliver/5200_5375/s00,images/Jamie Oliver/5200_5375,5299,68,True,49,49
+B3_single,test/Jamie Oliver/5200_5375/s00,images/Jamie Oliver/5200_5375,5369,7,False,,7
+B3_single,test/Jamie Oliver/5200_5375/s01,images/Jamie Oliver/5200_5375,5271,28,True,9,9
+B3_single,test/Jamie Oliver/5200_5375/s01,images/Jamie Oliver/5200_5375,5314,41,True,4,4
+B3_single,test/Jamie Oliver/5200_5375/s01,images/Jamie Oliver/5200_5375,5359,12,True,1,1
+B3_single,test/Jamie Oliver/5200_5375/s01,images/Jamie Oliver/5200_5375,5373,3,True,0,0
+B3_single,test/Jamie Oliver/725_800/s00,images/Jamie Oliver/725_800,758,13,True,2,2
+B3_single,test/Jamie Oliver/725_800/s00,images/Jamie Oliver/725_800,773,28,True,0,0
+B3_single,test/Jamie Oliver/725_800/s01,images/Jamie Oliver/725_800,737,24,False,,24
+B3_single,test/Jamie Oliver/725_800/s01,images/Jamie Oliver/725_800,765,36,True,0,0
+B3_single,test/MLB Interview/1078_1139/s02,images/MLB Interview/1078_1139,1090,30,True,6,6
+B3_single,test/MLB Interview/18341_18942/s00,images/MLB Interview/18341_18942,18411,173,True,66,66
+B3_single,test/MLB Interview/18341_18942/s00,images/MLB Interview/18341_18942,18751,192,True,35,35
+B3_single,test/MLB Interview/18341_18942/s01,images/MLB Interview/18341_18942,18417,48,True,0,0
+B3_single,test/MLB Interview/18341_18942/s01,images/MLB Interview/18341_18942,18558,94,True,0,0
+B3_single,test/MLB Interview/18341_18942/s01,images/MLB Interview/18341_18942,18757,173,True,1,1
+B3_single,test/MLB Interview/18341_18942/s02,images/MLB Interview/18341_18942,18583,68,True,0,0
+B3_single,test/MLB Interview/18341_18942/s03,images/MLB Interview/18341_18942,18508,416,True,13,13
+B3_single,test/MLB Interview/1918_2098/s00,images/MLB Interview/1918_2098,2047,52,True,42,42
+B3_single,test/MLB Interview/1918_2098/s02,images/MLB Interview/1918_2098,1935,81,True,0,0
+B3_single,test/MLB Interview/6593_7193/s01,images/MLB Interview/6593_7193,6649,406,True,0,0
+B3_single,test/MLB Interview/6593_7193/s01,images/MLB Interview/6593_7193,7063,131,True,43,43
+B3_single,test/MLB Interview/6593_7193/s02,images/MLB Interview/6593_7193,6660,42,True,0,0
+B3_single,test/MLB Interview/6593_7193/s02,images/MLB Interview/6593_7193,6748,65,True,0,0
+B3_single,test/MLB Interview/6593_7193/s02,images/MLB Interview/6593_7193,6852,139,False,,139
+B3_single,test/MLB Interview/6593_7193/s03,images/MLB Interview/6593_7193,6960,45,True,1,1
+B3_single,test/Survivor/11178_11269/s00,images/Survivor/11178_11269,11206,64,False,,64
+B3_single,test/Survivor/12257_12378/s00,images/Survivor/12257_12378,12316,32,False,,32
+B3_single,test/Survivor/13336_13397/s01,images/Survivor/13336_13397,13373,25,True,0,0
+B3_single,test/Survivor/14055_14116/s01,images/Survivor/14055_14116,14093,24,True,4,4
+B3_single,test/Survivor/15524_15675/s03,images/Survivor/15524_15675,15669,7,True,0,0
+B3_single,test/Survivor/24275_24336/s00,images/Survivor/24275_24336,24301,36,False,,36
+B3_single,test/Survivor/24575_24726/s01,images/Survivor/24575_24726,24627,96,True,0,0
+B3_single,test/Survivor/2517_2578/s01,images/Survivor/2517_2578,2547,32,True,12,12
+B3_single,test/Survivor/4045_4076/s01,images/Survivor/4045_4076,4064,13,False,,13
+B3_single,test/Survivor/6743_6834/s00,images/Survivor/6743_6834,6748,48,True,7,7
+B3_single,test/Survivor/6743_6834/s00,images/Survivor/6743_6834,6832,3,False,,3
+B3_single,test/Survivor/6743_6834/s01,images/Survivor/6743_6834,6766,69,False,,69
+B3_single,test/Survivor/7372_7463/s01,images/Survivor/7372_7463,7420,8,False,,8
+B3_single,test/Survivor/7372_7463/s01,images/Survivor/7372_7463,7440,11,False,,11
+B3_single,test/Survivor/8811_8872/s00,images/Survivor/8811_8872,8812,49,True,24,24
+B3_single,test/Titanic/0_120/s00,images/Titanic/0_120,115,6,False,,6
+B3_single,test/Titanic/10369_10490/s00,images/Titanic/10369_10490,10445,24,True,0,0
+B3_single,test/Titanic/10369_10490/s01,images/Titanic/10369_10490,10466,25,True,3,3
+B3_single,test/Titanic/10369_10490/s02,images/Titanic/10369_10490,10430,61,True,5,5
+B3_single,test/Titanic/1318_1367/s04,images/Titanic/1318_1367,1360,8,True,1,1
+B3_single,test/Titanic/13426_13607/s00,images/Titanic/13426_13607,13506,43,False,,43
+B3_single,test/Titanic/13426_13607/s00,images/Titanic/13426_13607,13583,25,False,,25
+B3_single,test/Titanic/16423_16544/s00,images/Titanic/16423_16544,16490,32,True,0,0
+B3_single,test/Titanic/16423_16544/s00,images/Titanic/16423_16544,16527,18,True,2,2
+B3_single,test/Titanic/16903_16964/s01,images/Titanic/16903_16964,16941,24,True,16,16
+B3_single,test/Titanic/1738_1919/s00,images/Titanic/1738_1919,1816,104,True,3,3
+B3_single,test/Titanic/18881_19001/s00,images/Titanic/18881_19001,18933,9,True,0,0
+B3_single,test/Titanic/22897_23077/s00,images/Titanic/22897_23077,22979,9,False,,9
+B3_single,test/Titanic/22897_23077/s00,images/Titanic/22897_23077,23002,15,False,,15
+B3_single,test/Titanic/22897_23077/s00,images/Titanic/22897_23077,23044,34,False,,34
+B3_single,test/Titanic/359_420/s00,images/Titanic/359_420,404,11,False,,11
+B3_single,test/Titanic/419_600/s01,images/Titanic/419_600,499,102,True,2,2
+B3_single,test/Titanic/6173_6294/s00,images/Titanic/6173_6294,6184,39,True,17,17
+B3_single,test/Titanic/6173_6294/s00,images/Titanic/6173_6294,6239,56,True,2,2
+B3_single,test/Titanic/6173_6294/s01,images/Titanic/6173_6294,6202,50,True,0,0
+B3_single,test/Titanic/6173_6294/s01,images/Titanic/6173_6294,6257,26,True,0,0
+B3_single,test/Titanic/6293_6474/s00,images/Titanic/6293_6474,6369,40,True,19,19
+B3_single,test/Titanic/6293_6474/s01,images/Titanic/6293_6474,6367,108,True,37,37
+B3_single,test/Titanic/6293_6474/s02,images/Titanic/6293_6474,6395,80,True,0,0
+B3_single,test/Titanic/7732_7853/s01,images/Titanic/7732_7853,7832,22,True,0,0
+B3_single,test/Titanic/8367_8512/s02,images/Titanic/8367_8512,8430,62,True,8,8
+B3_single,test/West World/22872_23016/s00,images/West World/22872_23016,22964,28,False,,28
+B3_single,test/West World/22872_23016/s01,images/West World/22872_23016,22883,15,False,,15
+B3_single,test/West World/24168_24240/s00,images/West World/24168_24240,24220,2,False,,2
+B3_single,test/West World/33264_33408/s00,images/West World/33264_33408,33288,37,False,,37
+B3_single,test/West World/33264_33408/s00,images/West World/33264_33408,33337,72,False,,72
+B3_single,test/West World/37512_37656/s00,images/West World/37512_37656,37564,18,True,8,8
+B3_single,test/West World/37512_37656/s00,images/West World/37512_37656,37583,31,True,4,4
+B3_single,test/West World/37512_37656/s00,images/West World/37512_37656,37621,36,True,4,4
+B3_single,test/West World/43968_44040/s00,images/West World/43968_44040,44037,4,True,0,0
+B3_single,test/West World/45648_45696/s00,images/West World/45648_45696,45671,26,False,,26
+B3_single,test/West World/66360_66456/s00,images/West World/66360_66456,66417,23,True,11,11
+B3_single,test/West World/66360_66456/s00,images/West World/66360_66456,66441,16,False,,16
+B3_single,test/West World/66648_66720/s01,images/West World/66648_66720,66652,41,False,,41
+confirm2,test/CBS This Morning/11118_11359/s00,images/CBS This Morning/11118_11359,11326,34,True,0,0
+confirm2,test/CBS This Morning/11118_11359/s01,images/CBS This Morning/11118_11359,11178,83,True,0,0
+confirm2,test/CBS This Morning/11118_11359/s01,images/CBS This Morning/11118_11359,11274,86,True,5,5
+confirm2,test/CBS This Morning/11118_11359/s02,images/CBS This Morning/11118_11359,11304,56,False,,56
+confirm2,test/CBS This Morning/11118_11359/s03,images/CBS This Morning/11118_11359,11175,127,True,0,0
+confirm2,test/CBS This Morning/11118_11359/s03,images/CBS This Morning/11118_11359,11313,47,True,38,38
+confirm2,test/CBS This Morning/12137_12258/s00,images/CBS This Morning/12137_12258,12148,78,False,,78
+confirm2,test/CBS This Morning/12137_12258/s00,images/CBS This Morning/12137_12258,12229,30,True,7,7
+confirm2,test/CBS This Morning/12137_12258/s01,images/CBS This Morning/12137_12258,12141,11,True,0,0
+confirm2,test/CBS This Morning/12137_12258/s01,images/CBS This Morning/12137_12258,12153,58,False,,58
+confirm2,test/CBS This Morning/12137_12258/s01,images/CBS This Morning/12137_12258,12213,10,False,,10
+confirm2,test/CBS This Morning/12137_12258/s01,images/CBS This Morning/12137_12258,12224,35,True,1,1
+confirm2,test/CBS This Morning/12137_12258/s02,images/CBS This Morning/12137_12258,12144,11,True,0,0
+confirm2,test/CBS This Morning/12137_12258/s02,images/CBS This Morning/12137_12258,12156,43,False,,43
+confirm2,test/CBS This Morning/12137_12258/s02,images/CBS This Morning/12137_12258,12201,58,True,0,0
+confirm2,test/CBS This Morning/12137_12258/s03,images/CBS This Morning/12137_12258,12224,35,True,0,0
+confirm2,test/CBS This Morning/12407_12648/s00,images/CBS This Morning/12407_12648,12432,63,True,2,2
+confirm2,test/CBS This Morning/12407_12648/s00,images/CBS This Morning/12407_12648,12496,45,False,,45
+confirm2,test/CBS This Morning/12407_12648/s00,images/CBS This Morning/12407_12648,12542,74,True,0,0
+confirm2,test/CBS This Morning/12407_12648/s00,images/CBS This Morning/12407_12648,12625,24,True,7,7
+confirm2,test/CBS This Morning/12407_12648/s01,images/CBS This Morning/12407_12648,12433,81,True,0,0
+confirm2,test/CBS This Morning/12407_12648/s01,images/CBS This Morning/12407_12648,12520,49,True,0,0
+confirm2,test/CBS This Morning/12407_12648/s01,images/CBS This Morning/12407_12648,12589,27,True,3,3
+confirm2,test/CBS This Morning/12407_12648/s01,images/CBS This Morning/12407_12648,12621,28,True,4,4
+confirm2,test/CBS This Morning/12407_12648/s02,images/CBS This Morning/12407_12648,12514,64,True,0,0
+confirm2,test/CBS This Morning/12407_12648/s02,images/CBS This Morning/12407_12648,12600,49,False,,49
+confirm2,test/CBS This Morning/12407_12648/s03,images/CBS This Morning/12407_12648,12447,202,True,1,1
+confirm2,test/CBS This Morning/1738_1919/s00,images/CBS This Morning/1738_1919,1763,53,False,,53
+confirm2,test/CBS This Morning/1738_1919/s00,images/CBS This Morning/1738_1919,1890,30,False,,30
+confirm2,test/CBS This Morning/1738_1919/s01,images/CBS This Morning/1738_1919,1760,81,False,,81
+confirm2,test/CBS This Morning/1738_1919/s01,images/CBS This Morning/1738_1919,1845,75,False,,75
+confirm2,test/CBS This Morning/1738_1919/s02,images/CBS This Morning/1738_1919,1767,105,True,4,4
+confirm2,test/CBS This Morning/1738_1919/s02,images/CBS This Morning/1738_1919,1880,21,False,,21
+confirm2,test/CBS This Morning/1738_1919/s02,images/CBS This Morning/1738_1919,1912,8,True,0,0
+confirm2,test/CBS This Morning/1738_1919/s04,images/CBS This Morning/1738_1919,1779,141,True,2,2
+confirm2,test/CBS This Morning/1948_2128/s00,images/CBS This Morning/1948_2128,2096,33,True,6,6
+confirm2,test/CBS This Morning/2487_2818/s00,images/CBS This Morning/2487_2818,2606,90,True,4,4
+confirm2,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2508,12,False,,12
+confirm2,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2607,23,True,1,1
+confirm2,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2741,31,True,1,1
+confirm2,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2773,24,False,,24
+confirm2,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2798,21,True,0,0
+confirm2,test/CBS This Morning/2487_2818/s02,images/CBS This Morning/2487_2818,2502,43,True,2,2
+confirm2,test/CBS This Morning/2487_2818/s02,images/CBS This Morning/2487_2818,2722,97,True,10,10
+confirm2,test/CBS This Morning/4165_4256/s00,images/CBS This Morning/4165_4256,4212,45,True,1,1
+confirm2,test/CBS This Morning/4165_4256/s01,images/CBS This Morning/4165_4256,4201,8,True,0,0
+confirm2,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5827,14,True,0,0
+confirm2,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5852,16,True,0,0
+confirm2,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5886,18,True,0,0
+confirm2,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5909,7,True,6,6
+confirm2,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5920,36,True,0,0
+confirm2,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5994,2,False,,2
+confirm2,test/CBS This Morning/5784_5995/s03,images/CBS This Morning/5784_5995,5835,161,False,,161
+confirm2,test/CBS This Morning/5784_5995/s04,images/CBS This Morning/5784_5995,5931,31,False,,31
+confirm2,test/CBS This Morning/5784_5995/s04,images/CBS This Morning/5784_5995,5968,28,False,,28
+confirm2,test/CBS This Morning/7162_7283/s00,images/CBS This Morning/7162_7283,7217,67,True,6,6
+confirm2,test/CBS This Morning/7162_7283/s05,images/CBS This Morning/7162_7283,7199,21,False,,21
+confirm2,test/CBS This Morning/7162_7283/s05,images/CBS This Morning/7162_7283,7241,29,False,,29
+confirm2,test/Downton Abby/12287_12348/s01,images/Downton Abby/12287_12348,12333,16,False,,16
+confirm2,test/Downton Abby/12797_12948/s01,images/Downton Abby/12797_12948,12880,69,True,0,0
+confirm2,test/Downton Abby/13906_14116/s00,images/Downton Abby/13906_14116,14108,9,True,0,0
+confirm2,test/Downton Abby/13906_14116/s01,images/Downton Abby/13906_14116,14035,60,True,11,11
+confirm2,test/Downton Abby/13906_14116/s01,images/Downton Abby/13906_14116,14099,18,True,0,0
+confirm2,test/Downton Abby/15434_15495/s03,images/Downton Abby/15434_15495,15469,27,True,9,9
+confirm2,test/Downton Abby/15434_15495/s05,images/Downton Abby/15434_15495,15469,27,False,,27
+confirm2,test/Downton Abby/17292_17533/s01,images/Downton Abby/17292_17533,17328,206,True,1,1
+confirm2,test/Downton Abby/17292_17533/s03,images/Downton Abby/17292_17533,17483,51,False,,51
+confirm2,test/Downton Abby/17292_17533/s04,images/Downton Abby/17292_17533,17481,30,False,,30
+confirm2,test/Downton Abby/17292_17533/s05,images/Downton Abby/17292_17533,17417,8,False,,8
+confirm2,test/Downton Abby/17292_17533/s05,images/Downton Abby/17292_17533,17494,40,False,,40
+confirm2,test/Downton Abby/17292_17533/s06,images/Downton Abby/17292_17533,17402,89,False,,89
+confirm2,test/Downton Abby/17292_17533/s06,images/Downton Abby/17292_17533,17502,32,False,,32
+confirm2,test/Downton Abby/2307_2458/s00,images/Downton Abby/2307_2458,2442,17,False,,17
+confirm2,test/Downton Abby/2967_3177/s00,images/Downton Abby/2967_3177,3116,37,True,2,2
+confirm2,test/Downton Abby/2967_3177/s01,images/Downton Abby/2967_3177,3037,12,True,8,8
+confirm2,test/Downton Abby/2967_3177/s01,images/Downton Abby/2967_3177,3111,42,True,0,0
+confirm2,test/Downton Abby/3176_3267/s00,images/Downton Abby/3176_3267,3235,33,True,0,0
+confirm2,test/Downton Abby/3176_3267/s01,images/Downton Abby/3176_3267,3243,9,True,0,0
+confirm2,test/Downton Abby/3176_3267/s01,images/Downton Abby/3176_3267,3257,11,False,,11
+confirm2,test/Downton Abby/4615_4736/s00,images/Downton Abby/4615_4736,4655,82,True,41,41
+confirm2,test/Downton Abby/4735_4856/s00,images/Downton Abby/4735_4856,4749,31,False,,31
+confirm2,test/Downton Abby/4735_4856/s00,images/Downton Abby/4735_4856,4784,4,False,,4
+confirm2,test/Downton Abby/4735_4856/s00,images/Downton Abby/4735_4856,4829,15,False,,15
+confirm2,test/Downton Abby/4735_4856/s00,images/Downton Abby/4735_4856,4845,12,False,,12
+confirm2,test/Downton Abby/6323_6504/s01,images/Downton Abby/6323_6504,6451,54,True,0,0
+confirm2,test/Downton Abby/8391_8482/s00,images/Downton Abby/8391_8482,8411,26,True,7,7
+confirm2,test/Downton Abby/8391_8482/s00,images/Downton Abby/8391_8482,8443,22,True,0,0
+confirm2,test/Downton Abby/9770_9861/s00,images/Downton Abby/9770_9861,9821,41,False,,41
+confirm2,test/Downton Abby/9770_9861/s01,images/Downton Abby/9770_9861,9811,24,False,,24
+confirm2,test/Hell's Kitchen/104235_104266/s00,images/Hell's Kitchen/104235_104266,104251,16,False,,16
+confirm2,test/Hell's Kitchen/110799_110830/s00,images/Hell's Kitchen/110799_110830,110822,4,True,0,0
+confirm2,test/Hell's Kitchen/209_270/s00,images/Hell's Kitchen/209_270,243,17,True,9,9
+confirm2,test/Hell's Kitchen/61048_61079/s00,images/Hell's Kitchen/61048_61079,61061,19,True,15,15
+confirm2,test/Hell's Kitchen/659_720/s00,images/Hell's Kitchen/659_720,660,22,True,0,0
+confirm2,test/Hell's Kitchen/659_720/s00,images/Hell's Kitchen/659_720,683,38,True,4,4
+confirm2,test/I Wanna Marry Harry/16159_16232/s00,images/I Wanna Marry Harry/16159_16232,16182,31,True,1,1
+confirm2,test/I Wanna Marry Harry/16159_16232/s00,images/I Wanna Marry Harry/16159_16232,16215,18,True,0,0
+confirm2,test/I Wanna Marry Harry/16159_16232/s01,images/I Wanna Marry Harry/16159_16232,16212,21,True,0,0
+confirm2,test/I Wanna Marry Harry/17070_17119/s00,images/I Wanna Marry Harry/17070_17119,17118,2,False,,2
+confirm2,test/I Wanna Marry Harry/17070_17119/s01,images/I Wanna Marry Harry/17070_17119,17094,21,True,0,0
+confirm2,test/I Wanna Marry Harry/21794_21867/s00,images/I Wanna Marry Harry/21794_21867,21820,8,False,,8
+confirm2,test/I Wanna Marry Harry/22729_22778/s00,images/I Wanna Marry Harry/22729_22778,22745,11,True,4,4
+confirm2,test/I Wanna Marry Harry/22729_22778/s00,images/I Wanna Marry Harry/22729_22778,22757,22,True,10,10
+confirm2,test/I Wanna Marry Harry/43972_44092/s00,images/I Wanna Marry Harry/43972_44092,44021,48,False,,48
+confirm2,test/I Wanna Marry Harry/56127_56200/s00,images/I Wanna Marry Harry/56127_56200,56180,21,False,,21
+confirm2,test/I Wanna Marry Harry/56127_56200/s01,images/I Wanna Marry Harry/56127_56200,56173,8,False,,8
+confirm2,test/I Wanna Marry Harry/56127_56200/s01,images/I Wanna Marry Harry/56127_56200,56197,4,False,,4
+confirm2,test/I Wanna Marry Harry/5706_5779/s00,images/I Wanna Marry Harry/5706_5779,5722,26,True,7,7
+confirm2,test/I Wanna Marry Harry/5706_5779/s01,images/I Wanna Marry Harry/5706_5779,5730,34,False,,34
+confirm2,test/I Wanna Marry Harry/5706_5779/s02,images/I Wanna Marry Harry/5706_5779,5752,14,False,,14
+confirm2,test/I Wanna Marry Harry/5994_6114/s00,images/I Wanna Marry Harry/5994_6114,6016,99,True,18,18
+confirm2,test/I Wanna Marry Harry/6137_6162/s00,images/I Wanna Marry Harry/6137_6162,6145,18,False,,18
+confirm2,test/I Wanna Marry Harry/9062_9111/s00,images/I Wanna Marry Harry/9062_9111,9090,17,True,2,2
+confirm2,test/I Wanna Marry Harry/9110_9135/s00,images/I Wanna Marry Harry/9110_9135,9129,7,False,,7
+confirm2,test/I Wanna Marry Harry/9134_9255/s00,images/I Wanna Marry Harry/9134_9255,9192,43,False,,43
+confirm2,test/I Wanna Marry Harry/9134_9255/s00,images/I Wanna Marry Harry/9134_9255,9238,13,False,,13
+confirm2,test/I Wanna Marry Harry/9134_9255/s01,images/I Wanna Marry Harry/9134_9255,9179,21,False,,21
+confirm2,test/It's Always Sunny in Philadelphia/25230_25410/s01,images/It's Always Sunny in Philadelphia/25230_25410,25270,52,True,3,3
+confirm2,test/It's Always Sunny in Philadelphia/25230_25410/s01,images/It's Always Sunny in Philadelphia/25230_25410,25341,19,True,0,0
+confirm2,test/It's Always Sunny in Philadelphia/25230_25410/s01,images/It's Always Sunny in Philadelphia/25230_25410,25407,2,False,,2
+confirm2,test/It's Always Sunny in Philadelphia/25230_25410/s01,images/It's Always Sunny in Philadelphia/25230_25410,25410,1,False,,1
+confirm2,test/It's Always Sunny in Philadelphia/25440_25530/s01,images/It's Always Sunny in Philadelphia/25440_25530,25444,10,False,,10
+confirm2,test/It's Always Sunny in Philadelphia/25440_25530/s01,images/It's Always Sunny in Philadelphia/25440_25530,25516,15,False,,15
+confirm2,test/It's Always Sunny in Philadelphia/28440_28560/s00,images/It's Always Sunny in Philadelphia/28440_28560,28453,2,False,,2
+confirm2,test/It's Always Sunny in Philadelphia/28440_28560/s00,images/It's Always Sunny in Philadelphia/28440_28560,28456,38,True,3,3
+confirm2,test/It's Always Sunny in Philadelphia/28440_28560/s01,images/It's Always Sunny in Philadelphia/28440_28560,28454,27,True,0,0
+confirm2,test/It's Always Sunny in Philadelphia/28440_28560/s01,images/It's Always Sunny in Philadelphia/28440_28560,28552,9,True,0,0
+confirm2,test/It's Always Sunny in Philadelphia/31320_31590/s00,images/It's Always Sunny in Philadelphia/31320_31590,31382,25,True,2,2
+confirm2,test/It's Always Sunny in Philadelphia/31320_31590/s00,images/It's Always Sunny in Philadelphia/31320_31590,31414,58,False,,58
+confirm2,test/It's Always Sunny in Philadelphia/31320_31590/s00,images/It's Always Sunny in Philadelphia/31320_31590,31474,117,True,12,12
+confirm2,test/It's Always Sunny in Philadelphia/31320_31590/s01,images/It's Always Sunny in Philadelphia/31320_31590,31354,24,False,,24
+confirm2,test/It's Always Sunny in Philadelphia/31320_31590/s01,images/It's Always Sunny in Philadelphia/31320_31590,31532,52,True,0,0
+confirm2,test/It's Always Sunny in Philadelphia/46470_46710/s00,images/It's Always Sunny in Philadelphia/46470_46710,46590,62,True,23,23
+confirm2,test/It's Always Sunny in Philadelphia/46470_46710/s00,images/It's Always Sunny in Philadelphia/46470_46710,46668,43,True,7,7
+confirm2,test/It's Always Sunny in Philadelphia/46470_46710/s01,images/It's Always Sunny in Philadelphia/46470_46710,46682,29,True,8,8
+confirm2,test/It's Always Sunny in Philadelphia/46470_46710/s02,images/It's Always Sunny in Philadelphia/46470_46710,46578,2,False,,2
+confirm2,test/It's Always Sunny in Philadelphia/46470_46710/s02,images/It's Always Sunny in Philadelphia/46470_46710,46587,5,False,,5
+confirm2,test/It's Always Sunny in Philadelphia/46470_46710/s02,images/It's Always Sunny in Philadelphia/46470_46710,46594,117,True,5,5
+confirm2,test/It's Always Sunny in Philadelphia/46470_46710/s03,images/It's Always Sunny in Philadelphia/46470_46710,46608,7,True,1,1
+confirm2,test/It's Always Sunny in Philadelphia/46470_46710/s03,images/It's Always Sunny in Philadelphia/46470_46710,46680,31,True,1,1
+confirm2,test/It's Always Sunny in Philadelphia/53310_53430/s01,images/It's Always Sunny in Philadelphia/53310_53430,53409,9,False,,9
+confirm2,test/It's Always Sunny in Philadelphia/53310_53430/s01,images/It's Always Sunny in Philadelphia/53310_53430,53424,7,False,,7
+confirm2,test/It's Always Sunny in Philadelphia/53310_53430/s02,images/It's Always Sunny in Philadelphia/53310_53430,53416,15,False,,15
+confirm2,test/It's Always Sunny in Philadelphia/66300_66420/s00,images/It's Always Sunny in Philadelphia/66300_66420,66365,56,True,1,1
+confirm2,test/It's Always Sunny in Philadelphia/66300_66420/s01,images/It's Always Sunny in Philadelphia/66300_66420,66304,63,True,3,3
+confirm2,test/It's Always Sunny in Philadelphia/66300_66420/s01,images/It's Always Sunny in Philadelphia/66300_66420,66400,21,True,1,1
+confirm2,test/It's Always Sunny in Philadelphia/66300_66420/s02,images/It's Always Sunny in Philadelphia/66300_66420,66304,34,True,0,0
+confirm2,test/It's Always Sunny in Philadelphia/66300_66420/s02,images/It's Always Sunny in Philadelphia/66300_66420,66344,31,True,6,6
+confirm2,test/It's Always Sunny in Philadelphia/66300_66420/s03,images/It's Always Sunny in Philadelphia/66300_66420,66349,72,True,30,30
+confirm2,test/Jamie Oliver/1175_1225/s01,images/Jamie Oliver/1175_1225,1222,4,False,,4
+confirm2,test/Jamie Oliver/1225_1300/s00,images/Jamie Oliver/1225_1300,1273,25,True,0,0
+confirm2,test/Jamie Oliver/1225_1300/s01,images/Jamie Oliver/1225_1300,1236,45,True,1,1
+confirm2,test/Jamie Oliver/1300_1350/s00,images/Jamie Oliver/1300_1350,1309,19,True,1,1
+confirm2,test/Jamie Oliver/1300_1350/s00,images/Jamie Oliver/1300_1350,1330,21,True,18,18
+confirm2,test/Jamie Oliver/1300_1350/s01,images/Jamie Oliver/1300_1350,1326,25,False,,25
+confirm2,test/Jamie Oliver/1450_1525/s00,images/Jamie Oliver/1450_1525,1485,41,True,0,0
+confirm2,test/Jamie Oliver/1450_1525/s01,images/Jamie Oliver/1450_1525,1513,11,True,0,0
+confirm2,test/Jamie Oliver/1900_1925/s00,images/Jamie Oliver/1900_1925,1909,10,True,8,8
+confirm2,test/Jamie Oliver/1900_1925/s00,images/Jamie Oliver/1900_1925,1920,6,False,,6
+confirm2,test/Jamie Oliver/1900_1925/s01,images/Jamie Oliver/1900_1925,1905,7,True,0,0
+confirm2,test/Jamie Oliver/1900_1925/s01,images/Jamie Oliver/1900_1925,1915,11,True,8,8
+confirm2,test/Jamie Oliver/2250_2275/s00,images/Jamie Oliver/2250_2275,2261,15,True,11,11
+confirm2,test/Jamie Oliver/2250_2275/s01,images/Jamie Oliver/2250_2275,2265,11,False,,11
+confirm2,test/Jamie Oliver/2575_2675/s00,images/Jamie Oliver/2575_2675,2602,14,False,,14
+confirm2,test/Jamie Oliver/2575_2675/s00,images/Jamie Oliver/2575_2675,2627,13,True,1,1
+confirm2,test/Jamie Oliver/2575_2675/s00,images/Jamie Oliver/2575_2675,2641,10,True,2,2
+confirm2,test/Jamie Oliver/2575_2675/s00,images/Jamie Oliver/2575_2675,2652,24,True,20,20
+confirm2,test/Jamie Oliver/4200_4225/s00,images/Jamie Oliver/4200_4225,4210,16,True,4,4
+confirm2,test/Jamie Oliver/4200_4225/s01,images/Jamie Oliver/4200_4225,4210,16,True,4,4
+confirm2,test/Jamie Oliver/4675_4750/s00,images/Jamie Oliver/4675_4750,4710,41,True,6,6
+confirm2,test/Jamie Oliver/5200_5375/s00,images/Jamie Oliver/5200_5375,5272,24,True,0,0
+confirm2,test/Jamie Oliver/5200_5375/s00,images/Jamie Oliver/5200_5375,5299,68,True,50,50
+confirm2,test/Jamie Oliver/5200_5375/s00,images/Jamie Oliver/5200_5375,5369,7,False,,7
+confirm2,test/Jamie Oliver/5200_5375/s01,images/Jamie Oliver/5200_5375,5271,28,True,10,10
+confirm2,test/Jamie Oliver/5200_5375/s01,images/Jamie Oliver/5200_5375,5314,41,True,17,17
+confirm2,test/Jamie Oliver/5200_5375/s01,images/Jamie Oliver/5200_5375,5359,12,True,6,6
+confirm2,test/Jamie Oliver/5200_5375/s01,images/Jamie Oliver/5200_5375,5373,3,True,1,1
+confirm2,test/Jamie Oliver/725_800/s00,images/Jamie Oliver/725_800,758,13,True,2,2
+confirm2,test/Jamie Oliver/725_800/s00,images/Jamie Oliver/725_800,773,28,True,1,1
+confirm2,test/Jamie Oliver/725_800/s01,images/Jamie Oliver/725_800,737,24,False,,24
+confirm2,test/Jamie Oliver/725_800/s01,images/Jamie Oliver/725_800,765,36,True,1,1
+confirm2,test/MLB Interview/1078_1139/s02,images/MLB Interview/1078_1139,1090,30,True,7,7
+confirm2,test/MLB Interview/18341_18942/s00,images/MLB Interview/18341_18942,18411,173,True,67,67
+confirm2,test/MLB Interview/18341_18942/s00,images/MLB Interview/18341_18942,18751,192,True,36,36
+confirm2,test/MLB Interview/18341_18942/s01,images/MLB Interview/18341_18942,18417,48,True,0,0
+confirm2,test/MLB Interview/18341_18942/s01,images/MLB Interview/18341_18942,18558,94,True,0,0
+confirm2,test/MLB Interview/18341_18942/s01,images/MLB Interview/18341_18942,18757,173,True,2,2
+confirm2,test/MLB Interview/18341_18942/s02,images/MLB Interview/18341_18942,18583,68,True,0,0
+confirm2,test/MLB Interview/18341_18942/s03,images/MLB Interview/18341_18942,18508,416,True,14,14
+confirm2,test/MLB Interview/1918_2098/s00,images/MLB Interview/1918_2098,2047,52,True,44,44
+confirm2,test/MLB Interview/1918_2098/s02,images/MLB Interview/1918_2098,1935,81,True,1,1
+confirm2,test/MLB Interview/6593_7193/s01,images/MLB Interview/6593_7193,6649,406,True,1,1
+confirm2,test/MLB Interview/6593_7193/s01,images/MLB Interview/6593_7193,7063,131,True,43,43
+confirm2,test/MLB Interview/6593_7193/s02,images/MLB Interview/6593_7193,6660,42,True,0,0
+confirm2,test/MLB Interview/6593_7193/s02,images/MLB Interview/6593_7193,6748,65,True,0,0
+confirm2,test/MLB Interview/6593_7193/s02,images/MLB Interview/6593_7193,6852,139,False,,139
+confirm2,test/MLB Interview/6593_7193/s03,images/MLB Interview/6593_7193,6960,45,True,2,2
+confirm2,test/Survivor/11178_11269/s00,images/Survivor/11178_11269,11206,64,False,,64
+confirm2,test/Survivor/12257_12378/s00,images/Survivor/12257_12378,12316,32,False,,32
+confirm2,test/Survivor/13336_13397/s01,images/Survivor/13336_13397,13373,25,True,0,0
+confirm2,test/Survivor/14055_14116/s01,images/Survivor/14055_14116,14093,24,True,5,5
+confirm2,test/Survivor/15524_15675/s03,images/Survivor/15524_15675,15669,7,True,0,0
+confirm2,test/Survivor/24275_24336/s00,images/Survivor/24275_24336,24301,36,False,,36
+confirm2,test/Survivor/24575_24726/s01,images/Survivor/24575_24726,24627,96,True,0,0
+confirm2,test/Survivor/2517_2578/s01,images/Survivor/2517_2578,2547,32,True,17,17
+confirm2,test/Survivor/4045_4076/s01,images/Survivor/4045_4076,4064,13,False,,13
+confirm2,test/Survivor/6743_6834/s00,images/Survivor/6743_6834,6748,48,True,15,15
+confirm2,test/Survivor/6743_6834/s00,images/Survivor/6743_6834,6832,3,False,,3
+confirm2,test/Survivor/6743_6834/s01,images/Survivor/6743_6834,6766,69,False,,69
+confirm2,test/Survivor/7372_7463/s01,images/Survivor/7372_7463,7420,8,False,,8
+confirm2,test/Survivor/7372_7463/s01,images/Survivor/7372_7463,7440,11,False,,11
+confirm2,test/Survivor/8811_8872/s00,images/Survivor/8811_8872,8812,49,False,,49
+confirm2,test/Titanic/0_120/s00,images/Titanic/0_120,115,6,False,,6
+confirm2,test/Titanic/10369_10490/s00,images/Titanic/10369_10490,10445,24,True,0,0
+confirm2,test/Titanic/10369_10490/s01,images/Titanic/10369_10490,10466,25,True,4,4
+confirm2,test/Titanic/10369_10490/s02,images/Titanic/10369_10490,10430,61,True,6,6
+confirm2,test/Titanic/1318_1367/s04,images/Titanic/1318_1367,1360,8,True,1,1
+confirm2,test/Titanic/13426_13607/s00,images/Titanic/13426_13607,13506,43,False,,43
+confirm2,test/Titanic/13426_13607/s00,images/Titanic/13426_13607,13583,25,False,,25
+confirm2,test/Titanic/16423_16544/s00,images/Titanic/16423_16544,16490,32,True,1,1
+confirm2,test/Titanic/16423_16544/s00,images/Titanic/16423_16544,16527,18,True,3,3
+confirm2,test/Titanic/16903_16964/s01,images/Titanic/16903_16964,16941,24,True,17,17
+confirm2,test/Titanic/1738_1919/s00,images/Titanic/1738_1919,1816,104,True,4,4
+confirm2,test/Titanic/18881_19001/s00,images/Titanic/18881_19001,18933,9,True,0,0
+confirm2,test/Titanic/22897_23077/s00,images/Titanic/22897_23077,22979,9,False,,9
+confirm2,test/Titanic/22897_23077/s00,images/Titanic/22897_23077,23002,15,False,,15
+confirm2,test/Titanic/22897_23077/s00,images/Titanic/22897_23077,23044,34,False,,34
+confirm2,test/Titanic/359_420/s00,images/Titanic/359_420,404,11,False,,11
+confirm2,test/Titanic/419_600/s01,images/Titanic/419_600,499,102,True,2,2
+confirm2,test/Titanic/6173_6294/s00,images/Titanic/6173_6294,6184,39,True,22,22
+confirm2,test/Titanic/6173_6294/s00,images/Titanic/6173_6294,6239,56,True,3,3
+confirm2,test/Titanic/6173_6294/s01,images/Titanic/6173_6294,6202,50,True,1,1
+confirm2,test/Titanic/6173_6294/s01,images/Titanic/6173_6294,6257,26,True,0,0
+confirm2,test/Titanic/6293_6474/s00,images/Titanic/6293_6474,6369,40,True,20,20
+confirm2,test/Titanic/6293_6474/s01,images/Titanic/6293_6474,6367,108,True,38,38
+confirm2,test/Titanic/6293_6474/s02,images/Titanic/6293_6474,6395,80,True,0,0
+confirm2,test/Titanic/7732_7853/s01,images/Titanic/7732_7853,7832,22,True,0,0
+confirm2,test/Titanic/8367_8512/s02,images/Titanic/8367_8512,8430,62,True,19,19
+confirm2,test/West World/22872_23016/s00,images/West World/22872_23016,22964,28,False,,28
+confirm2,test/West World/22872_23016/s01,images/West World/22872_23016,22883,15,False,,15
+confirm2,test/West World/24168_24240/s00,images/West World/24168_24240,24220,2,False,,2
+confirm2,test/West World/33264_33408/s00,images/West World/33264_33408,33288,37,False,,37
+confirm2,test/West World/33264_33408/s00,images/West World/33264_33408,33337,72,False,,72
+confirm2,test/West World/37512_37656/s00,images/West World/37512_37656,37564,18,True,14,14
+confirm2,test/West World/37512_37656/s00,images/West World/37512_37656,37583,31,True,5,5
+confirm2,test/West World/37512_37656/s00,images/West World/37512_37656,37621,36,True,14,14
+confirm2,test/West World/43968_44040/s00,images/West World/43968_44040,44037,4,True,0,0
+confirm2,test/West World/45648_45696/s00,images/West World/45648_45696,45671,26,False,,26
+confirm2,test/West World/66360_66456/s00,images/West World/66360_66456,66417,23,True,12,12
+confirm2,test/West World/66360_66456/s00,images/West World/66360_66456,66441,16,False,,16
+confirm2,test/West World/66648_66720/s01,images/West World/66648_66720,66652,41,False,,41
+ema_0_5,test/CBS This Morning/11118_11359/s00,images/CBS This Morning/11118_11359,11326,34,True,0,0
+ema_0_5,test/CBS This Morning/11118_11359/s01,images/CBS This Morning/11118_11359,11178,83,True,0,0
+ema_0_5,test/CBS This Morning/11118_11359/s01,images/CBS This Morning/11118_11359,11274,86,True,5,5
+ema_0_5,test/CBS This Morning/11118_11359/s02,images/CBS This Morning/11118_11359,11304,56,False,,56
+ema_0_5,test/CBS This Morning/11118_11359/s03,images/CBS This Morning/11118_11359,11175,127,True,0,0
+ema_0_5,test/CBS This Morning/11118_11359/s03,images/CBS This Morning/11118_11359,11313,47,True,38,38
+ema_0_5,test/CBS This Morning/12137_12258/s00,images/CBS This Morning/12137_12258,12148,78,False,,78
+ema_0_5,test/CBS This Morning/12137_12258/s00,images/CBS This Morning/12137_12258,12229,30,True,8,8
+ema_0_5,test/CBS This Morning/12137_12258/s01,images/CBS This Morning/12137_12258,12141,11,True,0,0
+ema_0_5,test/CBS This Morning/12137_12258/s01,images/CBS This Morning/12137_12258,12153,58,False,,58
+ema_0_5,test/CBS This Morning/12137_12258/s01,images/CBS This Morning/12137_12258,12213,10,False,,10
+ema_0_5,test/CBS This Morning/12137_12258/s01,images/CBS This Morning/12137_12258,12224,35,True,1,1
+ema_0_5,test/CBS This Morning/12137_12258/s02,images/CBS This Morning/12137_12258,12144,11,True,0,0
+ema_0_5,test/CBS This Morning/12137_12258/s02,images/CBS This Morning/12137_12258,12156,43,False,,43
+ema_0_5,test/CBS This Morning/12137_12258/s02,images/CBS This Morning/12137_12258,12201,58,True,0,0
+ema_0_5,test/CBS This Morning/12137_12258/s03,images/CBS This Morning/12137_12258,12224,35,True,0,0
+ema_0_5,test/CBS This Morning/12407_12648/s00,images/CBS This Morning/12407_12648,12432,63,True,3,3
+ema_0_5,test/CBS This Morning/12407_12648/s00,images/CBS This Morning/12407_12648,12496,45,False,,45
+ema_0_5,test/CBS This Morning/12407_12648/s00,images/CBS This Morning/12407_12648,12542,74,True,0,0
+ema_0_5,test/CBS This Morning/12407_12648/s00,images/CBS This Morning/12407_12648,12625,24,True,7,7
+ema_0_5,test/CBS This Morning/12407_12648/s01,images/CBS This Morning/12407_12648,12433,81,True,0,0
+ema_0_5,test/CBS This Morning/12407_12648/s01,images/CBS This Morning/12407_12648,12520,49,True,0,0
+ema_0_5,test/CBS This Morning/12407_12648/s01,images/CBS This Morning/12407_12648,12589,27,True,3,3
+ema_0_5,test/CBS This Morning/12407_12648/s01,images/CBS This Morning/12407_12648,12621,28,True,4,4
+ema_0_5,test/CBS This Morning/12407_12648/s02,images/CBS This Morning/12407_12648,12514,64,True,0,0
+ema_0_5,test/CBS This Morning/12407_12648/s02,images/CBS This Morning/12407_12648,12600,49,False,,49
+ema_0_5,test/CBS This Morning/12407_12648/s03,images/CBS This Morning/12407_12648,12447,202,True,1,1
+ema_0_5,test/CBS This Morning/1738_1919/s00,images/CBS This Morning/1738_1919,1763,53,False,,53
+ema_0_5,test/CBS This Morning/1738_1919/s00,images/CBS This Morning/1738_1919,1890,30,False,,30
+ema_0_5,test/CBS This Morning/1738_1919/s01,images/CBS This Morning/1738_1919,1760,81,False,,81
+ema_0_5,test/CBS This Morning/1738_1919/s01,images/CBS This Morning/1738_1919,1845,75,False,,75
+ema_0_5,test/CBS This Morning/1738_1919/s02,images/CBS This Morning/1738_1919,1767,105,True,4,4
+ema_0_5,test/CBS This Morning/1738_1919/s02,images/CBS This Morning/1738_1919,1880,21,False,,21
+ema_0_5,test/CBS This Morning/1738_1919/s02,images/CBS This Morning/1738_1919,1912,8,True,0,0
+ema_0_5,test/CBS This Morning/1738_1919/s04,images/CBS This Morning/1738_1919,1779,141,True,2,2
+ema_0_5,test/CBS This Morning/1948_2128/s00,images/CBS This Morning/1948_2128,2096,33,True,6,6
+ema_0_5,test/CBS This Morning/2487_2818/s00,images/CBS This Morning/2487_2818,2606,90,True,6,6
+ema_0_5,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2508,12,False,,12
+ema_0_5,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2607,23,True,1,1
+ema_0_5,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2741,31,True,1,1
+ema_0_5,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2773,24,False,,24
+ema_0_5,test/CBS This Morning/2487_2818/s01,images/CBS This Morning/2487_2818,2798,21,True,0,0
+ema_0_5,test/CBS This Morning/2487_2818/s02,images/CBS This Morning/2487_2818,2502,43,True,3,3
+ema_0_5,test/CBS This Morning/2487_2818/s02,images/CBS This Morning/2487_2818,2722,97,True,10,10
+ema_0_5,test/CBS This Morning/4165_4256/s00,images/CBS This Morning/4165_4256,4212,45,True,1,1
+ema_0_5,test/CBS This Morning/4165_4256/s01,images/CBS This Morning/4165_4256,4201,8,True,0,0
+ema_0_5,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5827,14,True,0,0
+ema_0_5,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5852,16,True,0,0
+ema_0_5,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5886,18,True,0,0
+ema_0_5,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5909,7,True,0,0
+ema_0_5,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5920,36,True,0,0
+ema_0_5,test/CBS This Morning/5784_5995/s00,images/CBS This Morning/5784_5995,5994,2,False,,2
+ema_0_5,test/CBS This Morning/5784_5995/s03,images/CBS This Morning/5784_5995,5835,161,False,,161
+ema_0_5,test/CBS This Morning/5784_5995/s04,images/CBS This Morning/5784_5995,5931,31,False,,31
+ema_0_5,test/CBS This Morning/5784_5995/s04,images/CBS This Morning/5784_5995,5968,28,False,,28
+ema_0_5,test/CBS This Morning/7162_7283/s00,images/CBS This Morning/7162_7283,7217,67,True,5,5
+ema_0_5,test/CBS This Morning/7162_7283/s05,images/CBS This Morning/7162_7283,7199,21,False,,21
+ema_0_5,test/CBS This Morning/7162_7283/s05,images/CBS This Morning/7162_7283,7241,29,False,,29
+ema_0_5,test/Downton Abby/12287_12348/s01,images/Downton Abby/12287_12348,12333,16,False,,16
+ema_0_5,test/Downton Abby/12797_12948/s01,images/Downton Abby/12797_12948,12880,69,True,0,0
+ema_0_5,test/Downton Abby/13906_14116/s00,images/Downton Abby/13906_14116,14108,9,True,0,0
+ema_0_5,test/Downton Abby/13906_14116/s01,images/Downton Abby/13906_14116,14035,60,True,11,11
+ema_0_5,test/Downton Abby/13906_14116/s01,images/Downton Abby/13906_14116,14099,18,True,0,0
+ema_0_5,test/Downton Abby/15434_15495/s03,images/Downton Abby/15434_15495,15469,27,True,9,9
+ema_0_5,test/Downton Abby/15434_15495/s05,images/Downton Abby/15434_15495,15469,27,False,,27
+ema_0_5,test/Downton Abby/17292_17533/s01,images/Downton Abby/17292_17533,17328,206,True,1,1
+ema_0_5,test/Downton Abby/17292_17533/s03,images/Downton Abby/17292_17533,17483,51,False,,51
+ema_0_5,test/Downton Abby/17292_17533/s04,images/Downton Abby/17292_17533,17481,30,False,,30
+ema_0_5,test/Downton Abby/17292_17533/s05,images/Downton Abby/17292_17533,17417,8,False,,8
+ema_0_5,test/Downton Abby/17292_17533/s05,images/Downton Abby/17292_17533,17494,40,False,,40
+ema_0_5,test/Downton Abby/17292_17533/s06,images/Downton Abby/17292_17533,17402,89,False,,89
+ema_0_5,test/Downton Abby/17292_17533/s06,images/Downton Abby/17292_17533,17502,32,False,,32
+ema_0_5,test/Downton Abby/2307_2458/s00,images/Downton Abby/2307_2458,2442,17,False,,17
+ema_0_5,test/Downton Abby/2967_3177/s00,images/Downton Abby/2967_3177,3116,37,True,2,2
+ema_0_5,test/Downton Abby/2967_3177/s01,images/Downton Abby/2967_3177,3037,12,True,8,8
+ema_0_5,test/Downton Abby/2967_3177/s01,images/Downton Abby/2967_3177,3111,42,True,0,0
+ema_0_5,test/Downton Abby/3176_3267/s00,images/Downton Abby/3176_3267,3235,33,True,0,0
+ema_0_5,test/Downton Abby/3176_3267/s01,images/Downton Abby/3176_3267,3243,9,True,0,0
+ema_0_5,test/Downton Abby/3176_3267/s01,images/Downton Abby/3176_3267,3257,11,False,,11
+ema_0_5,test/Downton Abby/4615_4736/s00,images/Downton Abby/4615_4736,4655,82,True,41,41
+ema_0_5,test/Downton Abby/4735_4856/s00,images/Downton Abby/4735_4856,4749,31,False,,31
+ema_0_5,test/Downton Abby/4735_4856/s00,images/Downton Abby/4735_4856,4784,4,False,,4
+ema_0_5,test/Downton Abby/4735_4856/s00,images/Downton Abby/4735_4856,4829,15,False,,15
+ema_0_5,test/Downton Abby/4735_4856/s00,images/Downton Abby/4735_4856,4845,12,False,,12
+ema_0_5,test/Downton Abby/6323_6504/s01,images/Downton Abby/6323_6504,6451,54,True,0,0
+ema_0_5,test/Downton Abby/8391_8482/s00,images/Downton Abby/8391_8482,8411,26,True,10,10
+ema_0_5,test/Downton Abby/8391_8482/s00,images/Downton Abby/8391_8482,8443,22,True,0,0
+ema_0_5,test/Downton Abby/9770_9861/s00,images/Downton Abby/9770_9861,9821,41,False,,41
+ema_0_5,test/Downton Abby/9770_9861/s01,images/Downton Abby/9770_9861,9811,24,False,,24
+ema_0_5,test/Hell's Kitchen/104235_104266/s00,images/Hell's Kitchen/104235_104266,104251,16,False,,16
+ema_0_5,test/Hell's Kitchen/110799_110830/s00,images/Hell's Kitchen/110799_110830,110822,4,True,0,0
+ema_0_5,test/Hell's Kitchen/209_270/s00,images/Hell's Kitchen/209_270,243,17,True,8,8
+ema_0_5,test/Hell's Kitchen/61048_61079/s00,images/Hell's Kitchen/61048_61079,61061,19,True,15,15
+ema_0_5,test/Hell's Kitchen/659_720/s00,images/Hell's Kitchen/659_720,660,22,True,0,0
+ema_0_5,test/Hell's Kitchen/659_720/s00,images/Hell's Kitchen/659_720,683,38,True,4,4
+ema_0_5,test/I Wanna Marry Harry/16159_16232/s00,images/I Wanna Marry Harry/16159_16232,16182,31,True,0,0
+ema_0_5,test/I Wanna Marry Harry/16159_16232/s00,images/I Wanna Marry Harry/16159_16232,16215,18,True,0,0
+ema_0_5,test/I Wanna Marry Harry/16159_16232/s01,images/I Wanna Marry Harry/16159_16232,16212,21,True,0,0
+ema_0_5,test/I Wanna Marry Harry/17070_17119/s00,images/I Wanna Marry Harry/17070_17119,17118,2,False,,2
+ema_0_5,test/I Wanna Marry Harry/17070_17119/s01,images/I Wanna Marry Harry/17070_17119,17094,21,True,0,0
+ema_0_5,test/I Wanna Marry Harry/21794_21867/s00,images/I Wanna Marry Harry/21794_21867,21820,8,False,,8
+ema_0_5,test/I Wanna Marry Harry/22729_22778/s00,images/I Wanna Marry Harry/22729_22778,22745,11,True,4,4
+ema_0_5,test/I Wanna Marry Harry/22729_22778/s00,images/I Wanna Marry Harry/22729_22778,22757,22,True,10,10
+ema_0_5,test/I Wanna Marry Harry/43972_44092/s00,images/I Wanna Marry Harry/43972_44092,44021,48,False,,48
+ema_0_5,test/I Wanna Marry Harry/56127_56200/s00,images/I Wanna Marry Harry/56127_56200,56180,21,False,,21
+ema_0_5,test/I Wanna Marry Harry/56127_56200/s01,images/I Wanna Marry Harry/56127_56200,56173,8,False,,8
+ema_0_5,test/I Wanna Marry Harry/56127_56200/s01,images/I Wanna Marry Harry/56127_56200,56197,4,False,,4
+ema_0_5,test/I Wanna Marry Harry/5706_5779/s00,images/I Wanna Marry Harry/5706_5779,5722,26,True,6,6
+ema_0_5,test/I Wanna Marry Harry/5706_5779/s01,images/I Wanna Marry Harry/5706_5779,5730,34,False,,34
+ema_0_5,test/I Wanna Marry Harry/5706_5779/s02,images/I Wanna Marry Harry/5706_5779,5752,14,False,,14
+ema_0_5,test/I Wanna Marry Harry/5994_6114/s00,images/I Wanna Marry Harry/5994_6114,6016,99,True,17,17
+ema_0_5,test/I Wanna Marry Harry/6137_6162/s00,images/I Wanna Marry Harry/6137_6162,6145,18,False,,18
+ema_0_5,test/I Wanna Marry Harry/9062_9111/s00,images/I Wanna Marry Harry/9062_9111,9090,17,True,2,2
+ema_0_5,test/I Wanna Marry Harry/9110_9135/s00,images/I Wanna Marry Harry/9110_9135,9129,7,False,,7
+ema_0_5,test/I Wanna Marry Harry/9134_9255/s00,images/I Wanna Marry Harry/9134_9255,9192,43,False,,43
+ema_0_5,test/I Wanna Marry Harry/9134_9255/s00,images/I Wanna Marry Harry/9134_9255,9238,13,False,,13
+ema_0_5,test/I Wanna Marry Harry/9134_9255/s01,images/I Wanna Marry Harry/9134_9255,9179,21,False,,21
+ema_0_5,test/It's Always Sunny in Philadelphia/25230_25410/s01,images/It's Always Sunny in Philadelphia/25230_25410,25270,52,True,3,3
+ema_0_5,test/It's Always Sunny in Philadelphia/25230_25410/s01,images/It's Always Sunny in Philadelphia/25230_25410,25341,19,True,0,0
+ema_0_5,test/It's Always Sunny in Philadelphia/25230_25410/s01,images/It's Always Sunny in Philadelphia/25230_25410,25407,2,False,,2
+ema_0_5,test/It's Always Sunny in Philadelphia/25230_25410/s01,images/It's Always Sunny in Philadelphia/25230_25410,25410,1,False,,1
+ema_0_5,test/It's Always Sunny in Philadelphia/25440_25530/s01,images/It's Always Sunny in Philadelphia/25440_25530,25444,10,False,,10
+ema_0_5,test/It's Always Sunny in Philadelphia/25440_25530/s01,images/It's Always Sunny in Philadelphia/25440_25530,25516,15,False,,15
+ema_0_5,test/It's Always Sunny in Philadelphia/28440_28560/s00,images/It's Always Sunny in Philadelphia/28440_28560,28453,2,False,,2
+ema_0_5,test/It's Always Sunny in Philadelphia/28440_28560/s00,images/It's Always Sunny in Philadelphia/28440_28560,28456,38,True,3,3
+ema_0_5,test/It's Always Sunny in Philadelphia/28440_28560/s01,images/It's Always Sunny in Philadelphia/28440_28560,28454,27,True,0,0
+ema_0_5,test/It's Always Sunny in Philadelphia/28440_28560/s01,images/It's Always Sunny in Philadelphia/28440_28560,28552,9,True,0,0
+ema_0_5,test/It's Always Sunny in Philadelphia/31320_31590/s00,images/It's Always Sunny in Philadelphia/31320_31590,31382,25,True,2,2
+ema_0_5,test/It's Always Sunny in Philadelphia/31320_31590/s00,images/It's Always Sunny in Philadelphia/31320_31590,31414,58,False,,58
+ema_0_5,test/It's Always Sunny in Philadelphia/31320_31590/s00,images/It's Always Sunny in Philadelphia/31320_31590,31474,117,True,12,12
+ema_0_5,test/It's Always Sunny in Philadelphia/31320_31590/s01,images/It's Always Sunny in Philadelphia/31320_31590,31354,24,False,,24
+ema_0_5,test/It's Always Sunny in Philadelphia/31320_31590/s01,images/It's Always Sunny in Philadelphia/31320_31590,31532,52,True,0,0
+ema_0_5,test/It's Always Sunny in Philadelphia/46470_46710/s00,images/It's Always Sunny in Philadelphia/46470_46710,46590,62,True,23,23
+ema_0_5,test/It's Always Sunny in Philadelphia/46470_46710/s00,images/It's Always Sunny in Philadelphia/46470_46710,46668,43,True,11,11
+ema_0_5,test/It's Always Sunny in Philadelphia/46470_46710/s01,images/It's Always Sunny in Philadelphia/46470_46710,46682,29,True,7,7
+ema_0_5,test/It's Always Sunny in Philadelphia/46470_46710/s02,images/It's Always Sunny in Philadelphia/46470_46710,46578,2,False,,2
+ema_0_5,test/It's Always Sunny in Philadelphia/46470_46710/s02,images/It's Always Sunny in Philadelphia/46470_46710,46587,5,False,,5
+ema_0_5,test/It's Always Sunny in Philadelphia/46470_46710/s02,images/It's Always Sunny in Philadelphia/46470_46710,46594,117,True,5,5
+ema_0_5,test/It's Always Sunny in Philadelphia/46470_46710/s03,images/It's Always Sunny in Philadelphia/46470_46710,46608,7,True,1,1
+ema_0_5,test/It's Always Sunny in Philadelphia/46470_46710/s03,images/It's Always Sunny in Philadelphia/46470_46710,46680,31,True,2,2
+ema_0_5,test/It's Always Sunny in Philadelphia/53310_53430/s01,images/It's Always Sunny in Philadelphia/53310_53430,53409,9,False,,9
+ema_0_5,test/It's Always Sunny in Philadelphia/53310_53430/s01,images/It's Always Sunny in Philadelphia/53310_53430,53424,7,False,,7
+ema_0_5,test/It's Always Sunny in Philadelphia/53310_53430/s02,images/It's Always Sunny in Philadelphia/53310_53430,53416,15,False,,15
+ema_0_5,test/It's Always Sunny in Philadelphia/66300_66420/s00,images/It's Always Sunny in Philadelphia/66300_66420,66365,56,True,1,1
+ema_0_5,test/It's Always Sunny in Philadelphia/66300_66420/s01,images/It's Always Sunny in Philadelphia/66300_66420,66304,63,True,3,3
+ema_0_5,test/It's Always Sunny in Philadelphia/66300_66420/s01,images/It's Always Sunny in Philadelphia/66300_66420,66400,21,True,1,1
+ema_0_5,test/It's Always Sunny in Philadelphia/66300_66420/s02,images/It's Always Sunny in Philadelphia/66300_66420,66304,34,True,0,0
+ema_0_5,test/It's Always Sunny in Philadelphia/66300_66420/s02,images/It's Always Sunny in Philadelphia/66300_66420,66344,31,True,6,6
+ema_0_5,test/It's Always Sunny in Philadelphia/66300_66420/s03,images/It's Always Sunny in Philadelphia/66300_66420,66349,72,True,29,29
+ema_0_5,test/Jamie Oliver/1175_1225/s01,images/Jamie Oliver/1175_1225,1222,4,False,,4
+ema_0_5,test/Jamie Oliver/1225_1300/s00,images/Jamie Oliver/1225_1300,1273,25,True,0,0
+ema_0_5,test/Jamie Oliver/1225_1300/s01,images/Jamie Oliver/1225_1300,1236,45,True,1,1
+ema_0_5,test/Jamie Oliver/1300_1350/s00,images/Jamie Oliver/1300_1350,1309,19,True,0,0
+ema_0_5,test/Jamie Oliver/1300_1350/s00,images/Jamie Oliver/1300_1350,1330,21,True,18,18
+ema_0_5,test/Jamie Oliver/1300_1350/s01,images/Jamie Oliver/1300_1350,1326,25,False,,25
+ema_0_5,test/Jamie Oliver/1450_1525/s00,images/Jamie Oliver/1450_1525,1485,41,True,0,0
+ema_0_5,test/Jamie Oliver/1450_1525/s01,images/Jamie Oliver/1450_1525,1513,11,True,0,0
+ema_0_5,test/Jamie Oliver/1900_1925/s00,images/Jamie Oliver/1900_1925,1909,10,True,8,8
+ema_0_5,test/Jamie Oliver/1900_1925/s00,images/Jamie Oliver/1900_1925,1920,6,False,,6
+ema_0_5,test/Jamie Oliver/1900_1925/s01,images/Jamie Oliver/1900_1925,1905,7,True,0,0
+ema_0_5,test/Jamie Oliver/1900_1925/s01,images/Jamie Oliver/1900_1925,1915,11,True,9,9
+ema_0_5,test/Jamie Oliver/2250_2275/s00,images/Jamie Oliver/2250_2275,2261,15,True,12,12
+ema_0_5,test/Jamie Oliver/2250_2275/s01,images/Jamie Oliver/2250_2275,2265,11,False,,11
+ema_0_5,test/Jamie Oliver/2575_2675/s00,images/Jamie Oliver/2575_2675,2602,14,False,,14
+ema_0_5,test/Jamie Oliver/2575_2675/s00,images/Jamie Oliver/2575_2675,2627,13,True,3,3
+ema_0_5,test/Jamie Oliver/2575_2675/s00,images/Jamie Oliver/2575_2675,2641,10,True,1,1
+ema_0_5,test/Jamie Oliver/2575_2675/s00,images/Jamie Oliver/2575_2675,2652,24,True,12,12
+ema_0_5,test/Jamie Oliver/4200_4225/s00,images/Jamie Oliver/4200_4225,4210,16,True,4,4
+ema_0_5,test/Jamie Oliver/4200_4225/s01,images/Jamie Oliver/4200_4225,4210,16,True,3,3
+ema_0_5,test/Jamie Oliver/4675_4750/s00,images/Jamie Oliver/4675_4750,4710,41,True,6,6
+ema_0_5,test/Jamie Oliver/5200_5375/s00,images/Jamie Oliver/5200_5375,5272,24,True,0,0
+ema_0_5,test/Jamie Oliver/5200_5375/s00,images/Jamie Oliver/5200_5375,5299,68,True,49,49
+ema_0_5,test/Jamie Oliver/5200_5375/s00,images/Jamie Oliver/5200_5375,5369,7,False,,7
+ema_0_5,test/Jamie Oliver/5200_5375/s01,images/Jamie Oliver/5200_5375,5271,28,True,10,10
+ema_0_5,test/Jamie Oliver/5200_5375/s01,images/Jamie Oliver/5200_5375,5314,41,True,32,32
+ema_0_5,test/Jamie Oliver/5200_5375/s01,images/Jamie Oliver/5200_5375,5359,12,True,6,6
+ema_0_5,test/Jamie Oliver/5200_5375/s01,images/Jamie Oliver/5200_5375,5373,3,True,1,1
+ema_0_5,test/Jamie Oliver/725_800/s00,images/Jamie Oliver/725_800,758,13,True,2,2
+ema_0_5,test/Jamie Oliver/725_800/s00,images/Jamie Oliver/725_800,773,28,True,0,0
+ema_0_5,test/Jamie Oliver/725_800/s01,images/Jamie Oliver/725_800,737,24,False,,24
+ema_0_5,test/Jamie Oliver/725_800/s01,images/Jamie Oliver/725_800,765,36,True,1,1
+ema_0_5,test/MLB Interview/1078_1139/s02,images/MLB Interview/1078_1139,1090,30,False,,30
+ema_0_5,test/MLB Interview/18341_18942/s00,images/MLB Interview/18341_18942,18411,173,True,67,67
+ema_0_5,test/MLB Interview/18341_18942/s00,images/MLB Interview/18341_18942,18751,192,True,35,35
+ema_0_5,test/MLB Interview/18341_18942/s01,images/MLB Interview/18341_18942,18417,48,True,0,0
+ema_0_5,test/MLB Interview/18341_18942/s01,images/MLB Interview/18341_18942,18558,94,True,0,0
+ema_0_5,test/MLB Interview/18341_18942/s01,images/MLB Interview/18341_18942,18757,173,True,2,2
+ema_0_5,test/MLB Interview/18341_18942/s02,images/MLB Interview/18341_18942,18583,68,True,0,0
+ema_0_5,test/MLB Interview/18341_18942/s03,images/MLB Interview/18341_18942,18508,416,True,14,14
+ema_0_5,test/MLB Interview/1918_2098/s00,images/MLB Interview/1918_2098,2047,52,True,44,44
+ema_0_5,test/MLB Interview/1918_2098/s02,images/MLB Interview/1918_2098,1935,81,True,1,1
+ema_0_5,test/MLB Interview/6593_7193/s01,images/MLB Interview/6593_7193,6649,406,True,1,1
+ema_0_5,test/MLB Interview/6593_7193/s01,images/MLB Interview/6593_7193,7063,131,True,43,43
+ema_0_5,test/MLB Interview/6593_7193/s02,images/MLB Interview/6593_7193,6660,42,True,0,0
+ema_0_5,test/MLB Interview/6593_7193/s02,images/MLB Interview/6593_7193,6748,65,True,0,0
+ema_0_5,test/MLB Interview/6593_7193/s02,images/MLB Interview/6593_7193,6852,139,False,,139
+ema_0_5,test/MLB Interview/6593_7193/s03,images/MLB Interview/6593_7193,6960,45,True,1,1
+ema_0_5,test/Survivor/11178_11269/s00,images/Survivor/11178_11269,11206,64,False,,64
+ema_0_5,test/Survivor/12257_12378/s00,images/Survivor/12257_12378,12316,32,False,,32
+ema_0_5,test/Survivor/13336_13397/s01,images/Survivor/13336_13397,13373,25,True,0,0
+ema_0_5,test/Survivor/14055_14116/s01,images/Survivor/14055_14116,14093,24,True,5,5
+ema_0_5,test/Survivor/15524_15675/s03,images/Survivor/15524_15675,15669,7,True,0,0
+ema_0_5,test/Survivor/24275_24336/s00,images/Survivor/24275_24336,24301,36,False,,36
+ema_0_5,test/Survivor/24575_24726/s01,images/Survivor/24575_24726,24627,96,True,0,0
+ema_0_5,test/Survivor/2517_2578/s01,images/Survivor/2517_2578,2547,32,True,17,17
+ema_0_5,test/Survivor/4045_4076/s01,images/Survivor/4045_4076,4064,13,False,,13
+ema_0_5,test/Survivor/6743_6834/s00,images/Survivor/6743_6834,6748,48,True,15,15
+ema_0_5,test/Survivor/6743_6834/s00,images/Survivor/6743_6834,6832,3,False,,3
+ema_0_5,test/Survivor/6743_6834/s01,images/Survivor/6743_6834,6766,69,False,,69
+ema_0_5,test/Survivor/7372_7463/s01,images/Survivor/7372_7463,7420,8,False,,8
+ema_0_5,test/Survivor/7372_7463/s01,images/Survivor/7372_7463,7440,11,False,,11
+ema_0_5,test/Survivor/8811_8872/s00,images/Survivor/8811_8872,8812,49,False,,49
+ema_0_5,test/Titanic/0_120/s00,images/Titanic/0_120,115,6,False,,6
+ema_0_5,test/Titanic/10369_10490/s00,images/Titanic/10369_10490,10445,24,True,0,0
+ema_0_5,test/Titanic/10369_10490/s01,images/Titanic/10369_10490,10466,25,True,3,3
+ema_0_5,test/Titanic/10369_10490/s02,images/Titanic/10369_10490,10430,61,True,5,5
+ema_0_5,test/Titanic/1318_1367/s04,images/Titanic/1318_1367,1360,8,True,1,1
+ema_0_5,test/Titanic/13426_13607/s00,images/Titanic/13426_13607,13506,43,False,,43
+ema_0_5,test/Titanic/13426_13607/s00,images/Titanic/13426_13607,13583,25,False,,25
+ema_0_5,test/Titanic/16423_16544/s00,images/Titanic/16423_16544,16490,32,True,2,2
+ema_0_5,test/Titanic/16423_16544/s00,images/Titanic/16423_16544,16527,18,True,4,4
+ema_0_5,test/Titanic/16903_16964/s01,images/Titanic/16903_16964,16941,24,True,17,17
+ema_0_5,test/Titanic/1738_1919/s00,images/Titanic/1738_1919,1816,104,True,3,3
+ema_0_5,test/Titanic/18881_19001/s00,images/Titanic/18881_19001,18933,9,True,0,0
+ema_0_5,test/Titanic/22897_23077/s00,images/Titanic/22897_23077,22979,9,False,,9
+ema_0_5,test/Titanic/22897_23077/s00,images/Titanic/22897_23077,23002,15,False,,15
+ema_0_5,test/Titanic/22897_23077/s00,images/Titanic/22897_23077,23044,34,False,,34
+ema_0_5,test/Titanic/359_420/s00,images/Titanic/359_420,404,11,False,,11
+ema_0_5,test/Titanic/419_600/s01,images/Titanic/419_600,499,102,True,2,2
+ema_0_5,test/Titanic/6173_6294/s00,images/Titanic/6173_6294,6184,39,True,21,21
+ema_0_5,test/Titanic/6173_6294/s00,images/Titanic/6173_6294,6239,56,True,3,3
+ema_0_5,test/Titanic/6173_6294/s01,images/Titanic/6173_6294,6202,50,True,0,0
+ema_0_5,test/Titanic/6173_6294/s01,images/Titanic/6173_6294,6257,26,True,0,0
+ema_0_5,test/Titanic/6293_6474/s00,images/Titanic/6293_6474,6369,40,True,19,19
+ema_0_5,test/Titanic/6293_6474/s01,images/Titanic/6293_6474,6367,108,True,38,38
+ema_0_5,test/Titanic/6293_6474/s02,images/Titanic/6293_6474,6395,80,True,0,0
+ema_0_5,test/Titanic/7732_7853/s01,images/Titanic/7732_7853,7832,22,True,0,0
+ema_0_5,test/Titanic/8367_8512/s02,images/Titanic/8367_8512,8430,62,True,20,20
+ema_0_5,test/West World/22872_23016/s00,images/West World/22872_23016,22964,28,False,,28
+ema_0_5,test/West World/22872_23016/s01,images/West World/22872_23016,22883,15,False,,15
+ema_0_5,test/West World/24168_24240/s00,images/West World/24168_24240,24220,2,False,,2
+ema_0_5,test/West World/33264_33408/s00,images/West World/33264_33408,33288,37,False,,37
+ema_0_5,test/West World/33264_33408/s00,images/West World/33264_33408,33337,72,False,,72
+ema_0_5,test/West World/37512_37656/s00,images/West World/37512_37656,37564,18,True,13,13
+ema_0_5,test/West World/37512_37656/s00,images/West World/37512_37656,37583,31,True,6,6
+ema_0_5,test/West World/37512_37656/s00,images/West World/37512_37656,37621,36,True,14,14
+ema_0_5,test/West World/43968_44040/s00,images/West World/43968_44040,44037,4,True,0,0
+ema_0_5,test/West World/45648_45696/s00,images/West World/45648_45696,45671,26,False,,26
+ema_0_5,test/West World/66360_66456/s00,images/West World/66360_66456,66417,23,True,12,12
+ema_0_5,test/West World/66360_66456/s00,images/West World/66360_66456,66441,16,False,,16
+ema_0_5,test/West World/66648_66720/s01,images/West World/66648_66720,66652,41,False,,41

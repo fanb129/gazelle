@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "sequences": 131,
+  "tracks": 298,
+  "person_frames": 31978,
+  "unique_image_frames": 13127,
+  "missing": 0,
+  "ambiguous": 0,
+  "frame_index_gaps": 0,
+  "matching": "unique same-frame 11-frame-smoothed raw bbox; no gaze/inout in matching",
+  "labels_independently_verified": true,
+  "max_box_absolute_error_pixels": 1.3642420526593924e-12,
+  "track_sha256": "ee3a7514aa72507849c04c299f0394ee4b31721c3fbb1d05147708196cc4de82",
+  "native_archive_sha256": "ebcb5220cb9268196be2eb98e0f82244c9e2b131fefa081b6f5f27bbacde3ee6",
+  "native_annotation_manifest_sha256": "0625854fe565cd8484072205c8bd9b46998011e25fd8bdbb1d44bbce0ef2d065",
+  "native_csv_files": 298,
+  "legacy_future_box_smoothing": "inherited benchmark input; replay decision is causal conditional on cached predictions"
+}

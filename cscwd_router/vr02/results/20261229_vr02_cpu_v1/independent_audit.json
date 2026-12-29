@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "independent": "scalar coefficient reconstruction, per-track loop, direct event scan",
+  "original_prediction_sha_verified": true,
+  "queries": 31978,
+  "state_methods_checked": 11,
+  "temporal_decisions_checked": 95934,
+  "events_per_method": 251,
+  "max_b3_score_absolute_difference": 2.220446049250313e-16,
+  "event_videos": 96,
+  "events_shorter_than_3_frames": 7
+}

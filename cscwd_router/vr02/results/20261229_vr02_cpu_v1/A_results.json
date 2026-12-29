@@ -1,0 +1,518 @@
+{
+  "point": {
+    "count": 13836,
+    "errors": 3020,
+    "inside_hit": 10816,
+    "inside_miss": 1657,
+    "actual_outside": 1363,
+    "coverage": 0.4326724623178435,
+    "risk": 0.21827117664064757
+  },
+  "unpointed": {
+    "count": 18142,
+    "inside": 8182,
+    "outside": 9960
+  },
+  "methods": {
+    "defer_all": {
+      "denominator": 18142,
+      "outputs": 0,
+      "correct": 0,
+      "wrong": 0,
+      "defer": 18142,
+      "coverage": 0.0,
+      "risk": null,
+      "by_truth": {
+        "0": {
+          "denominator": 9960,
+          "correct": 0,
+          "wrong": 0,
+          "defer": 9960
+        },
+        "1": {
+          "denominator": 8182,
+          "correct": 0,
+          "wrong": 0,
+          "defer": 8182
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 0,
+          "correct": 0,
+          "wrong": 0,
+          "risk": null
+        },
+        "1": {
+          "outputs": 0,
+          "correct": 0,
+          "wrong": 0,
+          "risk": null
+        }
+      },
+      "coverage_ci95": [
+        0.0,
+        0.0
+      ],
+      "risk_ci95": null
+    },
+    "raw_binary_0_5": {
+      "denominator": 18142,
+      "outputs": 18142,
+      "correct": 12947,
+      "wrong": 5195,
+      "defer": 0,
+      "coverage": 1.0,
+      "risk": 0.2863521111233602,
+      "by_truth": {
+        "0": {
+          "denominator": 9960,
+          "correct": 6248,
+          "wrong": 3712,
+          "defer": 0
+        },
+        "1": {
+          "denominator": 8182,
+          "correct": 6699,
+          "wrong": 1483,
+          "defer": 0
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 7731,
+          "correct": 6248,
+          "wrong": 1483,
+          "risk": 0.1918251196481697
+        },
+        "1": {
+          "outputs": 10411,
+          "correct": 6699,
+          "wrong": 3712,
+          "risk": 0.3565459610027855
+        }
+      },
+      "coverage_ci95": [
+        1.0,
+        1.0
+      ],
+      "risk_ci95": [
+        0.23167908673493479,
+        0.34282406966817974
+      ]
+    },
+    "raw_binary_train_min": {
+      "denominator": 18142,
+      "outputs": 18142,
+      "correct": 13281,
+      "wrong": 4861,
+      "defer": 0,
+      "coverage": 1.0,
+      "risk": 0.2679417925256311,
+      "by_truth": {
+        "0": {
+          "denominator": 9960,
+          "correct": 7870,
+          "wrong": 2090,
+          "defer": 0
+        },
+        "1": {
+          "denominator": 8182,
+          "correct": 5411,
+          "wrong": 2771,
+          "defer": 0
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 10641,
+          "correct": 7870,
+          "wrong": 2771,
+          "risk": 0.2604078564044733
+        },
+        "1": {
+          "outputs": 7501,
+          "correct": 5411,
+          "wrong": 2090,
+          "risk": 0.27862951606452474
+        }
+      },
+      "coverage_ci95": [
+        1.0,
+        1.0
+      ],
+      "risk_ci95": [
+        0.2165432712469622,
+        0.31937735911691345
+      ]
+    },
+    "dual_0.01": {
+      "denominator": 18142,
+      "outputs": 441,
+      "correct": 441,
+      "wrong": 0,
+      "defer": 17701,
+      "coverage": 0.02430823503472605,
+      "risk": 0.0,
+      "by_truth": {
+        "0": {
+          "denominator": 9960,
+          "correct": 441,
+          "wrong": 0,
+          "defer": 9519
+        },
+        "1": {
+          "denominator": 8182,
+          "correct": 0,
+          "wrong": 0,
+          "defer": 8182
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 441,
+          "correct": 441,
+          "wrong": 0,
+          "risk": 0.0
+        },
+        "1": {
+          "outputs": 0,
+          "correct": 0,
+          "wrong": 0,
+          "risk": null
+        }
+      },
+      "coverage_ci95": [
+        0.011986709037311267,
+        0.03873264410982545
+      ],
+      "risk_ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "dual_0.02": {
+      "denominator": 18142,
+      "outputs": 659,
+      "correct": 656,
+      "wrong": 3,
+      "defer": 17483,
+      "coverage": 0.03632455076617793,
+      "risk": 0.004552352048558422,
+      "by_truth": {
+        "0": {
+          "denominator": 9960,
+          "correct": 559,
+          "wrong": 3,
+          "defer": 9398
+        },
+        "1": {
+          "denominator": 8182,
+          "correct": 97,
+          "wrong": 0,
+          "defer": 8085
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 559,
+          "correct": 559,
+          "wrong": 0,
+          "risk": 0.0
+        },
+        "1": {
+          "outputs": 100,
+          "correct": 97,
+          "wrong": 3,
+          "risk": 0.03
+        }
+      },
+      "coverage_ci95": [
+        0.020841544563293467,
+        0.054955700521782946
+      ],
+      "risk_ci95": [
+        0.0,
+        0.012408494891802744
+      ]
+    },
+    "dual_0.05": {
+      "denominator": 18142,
+      "outputs": 2542,
+      "correct": 2478,
+      "wrong": 64,
+      "defer": 15600,
+      "coverage": 0.14011685591445266,
+      "risk": 0.025177025963808025,
+      "by_truth": {
+        "0": {
+          "denominator": 9960,
+          "correct": 1989,
+          "wrong": 50,
+          "defer": 7921
+        },
+        "1": {
+          "denominator": 8182,
+          "correct": 489,
+          "wrong": 14,
+          "defer": 7679
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 2003,
+          "correct": 1989,
+          "wrong": 14,
+          "risk": 0.006989515726410384
+        },
+        "1": {
+          "outputs": 539,
+          "correct": 489,
+          "wrong": 50,
+          "risk": 0.09276437847866419
+        }
+      },
+      "coverage_ci95": [
+        0.10352034166363382,
+        0.18186087847484175
+      ],
+      "risk_ci95": [
+        0.010681274087125582,
+        0.04662858520387448
+      ]
+    },
+    "dual_0.10": {
+      "denominator": 18142,
+      "outputs": 6919,
+      "correct": 6113,
+      "wrong": 806,
+      "defer": 11223,
+      "coverage": 0.381380222687686,
+      "risk": 0.11649082237317532,
+      "by_truth": {
+        "0": {
+          "denominator": 9960,
+          "correct": 4805,
+          "wrong": 205,
+          "defer": 4950
+        },
+        "1": {
+          "denominator": 8182,
+          "correct": 1308,
+          "wrong": 601,
+          "defer": 6273
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 5406,
+          "correct": 4805,
+          "wrong": 601,
+          "risk": 0.11117277099519053
+        },
+        "1": {
+          "outputs": 1513,
+          "correct": 1308,
+          "wrong": 205,
+          "risk": 0.13549239920687375
+        }
+      },
+      "coverage_ci95": [
+        0.3250559710665831,
+        0.44021459233549576
+      ],
+      "risk_ci95": [
+        0.08032964169025189,
+        0.15513363854627615
+      ]
+    },
+    "dual_0.15": {
+      "denominator": 18142,
+      "outputs": 10654,
+      "correct": 8704,
+      "wrong": 1950,
+      "defer": 7488,
+      "coverage": 0.5872560908389373,
+      "risk": 0.18302984794443403,
+      "by_truth": {
+        "0": {
+          "denominator": 9960,
+          "correct": 6294,
+          "wrong": 422,
+          "defer": 3244
+        },
+        "1": {
+          "denominator": 8182,
+          "correct": 2410,
+          "wrong": 1528,
+          "defer": 4244
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 7822,
+          "correct": 6294,
+          "wrong": 1528,
+          "risk": 0.19534645870621326
+        },
+        "1": {
+          "outputs": 2832,
+          "correct": 2410,
+          "wrong": 422,
+          "risk": 0.14901129943502825
+        }
+      },
+      "coverage_ci95": [
+        0.5325627883065053,
+        0.640997817396866
+      ],
+      "risk_ci95": [
+        0.13690990774531697,
+        0.23017011498530746
+      ]
+    },
+    "dual_0.20": {
+      "denominator": 18142,
+      "outputs": 15865,
+      "correct": 11957,
+      "wrong": 3908,
+      "defer": 2277,
+      "coverage": 0.8744901333921288,
+      "risk": 0.24632839583989916,
+      "by_truth": {
+        "0": {
+          "denominator": 9960,
+          "correct": 7885,
+          "wrong": 1117,
+          "defer": 958
+        },
+        "1": {
+          "denominator": 8182,
+          "correct": 4072,
+          "wrong": 2791,
+          "defer": 1319
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 10676,
+          "correct": 7885,
+          "wrong": 2791,
+          "risk": 0.2614275009366804
+        },
+        "1": {
+          "outputs": 5189,
+          "correct": 4072,
+          "wrong": 1117,
+          "risk": 0.21526305646560032
+        }
+      },
+      "coverage_ci95": [
+        0.8458795975534397,
+        0.9008023288070597
+      ],
+      "risk_ci95": [
+        0.19765950515178843,
+        0.29506671829964415
+      ]
+    },
+    "dual_0.25": {
+      "denominator": 18142,
+      "outputs": 15156,
+      "correct": 11618,
+      "wrong": 3538,
+      "defer": 2986,
+      "coverage": 0.835409546907728,
+      "risk": 0.23343890208498286,
+      "by_truth": {
+        "0": {
+          "denominator": 9960,
+          "correct": 6248,
+          "wrong": 2055,
+          "defer": 1657
+        },
+        "1": {
+          "denominator": 8182,
+          "correct": 5370,
+          "wrong": 1483,
+          "defer": 1329
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 7731,
+          "correct": 6248,
+          "wrong": 1483,
+          "risk": 0.1918251196481697
+        },
+        "1": {
+          "outputs": 7425,
+          "correct": 5370,
+          "wrong": 2055,
+          "risk": 0.2767676767676768
+        }
+      },
+      "coverage_ci95": [
+        0.8063860112183704,
+        0.865482665944811
+      ],
+      "risk_ci95": [
+        0.1790210880251336,
+        0.29461326837989954
+      ]
+    },
+    "dual_0.30": {
+      "denominator": 18142,
+      "outputs": 16786,
+      "correct": 12334,
+      "wrong": 4452,
+      "defer": 1356,
+      "coverage": 0.9252563113217948,
+      "risk": 0.2652210175145955,
+      "by_truth": {
+        "0": {
+          "denominator": 9960,
+          "correct": 6248,
+          "wrong": 2969,
+          "defer": 743
+        },
+        "1": {
+          "denominator": 8182,
+          "correct": 6086,
+          "wrong": 1483,
+          "defer": 613
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 7731,
+          "correct": 6248,
+          "wrong": 1483,
+          "risk": 0.1918251196481697
+        },
+        "1": {
+          "outputs": 9055,
+          "correct": 6086,
+          "wrong": 2969,
+          "risk": 0.3278851463279956
+        }
+      },
+      "coverage_ci95": [
+        0.9111082497452538,
+        0.9400376159633225
+      ],
+      "risk_ci95": [
+        0.20934541151720007,
+        0.32600904252391766
+      ]
+    }
+  },
+  "acceptance": {
+    "coverage_ge_25pct": true,
+    "risk_le_10pct": false,
+    "each_prediction_risk_le_10pct": false,
+    "risk_ci_upper_le_10pct": false
+  },
+  "passes": false,
+  "bootstrap_clips": 128
+}

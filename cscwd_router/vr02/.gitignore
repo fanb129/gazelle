@@ -1,0 +1,5 @@
+inputs/
+!results/
+!results/**/
+!results/**/*.json
+!results/**/*.csv

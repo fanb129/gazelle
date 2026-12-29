@@ -1,0 +1,58 @@
+{
+  "created_at_utc": "2026-12-29T07:15:59.852745+00:00",
+  "git_head": "ec00da03486f029955e58d0d30139f1df4fa43a4",
+  "branch": "codex/coverage-aware-router",
+  "command": "cscwd_router/vr02/run.py --output-dir cscwd_router/vr02/results/20261229_vr02_cpu_v1",
+  "python": "3.12.4",
+  "numpy": "1.26.4",
+  "train_audit": {
+    "rows": 22641,
+    "inside": 15169,
+    "frame_rate": 6,
+    "unique_queries": 22641,
+    "annotation_sha256": "9831fe491277083dfc82cb843729a37e622c88c510e9c2c9e345158c03389e43",
+    "features_sha256": "2585575e2d7465bf9cd743baeac5a9afa420cc0bd91411674a831999c21b7d18"
+  },
+  "test_audit": {
+    "rows": 31978,
+    "inside": 20655,
+    "frame_rate": 1,
+    "unique_queries": 31978,
+    "annotation_sha256": "75c1097ac5ba417326b158f5f177720ae1c834b00d82f2588b3c28abc3b2c4aa",
+    "features_sha256": "6c0e8e27c78b866312c3552851266cea854a866840afd99da4b0d2ef1619ee02"
+  },
+  "checkpoint_sha256": "6dd1befcf1b63cfd7fd3ffa6928ec8e11f32efa268cac8e941859310618bc739",
+  "base_execution": "856076701ead8a744614418229f770dea80525fb",
+  "source_selection": {
+    "epoch": 0,
+    "metric": "l2",
+    "metrics": {
+      "auc": 0.947096464293467,
+      "l2": 0.09116555050475196,
+      "inout_ap": 0.8919379750313079,
+      "persons": 5461,
+      "inframe_persons": 3530,
+      "precision": "fp32",
+      "query_unit": "person",
+      "keep_ratio": 0.5,
+      "actual_kept_patches_mean": 512.0,
+      "gt_point_count": 3530,
+      "gt_point_hits": 3406.0,
+      "routing_gt_point_coverage": 0.964872521246459,
+      "routing_hard_coverage": 0.8537865803785433,
+      "routing_soft_coverage": 0.35434480255994705
+    },
+    "policy": "test_selected",
+    "tie_breakers": [
+      "auc_max",
+      "earliest_epoch"
+    ]
+  },
+  "sha256": {
+    "cscwd_router/vr02/run.py": "33759cf3becf74c92263fd70ebfd8fbd6afe4c1848b06ef603090228f7ce22d9",
+    "cscwd_router/vr02/PLAN.md": "4978472d53afb5f21b24c1b96b515667fd387c1510d137b0d61ad804fb8ee6ce",
+    "cscwd_router/vr01/results/20261229_review/fit/analysis.json": "c80a0268dd1be2702dd66c386c967bebe017dcf5ff3b050d94bd764258e420f8",
+    "cscwd_router/vr01/inputs/20261229_gpu0_features/export_manifest.json": "701cce269842edf318a84e968974e2815d03a1855ae42aeb8db2cf4b9a10a751",
+    "cscwd_v0/results/t1_track_recovery.json": "2ae463a901f9c0da5337f976bf86af86676479a0fb7faf6942bf21444355aac0"
+  }
+}

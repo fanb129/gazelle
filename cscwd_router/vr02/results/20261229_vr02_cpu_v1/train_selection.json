@@ -1,0 +1,358 @@
+{
+  "selected_from": "official train rate-6 B3-unpointed only",
+  "b3_threshold": 0.5717840185784613,
+  "train_point_count": 11320,
+  "train_unpointed_count": 11321,
+  "settings": {
+    "dual": [
+      {
+        "name": "dual_0.01",
+        "target_risk": 0.01,
+        "low": 0.07967197895050049,
+        "high": null
+      },
+      {
+        "name": "dual_0.02",
+        "target_risk": 0.02,
+        "low": 0.08445222675800323,
+        "high": 0.9653582572937012
+      },
+      {
+        "name": "dual_0.05",
+        "target_risk": 0.05,
+        "low": 0.15837492048740387,
+        "high": 0.9395073056221008
+      },
+      {
+        "name": "dual_0.10",
+        "target_risk": 0.1,
+        "low": 0.3737037181854248,
+        "high": 0.8792531490325928
+      },
+      {
+        "name": "dual_0.15",
+        "target_risk": 0.15,
+        "low": 0.5042288303375244,
+        "high": 0.8149914145469666
+      },
+      {
+        "name": "dual_0.20",
+        "target_risk": 0.2,
+        "low": 0.6265775561332703,
+        "high": 0.7123262286186218
+      },
+      {
+        "name": "dual_0.25",
+        "target_risk": 0.25,
+        "low": 0.49999999999999994,
+        "high": 0.6280121803283691
+      },
+      {
+        "name": "dual_0.30",
+        "target_risk": 0.3,
+        "low": 0.49999999999999994,
+        "high": 0.56060391664505
+      }
+    ],
+    "binary_train_min_error": 0.6255624890327454,
+    "binary_train_errors": 2503
+  },
+  "training_results": {
+    "dual_0.01": {
+      "denominator": 11321,
+      "outputs": 322,
+      "correct": 319,
+      "wrong": 3,
+      "defer": 10999,
+      "coverage": 0.028442717074463386,
+      "risk": 0.009316770186335404,
+      "by_truth": {
+        "0": {
+          "denominator": 6433,
+          "correct": 319,
+          "wrong": 0,
+          "defer": 6114
+        },
+        "1": {
+          "denominator": 4888,
+          "correct": 0,
+          "wrong": 3,
+          "defer": 4885
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 322,
+          "correct": 319,
+          "wrong": 3,
+          "risk": 0.009316770186335404
+        },
+        "1": {
+          "outputs": 0,
+          "correct": 0,
+          "wrong": 0,
+          "risk": null
+        }
+      }
+    },
+    "dual_0.02": {
+      "denominator": 11321,
+      "outputs": 505,
+      "correct": 496,
+      "wrong": 9,
+      "defer": 10816,
+      "coverage": 0.044607366840385125,
+      "risk": 0.01782178217821782,
+      "by_truth": {
+        "0": {
+          "denominator": 6433,
+          "correct": 383,
+          "wrong": 2,
+          "defer": 6048
+        },
+        "1": {
+          "denominator": 4888,
+          "correct": 113,
+          "wrong": 7,
+          "defer": 4768
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 390,
+          "correct": 383,
+          "wrong": 7,
+          "risk": 0.017948717948717947
+        },
+        "1": {
+          "outputs": 115,
+          "correct": 113,
+          "wrong": 2,
+          "risk": 0.017391304347826087
+        }
+      }
+    },
+    "dual_0.05": {
+      "denominator": 11321,
+      "outputs": 1937,
+      "correct": 1841,
+      "wrong": 96,
+      "defer": 9384,
+      "coverage": 0.17109795954420987,
+      "risk": 0.0495611770779556,
+      "by_truth": {
+        "0": {
+          "denominator": 6433,
+          "correct": 1370,
+          "wrong": 24,
+          "defer": 5039
+        },
+        "1": {
+          "denominator": 4888,
+          "correct": 471,
+          "wrong": 72,
+          "defer": 4345
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 1442,
+          "correct": 1370,
+          "wrong": 72,
+          "risk": 0.049930651872399444
+        },
+        "1": {
+          "outputs": 495,
+          "correct": 471,
+          "wrong": 24,
+          "risk": 0.048484848484848485
+        }
+      }
+    },
+    "dual_0.10": {
+      "denominator": 11321,
+      "outputs": 5255,
+      "correct": 4730,
+      "wrong": 525,
+      "defer": 6066,
+      "coverage": 0.46418160939846304,
+      "risk": 0.09990485252140818,
+      "by_truth": {
+        "0": {
+          "denominator": 6433,
+          "correct": 3503,
+          "wrong": 136,
+          "defer": 2794
+        },
+        "1": {
+          "denominator": 4888,
+          "correct": 1227,
+          "wrong": 389,
+          "defer": 3272
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 3892,
+          "correct": 3503,
+          "wrong": 389,
+          "risk": 0.0999486125385406
+        },
+        "1": {
+          "outputs": 1363,
+          "correct": 1227,
+          "wrong": 136,
+          "risk": 0.09977989728539985
+        }
+      }
+    },
+    "dual_0.15": {
+      "denominator": 11321,
+      "outputs": 7336,
+      "correct": 6236,
+      "wrong": 1100,
+      "defer": 3985,
+      "coverage": 0.6479992933486441,
+      "risk": 0.1499454743729553,
+      "by_truth": {
+        "0": {
+          "denominator": 6433,
+          "correct": 4376,
+          "wrong": 328,
+          "defer": 1729
+        },
+        "1": {
+          "denominator": 4888,
+          "correct": 1860,
+          "wrong": 772,
+          "defer": 2256
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 5148,
+          "correct": 4376,
+          "wrong": 772,
+          "risk": 0.14996114996114995
+        },
+        "1": {
+          "outputs": 2188,
+          "correct": 1860,
+          "wrong": 328,
+          "risk": 0.14990859232175502
+        }
+      }
+    },
+    "dual_0.20": {
+      "denominator": 11321,
+      "outputs": 10146,
+      "correct": 8117,
+      "wrong": 2029,
+      "defer": 1175,
+      "coverage": 0.8962105821040545,
+      "risk": 0.19998028779814706,
+      "by_truth": {
+        "0": {
+          "denominator": 6433,
+          "correct": 5233,
+          "wrong": 721,
+          "defer": 479
+        },
+        "1": {
+          "denominator": 4888,
+          "correct": 2884,
+          "wrong": 1308,
+          "defer": 696
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 6541,
+          "correct": 5233,
+          "wrong": 1308,
+          "risk": 0.19996942363552975
+        },
+        "1": {
+          "outputs": 3605,
+          "correct": 2884,
+          "wrong": 721,
+          "risk": 0.2
+        }
+      }
+    },
+    "dual_0.25": {
+      "denominator": 11321,
+      "outputs": 9870,
+      "correct": 7918,
+      "wrong": 1952,
+      "defer": 1451,
+      "coverage": 0.871831110325943,
+      "risk": 0.1977710233029382,
+      "by_truth": {
+        "0": {
+          "denominator": 6433,
+          "correct": 4349,
+          "wrong": 1189,
+          "defer": 895
+        },
+        "1": {
+          "denominator": 4888,
+          "correct": 3569,
+          "wrong": 763,
+          "defer": 556
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 5112,
+          "correct": 4349,
+          "wrong": 763,
+          "risk": 0.1492566510172144
+        },
+        "1": {
+          "outputs": 4758,
+          "correct": 3569,
+          "wrong": 1189,
+          "risk": 0.24989491382934007
+        }
+      }
+    },
+    "dual_0.30": {
+      "denominator": 11321,
+      "outputs": 10697,
+      "correct": 8259,
+      "wrong": 2438,
+      "defer": 624,
+      "coverage": 0.9448811942407914,
+      "risk": 0.22791436851453678,
+      "by_truth": {
+        "0": {
+          "denominator": 6433,
+          "correct": 4349,
+          "wrong": 1675,
+          "defer": 409
+        },
+        "1": {
+          "denominator": 4888,
+          "correct": 3910,
+          "wrong": 763,
+          "defer": 215
+        }
+      },
+      "by_prediction": {
+        "0": {
+          "outputs": 5112,
+          "correct": 4349,
+          "wrong": 763,
+          "risk": 0.1492566510172144
+        },
+        "1": {
+          "outputs": 5585,
+          "correct": 3910,
+          "wrong": 1675,
+          "risk": 0.2999104744852283
+        }
+      }
+    }
+  }
+}
