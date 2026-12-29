@@ -1,0 +1,298 @@
+{
+  "status": "running",
+  "snapshot_time": "2026-12-29 23:45:29 +0800",
+  "switch": {
+    "switch_time": "2026-12-29 23:42:24 +0800",
+    "old_processes": [
+      {
+        "pid": 2779080,
+        "state": "S",
+        "elapsed_s": 97815.94000000006,
+        "cmdline": "bash cscwd_router/code/scripts/run_childplay_zero_shot.sh"
+      },
+      {
+        "pid": 2475656,
+        "state": "S",
+        "elapsed_s": 76325.15000000002,
+        "cmdline": "/home/fb/anaconda3/envs/py310/bin/python -u cscwd_router/code/scripts/eval_childplay_zero_shot.py --prepared /newhome/fb/dataset/ChildPlay/processed/test_zero_shot_v1/test_preprocessed.json --run-id 20261228_vitl_seed0 --batch-size 4 --workers 2 --resume"
+      },
+      {
+        "pid": 1970213,
+        "state": "D",
+        "elapsed_s": 17051.810000000056,
+        "cmdline": "/home/fb/anaconda3/envs/py310/bin/python -u cscwd_router/code/scripts/eval_childplay_zero_shot.py --prepared /newhome/fb/dataset/ChildPlay/processed/test_zero_shot_v1/test_preprocessed.json --run-id 20261228_vitl_seed0 --batch-size 4 --workers 2 --resume"
+      },
+      {
+        "pid": 1970214,
+        "state": "D",
+        "elapsed_s": 17051.75,
+        "cmdline": "/home/fb/anaconda3/envs/py310/bin/python -u cscwd_router/code/scripts/eval_childplay_zero_shot.py --prepared /newhome/fb/dataset/ChildPlay/processed/test_zero_shot_v1/test_preprocessed.json --run-id 20261228_vitl_seed0 --batch-size 4 --workers 2 --resume"
+      }
+    ],
+    "all_old_processes_stopped": true,
+    "parent_manifest": {
+      "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/manifest.json",
+      "sha256": "c5332b1d15f67ae245765503cffd88f9ffdd61c987f95098c2db08a07a8f519e"
+    },
+    "ssd_receipt": {
+      "path": "/tmp/fb-childplay-ssd-v1/ssd_cache.json",
+      "sha256": "5cc79779e3ec5bae28e2d33d9ad4c57b976af028592d08a66f051a4fc9a05383"
+    },
+    "source_check": {
+      "path": "/home/fb/src/paper/gazelleV1/logs/childplay/20261229_source_check.json",
+      "sha256": "19120d5640874f03f47525a7809803acdc89bc9d514aef484c4cdfc31d7eb268"
+    },
+    "input_check": {
+      "path": "/home/fb/src/paper/gazelleV1/logs/childplay/20261229_ssd_input_check.json",
+      "sha256": "07d8d328721b9dfdb6ea10a365f107c55b1a52e79e6a0d4e45eb3c8ecb69bdc5"
+    },
+    "k100_prefix": {
+      "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/childplay_zero_shot_v1/20261228_vitl_seed0/gr_k100/predictions.jsonl.gz.tmp",
+      "sha256": "b3cf46c0ea6f64800225738e68927ef59c877f7333846208e930f3183831e2be",
+      "complete_json_rows": 10303,
+      "reused_rows": 10300,
+      "dropped_tail_rows": 3,
+      "gzip_eof": false,
+      "original_batch_size": 4
+    },
+    "old_k100_mean_queries_per_second": 0.6040414477993812,
+    "completed_parent_reports": {
+      "official": {
+        "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/official/summary.json",
+        "sha256": "f59201c3a21ea6e61697b8ac13b53c497d032349e1d53a647ed00d250a08022c"
+      },
+      "gs_dense": {
+        "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261228_vitl_seed0/gs_dense/summary.json",
+        "sha256": "140065680f6bfe12ad06bb5e7bad7acb85a318bde750b4cf93bb5936e1160c85"
+      }
+    }
+  },
+  "source_check": {
+    "time": "2026-12-29 23:39:19 +0800",
+    "all_weight_hashes_match_parent": true,
+    "seconds": 14.570493481005542,
+    "artifacts": {
+      "official": {
+        "path": "/home/fb/src/paper/gazelleV1/checkpoints/gazelle_dinov2_vitl14.pt",
+        "sha256": "abb2950b3f953d145465eb81811ef61abeb61874e009c5a712dc89036f3c4bde"
+      },
+      "gs_dense": {
+        "path": "/home/fb/src/paper/gazelleV1/experiments/train_gazefollow_vitl_sasa_ggsf/2026-03-22_13-49-56/epoch_14.pt",
+        "sha256": "835ffc33fa352a4e9773573cc951cc22db01eb4b23a367bd284168d7003c85e4"
+      },
+      "gr": {
+        "path": "/home/fb/src/paper/gazelleV1/experiments/cscwd_router/gazespot_router_v1/gazefollow/vitl/seed0/20261219_vitl_v1/sparse_decoder/best_test.pt",
+        "sha256": "6bb34775facd467989e1fbbd3e1174c969c58aeadbba51a8fd26981e7f0aa171"
+      },
+      "dinov3": {
+        "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov3_vitl16_pretrain.pth",
+        "sha256": "8aa4cbddda325040fc78db2c272754af6ebe8ff2c55f6ec4f1964d8890f66035"
+      },
+      "dinov2": {
+        "path": "/home/fb/src/paper/gazelleV1/checkpoints/dinov2_vitl14_pretrain.pth",
+        "sha256": "d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428"
+      }
+    }
+  },
+  "input_check": {
+    "time": "2026-12-29 23:36:21 +0800",
+    "checks": [
+      {
+        "frame": "frames/1Ab4vLMMAbY_2354-2439/000001.png",
+        "size": 448,
+        "exact_equal": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "frame": "frames/1Ab4vLMMAbY_2354-2439/000001.png",
+        "size": 512,
+        "exact_equal": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "frame": "frames/LHT2zVYvObg_1921-2099/000093.png",
+        "size": 448,
+        "exact_equal": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "frame": "frames/LHT2zVYvObg_1921-2099/000093.png",
+        "size": 512,
+        "exact_equal": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "frame": "frames/dUYIh1U2z-8_3300-3427/000002.png",
+        "size": 448,
+        "exact_equal": true,
+        "max_abs_error": 0.0
+      },
+      {
+        "frame": "frames/dUYIh1U2z-8_3300-3427/000002.png",
+        "size": 512,
+        "exact_equal": true,
+        "max_abs_error": 0.0
+      }
+    ],
+    "torch": "2.6.0+cu124"
+  },
+  "ssd_cache": {
+    "format": "childplay_ssd_cache_v1",
+    "source": "/newhome/fb/dataset/ChildPlay/processed/test_zero_shot_v1/test_preprocessed.json",
+    "prepared_sha256": "0d151d6b39c42caafc3953de1a0ad6bd30c5666bb2d9a96640ee5e82fc6ed901",
+    "verified_frames": 9883,
+    "copy_seconds": 413.42778055602685,
+    "method": "decode_and_match_original_png_sha256",
+    "decode_workers": 8,
+    "script_sha256": "7f297e5a5f4ef000f64d667f23e8e040bc50c17b027ce35c175f2b9ffdb9d894"
+  },
+  "new_manifest": {
+    "path": "/home/fb/src/paper/gazelleV1/cscwd_router/results/childplay_zero_shot_v1/20261229_vitl_ssd_v1/manifest.json",
+    "sha256": "c4a5fb88cddacb5b61cba3bdc10e5013442c609dc34b979828497e5bf3a8ee38"
+  },
+  "new_pid": 3618745,
+  "new_workers": [
+    3629648,
+    3629667,
+    3629699,
+    3629703
+  ],
+  "gpu2_utilization_and_memory": "90 %, 1965 MiB",
+  "progress_log": {
+    "path": "/home/fb/src/paper/gazelleV1/logs/childplay/20261229_vitl_ssd_v1.log",
+    "snapshot_bytes": 2671,
+    "prefix_sha256": "0462a216a42e9482f8454424c81687e31fd4d6916b4471168513d1c4cc495eae"
+  },
+  "progress_samples": [
+    {
+      "variant": "gr_k100",
+      "processed": 10304,
+      "total": 21390,
+      "new_queries": 4,
+      "elapsed_s": 7.15754757495597,
+      "stage_seconds": {
+        "data_wait": 0.8319723620079458,
+        "forward_and_transfer": 6.285531563917175,
+        "metrics_and_output": 0.04004364903084934
+      }
+    },
+    {
+      "variant": "gr_k100",
+      "processed": 10504,
+      "total": 21390,
+      "new_queries": 204,
+      "elapsed_s": 19.54404775297735,
+      "stage_seconds": {
+        "data_wait": 0.8489460344426334,
+        "forward_and_transfer": 17.944556374917738,
+        "metrics_and_output": 0.7505453436169773
+      }
+    },
+    {
+      "variant": "gr_k100",
+      "processed": 10704,
+      "total": 21390,
+      "new_queries": 404,
+      "elapsed_s": 32.04968576191459,
+      "stage_seconds": {
+        "data_wait": 0.8643210477894172,
+        "forward_and_transfer": 29.718929374939762,
+        "metrics_and_output": 1.4664353391854092
+      }
+    },
+    {
+      "variant": "gr_k100",
+      "processed": 10904,
+      "total": 21390,
+      "new_queries": 604,
+      "elapsed_s": 44.74470812198706,
+      "stage_seconds": {
+        "data_wait": 0.8796030625235289,
+        "forward_and_transfer": 41.67018463334534,
+        "metrics_and_output": 2.1949204261181876
+      }
+    },
+    {
+      "variant": "gr_k100",
+      "processed": 11104,
+      "total": 21390,
+      "new_queries": 804,
+      "elapsed_s": 57.528131739934906,
+      "stage_seconds": {
+        "data_wait": 0.8946023798780516,
+        "forward_and_transfer": 53.718281045905314,
+        "metrics_and_output": 2.9152483141515404
+      }
+    },
+    {
+      "variant": "gr_k100",
+      "processed": 11304,
+      "total": 21390,
+      "new_queries": 1004,
+      "elapsed_s": 70.36431272700429,
+      "stage_seconds": {
+        "data_wait": 0.9103560248622671,
+        "forward_and_transfer": 65.82884684065357,
+        "metrics_and_output": 3.625109861488454
+      }
+    },
+    {
+      "variant": "gr_k100",
+      "processed": 11504,
+      "total": 21390,
+      "new_queries": 1204,
+      "elapsed_s": 83.22932704898994,
+      "stage_seconds": {
+        "data_wait": 0.9249632804421708,
+        "forward_and_transfer": 77.96192476816941,
+        "metrics_and_output": 4.342439000378363
+      }
+    },
+    {
+      "variant": "gr_k100",
+      "processed": 11704,
+      "total": 21390,
+      "new_queries": 1404,
+      "elapsed_s": 96.18136040191166,
+      "stage_seconds": {
+        "data_wait": 0.9411022673593834,
+        "forward_and_transfer": 90.15896812977735,
+        "metrics_and_output": 5.081290004774928
+      }
+    },
+    {
+      "variant": "gr_k100",
+      "processed": 11904,
+      "total": 21390,
+      "new_queries": 1604,
+      "elapsed_s": 109.16238678293303,
+      "stage_seconds": {
+        "data_wait": 0.9560683065792546,
+        "forward_and_transfer": 102.39304084773175,
+        "metrics_and_output": 5.813277628622018
+      }
+    },
+    {
+      "variant": "gr_k100",
+      "processed": 12104,
+      "total": 21390,
+      "new_queries": 1804,
+      "elapsed_s": 122.1298791669542,
+      "stage_seconds": {
+        "data_wait": 0.9714817319763824,
+        "forward_and_transfer": 114.63737735245377,
+        "metrics_and_output": 6.521020082524046
+      }
+    }
+  ],
+  "steady_window_queries_per_second": 15.655940651770475,
+  "steady_window_seconds": 114.97233159199823,
+  "steady_stage_seconds": {
+    "data_wait": 0.13950936996843666,
+    "forward_and_transfer": 108.3518457885366,
+    "metrics_and_output": 6.480976433493197
+  },
+  "historical_mean_speedup": 25.918652948084194,
+  "remaining_k100_seconds_at_current_rate": 593.1294839796086,
+  "scope": "operational before/after observation; not a controlled paper efficiency benchmark"
+}
