@@ -6,6 +6,7 @@ from pathlib import Path
 import time
 import tempfile
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 
 
 def digest(path):
@@ -16,7 +17,7 @@ def digest(path):
     return h.hexdigest()
 
 
-def decode_frames(payload, clips_zip, destination):
+def decode_frames(payload, clips_zip, destination, workers):
     """Reproduce the existing PNG bytes from the small test MP4 members."""
     import cv2
     cv2.setNumThreads(0)
@@ -26,8 +27,19 @@ def decode_frames(payload, clips_zip, destination):
     for frame in payload["frames"]:
         relative = Path(frame["path"])
         by_clip.setdefault(relative.parent.name, {})[int(relative.stem)] = frame
-    with zipfile.ZipFile(clips_zip) as archive:
-        for video in payload["audit"]["videos"]:
+    def decode_video(video):
+        completed = []
+        clip = video["clip"]
+        wanted = {}
+        for index, frame in by_clip[clip].items():
+            dst = destination/frame["path"]
+            if dst.exists() and digest(dst) == frame["sha256"]:
+                completed.append(frame)
+            else:
+                wanted[index] = frame
+        if not wanted:
+            return completed
+        with zipfile.ZipFile(clips_zip) as archive:
             clip = video["clip"]
             member = archive.getinfo(video["member"])
             if member.CRC != video["crc32"] or member.file_size != video["uncompressed_bytes"]:
@@ -38,7 +50,7 @@ def decode_frames(payload, clips_zip, destination):
                 capture = cv2.VideoCapture(str(path))
                 if not capture.isOpened():
                     raise ValueError(f"cannot decode {clip}")
-                wanted, index = dict(by_clip[clip]), 0
+                index = 0
                 try:
                     while wanted:
                         ok, image = capture.read()
@@ -59,12 +71,16 @@ def decode_frames(payload, clips_zip, destination):
                         temporary = dst.with_name(dst.name+".tmp")
                         temporary.write_bytes(raw)
                         temporary.replace(dst)
-                        yield frame
+                        completed.append(frame)
                 finally:
                     capture.release()
+        return completed
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        for completed in pool.map(decode_video, payload["audit"]["videos"]):
+            yield from completed
 
 
-def stage(prepared, destination, clips_zip=None):
+def stage(prepared, destination, clips_zip=None, decode_workers=4):
     prepared, destination = Path(prepared), Path(destination)
     raw = prepared.read_bytes()
     payload = json.loads(raw)
@@ -72,7 +88,7 @@ def stage(prepared, destination, clips_zip=None):
         raise ValueError("unexpected source protocol")
     destination.mkdir(parents=True, exist_ok=True)
     files, started = [], time.monotonic()
-    frames = decode_frames(payload, clips_zip, destination) if clips_zip else payload["frames"]
+    frames = decode_frames(payload, clips_zip, destination, decode_workers) if clips_zip else payload["frames"]
     checked = {}
     for i, frame in enumerate(frames):
         src, dst = prepared.parent/frame["path"], destination/frame["path"]
@@ -104,6 +120,7 @@ def stage(prepared, destination, clips_zip=None):
                "prepared_sha256": hashlib.sha256(raw).hexdigest(), "frames": files,
                "verified_frames": len(files), "copy_seconds": time.monotonic()-started,
                "method": "decode_and_match_original_png_sha256" if clips_zip else "copy_and_match_sha256",
+               "decode_workers": decode_workers if clips_zip else None,
                "script_sha256": digest(__file__)}
     temp = destination/"ssd_cache.json.tmp"
     temp.write_text(json.dumps(receipt, indent=2)+"\n")
@@ -117,5 +134,8 @@ if __name__ == "__main__":
     p.add_argument("--prepared", type=Path, required=True)
     p.add_argument("--destination", type=Path, required=True)
     p.add_argument("--clips-zip", type=Path, help="rebuild identical PNGs from test MP4s instead of reading source PNGs")
+    p.add_argument("--decode-workers", type=int, default=4)
     a = p.parse_args()
-    stage(a.prepared, a.destination, a.clips_zip)
+    if a.decode_workers < 1:
+        p.error("decode-workers must be positive")
+    stage(a.prepared, a.destination, a.clips_zip, a.decode_workers)
